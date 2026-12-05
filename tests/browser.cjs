@@ -37,7 +37,12 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('#collection').inputValue(),'gallantry');
   assert.equal(await page.locator('#type').inputValue(),'award-profile');
-  assert.equal(await page.locator('#results article').count(),rows.filter(r=>r.collection==='gallantry'&&r.record_type==='award-profile').length);
+  const expectedAwards=rows.filter(r=>r.collection==='gallantry'&&r.record_type==='award-profile');
+  assert.equal(await page.locator('#results article').count(),Math.min(25,expectedAwards.length));
+  for(let displayed=25;displayed<expectedAwards.length;displayed+=25){assert.ok(await page.locator('#more').isVisible());await page.locator('#more').click();assert.equal(await page.locator('#results article').count(),Math.min(displayed+25,expectedAwards.length));}
+  assert.equal(await page.locator('#more').isVisible(),false);
+  const awardLinks=await page.locator('#results article a').evaluateAll(links=>links.map(a=>new URL(a.href).pathname.split('/').pop()));
+  assert.equal(new Set(awardLinks).size,expectedAwards.length);
   await page.locator('#clear').click();
   await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('#results article').count(),Math.min(25,rows.length));
