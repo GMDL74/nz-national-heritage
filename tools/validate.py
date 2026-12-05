@@ -53,8 +53,12 @@ for p in ROOT.rglob('*.html'):
     for url in parser.links:
         u=urlsplit(url)
         if u.scheme or u.netloc or not u.path: continue
-        target=(p.parent/unquote(u.path)).resolve()
-        require(target.is_relative_to(ROOT), 'path escapes root')
+        urlpath=unquote(u.path)
+        if urlpath.startswith('/nz-national-heritage/'):
+            target=(ROOT/urlpath.removeprefix('/nz-national-heritage/')).resolve()
+        else:
+            target=(p.parent/urlpath).resolve()
+        require(target.is_relative_to(ROOT), f'path escapes root: {p.relative_to(ROOT)}: {url}')
         require(target.exists(), f'Broken link {p.relative_to(ROOT)}: {url}')
 for p in ROOT.rglob('*'):
     if '.git' in p.parts: continue
