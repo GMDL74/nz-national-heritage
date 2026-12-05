@@ -125,3 +125,6 @@ nav[aria-label="Research directory sections"]{display:block;background:var(--whi
 .visual-directory-link{font-weight:650}
 @media(max-width:760px){.heritage-hero .hero-grid,.editorial-banner,.editorial-gallery{grid-template-columns:1fr}.editorial-card img{height:auto;max-height:260px}.editorial-hero{box-shadow:none}.editorial-banner img{max-height:330px}.editorial-hero figcaption,.editorial-banner figcaption{padding:1rem}}
 @media print{.editorial-figure{break-inside:avoid}.editorial-gallery,.editorial-banner{display:block}.editorial-figure img{max-height:170mm}}
+
+/* Responsive, source-preserving visual derivatives. */
+.editorial-figure picture{display:block;width:100%;min-width:0}.editorial-banner picture{max-height:440px}.editorial-banner.editorial-portrait picture{max-width:420px}@media(max-width:760px){.editorial-banner picture{max-height:330px}}
