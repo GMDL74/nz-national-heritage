@@ -1,5 +1,5 @@
 """Build a deterministic, allowlisted static website candidate; never deploy."""
-import argparse, hashlib, json, subprocess, sys, zipfile
+import argparse, csv, hashlib, json, subprocess, sys, zipfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit, unquote
 from html.parser import HTMLParser
@@ -19,6 +19,22 @@ def files():
         require(p.endswith('.html') and not p.startswith('/') and '..' not in PurePosixPath(p).parts and '\\' not in p,'Unsafe sitemap path')
         names.add(p)
     names.update(['404.html','.nojekyll','robots.txt','sitemap.xml','assets/site.css','assets/heritage-icon.svg','assets/search.js','assets/citation.js','assets/discovery-filter.js','assets/gary-mitchell.webp','data/records.json','data/records.csv','data/collections.json','data/release.json','data/record-paths.json','data/verification-scope.json','data/public-coverage.json','data/search-index.json','data/media.json','data/photograph-gallery.json','data/places.json','data/places.geojson','data/source-catalogue.json','data/public-benefit.json','data/teaching-resources.json','data/institutional-candidates.json','data/relationships.json','docs/data-dictionary.md','docs/preservation.md'])
+    # The independently published educational supplement is not part of the historical dataset.
+    guide_json='data/lv01-source-guide-v1.json'
+    guide_csv='data/lv01-source-guide-v1.csv'
+    guide=read(guide_json)
+    require(guide.get('classification')=='Educational source guide, separate from reviewed historical record dataset','Lost Voices classification mismatch')
+    require(guide.get('version')=='1.0.0','Review source guide version before packaging')
+    entries=guide['entries']
+    require(isinstance(entries,list) and len(entries)>0,'Empty educational source guide')
+    fields=['id','title','date','date_type','summary','source_id','url','locator','verification_scope','attribution','reuse_notice','review_date','review_type']
+    require(all(isinstance(e,dict) and set(e)==set(fields) and all(isinstance(e[k],str) and e[k].strip() for k in fields) for e in entries),'Unexpected guide fields')
+    require(len({e['id'] for e in entries})==len(entries),'Duplicate guide identifiers')
+    require(all(urlsplit(e['url']).scheme=='https' and urlsplit(e['url']).netloc for e in entries),'Invalid guide source URL')
+    with (ROOT/guide_csv).open(encoding='utf-8',newline='') as f:
+        reader=csv.DictReader(f)
+        require(reader.fieldnames==fields and list(reader)==entries,'Lost Voices CSV/JSON mismatch')
+    names.update([guide_json,guide_csv])
     for shard in read('data/search-index.json')['shards']:
         names.add('data/search/'+shard['file'])
     for item in read('data/media.json')+read('data/photograph-gallery.json'): names.add(item['file'])
