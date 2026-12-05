@@ -15,7 +15,7 @@ function unpack(rows,shard){
   if(!Array.isArray(rows)||rows.length!==shard.count)throw Error('Shard count mismatch');
   return rows.map(r=>{if(!Array.isArray(r)||r.length!==10||!r.slice(0,9).every(validText)||!Array.isArray(r[9])||!r[9].length||r[9].length%2||!r[9].every(v=>validText(v)&&v.trim()))throw Error('Invalid compact row');
     const sources=[];for(let i=0;i<r[9].length;i+=2)sources.push({source_id:r[9][i],locator:r[9][i+1]});
-    return {id:r[0],title:r[1],summary:r[2],status:r[3],collection:shard.collection,path:'records/'+r[4]+'.html',metadata:{author_display:r[5],conflict:r[6],letter_date:r[7],locality:r[8]},sources};});
+    return {id:r[0],title:r[1],summary:r[2],status:r[3],collection:shard.collection,path:'records/'+r[4]+'.html',metadata:{author_display:r[5],conflict:r[6],record_date:r[7],locality:r[8]},sources};});
 }
 // A loader instance shares successful/in-flight shards across collection changes.
 // Failures are evicted so the visitor can retry; no partial result is returned.
@@ -42,12 +42,13 @@ function prepare(data) {
     return {...r,search:norm([r.id,r.title,r.summary,r.status,...Object.values(r.metadata),...r.sources.flatMap(s=>[s.source_id,s.locator])].join(' '))};
   });
   const title = rows.slice().sort((a,b)=>collator.compare(a.title,b.title)||collator.compare(a.id,b.id));
-  const date = rows.slice().sort((a,b)=>(a.metadata.letter_date||'9999').localeCompare(b.metadata.letter_date||'9999')||collator.compare(a.title,b.title)||collator.compare(a.id,b.id));
+  const date = rows.slice().sort((a,b)=>(a.metadata.record_date||'9999').localeCompare(b.metadata.record_date||'9999')||collator.compare(a.title,b.title)||collator.compare(a.id,b.id));
   return {title,date};
 }
-function find(index,q='',collection='',conflict='',sort='title') {
-  const terms = norm(q).trim().split(/\s+/).filter(Boolean);
-  return (sort==='date'?index.date:index.title).filter(r=>(!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&terms.every(t=>r.search.includes(t)));
+function find(index,q='',collection='',conflict='',sort='title',from='',to='') {
+ const terms=norm(q).trim().split(/\s+/).filter(Boolean);
+ const found=(sort==='date'?index.date:index.title).filter(r=>{const year=Number((r.metadata.record_date||'').slice(0,4));return (!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&(!from||(year>0&&year>=Number(from)))&&(!to||(year>0&&year<=Number(to)))&&terms.every(t=>r.search.includes(t));});
+ if(sort==='relevance'&&terms.length){const score=r=>terms.reduce((n,t)=>n+(norm(r.title).includes(t)?4:0)+(norm(r.id).includes(t)?2:0),0);found.sort((a,b)=>score(b)-score(a)||collator.compare(a.title,b.title));}return found;
 }
 if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader};
 if (typeof document !== 'undefined') {
@@ -55,26 +56,27 @@ if (typeof document !== 'undefined') {
   const limit=25; let index, visible=limit, ready=false, generation=0;
   const loader=createLoader(async path=>{const res=await fetch(path);if(!res.ok)throw Error('load');return res.json();});
   function render(append=false){if(!ready)return;
-    const found=find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value);
+    const found=find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value,$('from').value,$('to').value);
+ const url=new URL(location.href);for(const id of ['q','collection','conflict','sort','from','to']){const v=$(id).value;if(v)url.searchParams.set(id,v);else url.searchParams.delete(id);}history.replaceState(null,'',url);
     $('count').textContent=`${found.length} of ${index.title.length} reviewed records in scope · showing ${Math.min(visible,found.length)}`;
     if(!append)$('results').replaceChildren();
     if(!found.length)$('results').append(make('p',index.total===0?'No reviewed public records are available in this preview.':index.title.length?'No records match these filters. Try a shorter name or clear a filter.':'No reviewed records in this collection.'));
     const start=append?Math.max(0,visible-limit):0;let firstNew=null;
-    for(const r of found.slice(start,visible)){const a=make('article',''),h=make('h2',''),link=make('a',r.title);link.href=r.path;h.append(link);a.append(h,make('p',r.summary),make('p',[r.metadata.author_display,r.metadata.conflict,r.metadata.letter_date,r.metadata.locality,r.status].filter(Boolean).join(' · ')));$('results').append(a);if(!firstNew)firstNew=link;}
+    for(const r of found.slice(start,visible)){const a=make('article',''),h=make('h2',''),link=make('a',r.title);link.href=r.path;h.append(link);a.append(h,make('p',r.summary),make('p',[r.metadata.author_display,r.metadata.conflict,r.metadata.record_date,r.metadata.locality,r.status].filter(Boolean).join(' · ')));$('results').append(a);if(!firstNew)firstNew=link;}
     $('more').hidden=found.length<=visible;if(append&&firstNew)firstNew.focus();
   }
   async function changeScope(){const token=++generation;ready=false;visible=limit;$('count').textContent='Loading reviewed records…';$('results').setAttribute('aria-busy','true');$('results').replaceChildren();$('more').hidden=true;$('retry').hidden=true;$('conflict').disabled=true;
     try{const next=await loader.load($('collection').value);if(token!==generation)return;index=next;
-      const selected=$('conflict').value;$('conflict').replaceChildren(make('option','All conflicts'));$('conflict').firstChild.value='';
+      const selected=$('conflict').value||new URLSearchParams(location.search).get('conflict')||'';$('conflict').replaceChildren(make('option','All conflicts'));$('conflict').firstChild.value='';
       for(const c of [...new Set(index.title.map(r=>r.metadata.conflict).filter(Boolean))].sort()){const o=make('option',c);o.value=c;$('conflict').append(o);}if([...$('conflict').options].some(o=>o.value===selected))$('conflict').value=selected;
       ready=true;$('conflict').disabled=false;render();
     }catch(e){if(token!==generation)return;$('count').textContent='Search unavailable';$('results').replaceChildren(make('p','The search index could not be loaded. Retry or browse collection pages.'));$('retry').hidden=false;}
     finally{if(token===generation)$('results').setAttribute('aria-busy','false');}}
-  const param=new URLSearchParams(location.search).get('collection');if([...$('collection').options].some(o=>o.value===param))$('collection').value=param;
-  for(const id of ['q','collection','sort','clear'])$(id).disabled=false;
-  for(const id of ['q','conflict','sort'])$(id).addEventListener(id==='q'?'input':'change',()=>{visible=limit;render();});
+  const params=new URLSearchParams(location.search);for(const id of ['q','sort','from','to']){const v=params.get(id);if(v!==null)$(id).value=v;}const param=params.get('collection');if([...$('collection').options].some(o=>o.value===param))$('collection').value=param;
+  for(const id of ['q','collection','sort','clear','from','to'])$(id).disabled=false;
+  for(const id of ['q','conflict','sort','from','to'])$(id).addEventListener(id==='q'?'input':'change',()=>{visible=limit;render();});
   $('collection').addEventListener('change',changeScope);
-  $('clear').addEventListener('click',()=>{$('q').value='';$('collection').value='';$('conflict').value='';$('sort').value='title';changeScope();$('q').focus();});
+  $('clear').addEventListener('click',()=>{$('q').value='';$('collection').value='';$('conflict').value='';$('sort').value='relevance';$('from').value='';$('to').value='';history.replaceState(null,'',location.pathname);changeScope();$('q').focus();});
   $('retry').addEventListener('click',()=>{changeScope();$('q').focus();});
   $('more').addEventListener('click',()=>{visible+=limit;render(true);});changeScope();
 }
