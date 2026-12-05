@@ -1,10 +1,10 @@
 {
   "format": 2,
-  "total": 42,
+  "total": 50,
   "shards": [
     {
       "collection": "service-memory",
-      "count": 6,
+      "count": 14,
       "file": "service-memory-00000.json"
     },
     {

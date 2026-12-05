@@ -1,5 +1,5 @@
 {
-  "dataset_version": "1.1.0",
+  "dataset_version": "1.2.0",
   "meaning": "Shared source identifier or explicit place mention only. No inferred personal relationship, co-presence, causation or event sequence.",
   "groups": [
     {
@@ -240,6 +240,46 @@
           "record_id": "PR015-005",
           "source_id": "SM-S001",
           "locator": "Inclusion note, line 7; Aherne row, line 15"
+        },
+        {
+          "record_id": "PR027-001",
+          "source_id": "SM-S001",
+          "locator": "Named roll entry for Maurice Robert Aitken, line 16; inclusion scope, lines 3–8"
+        },
+        {
+          "record_id": "PR027-002",
+          "source_id": "SM-S001",
+          "locator": "Named roll entry for James Reginald Armstrong Black, line 27; inclusion scope, lines 3–8"
+        },
+        {
+          "record_id": "PR027-003",
+          "source_id": "SM-S001",
+          "locator": "Named roll entry for Norman Byrne, line 40; inclusion scope, lines 3–8"
+        },
+        {
+          "record_id": "PR027-004",
+          "source_id": "SM-S001",
+          "locator": "Named roll entry for Thurston Chadwick, line 46; inclusion scope, lines 3–8"
+        },
+        {
+          "record_id": "PR027-005",
+          "source_id": "SM-S001",
+          "locator": "Named roll entry for William Thomas Clare, line 48; inclusion scope, lines 3–8"
+        },
+        {
+          "record_id": "PR027-006",
+          "source_id": "SM-S001",
+          "locator": "Named roll entry for Alfred John Cottle, line 54; inclusion scope, lines 3–8"
+        },
+        {
+          "record_id": "PR027-007",
+          "source_id": "SM-S001",
+          "locator": "Named roll entry for Albert William Creese, line 55; inclusion scope, lines 3–8"
+        },
+        {
+          "record_id": "PR027-008",
+          "source_id": "SM-S001",
+          "locator": "Named roll entry for Frederick John Martin James, line 89; inclusion scope, lines 3–8"
         }
       ]
     }
