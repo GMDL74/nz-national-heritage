@@ -1,0 +1,19 @@
+name: Acquire reviewed public Antarctic photographs
+on:
+  push:
+    branches:
+      - heritage/antarctic-photographs-v1
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Acquire exact public catalogue files
+        run: python3 tools/acquire_ant_photo_once.py
