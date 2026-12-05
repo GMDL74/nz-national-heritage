@@ -29,3 +29,32 @@ jobs:
           path: ${{ runner.temp }}/heritage-preservation/*.zip
           retention-days: 14
           if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned audit dependencies outside website
+        run: |
+          npm install --prefix "$RUNNER_TEMP/heritage-browser" --ignore-scripts playwright@1.56.1 axe-core@4.10.3
+          "$RUNNER_TEMP/heritage-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run local browser audits
+        run: |
+          mkdir -p "$RUNNER_TEMP/heritage-preview" "$RUNNER_TEMP/heritage-reports"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/heritage-preview/nz-national-heritage"
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory "$RUNNER_TEMP/heritage-preview" >"$RUNNER_TEMP/heritage-http.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/nz-national-heritage/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/heritage-browser/node_modules" HERITAGE_REPORT_DIR="$RUNNER_TEMP/heritage-reports" node tests/browser.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: browser-quality-reports
+          path: ${{ runner.temp }}/heritage-reports
+          retention-days: 14
+          if-no-files-found: warn

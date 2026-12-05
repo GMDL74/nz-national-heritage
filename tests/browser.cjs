@@ -1,0 +1,72 @@
+'use strict';
+const {chromium}=require('playwright'),axe=require('axe-core'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const base=process.env.HERITAGE_PREVIEW||'http://127.0.0.1:8000/nz-national-heritage/';
+const root=path.resolve(__dirname,'..'),json=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
+const rows=json('data/records.json'),stems=json('data/record-paths.json'),first=rows[0],record='records/'+stems[first.id]+'.html';
+const pages=['index.html','collections.html','search.html','coverage.html','timelines.html','datasets.html','learning.html','rights.html','accessibility.html','corrections.html','research-directory.html','about.html',...json('data/collections.json').map(c=>'collections/'+c.id+'.html'),...rows.map(r=>'records/'+stems[r.id]+'.html')];
+const reportDir=process.env.HERITAGE_REPORT_DIR;
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ const findings=[];
+ try{
+  const ctx=await browser.newContext({viewport:{width:320,height:900}}),page=await ctx.newPage(),errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  for(const p of pages){
+   assert.equal((await page.goto(base+p)).status(),200,p);
+   assert.equal(await page.locator('h1').count(),1,p+' H1 count');
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,p+' overflow at 320px');
+  }
+  await page.goto(base+'index.html');await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#main','skip link first focus');
+  await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'main','skip link moves focus');
+  await page.locator('input[name=q]').fill(first.title);await page.locator('form[role=search] button').click();
+  await page.waitForURL(/search\.html\?q=/);
+  await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
+  assert.ok((await page.locator('#results').innerText()).includes(first.title),'homepage search result');
+  await page.locator('#q').fill(first.id);
+  await page.waitForFunction(()=>document.querySelector('#count').textContent.includes('1 of'));
+  await page.locator('#results article a').first().click();await page.waitForURL('**/'+record);
+  assert.ok((await page.locator('#record-citation').innerText()).includes(first.id));
+  await ctx.grantPermissions(['clipboard-read','clipboard-write'],{origin:new URL(base).origin});
+  await page.locator('#copy-citation').click();
+  await page.waitForFunction(()=>document.querySelector('#copy-status').textContent==='Citation copied.');
+  assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes(first.id));
+  await page.goto(base+'search.html?collection=gallantry&type=award-profile');
+  await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
+  assert.equal(await page.locator('#collection').inputValue(),'gallantry');
+  assert.equal(await page.locator('#type').inputValue(),'award-profile');
+  assert.equal(await page.locator('#results article').count(),rows.filter(r=>r.collection==='gallantry'&&r.record_type==='award-profile').length);
+  await page.locator('#clear').click();
+  await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false');
+  assert.equal(await page.locator('#results article').count(),Math.min(25,rows.length));
+  assert.deepEqual(errors,[],'uncaught page errors');
+  for(const width of [320,768,1440]){
+   await page.setViewportSize({width,height:900});
+   for(const p of ['index.html','search.html','collections.html',record]){
+    await page.goto(base+p);
+    if(p==='search.html')await page.waitForFunction(()=>document.querySelector('#results article'));
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,p+' overflow at '+width);
+    if(reportDir){fs.mkdirSync(reportDir,{recursive:true});await page.screenshot({path:path.join(reportDir,p.replaceAll('/','-')+'-'+width+'.png'),fullPage:true});}
+   }
+  }
+  await ctx.close();
+  const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:900}}),np=await nojs.newPage();
+  await np.goto(base+'search.html');await np.locator('.search-fallback summary').click();
+  assert.equal(await np.locator('.search-fallback a:visible').count(),rows.length);
+  await np.goto(base+record);assert.ok((await np.locator('main').innerText()).includes(first.id));
+  await nojs.close();
+  console.log('PASS: Chromium search, keyboard skip link, citation copying, navigation, no-JS fallback and responsive widths 320/768/1440.');
+  const audit=await browser.newContext({bypassCSP:true,viewport:{width:1280,height:900}}),ap=await audit.newPage(),blockers=[];
+  for(const p of pages){
+   await ap.goto(base+p);if(p==='search.html')await ap.waitForFunction(()=>document.querySelector('#results article'));
+   await ap.evaluate(axe.source);
+   const report=await ap.evaluate(async()=>await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
+   const severe=report.violations.filter(v=>['critical','serious'].includes(v.impact));
+   console.log('AXE '+p+': '+report.violations.length+' violations; '+severe.length+' serious/critical');
+   for(const v of report.violations){console.log('  '+v.id+' '+v.impact+' '+v.nodes.map(n=>n.target.join(' ')).join('; '));findings.push({page:p,id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)});}
+   for(const v of severe)blockers.push(p+': '+v.id);
+  }
+  await audit.close();assert.deepEqual(blockers,[],'serious or critical accessibility findings');
+  console.log('PASS: no serious/critical axe findings on '+pages.length+' pages; not a manual WCAG conformance audit.');
+ }finally{if(reportDir){fs.mkdirSync(reportDir,{recursive:true});fs.writeFileSync(path.join(reportDir,'axe-findings.json'),JSON.stringify(findings,null,2));}await browser.close();}
+})().catch(e=>{console.error(e);process.exitCode=1;});
