@@ -19,3 +19,7 @@ Static HTML/CSS/JavaScript, GitHub Pages project subpath, no private database or
 
 ## Outstanding gates
 Browser-based accessibility, responsive and performance audits; full search scalability measurement; historical image rights clearance; private exporter integration and release approval; structured data and reusable site generator; reviewed geographical records and document scans; Zenodo registration. No external endorsement, review or usage asserted.
+
+## Generation and preservation
+
+Use `node tools/generate.cjs` after updating approved inputs; use `--check` before committing. It generates all record pages, search shards, archive counts, chronological browsing, collection evidence sections, static search fallback, dataset download page and sitemap. Collection research guidance outside generated regions is retained. The CSV remains a separately approved public export and must match the JSON. Stale generated record paths require an explicit withdrawal/redirect decision. Run `python3 tools/package_release.py --output ../heritage-preservation` to build the tested public-only preservation candidate. See [preservation guide](preservation.md). No private SQLite integration or blanket licence is implied.

@@ -6,3 +6,5 @@ Independent public digital heritage initiative. Public-only reviewed summaries a
 Serve with `python3 -m http.server 8000` from the repository root. Run `python3 tools/validate.py` and `node --test tests/search.test.cjs` before release. Review changes through a pull request and retain the previous release commit. See [maintenance and release guide](docs/maintenance.md).
 
 Public archive: https://gmdl74.github.io/nz-national-heritage/
+
+Automated browser tests and screenshots run through GitHub Actions. The preservation candidate is uploaded as an expiring artifact, not an archival deposit. See [quality assurance](docs/qa.md), [design system](docs/design-system.md) and [preservation guide](docs/preservation.md).

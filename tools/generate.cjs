@@ -52,11 +52,27 @@ function collectionPage(html,id,rows,paths){
  next=next.replace(/<p><a href="\.\.\/search\.html\?collection=[^"]+">Search this collection<\/a> · <a href="\.\.\/collections\.html">All collections<\/a><\/p>/,'<p class="collection-back"><a href="../collections.html">Browse all collections</a> · <a href="../coverage.html">Research coverage and limitations</a></p>');
  return next;
 }
+function datasetPage(html,rows,release){
+ const e=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const region=`<!-- BEGIN GENERATED DATASET --><section class="wrap content" itemscope itemtype="https://schema.org/Dataset"><p class="eyebrow">Open research · Version ${e(release.dataset_version)}</p><h1 itemprop="name">Reviewed historical datasets</h1><p class="lead" itemprop="description">Evidence-linked historical summaries, source references and verification limits for research, education and responsible reuse.</p><div class="dataset-overview"><div><p class="eyebrow">Reviewed public records</p><p class="dataset-total">${rows.length}</p></div><div><p class="eyebrow">Dataset version</p><p class="dataset-total" itemprop="version">${e(release.dataset_version)}</p></div></div><h2>Download the reviewed data</h2><p>Use the JSON format for structured research and the CSV format for spreadsheet analysis. The private evidence library is not a public download.</p><div class="feature-grid"><article class="collection" itemprop="distribution" itemscope itemtype="https://schema.org/DataDownload"><h3><a itemprop="contentUrl" href="data/records.json" download>Download JSON</a></h3><meta itemprop="encodingFormat" content="application/json"><p>Structured records and source references.</p></article><article class="collection" itemprop="distribution" itemscope itemtype="https://schema.org/DataDownload"><h3><a itemprop="contentUrl" href="data/records.csv" download>Download CSV</a></h3><meta itemprop="encodingFormat" content="text/csv"><p>Spreadsheet-compatible reviewed summaries.</p></article></div><h2>Citation and reproducibility</h2><p>See the <a href="data/verification-scope.json">verification scope register</a>, <a href="docs/data-dictionary.md">data dictionary</a>, <a href="data/release.json">version metadata</a>, <a href="data/public-coverage.json">coverage data</a> and <a href="releases.html">release history</a>. Cite the precise dataset version, record ID and original source locator.</p><h2>Rights and preservation</h2><p>Each record includes attribution and reuse notices. Third-party material retains its original rights; no blanket licence is asserted. See the <a href="rights.html">rights policy</a> and <a href="docs/preservation.md">preservation and deposit procedure</a>. A DOI will be listed only after successful registration.</p></section><!-- END GENERATED DATASET -->`;
+ const mark=/<!-- BEGIN GENERATED DATASET -->[\s\S]*?<!-- END GENERATED DATASET -->/;
+ if(mark.test(html))return html.replace(mark,()=>region);
+ if(!/<main id="main" tabindex="-1">[\s\S]*?<\/main>/.test(html))throw Error("Dataset main missing");
+ return html.replace(/<main id="main" tabindex="-1">[\s\S]*?<\/main>/,()=>`<main id="main" tabindex="-1">${region}</main>`);
+}
+function makeSitemap(staticPages,cols,rows,paths,release){
+ const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ const all=[...new Set(["",...staticPages.filter(p=>p!=="index.html"&&p!=="404.html"),...cols.map(c=>"collections/"+c.id+".html"),...rows.map(r=>"records/"+paths[r.id]+".html")])].sort();
+ return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${all.map(p=>`  <url><loc>${esc(release.site_url+p)}</loc></url>`).join("\n")}\n</urlset>\n`;
+}
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
 const pages=Object.fromEntries(['coverage.html','timelines.html','search.html','index.html','collections.html'].map(p=>[p,read(p)]));
 const outputs=generate(json('data/records.json'),json('data/collections.json'),json('data/verification-scope.json'),json('data/record-paths.json'),json('data/release.json'),pages);
 for(const col of json('data/collections.json')){const p='collections/'+col.id+'.html';outputs[p]=collectionPage(read(p),col.id,json('data/records.json'),json('data/record-paths.json'));}
+outputs['datasets.html']=datasetPage(read('datasets.html'),json('data/records.json'),json('data/release.json'));
+const staticPages=[...fs.readdirSync(root).filter(p=>p.endsWith('.html')),...fs.readdirSync(path.join(root,'guides')).filter(p=>p.endsWith('.html')).map(p=>'guides/'+p)];
+outputs['sitemap.xml']=makeSitemap(staticPages,json('data/collections.json'),json('data/records.json'),json('data/record-paths.json'),json('data/release.json'));
 const check=process.argv.includes('--check');const expected=new Set(Object.keys(outputs));
 for(const dir of ['records','data/search']) for(const file of fs.readdirSync(path.join(root,dir))) if((dir==='records'?file.endsWith('.html'):file.endsWith('.json'))&&!expected.has(dir+'/'+file)) throw Error('Stale generated file; review withdrawal/redirect before removing: '+dir+'/'+file);
 for(const [p,v] of Object.entries(outputs)){const target=path.join(root,p);if(check){if(!fs.existsSync(target)||read(p)!==v)throw Error('Generated output differs: '+p);}else {fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,v);}}
