@@ -80,3 +80,6 @@ nav[aria-label="Research directory sections"]{display:block;background:var(--whi
 
 /* Evidence discovery paths */
 .discovery-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:1.25rem 0}.discovery-links a{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid var(--line);padding:.5rem 0;font-weight:650}.feature-record li p{margin:.3rem 0 .6rem}
+
+/* Printable learning activities */
+.learning-tasks{padding-left:1.6rem}.learning-tasks li{margin-bottom:1.5rem;padding-left:.25rem}.worksheet-space{min-height:3rem;border-bottom:1px solid var(--line)}@media print{.worksheet-space{min-height:24mm;border-bottom:1px solid #555}.feature-record{break-inside:avoid}.notice{break-inside:avoid}}

@@ -35,3 +35,5 @@ Build a static website release candidate with `python3 tools/package_site.py --o
 ## Evidence discovery and accountability
 
 Version 1.1 development adds a derived source catalogue, existing award-profile people index, reviewed-text place index and machine-readable output snapshot. The place registry requires exact quoted strings from approved titles or summaries and existing source IDs. Geographic centroids require separate reviewed source URLs, locators and explicit approval; the GeoJSON is empty until these exist. Do not infer event locations, routes, identities or relationships. Public-benefit figures count measurable archive outputs only; unknown usage and adoption are null, not invented zeros. Generated outputs are included in the static website candidate.
+
+Version 1.1 adds two printable source-linked teaching activities and two institutional finding-aid candidates, generated from the same reviewed records and verification scope. Teacher validation, institutional submission/acceptance and rights review for external reuse remain separate. No curriculum endorsement or new research discovery is claimed.
