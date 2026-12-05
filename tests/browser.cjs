@@ -11,6 +11,8 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
  try{
   const ctx=await browser.newContext({viewport:{width:320,height:900}}),page=await ctx.newPage(),errors=[];
   page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+  page.on('response',r=>{if(r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
   for(const p of pages){
    assert.equal((await page.goto(base+p)).status(),200,p);
    assert.equal(await page.locator('h1').count(),1,p+' H1 count');

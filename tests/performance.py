@@ -22,6 +22,7 @@ for p in reports:
             score=audit.get('score')
             if ref.get('weight',0)>0 and score is not None and score<1:
                 exceptions.append({'category':category,'audit':ref['id'],'title':audit.get('title'),'score':score,'displayValue':audit.get('displayValue')})
+    row['console_errors']=[{k:str(v)[:500] for k,v in item.items()} for item in audits.get('errors-in-console',{}).get('details',{}).get('items',[])]
     row['exceptions']=exceptions
     results.append(row)
     print(json.dumps(row))
