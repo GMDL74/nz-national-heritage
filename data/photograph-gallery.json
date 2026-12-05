@@ -1,0 +1,42 @@
+[
+  {
+    "id": "scott-base-2006",
+    "title": "Scott Base from the air, January 2006",
+    "date": "2006-01",
+    "caption": "A later aerial view of Scott Base on Ross Island, provided for geographical context. It does not depict the 1957 opening or the early scientific expeditions.",
+    "alt": "Aerial view of buildings at Scott Base beside snow and sea ice.",
+    "credit": "Andrew Mandemaker (Snowwayout), via Wikimedia Commons",
+    "catalogue": "https://commons.wikimedia.org/wiki/File:Scott_Base,_Antarctica,_Jan_2006.jpg",
+    "rights": "Author's worldwide public-domain dedication, with unrestricted permission fallback.",
+    "rights_url": "https://commons.wikimedia.org/wiki/File:Scott_Base,_Antarctica,_Jan_2006.jpg",
+    "place_id": "scott-base",
+    "file": "assets/photos/scott-base-2006.jpg",
+    "sha256": "ae7e9dad7ab9de9bba1fe1ed381ed817b8ad2c209e6ce054c4ae5fe01950733f",
+    "original_sha256": "97afa7daa4ae246408f321d762f82336f4ca34fd6f64a8fcb469fdda376df594",
+    "width": 1000,
+    "height": 572,
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Scott_Base,_Antarctica,_Jan_2006.jpg",
+    "derivative_note": "Resized to 1000px maximum edge, JPEG re-encoded; no content alteration.",
+    "publication_status": "approved"
+  },
+  {
+    "id": "cape-hallett-northwind-arneb",
+    "title": "Antarctic ships at Cape Hallett",
+    "date": null,
+    "caption": "Adélie penguins in the foreground; US Coast Guard icebreaker Northwind and US Navy cargo ship Arneb in the background. The photograph shows Cape Hallett, not a verified station footprint.",
+    "alt": "Black-and-white photograph of penguins in the foreground and two ships beyond the ice.",
+    "credit": "Official US Coast Guard photograph; National Museum of the US Navy, Lot 2282-10, via Wikimedia Commons",
+    "catalogue": "https://commons.wikimedia.org/wiki/File:Lot_2282-10_(22059334665).jpg",
+    "rights": "US federal government work, public domain in the United States; repository Public Domain Mark. No claim of uniform copyright law worldwide.",
+    "rights_url": "https://commons.wikimedia.org/wiki/File:Lot_2282-10_(22059334665).jpg",
+    "place_id": "hallett-station",
+    "file": "assets/photos/cape-hallett-northwind-arneb.jpg",
+    "sha256": "2cf23b90457d1b2fc5ad9d496ab6091a7cb763976f6e01cc8d079fe32eceeec1",
+    "original_sha256": "0fbd230e9475e8a60ce5d44a58f281c385f573e709df69b77f7ca57fb3426f7d",
+    "width": 1000,
+    "height": 778,
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Lot_2282-10_(22059334665).jpg",
+    "derivative_note": "Resized to 1000px maximum edge, JPEG re-encoded; no content alteration.",
+    "publication_status": "approved"
+  }
+]

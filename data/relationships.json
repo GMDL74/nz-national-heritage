@@ -1,5 +1,5 @@
 {
-  "dataset_version": "1.2.0",
+  "dataset_version": "1.3.0",
   "meaning": "Shared source identifier or explicit place mention only. No inferred personal relationship, co-presence, causation or event sequence.",
   "groups": [
     {
@@ -208,6 +208,33 @@
           "record_id": "PR019-012",
           "source_id": "GB-S-VC",
           "locator": "Leonard Henry Trent, lines 201–208"
+        }
+      ]
+    },
+    {
+      "id": "source:PR029-S-CAT",
+      "kind": "shared-source",
+      "label": "South African War, 1899-1902 - Military personnel, New Zealand",
+      "members": [
+        {
+          "record_id": "PR029-001",
+          "source_id": "PR029-S-CAT",
+          "locator": "MS-Papers-1436; subject catalogue entry, lines 120–129"
+        },
+        {
+          "record_id": "PR029-002",
+          "source_id": "PR029-S-CAT",
+          "locator": "MS-Papers-3653; subject catalogue entry, lines 108–115"
+        },
+        {
+          "record_id": "PR029-003",
+          "source_id": "PR029-S-CAT",
+          "locator": "PAColl-9551; subject catalogue entry, lines 134–143"
+        },
+        {
+          "record_id": "PR029-004",
+          "source_id": "PR029-S-CAT",
+          "locator": "1/1-006669-G; subject catalogue entry, lines 309–316"
         }
       ]
     },

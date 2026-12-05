@@ -48,5 +48,17 @@
   "PR027-005": "Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.",
   "PR027-006": "Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.",
   "PR027-007": "Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.",
-  "PR027-008": "Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date."
+  "PR027-008": "Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.",
+  "PR029-001": "Institutional subject catalogue entry inspected, not the underlying item or individual item page. No transcription, photograph or unpublished content reproduced.",
+  "PR029-002": "Institutional subject catalogue entry inspected, not the underlying item or individual item page. No transcription, photograph or unpublished content reproduced.",
+  "PR029-003": "Institutional subject catalogue entry inspected, not the underlying item or individual item page. No transcription, photograph or unpublished content reproduced. No new identification of individuals.",
+  "PR029-004": "Institutional subject catalogue entry inspected, not the underlying item or individual item page. No transcription, photograph or unpublished content reproduced. Image location and identities remain unresolved.",
+  "PR029-005": "Institutional collection description inspected. No individual images, captions or recordings reproduced; no new photograph identification.",
+  "PR029-006": "Published interview metadata and credit inspected; original audio not heard. Link and factual catalogue description only; no transcript or audio reproduced. Original interview expressly not to be reproduced. Exact repository item identifier outstanding.",
+  "PR029-007": "Published descriptive metadata and credit inspected. No personal relationship details, transcript, audio or image reproduced. Original interview not heard and expressly not to be reproduced.",
+  "PR029-008": "Published caption and credit inspected, not the photograph pixels or original collection record. No new identity assertion, exact image date or reproduction permission claimed.",
+  "PR029-009": "Institutional historical account inspected. Individual payment records and entitlement documents not examined. No claim about total nurses who served.",
+  "PR029-010": "Institutional historical account inspected. Original postal statistics and individual letters not examined; figures attributed to publisher.",
+  "PR029-011": "Institutional historical account inspected. Original regulations and censored correspondence not examined.",
+  "PR029-012": "Institutional historical account inspected. Individual deployments and original withdrawal orders not examined."
 }

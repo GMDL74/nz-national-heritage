@@ -282,6 +282,106 @@
     ]
   },
   {
+    "source_id": "PR029-S-CAT",
+    "title": "South African War, 1899-1902 - Military personnel, New Zealand",
+    "url": "https://natlib.govt.nz/records/22657872",
+    "records": [
+      {
+        "record_id": "PR029-001",
+        "locator": "MS-Papers-1436; subject catalogue entry, lines 120–129"
+      },
+      {
+        "record_id": "PR029-002",
+        "locator": "MS-Papers-3653; subject catalogue entry, lines 108–115"
+      },
+      {
+        "record_id": "PR029-003",
+        "locator": "PAColl-9551; subject catalogue entry, lines 134–143"
+      },
+      {
+        "record_id": "PR029-004",
+        "locator": "1/1-006669-G; subject catalogue entry, lines 309–316"
+      }
+    ]
+  },
+  {
+    "source_id": "PR029-S-CENS",
+    "title": "Policing the war effort",
+    "url": "https://nzhistory.govt.nz/page/policing-war-effort",
+    "records": [
+      {
+        "record_id": "PR029-011",
+        "locator": "Mail and press censorship, lines 13–15"
+      }
+    ]
+  },
+  {
+    "source_id": "PR029-S-GRAT",
+    "title": "Women at war",
+    "url": "https://nzhistory.govt.nz/war/new-zealand-in-the-south-african-boer-war/women",
+    "records": [
+      {
+        "record_id": "PR029-009",
+        "locator": "Nurses section, lines 22–25"
+      }
+    ]
+  },
+  {
+    "source_id": "PR029-S-JAG",
+    "title": "The Bob Jagger photographs",
+    "url": "https://nzhistory.govt.nz/war/korean-war/bob-jagger-photographs",
+    "records": [
+      {
+        "record_id": "PR029-005",
+        "locator": "Introduction and collection description, lines 5–15"
+      }
+    ]
+  },
+  {
+    "source_id": "PR029-S-KOR",
+    "title": "End of the conflict",
+    "url": "https://nzhistory.govt.nz/war/korean-war/end-of-the-conflict",
+    "records": [
+      {
+        "record_id": "PR029-012",
+        "locator": "Opening narrative, lines 18–19"
+      }
+    ]
+  },
+  {
+    "source_id": "PR029-S-MAE",
+    "title": "Mae Carson remembers the war at home",
+    "url": "https://nzhistory.govt.nz/media/sound/i-thought-all-terrible-six-years-theyd-been",
+    "records": [
+      {
+        "record_id": "PR029-007",
+        "locator": "Introduction, lines 23–29; interview credits, lines 41–48"
+      }
+    ]
+  },
+  {
+    "source_id": "PR029-S-MAIL",
+    "title": "Communications at Gallipoli",
+    "url": "https://nzhistory.govt.nz/war/first-world-war-postal-service/gallipoli",
+    "records": [
+      {
+        "record_id": "PR029-010",
+        "locator": "Mail totals and parcel discussion, lines 43 and 58–61"
+      }
+    ]
+  },
+  {
+    "source_id": "PR029-S-NUR",
+    "title": "Nurses in the field during South African War",
+    "url": "https://nzhistory.govt.nz/media/photo/nurses-field-during-south-african-war",
+    "records": [
+      {
+        "record_id": "PR029-008",
+        "locator": "Caption and credit, lines 21–32; Morton Collection 14553"
+      }
+    ]
+  },
+  {
     "source_id": "SM-S001",
     "title": "Roll of Honour, 1939–45",
     "url": "https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour",
@@ -359,6 +459,17 @@
       {
         "record_id": "PR015-007",
         "locator": "Steve McKelvey article, lines 40–44"
+      }
+    ]
+  },
+  {
+    "source_id": "VOH-S006",
+    "title": "Interview reference: Cull, Alan",
+    "url": "https://nzhistory.govt.nz/media/sound/alan-cull-describes-being-dentist-korea",
+    "records": [
+      {
+        "record_id": "PR029-006",
+        "locator": "Interview description and credit, lines 6–7 and 57–66"
       }
     ]
   }
