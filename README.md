@@ -1,2 +1,8 @@
-# nz-national-heritage
-Preserving New Zealand's historical records, military heritage, personal testimony and national service.
+# New Zealand National Heritage
+
+Independent public digital heritage initiative. Public-only reviewed summaries and source references. Never put the private SQLite evidence library, restricted evidence, credentials or unapproved material in this public repository, including branches and history.
+
+## Development
+Serve with `python3 -m http.server 8000` from the repository root. Run `python3 tools/validate.py` and `node --test tests/search.test.cjs` before release. Review changes through a pull request and retain the previous release commit. See [maintenance and release guide](docs/maintenance.md).
+
+Public archive: https://gmdl74.github.io/nz-national-heritage/

@@ -1,0 +1,2 @@
+'use strict';
+const b=document.getElementById('copy-citation'),c=document.getElementById('record-citation'),s=document.getElementById('copy-status');if(b&&c&&s&&navigator.clipboard&&window.isSecureContext){b.hidden=false;b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(c.textContent.trim());s.textContent='Citation copied.';}catch{ s.textContent='Copy unavailable. Select the citation text to copy it manually.';}});}

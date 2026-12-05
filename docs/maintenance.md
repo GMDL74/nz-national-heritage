@@ -1,0 +1,21 @@
+# Public archive maintenance and release control
+
+## Architecture
+Static HTML/CSS/JavaScript, GitHub Pages project subpath, no private database or tracking. Existing reviewed JSON, CSV, scope register and compact collection-sharded search index remain authoritative public inputs. Stable record filenames and IDs are preserved. The private SQLite evidence library remains authoritative for research and approval, not this repository.
+
+## Release boundary
+1. In the private workspace, verify evidence, rights, privacy and cultural authority; obtain publication approval. Export only explicitly approved public fields using a strict allowlist. Do not copy the private database to a public branch, even temporarily.
+2. Generate public records, CSV, verification scope, collection shards, static record pages and browse counts from the same approved release. Inspect all free-text fields privately. Validate the public output before any Git upload. A technical test cannot certify historical truth or rights clearance.
+3. In a local clone create a development branch, run Python and Node checks, review the diff, and submit a PR. Check representative pages using keyboard, screen reader, 320px viewport, 200% zoom, and Lighthouse; test clipboard, search deep links and no-JavaScript browsing. Record actual results; do not claim conformance from automation alone.
+4. Approve and merge only after gates pass. Existing Pages deployment uses the main branch; confirm settings and deployment outcome in GitHub. Roll back by reverting the merge, not by deleting history. Never put sensitive information in a revert or commit; if exposed, stop publication and initiate incident remediation.
+5. Preserve a versioned offline copy of approved files, SHA-256 manifest, release notes, field definitions, per-item rights and source locators. Restore-test in an isolated folder. Deposit only approved datasets in Zenodo after rights and licence review; record actual DOI after registration. No DOI currently asserted.
+
+## Decision register
+- Retain forest green, parchment, gold and native fonts: no external font/privacy/performance dependency.
+- Use selected records rather than unsupported imagery; no new historical claims or unapproved media.
+- Preserve existing sharded search; add year ranges, relevance and shareable queries. Dates are record dates, not necessarily event dates.
+- Chronology reflects published record dates, not inferred event sequences. Maps, oral histories, scanned document viewers and biographical enrichment require approved evidence and rights.
+- Benchmark references: DigitalNZ search filters (https://digitalnz.org/help/how-to-search-digitalnz), Papers Past search guidance (https://paperspast.natlib.govt.nz/help/searching-papers-past), Library of Congress item rights guidance (https://www.loc.gov/legal/security-copyright-and-privacy/understanding-copyright/), WCAG 2.2 (https://www.w3.org/TR/WCAG22/). Independent inspiration, no affiliation.
+
+## Outstanding gates
+Browser-based accessibility, responsive and performance audits; full search scalability measurement; historical image rights clearance; private exporter integration and release approval; structured data and reusable site generator; reviewed geographical records and document scans; Zenodo registration. No external endorsement, review or usage asserted.
