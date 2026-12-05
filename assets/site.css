@@ -89,3 +89,5 @@ nav[aria-label="Research directory sections"]{display:block;background:var(--whi
 
 /* Antarctic source-based geographical schematic */
 .polar-view{max-width:34rem;margin:1.5rem 0}.polar-grid{display:block;max-width:32rem}.polar-axis{fill:#23483f;font-size:12px}.polar-marker-label{fill:#fff;font-size:12px;font-weight:700;pointer-events:none}.polar-legend{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding-left:1.6rem}.polar-legend a{display:inline-flex;align-items:center;min-height:44px}.coordinate-grid a:focus-visible{outline:3px solid #915100;outline-offset:2px}.coordinate-grid a{cursor:pointer}
+
+.photo-gallery{margin:3rem 0}.photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}.photo-grid figure{margin:0;min-width:0;border:1px solid var(--line);background:var(--white);padding:1rem}.photo-grid img{display:block;width:100%;height:auto}.photo-grid figcaption{margin-top:1rem}.photo-grid a{overflow-wrap:anywhere}@media(max-width:700px){.photo-grid{grid-template-columns:1fr}}@media print{.photo-grid{display:block}.photo-grid figure{break-inside:avoid}}

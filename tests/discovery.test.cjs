@@ -1,11 +1,13 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {discovery}=require('../tools/discovery.cjs');
+const {galleryMarkup,validateGallery}=require('../tools/gallery.cjs');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),j=p=>JSON.parse(read(p));
 const args=[j('data/records.json'),j('data/collections.json'),j('data/record-paths.json'),j('data/release.json'),j('data/places.json'),read('maps.html')];
 test('public source, people, place and output metrics regenerate exactly',()=>{
  const out=discovery(...args);
- for(const [p,v] of Object.entries(out))assert.equal(v,read(p),p);
+ const photos=validateGallery(j('data/photograph-gallery.json'),args[4],root);
+ for(const [p,v] of Object.entries(out))assert.equal(p==='maps.html'?v.replace('</section></main>',()=>galleryMarkup(photos)+'</section></main>'):v,read(p),p);
  const summary=JSON.parse(out['data/public-benefit.json']);
  assert.equal(summary.reviewed_records,args[0].length);
  assert.equal(summary.visitor_count,null);
@@ -20,3 +22,5 @@ test('ungrounded place, unapproved coordinates and conflicting source IDs fail c
 });
 
 test('real published geography retains precision and source attribution; no unresolved point escapes',()=>{const out=discovery(...args);const pts=JSON.parse(out['data/places.geojson']).features;assert.equal(pts.length,2);assert.deepEqual(pts.map(x=>x.id),['scott-base','mirny']);assert.deepEqual(pts[0].geometry.coordinates,[166.75,-77.83333]);assert.deepEqual(pts[1].geometry.coordinates,[93.00914,-66.55275]);assert.match(pts[0].properties.accuracy_note,/unknown positional precision/);assert.match(pts[1].properties.accuracy_note,/200 m/);assert.ok(pts.every(x=>x.properties.source_attribution&&x.properties.source_license_url==='https://creativecommons.org/licenses/by/4.0/'));assert.match(out['maps.html'],/South-polar schematic/);assert.match(out['maps.html'],/permission before reuse/);const [rows,cols,paths,rel,places,shell]=args;assert.throws(()=>discovery(rows,cols,paths,rel,places.map(p=>p.id==='scott-base'?{...p,coordinate:{...p.coordinate,accuracy_note:''}}:p),shell));});
+
+test('photographic register validates acquired JPEGs and rejects altered hashes and dimensions',()=>{const photos=j('data/photograph-gallery.json');assert.equal(validateGallery(photos,args[4],root).length,2);assert.throws(()=>validateGallery(photos.map((p,i)=>i? p:{...p,sha256:'0'.repeat(64)}),args[4],root));assert.throws(()=>validateGallery(photos.map((p,i)=>i? p:{...p,height:p.height-1}),args[4],root));assert.throws(()=>validateGallery(photos.map((p,i)=>i? p:{...p,publication_status:'pending'}),args[4],root));});
