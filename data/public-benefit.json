@@ -1,0 +1,16 @@
+{
+  "dataset_version": "1.1.0",
+  "reviewed_records": 42,
+  "research_collections": 13,
+  "collections_with_records": 8,
+  "distinct_source_identifiers": 21,
+  "source_record_links": 46,
+  "award_profiles": 23,
+  "indexed_place_mentions": 11,
+  "indexed_places": 7,
+  "reviewed_coordinate_points": 0,
+  "visitor_count": null,
+  "downloads": null,
+  "institutional_adoption": null,
+  "accepted_external_corrections": null
+}

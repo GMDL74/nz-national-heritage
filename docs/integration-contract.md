@@ -17,3 +17,16 @@ Inspect the exact public output and compare approved sources, source locators, t
 Run `node tools/generate.cjs`, `python3 tools/validate.py`, `node tools/generate.cjs --check` and `node --test tests/search.test.cjs` before transferring the public projection to GitHub. Review the public diff and CI. Record the private review receipt separately and only deploy on explicit release approval.
 
 If a record is withdrawn, use the canonical private withdrawal procedure and prepare a public-safe replacement/withdrawal or redirect decision. Public Git history may retain previously disclosed information; rights/privacy incidents require remediation beyond a normal revert.
+
+
+## Offline website handoff audit (implemented)
+
+The supplied Integrated Heritage Research v3.2 protocols explicitly require a private canonical review of the exact payload, current evidence fingerprint, rights/privacy/cultural basis and inspected source witnesses. They also require a real correction-contact URL, a public-only candidate and separate deployment authority. This auxiliary website tool preserves that boundary; it does not implement or replace the private pipeline or assert compatibility with its uninspected database schema.
+
+After the canonical private release-candidate and human review, prepare six **website-normalised public** files outside the repository: records.json, records.csv, verification-scope.json, record-paths.json, collections.json and release.json. Retain the exact source records and any mapping decision in the private workspace. Never infer missing dates or approve a transformed payload automatically. Separately record a private review receipt, format heritage-site-handoff-review-v1, containing canonical_review_reference (actual private review reference), approved_file_sha256 (filename-to-SHA-256 mapping of the exact six reviewed files), and withdrawal_ids (explicitly reviewed removed public IDs, empty only if none). This receipt is a local comparison envelope, not an actual canonical approval or a new evidence fingerprint.
+
+Run from a clone of the current published baseline:
+
+    python3 tools/audit_handoff.py --incoming ../reviewed-public --receipt ../private-review/receipt.json --report ../private-review/handoff-audit.json
+
+The tool is read-only with respect to the site and incoming files; it writes a new private report only, rejects hash mismatches, unexpected fields, CSV mismatches, unreviewed removals, changed stable paths, reused previous paths, credential-bearing URLs and unversioned dataset changes. A structural pass does not authorize transfer or deployment. Withdrawals still require an explicit redirect/takedown decision, and previously retired IDs must be checked in the canonical private alias/withdrawal history (the comparison only sees the current baseline). Revalidate the actual private review seal before publication. Do not put receipts, reports or private basis material in GitHub. This tool has synthetic tests and a current public baseline check, not a live private-database integration test.

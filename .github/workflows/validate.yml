@@ -17,16 +17,22 @@ jobs:
           persist-credentials: false
       - name: Validate public data and internal links
         run: python3 tools/validate.py
+      - name: Test private-to-public handoff comparison
+        run: python3 -m unittest discover -s tests -p test_handoff.py
+      - name: Test independent deposit verification
+        run: python3 -m unittest discover -s tests -p test_deposit.py
       - name: Verify deterministic static generation
         run: node tools/generate.cjs --check
       - name: Test search and benchmark synthetic fixtures
-        run: node --test tests/search.test.cjs tests/media.test.cjs
+        run: node --test tests/search.test.cjs tests/media.test.cjs tests/discovery.test.cjs tests/learning.test.cjs tests/relationships.test.cjs
       - name: Prepare and restore-test dataset preservation candidate
         run: python3 tools/package_release.py --output "$RUNNER_TEMP/heritage-preservation"
+      - name: Independently verify candidate archive
+        run: python3 tools/verify_deposit.py "$RUNNER_TEMP/heritage-preservation/"*.zip --report "$RUNNER_TEMP/heritage-preservation/verification.json"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: reviewed-public-dataset-candidate
-          path: ${{ runner.temp }}/heritage-preservation/*.zip
+          path: ${{ runner.temp }}/heritage-preservation/
           retention-days: 14
           if-no-files-found: error
       - name: Prepare allowlisted static website candidate
@@ -35,6 +41,14 @@ jobs:
         with:
           name: static-website-release-candidate
           path: ${{ runner.temp }}/heritage-static/*.zip
+          retention-days: 14
+          if-no-files-found: error
+      - name: Prepare teaching and institutional contribution candidates
+        run: python3 tools/package_resources.py --output "$RUNNER_TEMP/heritage-resources"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: educational-and-institutional-candidates
+          path: ${{ runner.temp }}/heritage-resources/*.zip
           retention-days: 14
           if-no-files-found: error
   browser:

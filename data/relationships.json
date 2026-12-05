@@ -1,0 +1,247 @@
+{
+  "dataset_version": "1.1.0",
+  "meaning": "Shared source identifier or explicit place mention only. No inferred personal relationship, co-presence, causation or event sequence.",
+  "groups": [
+    {
+      "id": "place:christchurch",
+      "kind": "shared-place-mention",
+      "label": "Christchurch",
+      "members": [
+        {
+          "record_id": "PR001-GB-003",
+          "source_id": "GB-S-2021C",
+          "locator": "Christchurch mosque attacks"
+        },
+        {
+          "record_id": "PR001-GB-004",
+          "source_id": "GB-S-2021C",
+          "locator": "Christchurch mosque attacks"
+        }
+      ]
+    },
+    {
+      "id": "place:hallett-station",
+      "kind": "shared-place-mention",
+      "label": "Hallett Station",
+      "members": [
+        {
+          "record_id": "PR001-ANT-002",
+          "source_id": "ANT-S025",
+          "locator": "Hallett Station"
+        },
+        {
+          "record_id": "PR001-ANT-003",
+          "source_id": "ANT-S033",
+          "locator": "Hallett Station"
+        }
+      ]
+    },
+    {
+      "id": "place:scott-base",
+      "kind": "shared-place-mention",
+      "label": "Scott Base",
+      "members": [
+        {
+          "record_id": "PR001-ANT-001",
+          "source_id": "PR001-ANT-S001",
+          "locator": "near Scott Base"
+        },
+        {
+          "record_id": "PR001-ANT-002",
+          "source_id": "ANT-S025",
+          "locator": "Scott Base"
+        },
+        {
+          "record_id": "PR001-ANT-004",
+          "source_id": "ANT-S047",
+          "locator": "Scott Base affiliation"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S-1999",
+      "kind": "shared-source",
+      "label": "Special Honours List 1999",
+      "members": [
+        {
+          "record_id": "PR001-GB-001",
+          "source_id": "GB-S-1999",
+          "locator": "1999 list, New Zealand Cross, Amey citation (lines 40–49)"
+        },
+        {
+          "record_id": "PR001-GB-002",
+          "source_id": "GB-S-1999",
+          "locator": "1999 list, New Zealand Cross, Dixon citation (lines 50–54)"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S-2021C",
+      "kind": "shared-source",
+      "label": "2021 bravery citations",
+      "members": [
+        {
+          "record_id": "PR001-GB-003",
+          "source_id": "GB-S-2021C",
+          "locator": "2021 citations, heading for Dr Naeem Rashid"
+        },
+        {
+          "record_id": "PR001-GB-004",
+          "source_id": "GB-S-2021C",
+          "locator": "2021 citations, heading for Mr Abdul Aziz Wahabzadah"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S-NZC",
+      "kind": "shared-source",
+      "label": "DPMC New Zealand Bravery Awards",
+      "members": [
+        {
+          "record_id": "PR001-GB-001",
+          "source_id": "GB-S-NZC",
+          "locator": "New Zealand Cross, Amey (line 25)"
+        },
+        {
+          "record_id": "PR001-GB-002",
+          "source_id": "GB-S-NZC",
+          "locator": "New Zealand Cross, Dixon (line 26)"
+        },
+        {
+          "record_id": "PR001-GB-003",
+          "source_id": "GB-S-NZC",
+          "locator": "New Zealand Cross, Rashid (line 27)"
+        },
+        {
+          "record_id": "PR001-GB-004",
+          "source_id": "GB-S-NZC",
+          "locator": "New Zealand Cross, Wahabzadah (line 28)"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S-VC",
+      "kind": "shared-source",
+      "label": "NZ Victoria Cross recipients",
+      "members": [
+        {
+          "record_id": "PR013-GB-001",
+          "source_id": "GB-S-VC",
+          "locator": "William Hardham entry, award date, lines 53–59"
+        },
+        {
+          "record_id": "PR013-GB-002",
+          "source_id": "GB-S-VC",
+          "locator": "Cyril Bassett entry, award date, lines 60–66"
+        },
+        {
+          "record_id": "PR013-GB-003",
+          "source_id": "GB-S-VC",
+          "locator": "Donald Brown entry, award date, lines 67–73"
+        },
+        {
+          "record_id": "PR013-GB-004",
+          "source_id": "GB-S-VC",
+          "locator": "Samuel Frickleton entry, award date, lines 74–80"
+        },
+        {
+          "record_id": "PR013-GB-005",
+          "source_id": "GB-S-VC",
+          "locator": "Richard Travis entry, award date, lines 96–102"
+        },
+        {
+          "record_id": "PR013-GB-006",
+          "source_id": "GB-S-VC",
+          "locator": "James Allen Ward entry, award date, lines 145–152"
+        },
+        {
+          "record_id": "PR013-GB-007",
+          "source_id": "GB-S-VC",
+          "locator": "Charles Hazlitt Upham entry, both award dates, lines 153–160"
+        },
+        {
+          "record_id": "PR019-001",
+          "source_id": "GB-S-VC",
+          "locator": "Leslie Andrew, lines 81–88"
+        },
+        {
+          "record_id": "PR019-002",
+          "source_id": "GB-S-VC",
+          "locator": "Henry Nicholas, lines 89–95"
+        },
+        {
+          "record_id": "PR019-003",
+          "source_id": "GB-S-VC",
+          "locator": "Samuel Forsyth, lines 104–111"
+        },
+        {
+          "record_id": "PR019-004",
+          "source_id": "GB-S-VC",
+          "locator": "Reginald Judson, lines 112–119"
+        },
+        {
+          "record_id": "PR019-005",
+          "source_id": "GB-S-VC",
+          "locator": "James Crichton, lines 120–128"
+        },
+        {
+          "record_id": "PR019-008",
+          "source_id": "GB-S-VC",
+          "locator": "Alfred Clive Hulme, lines 161–168"
+        },
+        {
+          "record_id": "PR019-009",
+          "source_id": "GB-S-VC",
+          "locator": "John Daniel Hinton, lines 169–176"
+        },
+        {
+          "record_id": "PR019-010",
+          "source_id": "GB-S-VC",
+          "locator": "Keith Elliott, lines 177–184"
+        },
+        {
+          "record_id": "PR019-011",
+          "source_id": "GB-S-VC",
+          "locator": "Lloyd Allan Trigg, lines 193–200"
+        },
+        {
+          "record_id": "PR019-012",
+          "source_id": "GB-S-VC",
+          "locator": "Leonard Henry Trent, lines 201–208"
+        }
+      ]
+    },
+    {
+      "id": "source:SM-S001",
+      "kind": "shared-source",
+      "label": "Roll of Honour, 1939–45",
+      "members": [
+        {
+          "record_id": "PR015-001",
+          "source_id": "SM-S001",
+          "locator": "Brodie row, line 35"
+        },
+        {
+          "record_id": "PR015-002",
+          "source_id": "SM-S001",
+          "locator": "Todd row, line 175"
+        },
+        {
+          "record_id": "PR015-003",
+          "source_id": "SM-S001",
+          "locator": "Holland row, line 81"
+        },
+        {
+          "record_id": "PR015-004",
+          "source_id": "SM-S001",
+          "locator": "Lewis Hughes row, line 87"
+        },
+        {
+          "record_id": "PR015-005",
+          "source_id": "SM-S001",
+          "locator": "Inclusion note, line 7; Aherne row, line 15"
+        }
+      ]
+    }
+  ]
+}
