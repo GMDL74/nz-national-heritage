@@ -39,10 +39,24 @@ function generate(rows,cols,scope,paths,release,pages){
  h=pages["collections.html"];h=rep(h,/<div class="grid">[\s\S]*?<\/div>/,`<div class="grid">${cols.map(c=>`<article class="collection"><p class="eyebrow">${counts.get(c.id)?counts.get(c.id)+" reviewed records":"Research in development"}</p><h2><a href="collections/${c.id}.html">${e(c.title)}</a></h2><p>${e(c.scope)}</p><span class="status">In development</span></article>`).join("")}</div>`);out["collections.html"]=h;
  out["data/public-coverage.json"]=j({dataset_version:version,total,collections:cols.map(c=>({id:c.id,count:counts.get(c.id)}))});return out;
 }
+function collectionPage(html,id,rows,paths){
+ const e=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+ const records=rows.filter(r=>r.collection===id),n=records.length;
+ const region=`<!-- BEGIN GENERATED COLLECTION RECORDS --><section class="collection-records" aria-labelledby="collection-records-heading"><div class="section-heading"><div><p class="eyebrow">Published evidence</p><h2 id="collection-records-heading">Reviewed records (${n})</h2></div><a class="editorial-link" href="../search.html?collection=${id}">Search this collection</a></div>${n?`<p>These reviewed summaries link to their source references, verification limits and item-specific rights. The collection is not a complete historical register.</p><div class="feature-grid">${records.map(r=>`<article class="feature-record"><p class="eyebrow">${e(r.record_type.replaceAll("-"," "))}</p><h3><a href="../records/${paths[r.id]}.html">${e(r.title)}</a></h3><p class="record-date">${e(r.date_type)} · ${e(r.date)}</p><p>${e(r.summary)}</p><p class="status">${e(r.status)}</p></article>`).join("")}</div>`:`<div class="notice"><strong>Research in development</strong><p>No reviewed public records have been released for this collection yet. This does not mean that relevant historical evidence is absent. Use the external research guidance below to begin exploring.</p></div>`}</section><!-- END GENERATED COLLECTION RECORDS -->`;
+ const marked=/<!-- BEGIN GENERATED COLLECTION RECORDS -->[\s\S]*?<!-- END GENERATED COLLECTION RECORDS -->/;
+ if(marked.test(html))return html.replace(marked,()=>region);
+ const old=/<p class="lead">[\s\S]*?<\/p>([\s\S]*?)(?=<p><a href="\.\.\/search\.html\?collection=)/;
+ if(!old.test(html))throw Error("Collection block not found: "+id);
+ let next=html.replace(old,(all,between)=>all.slice(0,all.length-between.length)+region);
+ next=next.replace(/<section class="wrap content">/,`<section class="wrap content collection-page"><nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> / <a href="../collections.html">Collections</a></nav>`);
+ next=next.replace(/<p><a href="\.\.\/search\.html\?collection=[^"]+">Search this collection<\/a> · <a href="\.\.\/collections\.html">All collections<\/a><\/p>/,'<p class="collection-back"><a href="../collections.html">Browse all collections</a> · <a href="../coverage.html">Research coverage and limitations</a></p>');
+ return next;
+}
 const fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),json=p=>JSON.parse(read(p));
 const pages=Object.fromEntries(['coverage.html','timelines.html','search.html','index.html','collections.html'].map(p=>[p,read(p)]));
 const outputs=generate(json('data/records.json'),json('data/collections.json'),json('data/verification-scope.json'),json('data/record-paths.json'),json('data/release.json'),pages);
+for(const col of json('data/collections.json')){const p='collections/'+col.id+'.html';outputs[p]=collectionPage(read(p),col.id,json('data/records.json'),json('data/record-paths.json'));}
 const check=process.argv.includes('--check');const expected=new Set(Object.keys(outputs));
 for(const dir of ['records','data/search']) for(const file of fs.readdirSync(path.join(root,dir))) if((dir==='records'?file.endsWith('.html'):file.endsWith('.json'))&&!expected.has(dir+'/'+file)) throw Error('Stale generated file; review withdrawal/redirect before removing: '+dir+'/'+file);
 for(const [p,v] of Object.entries(outputs)){const target=path.join(root,p);if(check){if(!fs.existsSync(target)||read(p)!==v)throw Error('Generated output differs: '+p);}else {fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,v);}}
