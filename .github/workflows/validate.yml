@@ -17,6 +17,8 @@ jobs:
           persist-credentials: false
       - name: Validate public data and internal links
         run: python3 tools/validate.py
+      - name: Test private-to-public handoff comparison
+        run: python3 -m unittest discover -s tests -p test_handoff.py
       - name: Verify deterministic static generation
         run: node tools/generate.cjs --check
       - name: Test search and benchmark synthetic fixtures
