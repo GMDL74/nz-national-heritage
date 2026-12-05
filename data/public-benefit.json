@@ -1,10 +1,10 @@
 {
-  "dataset_version": "1.1.0",
-  "reviewed_records": 42,
+  "dataset_version": "1.2.0",
+  "reviewed_records": 50,
   "research_collections": 13,
   "collections_with_records": 8,
   "distinct_source_identifiers": 21,
-  "source_record_links": 46,
+  "source_record_links": 54,
   "award_profiles": 23,
   "indexed_place_mentions": 11,
   "indexed_places": 7,
