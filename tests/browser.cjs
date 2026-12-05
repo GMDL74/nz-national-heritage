@@ -37,7 +37,18 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('#collection').inputValue(),'gallantry');
   assert.equal(await page.locator('#type').inputValue(),'award-profile');
-  assert.equal(await page.locator('#results article').count(),rows.filter(r=>r.collection==='gallantry'&&r.record_type==='award-profile').length);
+  const expectedGallantry=rows.filter(r=>r.collection==='gallantry'&&r.record_type==='award-profile');
+  assert.ok((await page.locator('#count').innerText()).startsWith(expectedGallantry.length+' of '),'filtered total');
+  assert.equal(await page.locator('#results article').count(),Math.min(25,expectedGallantry.length),'first result page');
+  let loaded=Math.min(25,expectedGallantry.length);
+  while(loaded<expectedGallantry.length){
+   assert.equal(await page.locator('#more').isVisible(),true,'load more available');
+   await page.locator('#more').click();loaded=Math.min(loaded+25,expectedGallantry.length);
+   assert.equal(await page.locator('#results article').count(),loaded,'paginated result count');
+  }
+  assert.equal(await page.locator('#more').isVisible(),false,'pagination exhausted');
+  const actualGallantry=await page.locator('#results article a').evaluateAll(as=>as.map(a=>new URL(a.href).pathname.split('/').pop()).sort());
+  assert.deepEqual(actualGallantry,expectedGallantry.map(r=>stems[r.id]+'.html').sort(),'every matching record appears once');
   await page.locator('#clear').click();
   await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('#results article').count(),Math.min(25,rows.length));
