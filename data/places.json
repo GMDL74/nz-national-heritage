@@ -19,7 +19,17 @@
         "quote": "Scott Base affiliation"
       }
     ],
-    "coordinate": null
+    "coordinate": {
+      "latitude": -77.83333,
+      "longitude": 166.75,
+      "precision": "gazetteer-reference",
+      "accuracy_note": "Gazetteer gives unknown positional precision and unknown official approval status. Not a surveyed centroid.",
+      "source_url": "https://data.aad.gov.au/aadc/gaz/display_name.cfm?gaz_id=114326",
+      "source_locator": "New Zealand Gazetteer 114326, origin and location fields; site licence footer.",
+      "source_attribution": "New Zealand Gazetteer / SCAR Composite Gazetteer of Antarctica; Australian Antarctic Data Centre",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "publication_status": "approved"
+    }
   },
   {
     "id": "ross-ice-shelf",
@@ -60,7 +70,17 @@
         "quote": "Mirny"
       }
     ],
-    "coordinate": null
+    "coordinate": {
+      "latitude": -66.55275,
+      "longitude": 93.00914,
+      "precision": "gazetteer-reference",
+      "accuracy_note": "Gazetteer states 200 m positional accuracy and official status; location method uses satellite imagery. Not a historical event position.",
+      "source_url": "https://data.aad.gov.au/aadc/gaz/display_name.cfm?gaz_id=2497",
+      "source_locator": "Australian Antarctic Gazetteer 2497, location, method, status and site licence footer.",
+      "source_attribution": "Australian Antarctic Division / Australian Antarctic Data Centre, Australian Antarctic Gazetteer / SCAR Composite Gazetteer of Antarctica",
+      "source_license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "publication_status": "approved"
+    }
   },
   {
     "id": "campbell-island",
