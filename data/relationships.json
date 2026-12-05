@@ -1,5 +1,5 @@
 {
-  "dataset_version": "1.3.0",
+  "dataset_version": "1.5.0",
   "meaning": "Shared source identifier or explicit place mention only. No inferred personal relationship, co-presence, causation or event sequence.",
   "groups": [
     {
@@ -59,6 +59,128 @@
       ]
     },
     {
+      "id": "source:GB-PUB-REF-NZC",
+      "kind": "shared-source",
+      "label": "Te Ara — 1966 New Zealand Cross roll",
+      "members": [
+        {
+          "record_id": "GB-PUB-024",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-025",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-026",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-027",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-028",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-029",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-030",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-031",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-032",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-033",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-034",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-035",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-036",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-037",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-038",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-039",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-040",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-041",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-042",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-043",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-044",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-045",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        },
+        {
+          "record_id": "GB-PUB-046",
+          "source_id": "GB-PUB-REF-NZC",
+          "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+        }
+      ]
+    },
+    {
       "id": "source:GB-S-1999",
       "kind": "shared-source",
       "label": "Special Honours List 1999",
@@ -89,6 +211,23 @@
           "record_id": "PR001-GB-004",
           "source_id": "GB-S-2021C",
           "locator": "2021 citations, heading for Mr Abdul Aziz Wahabzadah"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S-GC",
+      "kind": "shared-source",
+      "label": "NZDF George Cross",
+      "members": [
+        {
+          "record_id": "GB-PUB-079",
+          "source_id": "GB-S-GC",
+          "locator": "Named entry: Stewart Graeme Guthrie"
+        },
+        {
+          "record_id": "GB-PUB-080",
+          "source_id": "GB-S-GC",
+          "locator": "Named entry: Murray Ken Hudson"
         }
       ]
     },
@@ -208,6 +347,191 @@
           "record_id": "PR019-012",
           "source_id": "GB-S-VC",
           "locator": "Leonard Henry Trent, lines 201–208"
+        },
+        {
+          "record_id": "GB-PUB-012",
+          "source_id": "GB-S-VC",
+          "locator": "Named recipient entry"
+        },
+        {
+          "record_id": "GB-PUB-013",
+          "source_id": "GB-S-VC",
+          "locator": "Named recipient entry"
+        },
+        {
+          "record_id": "GB-PUB-019",
+          "source_id": "GB-S-VC",
+          "locator": "Named recipient entry"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S-WIDE",
+      "kind": "shared-source",
+      "label": "NZHistory — Victoria Cross recipients with NZ connection",
+      "members": [
+        {
+          "record_id": "GB-PUB-052",
+          "source_id": "GB-S-WIDE",
+          "locator": "Named recipient entry"
+        },
+        {
+          "record_id": "GB-PUB-053",
+          "source_id": "GB-S-WIDE",
+          "locator": "Named recipient entry"
+        },
+        {
+          "record_id": "GB-PUB-054",
+          "source_id": "GB-S-WIDE",
+          "locator": "Named recipient entry"
+        },
+        {
+          "record_id": "GB-PUB-055",
+          "source_id": "GB-S-WIDE",
+          "locator": "Named recipient entry"
+        },
+        {
+          "record_id": "GB-PUB-056",
+          "source_id": "GB-S-WIDE",
+          "locator": "Named recipient entry"
+        },
+        {
+          "record_id": "GB-PUB-057",
+          "source_id": "GB-S-WIDE",
+          "locator": "Named recipient entry"
+        },
+        {
+          "record_id": "GB-PUB-058",
+          "source_id": "GB-S-WIDE",
+          "locator": "Named recipient entry"
+        },
+        {
+          "record_id": "GB-PUB-059",
+          "source_id": "GB-S-WIDE",
+          "locator": "Named recipient entry"
+        },
+        {
+          "record_id": "GB-PUB-060",
+          "source_id": "GB-S-WIDE",
+          "locator": "Named recipient entry"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S2-G1869",
+      "kind": "shared-source",
+      "label": "New Zealand Gazette No.16, 25 March 1869",
+      "members": [
+        {
+          "record_id": "GB-PUB-026",
+          "source_id": "GB-S2-G1869",
+          "locator": "No.16 p159"
+        },
+        {
+          "record_id": "GB-PUB-027",
+          "source_id": "GB-S2-G1869",
+          "locator": "No.16 p159"
+        },
+        {
+          "record_id": "GB-PUB-042",
+          "source_id": "GB-S2-G1869",
+          "locator": "No.16 p159"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S2-W1909",
+      "kind": "shared-source",
+      "label": "AJHR 1909 II I-2b: Wrigg petition report, evidence and exhibits",
+      "members": [
+        {
+          "record_id": "GB-PUB-031",
+          "source_id": "GB-S2-W1909",
+          "locator": "Exhibit 29 p90, lines 1616–1622"
+        },
+        {
+          "record_id": "GB-PUB-046",
+          "source_id": "GB-S2-W1909",
+          "locator": "Exhibit 2 p82, lines 1492–1494"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S7-G1876",
+      "kind": "shared-source",
+      "label": "New Zealand Gazette No. 27, 1876-05-11",
+      "members": [
+        {
+          "record_id": "GB-PUB-024",
+          "source_id": "GB-S7-G1876",
+          "locator": "p. 336; award notice, named recipient"
+        },
+        {
+          "record_id": "GB-PUB-025",
+          "source_id": "GB-S7-G1876",
+          "locator": "p. 335–336; award notice, named recipient"
+        },
+        {
+          "record_id": "GB-PUB-032",
+          "source_id": "GB-S7-G1876",
+          "locator": "p. 335; award notice, named recipient"
+        },
+        {
+          "record_id": "GB-PUB-034",
+          "source_id": "GB-S7-G1876",
+          "locator": "p. 335; award notice, named recipient"
+        },
+        {
+          "record_id": "GB-PUB-037",
+          "source_id": "GB-S7-G1876",
+          "locator": "p. 335; award notice, named recipient"
+        },
+        {
+          "record_id": "GB-PUB-038",
+          "source_id": "GB-S7-G1876",
+          "locator": "p. 335; award notice, named recipient"
+        },
+        {
+          "record_id": "GB-PUB-039",
+          "source_id": "GB-S7-G1876",
+          "locator": "p. 336; award notice, named recipient"
+        },
+        {
+          "record_id": "GB-PUB-040",
+          "source_id": "GB-S7-G1876",
+          "locator": "p. 335; award notice, named recipient"
+        },
+        {
+          "record_id": "GB-PUB-043",
+          "source_id": "GB-S7-G1876",
+          "locator": "p. 335; award notice, named recipient"
+        },
+        {
+          "record_id": "GB-PUB-044",
+          "source_id": "GB-S7-G1876",
+          "locator": "p. 335; award notice, named recipient"
+        },
+        {
+          "record_id": "GB-PUB-045",
+          "source_id": "GB-S7-G1876",
+          "locator": "p. 335; award notice, named recipient"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S7-G1886",
+      "kind": "shared-source",
+      "label": "New Zealand Gazette No. 20, 1886-04-01",
+      "members": [
+        {
+          "record_id": "GB-PUB-033",
+          "source_id": "GB-S7-G1886",
+          "locator": "p. 429; award notice, named recipient"
+        },
+        {
+          "record_id": "GB-PUB-035",
+          "source_id": "GB-S7-G1886",
+          "locator": "p. 429; award notice, named recipient"
         }
       ]
     },

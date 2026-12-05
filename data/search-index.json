@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "total": 62,
+  "total": 104,
   "shards": [
     {
       "collection": "lost-voices",
@@ -14,7 +14,7 @@
     },
     {
       "collection": "gallantry",
-      "count": 22,
+      "count": 64,
       "file": "gallantry-00000.json"
     },
     {

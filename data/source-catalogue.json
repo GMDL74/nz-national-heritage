@@ -77,6 +77,105 @@
     ]
   },
   {
+    "source_id": "GB-PUB-REF-NZC",
+    "title": "Te Ara — 1966 New Zealand Cross roll",
+    "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+    "records": [
+      {
+        "record_id": "GB-PUB-024",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-025",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-026",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-027",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-028",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-029",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-030",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-031",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-032",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-033",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-034",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-035",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-036",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-037",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-038",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-039",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-040",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-041",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-042",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-043",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-044",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-045",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      },
+      {
+        "record_id": "GB-PUB-046",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ]
+  },
+  {
     "source_id": "GB-S-1999",
     "title": "Special Honours List 1999",
     "url": "https://www.dpmc.govt.nz/publications/special-honours-list-1999-bravery-awards",
@@ -118,6 +217,65 @@
     ]
   },
   {
+    "source_id": "GB-S-GC",
+    "title": "NZDF George Cross",
+    "url": "https://www.nzdf.mil.nz/heritage-and-education/medals-and-awards/explore-medals-and-awards/the-george-cross/",
+    "records": [
+      {
+        "record_id": "GB-PUB-079",
+        "locator": "Named entry: Stewart Graeme Guthrie"
+      },
+      {
+        "record_id": "GB-PUB-080",
+        "locator": "Named entry: Murray Ken Hudson"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S-GCHIST",
+    "title": "1966 George Cross article",
+    "url": "https://teara.govt.nz/en/1966/all/print?page=345",
+    "records": [
+      {
+        "record_id": "GB-PUB-082",
+        "locator": "Named entry: Sidney Noel Wiltshire"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S-GU",
+    "title": "London Gazette: Guthrie GC",
+    "url": "https://www.thegazette.co.uk/London/issue/52837/supplement/2783/data.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-079",
+        "locator": "52837 p.2783, 18 Feb 1992; effective 19 Dec 1991"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S-HU",
+    "title": "London Gazette: Hudson GC",
+    "url": "https://vietnamwar.govt.nz/sites/default/files/documents/hudson-george-cross-citation.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-080",
+        "locator": "46371 p.8809, 11 Oct 1974; effective 26 Sep 1974"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S-NG",
+    "title": "London Gazette: Ngārimu VC",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/m-ngarimu-vc.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-019",
+        "locator": "lines 7–77"
+      }
+    ]
+  },
+  {
     "source_id": "GB-S-NZC",
     "title": "DPMC New Zealand Bravery Awards",
     "url": "https://www.dpmc.govt.nz/our-programmes/new-zealand-royal-honours/honours-lists-and-recipients/honours-lists/new-zealand-bravery-awards",
@@ -137,6 +295,17 @@
       {
         "record_id": "PR001-GB-004",
         "locator": "New Zealand Cross, Wahabzadah (line 28)"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S-RI",
+    "title": "London Gazette: Ridling AM",
+    "url": "https://www.thegazette.co.uk/London/issue/31678/page/15189/data.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-084",
+        "locator": "31678 p.15189, 9 Dec 1919; Crown Office 5 Dec"
       }
     ]
   },
@@ -212,6 +381,414 @@
       {
         "record_id": "PR019-012",
         "locator": "Leonard Henry Trent, lines 201–208"
+      },
+      {
+        "record_id": "GB-PUB-012",
+        "locator": "Named recipient entry"
+      },
+      {
+        "record_id": "GB-PUB-013",
+        "locator": "Named recipient entry"
+      },
+      {
+        "record_id": "GB-PUB-019",
+        "locator": "Named recipient entry"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S-WI",
+    "title": "London Gazette: Wiltshire EGM",
+    "url": "https://www.thegazette.co.uk/London/issue/33575/page/645/data.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-082",
+        "locator": "33575 p.645, 31 Jan 1930"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S-WIDE",
+    "title": "NZHistory — Victoria Cross recipients with NZ connection",
+    "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
+    "records": [
+      {
+        "record_id": "GB-PUB-052",
+        "locator": "Named recipient entry"
+      },
+      {
+        "record_id": "GB-PUB-053",
+        "locator": "Named recipient entry"
+      },
+      {
+        "record_id": "GB-PUB-054",
+        "locator": "Named recipient entry"
+      },
+      {
+        "record_id": "GB-PUB-055",
+        "locator": "Named recipient entry"
+      },
+      {
+        "record_id": "GB-PUB-056",
+        "locator": "Named recipient entry"
+      },
+      {
+        "record_id": "GB-PUB-057",
+        "locator": "Named recipient entry"
+      },
+      {
+        "record_id": "GB-PUB-058",
+        "locator": "Named recipient entry"
+      },
+      {
+        "record_id": "GB-PUB-059",
+        "locator": "Named recipient entry"
+      },
+      {
+        "record_id": "GB-PUB-060",
+        "locator": "Named recipient entry"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S10-012",
+    "title": "London Gazette issue 31012, supplement 1918-11-15, p13472",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/harry-laurent-vc.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-012",
+        "locator": "p13472, lines 88–106"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S10-013",
+    "title": "London Gazette issue 31034, supplement 1918-11-27, p14040",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/john-grant-vc.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-013",
+        "locator": "p14040, lines 62–86"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S12-052",
+    "title": "London Gazette 1879-10-10, p5830",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/henry-darcy-citation.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-052",
+        "locator": "lines 19–32"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S12-053",
+    "title": "London Gazette issue 27208, 1900-07-06, p4197",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/horace-martineau-vc.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-053",
+        "locator": "lines 0–23"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S12-054",
+    "title": "London Gazette issue 29170, 1915-05-22, p4990",
+    "url": "https://www.thegazette.co.uk/London/issue/29170/supplement/4990/data.pdf#page=1",
+    "records": [
+      {
+        "record_id": "GB-PUB-054",
+        "locator": "lines 40–63"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S12-055",
+    "title": "London Gazette issue 29328, 1915-10-15, p10153",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/alfred-shout-citation.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-055",
+        "locator": "lines 73–95"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S12-056",
+    "title": "London Gazette issue 29740, 1916-09-09, p8870",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/thomas-cooke-citation.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-056",
+        "locator": "lines 67–79"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S12-057",
+    "title": "London Gazette issue 29866, 1916-12-15, p12307",
+    "url": "https://www.thegazette.co.uk/London/issue/29866/supplement/12307/data.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-057",
+        "locator": "lines 12–49"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S12-058",
+    "title": "London Gazette issue 30147, 1917-06-22, p6253",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/william-sanders-citation.pdf#page=1",
+    "records": [
+      {
+        "record_id": "GB-PUB-058",
+        "locator": "lines 14–21"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S12-059",
+    "title": "London Gazette issue 30733, 1918-06-07, p6775",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/percey-storkey-citation.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-059",
+        "locator": "lines 9–43"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S12-060",
+    "title": "London Gazette issue 31082, 1918-12-26, p15118",
+    "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/lawrence-weathers-citation.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-060",
+        "locator": "lines 75–93"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S2-G1869",
+    "title": "New Zealand Gazette No.16, 25 March 1869",
+    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20016.pdf#page=5",
+    "records": [
+      {
+        "record_id": "GB-PUB-026",
+        "locator": "No.16 p159"
+      },
+      {
+        "record_id": "GB-PUB-027",
+        "locator": "No.16 p159"
+      },
+      {
+        "record_id": "GB-PUB-042",
+        "locator": "No.16 p159"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S2-NEWALL",
+    "title": "London Gazette 29588, 19 May 1916",
+    "url": "https://www.thegazette.co.uk/London/issue/29588/page/4970/data.pdf#page=1",
+    "records": [
+      {
+        "record_id": "GB-PUB-085",
+        "locator": "p4970"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S2-NEWALLNZ",
+    "title": "Te Ara 1966: Newall",
+    "url": "https://teara.govt.nz/en/1966/newall-first-baron-marshal-of-the-royal-air-force-sir-cyril-louis-norton-newall-gcb-om-gcmg-cbe",
+    "records": [
+      {
+        "record_id": "GB-PUB-085",
+        "locator": "Biography"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S2-W1909",
+    "title": "AJHR 1909 II I-2b: Wrigg petition report, evidence and exhibits",
+    "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1909-II.2.5.3.5",
+    "records": [
+      {
+        "record_id": "GB-PUB-031",
+        "locator": "Exhibit 29 p90, lines 1616–1622"
+      },
+      {
+        "record_id": "GB-PUB-046",
+        "locator": "Exhibit 2 p82, lines 1492–1494"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S3-DALE-NAVY",
+    "title": "National Museum of the Royal New Zealand Navy: Leading Stoker Donald Dale",
+    "url": "https://navymuseum.co.nz/explore/by-themes/world-war-two-by-themes/people/leading-stoker-donald-dale/",
+    "records": [
+      {
+        "record_id": "GB-PUB-096",
+        "locator": "Named entry"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S3-DALE-NZG",
+    "title": "New Zealand Gazette No. 22, 20 March 1944",
+    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1944/1944%20ISSUE%20022.pdf#page=2",
+    "records": [
+      {
+        "record_id": "GB-PUB-096",
+        "locator": "Page 270; award entry, service number and name order"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S4-DALE-LG",
+    "title": "London Gazette 36259, 23 November 1943, p.5141",
+    "url": "https://www.thegazette.co.uk/London/issue/36259/supplement/5141/data.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-096",
+        "locator": "p.5141, lines 13–64"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S5-ADM",
+    "title": "Admiralty lifesaving medal register ADM 171/65, digital copy via LSARS",
+    "url": "https://lsars.org.uk/research_resources/Lifesaving-medals-to-RN-officers-and-men-1833-1917-the-ADM-171-65-file.pdf#page=69",
+    "records": [
+      {
+        "record_id": "GB-PUB-097",
+        "locator": "PDF p69, lines 3404–3431"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S7-G1876",
+    "title": "New Zealand Gazette No. 27, 1876-05-11",
+    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-024",
+        "locator": "p. 336; award notice, named recipient"
+      },
+      {
+        "record_id": "GB-PUB-025",
+        "locator": "p. 335–336; award notice, named recipient"
+      },
+      {
+        "record_id": "GB-PUB-032",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "record_id": "GB-PUB-034",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "record_id": "GB-PUB-037",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "record_id": "GB-PUB-038",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "record_id": "GB-PUB-039",
+        "locator": "p. 336; award notice, named recipient"
+      },
+      {
+        "record_id": "GB-PUB-040",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "record_id": "GB-PUB-043",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "record_id": "GB-PUB-044",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "record_id": "GB-PUB-045",
+        "locator": "p. 335; award notice, named recipient"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S7-G1886",
+    "title": "New Zealand Gazette No. 20, 1886-04-01",
+    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1886/1886%20ISSUE%2000020.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-033",
+        "locator": "p. 429; award notice, named recipient"
+      },
+      {
+        "record_id": "GB-PUB-035",
+        "locator": "p. 429; award notice, named recipient"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S7-G1910",
+    "title": "New Zealand Gazette No. 67, 1910-07-07",
+    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1910/1910%20ISSUE%2000067.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-036",
+        "locator": "p. 1922; award notice, named recipient"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S8-CARK",
+    "title": "New Zealand Gazette No. 36, 1870-07-07",
+    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1870/1870%20ISSUE%20036.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-028",
+        "locator": "p319"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S8-FEATH",
+    "title": "New Zealand Gazette No. 60, 1875-10-28",
+    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1875/1875%20ISSUE%20060.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-029",
+        "locator": "p671"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S8-HILL",
+    "title": "New Zealand Gazette No. 34, 1869-06-26",
+    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20034.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-030",
+        "locator": "pp303–304"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S8-SMITH",
+    "title": "New Zealand Gazette No. 63, 1869-11-06",
+    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20063.pdf",
+    "records": [
+      {
+        "record_id": "GB-PUB-041",
+        "locator": "p590"
       }
     ]
   },
