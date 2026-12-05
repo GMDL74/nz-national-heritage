@@ -86,3 +86,6 @@ nav[aria-label="Research directory sections"]{display:block;background:var(--whi
 
 /* Local evidence browsing and coordinate-grid projection */
 .discovery-filter{max-width:40rem;border:1px solid var(--line);background:var(--white);padding:1.25rem;margin:1.5rem 0}.discovery-filter label{font-weight:650}.discovery-filter select{margin-bottom:.7rem}.discovery-filter [role=status]{margin:.5rem 0 0}.coordinate-grid{width:100%;height:auto;background:#e7eee9;border:1px solid var(--line)}.grid-lines{stroke:#80938c;stroke-width:.8;fill:none}.map-point{fill:#24564e;stroke:#fffdf8;stroke-width:2}.coordinate-grid a:focus .map-point,.coordinate-grid a:hover .map-point{stroke:#915100;stroke-width:4}.coordinate-view{max-width:60rem;margin:2rem 0}
+
+/* Antarctic source-based geographical schematic */
+.polar-view{max-width:34rem;margin:1.5rem 0}.polar-grid{display:block;max-width:32rem}.polar-axis{fill:#23483f;font-size:12px}.polar-marker-label{fill:#fff;font-size:12px;font-weight:700;pointer-events:none}.polar-legend{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding-left:1.6rem}.polar-legend a{display:inline-flex;align-items:center;min-height:44px}.coordinate-grid a:focus-visible{outline:3px solid #915100;outline-offset:2px}.coordinate-grid a{cursor:pointer}
