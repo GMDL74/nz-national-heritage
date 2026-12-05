@@ -52,5 +52,95 @@
     "document-summary",
     "reported mail censorship extension year",
     "Policing the war effort"
+  ],
+  [
+    "PR030-001",
+    "Trooper Price — letter from Albany",
+    "The Herald published a letter attributed to Trooper Price describing rough seas on the voyage and asking for newspapers from New Zealand.",
+    "Reviewed factual summary",
+    "ec4ccdc882a1420b4047d255",
+    "",
+    "",
+    "1900-03-26",
+    "",
+    [
+      "PR030-S-HERALD",
+      "Volume XXXVII, issue 11329, p. 5; THE KNIGHT TEMPLAR, lines 335–338"
+    ],
+    "document-summary",
+    "newspaper publication date",
+    "FOURTH CONTINGENT. — New Zealand Herald, 26 March 1900, p. 5"
+  ],
+  [
+    "PR030-002",
+    "Ernest Manning — letter from Albany",
+    "The Herald reported that a Paeroa father received a letter from his son Ernest Manning, sent from Albany, describing high spirits among the contingent.",
+    "Reviewed factual summary",
+    "fa5cd58cb550664794da11f2",
+    "",
+    "",
+    "1900-03-26",
+    "",
+    [
+      "PR030-S-HERALD",
+      "Volume XXXVII, issue 11329, p. 5; THE KNIGHT TEMPLAR, line 339"
+    ],
+    "document-summary",
+    "newspaper publication date",
+    "FOURTH CONTINGENT. — New Zealand Herald, 26 March 1900, p. 5"
+  ],
+  [
+    "PR030-004",
+    "Lieutenant Lindsay — letter from Arundel",
+    "The South Canterbury Times published a letter attributed to Lieutenant Lindsay, dated 13 December 1899 at Arundel. It describes thunderstorms, flooded tents and the difficulty of obtaining rest and clean clothing.",
+    "Reviewed factual summary",
+    "266a5591bdb861bd530cf07d",
+    "",
+    "",
+    "1899-12-13",
+    "",
+    [
+      "PR030-S-SCT",
+      "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 428–430 and 437–438"
+    ],
+    "document-summary",
+    "letter date printed in newspaper",
+    "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2"
+  ],
+  [
+    "PR030-005",
+    "Trumpeter Bowie — December 1899 letters",
+    "Letters attributed to Trumpeter Bowie describe water shortages, heat, dust, fatigue and appreciation for newspapers from home. The South Canterbury Times printed them on 18 January 1900.",
+    "Reviewed factual summary",
+    "14c2128c1c93793994d595a1",
+    "",
+    "",
+    "1899",
+    "",
+    [
+      "PR030-S-SCT",
+      "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 447–457 and 468–469"
+    ],
+    "document-summary",
+    "letter year printed in newspaper",
+    "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2"
+  ],
+  [
+    "PR030-006",
+    "Army steam transport engineer — letter from Cape Town",
+    "An extract printed in the South Canterbury Times describes an engineer’s arrival in Cape Town to supervise steam transport. The newspaper associated the unnamed writer with earlier traction-engine work in Canterbury.",
+    "Reviewed factual summary",
+    "57307b4f26d930e68c7a64cb",
+    "",
+    "",
+    "1899-12-10",
+    "",
+    [
+      "PR030-S-SCT",
+      "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 438–446"
+    ],
+    "document-summary",
+    "letter date printed in newspaper",
+    "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2"
   ]
 ]
