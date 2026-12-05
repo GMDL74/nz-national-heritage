@@ -27,3 +27,5 @@ Use `node tools/generate.cjs` after updating approved inputs; use `--check` befo
 See [private/public integration contract](integration-contract.md) for R12/R18/R20/R24 compatibility, reviewed projections and withdrawal boundaries. No direct SQLite connector is asserted.
 
 Review [release acceptance matrix](quality-gates.md) before owner-approved publication. Lighthouse lab reports are archived with CI artifacts; they do not represent visitor field measurements.
+
+The generator also produces thematic reading rooms from the existing reviewed summaries and supports locally hosted, rights-reviewed document pages through `data/media.json`; no actual historical images or scanned documents are included yet. See the media rights register. The public site never treats a thematic grouping as a new historical discovery.
