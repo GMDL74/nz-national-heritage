@@ -1,0 +1,79 @@
+"""Build a deterministic, allowlisted static website candidate; never deploy."""
+import argparse, hashlib, json, subprocess, sys, zipfile
+from pathlib import Path, PurePosixPath
+from urllib.parse import urlsplit, unquote
+from html.parser import HTMLParser
+from xml.etree import ElementTree
+ROOT=Path(__file__).resolve().parents[1]
+def read(p): return json.loads((ROOT/p).read_text(encoding='utf-8'))
+def require(ok,message):
+    if not ok: raise ValueError(message)
+def files():
+    release=read('data/release.json')
+    sitemap=ElementTree.parse(ROOT/'sitemap.xml')
+    base=release['site_url']
+    names=set()
+    for loc in sitemap.findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc'):
+        require(loc.text.startswith(base),'Unexpected sitemap URL')
+        p=loc.text[len(base):] or 'index.html'
+        require(p.endswith('.html') and not p.startswith('/') and '..' not in PurePosixPath(p).parts and '\\' not in p,'Unsafe sitemap path')
+        names.add(p)
+    names.update(['404.html','.nojekyll','robots.txt','sitemap.xml','assets/site.css','assets/heritage-icon.svg','assets/search.js','assets/citation.js','assets/gary-mitchell.webp','data/records.json','data/records.csv','data/collections.json','data/release.json','data/record-paths.json','data/verification-scope.json','data/public-coverage.json','data/search-index.json','data/media.json','docs/data-dictionary.md','docs/preservation.md'])
+    for shard in read('data/search-index.json')['shards']:
+        names.add('data/search/'+shard['file'])
+    for item in read('data/media.json'): names.add(item['file'])
+    payload={}
+    for p in sorted(names):
+        target=ROOT/p
+        require(target.is_file() and target.resolve().is_relative_to(ROOT) and not target.is_symlink(),'Missing/unsafe public file '+p)
+        payload[p]=target.read_bytes()
+    class Links(HTMLParser):
+        def __init__(self): super().__init__();self.urls=[]
+        def handle_starttag(self,tag,attrs):
+            self.urls.extend(v for k,v in attrs if k in ('href','src','action') and v)
+    for p,b in payload.items():
+        if not p.endswith('.html'): continue
+        h=Links();h.feed(b.decode('utf-8'))
+        for url in h.urls:
+            u=urlsplit(url)
+            if u.scheme or u.netloc: continue
+            part=unquote(u.path)
+            if not part: continue
+            if part.startswith('/nz-national-heritage/'):
+                target=ROOT/part.removeprefix('/nz-national-heritage/')
+            else: target=ROOT/Path(p).parent/part
+            target=target.resolve()
+            require(target.is_relative_to(ROOT),'Link escapes candidate root')
+            rel=target.relative_to(ROOT).as_posix()
+            if target.is_dir(): rel=(Path(rel)/'index.html').as_posix()
+            require(rel in payload,'Candidate omits linked public file: '+p+' -> '+url)
+    return release,payload
+def zip_bytes(target,payload):
+    with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+        for p,b in sorted(payload.items()):
+            info=zipfile.ZipInfo(p,date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16
+            z.writestr(info,b,compresslevel=9)
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True)
+    output=parser.parse_args().output.resolve()
+    require(not output.is_relative_to(ROOT),'Use an output directory outside the public repository')
+    subprocess.run([sys.executable,str(ROOT/'tools/validate.py')],check=True)
+    subprocess.run(['node',str(ROOT/'tools/generate.cjs'),'--check'],check=True)
+    release,site=files()
+    payload={'site/'+p:b for p,b in site.items()}
+    payload['CANDIDATE.txt']=('Static website candidate; NOT approved for deployment.\nDataset version: '+release['dataset_version']+'\nNo private evidence library or test fixtures included.\nExtract site/ into a separate preview directory. Verify SHA256SUMS. Obtain owner release approval before hosting.\n').encode()
+    payload['SHA256SUMS']=''.join(hashlib.sha256(b).hexdigest()+'  '+p+'\n' for p,b in sorted(payload.items())).encode()
+    output.mkdir(parents=True,exist_ok=True)
+    target=output/('heritage-static-v'+release['dataset_version']+'-candidate.zip')
+    zip_bytes(target,payload)
+    with zipfile.ZipFile(target) as z:
+        require(z.testzip() is None and set(z.namelist())==set(payload),'Archive failed readback')
+        require(all(z.read(p)==b for p,b in payload.items()),'Archive content mismatch')
+        for line in z.read('SHA256SUMS').decode().splitlines():
+            sha,p=line.split('  ',1);require(hashlib.sha256(z.read(p)).hexdigest()==sha,'Archive checksum mismatch '+p)
+    second=output/(target.name+'.repeat')
+    try:
+        zip_bytes(second,payload);require(second.read_bytes()==target.read_bytes(),'Non-reproducible archive')
+    finally: second.unlink(missing_ok=True)
+    print('PASS: static website candidate, '+str(len(site))+' site files, SHA-256 '+hashlib.sha256(target.read_bytes()).hexdigest())
+if __name__=='__main__':main()

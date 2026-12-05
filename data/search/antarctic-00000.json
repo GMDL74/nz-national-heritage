@@ -12,7 +12,10 @@
     [
       "PR001-ANT-S001",
       "Authors, affiliations, abstract and bibliographic information (lines 445–518)"
-    ]
+    ],
+    "document-summary",
+    "original publication year",
+    "Movement of the Ross Ice Shelf Near Scott Base"
   ],
   [
     "PR001-ANT-002",
@@ -27,7 +30,10 @@
     [
       "ANT-S025",
       "Publisher authors and affiliations (lines 1–48), summary (lines 73–74); volume 3, issue 3, pages 289–306"
-    ]
+    ],
+    "document-summary",
+    "original publication year",
+    "Thickness of the Earth's Crust in Antarctica and the Surrounding Oceans"
   ],
   [
     "PR001-ANT-003",
@@ -42,7 +48,10 @@
     [
       "ANT-S033",
       "FRUS 1958–1960, volume II, document 326, paragraph 13 (line 61)"
-    ]
+    ],
+    "document-summary",
+    "report date",
+    "Operations Coordinating Board report on Antarctica, 27 April 1960"
   ],
   [
     "PR001-ANT-004",
@@ -57,6 +66,9 @@
     [
       "ANT-S047",
       "Article heading, author affiliations, bibliographic citation; lines 25–32 and 103–130"
-    ]
+    ],
+    "document-summary",
+    "publication date",
+    "Colour Photography of the Aurora"
   ]
 ]

@@ -1,0 +1,3 @@
+# Heritage editorial design system
+
+Forest green, warm parchment, ivory and restrained antique gold. Native serif headings and legible body text; no remote fonts or third-party runtime. The record template presents reviewed summary, source locators, verification limits, attribution, citation, stable identifier, date meaning and clearly labelled collection neighbours. Schema.org CreativeWork microdata describes the summary itself; historical record dates are not web publication dates. Maintain semantic headings, visible links, keyboard access and printable records. Historical imagery requires item-specific clearance.

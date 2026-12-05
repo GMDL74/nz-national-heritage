@@ -1,0 +1,58 @@
+{
+  "dataset_version": "0.9.0",
+  "total": 8,
+  "collections": [
+    {
+      "id": "lost-voices",
+      "count": 0
+    },
+    {
+      "id": "service-memory",
+      "count": 0
+    },
+    {
+      "id": "gallantry",
+      "count": 4
+    },
+    {
+      "id": "record-restoration",
+      "count": 0
+    },
+    {
+      "id": "war-dead",
+      "count": 0
+    },
+    {
+      "id": "lifesaving",
+      "count": 0
+    },
+    {
+      "id": "document-recovery",
+      "count": 0
+    },
+    {
+      "id": "education",
+      "count": 0
+    },
+    {
+      "id": "military-families",
+      "count": 0
+    },
+    {
+      "id": "oral-history",
+      "count": 0
+    },
+    {
+      "id": "photographs",
+      "count": 0
+    },
+    {
+      "id": "forgotten-conflicts",
+      "count": 0
+    },
+    {
+      "id": "antarctic",
+      "count": 4
+    }
+  ]
+}

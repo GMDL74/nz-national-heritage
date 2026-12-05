@@ -1,0 +1,33 @@
+# Public archive maintenance and release control
+
+## Architecture
+Static HTML/CSS/JavaScript, GitHub Pages project subpath, no private database or tracking. Existing reviewed JSON, CSV, scope register and compact collection-sharded search index remain authoritative public inputs. Stable record filenames and IDs are preserved. The private SQLite evidence library remains authoritative for research and approval, not this repository.
+
+## Release boundary
+1. In the private workspace, verify evidence, rights, privacy and cultural authority; obtain publication approval. Export only explicitly approved public fields using a strict allowlist. Do not copy the private database to a public branch, even temporarily.
+2. Generate public records, CSV, verification scope, collection shards, static record pages and browse counts from the same approved release. Inspect all free-text fields privately. Validate the public output before any Git upload. A technical test cannot certify historical truth or rights clearance.
+3. In a local clone create a development branch, run Python and Node checks, review the diff, and submit a PR. Check representative pages using keyboard, screen reader, 320px viewport, 200% zoom, and Lighthouse; test clipboard, search deep links and no-JavaScript browsing. Record actual results; do not claim conformance from automation alone.
+4. Approve and merge only after gates pass. Existing Pages deployment uses the main branch; confirm settings and deployment outcome in GitHub. Roll back by reverting the merge, not by deleting history. Never put sensitive information in a revert or commit; if exposed, stop publication and initiate incident remediation.
+5. Preserve a versioned offline copy of approved files, SHA-256 manifest, release notes, field definitions, per-item rights and source locators. Restore-test in an isolated folder. Deposit only approved datasets in Zenodo after rights and licence review; record actual DOI after registration. No DOI currently asserted.
+
+## Decision register
+- Retain forest green, parchment, gold and native fonts: no external font/privacy/performance dependency.
+- Use selected records rather than unsupported imagery; no new historical claims or unapproved media.
+- Preserve existing sharded search; add year ranges, record-type facets, source-title search, relevance and shareable queries. Dates are record dates, not necessarily event dates.
+- Chronology reflects published record dates, not inferred event sequences. Maps, oral histories, scanned document viewers and biographical enrichment require approved evidence and rights.
+- Benchmark references: DigitalNZ search filters (https://digitalnz.org/help/how-to-search-digitalnz), Papers Past search guidance (https://paperspast.natlib.govt.nz/help/searching-papers-past), Library of Congress item rights guidance (https://www.loc.gov/legal/security-copyright-and-privacy/understanding-copyright/), WCAG 2.2 (https://www.w3.org/TR/WCAG22/). Independent inspiration, no affiliation.
+
+## Outstanding gates
+Browser-based accessibility, responsive and performance audits; full search scalability measurement; historical image rights clearance; private exporter integration and release approval; structured data and reusable site generator; reviewed geographical records and document scans; Zenodo registration. No external endorsement, review or usage asserted.
+
+## Generation and preservation
+
+Use `node tools/generate.cjs` after updating approved inputs; use `--check` before committing. It generates all record pages, search shards, archive counts, chronological browsing, collection evidence sections, static search fallback, dataset download page and sitemap. Collection research guidance outside generated regions is retained. The CSV remains a separately approved public export and must match the JSON. Stale generated record paths require an explicit withdrawal/redirect decision. Run `python3 tools/package_release.py --output ../heritage-preservation` to build the tested public-only preservation candidate. See [preservation guide](preservation.md). No private SQLite integration or blanket licence is implied.
+
+See [private/public integration contract](integration-contract.md) for R12/R18/R20/R24 compatibility, reviewed projections and withdrawal boundaries. No direct SQLite connector is asserted.
+
+Review [release acceptance matrix](quality-gates.md) before owner-approved publication. Lighthouse lab reports are archived with CI artifacts; they do not represent visitor field measurements.
+
+The generator also produces thematic reading rooms from the existing reviewed summaries and supports locally hosted, rights-reviewed document pages through `data/media.json`; no actual historical images or scanned documents are included yet. See the media rights register. The public site never treats a thematic grouping as a new historical discovery.
+
+Build a static website release candidate with `python3 tools/package_site.py --output ../heritage-static` after generation/validation. It includes sitemap-approved public pages, required assets/data and explicitly listed documentation, checks all internal file references against the candidate, verifies checksums/readback and reproducibility. Excludes tests, tools, private databases and unregistered media. Download the `static-website-release-candidate` workflow artifact before expiry, extract `site/` into a local preview, and obtain owner approval before any hosting change. Current GitHub Pages settings are not changed by this operation.

@@ -1,0 +1,107 @@
+name: Public archive validation
+on:
+  pull_request:
+  push:
+    branches:
+      - 'heritage/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate public data and internal links
+        run: python3 tools/validate.py
+      - name: Verify deterministic static generation
+        run: node tools/generate.cjs --check
+      - name: Test search and benchmark synthetic fixtures
+        run: node --test tests/search.test.cjs tests/media.test.cjs
+      - name: Prepare and restore-test dataset preservation candidate
+        run: python3 tools/package_release.py --output "$RUNNER_TEMP/heritage-preservation"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reviewed-public-dataset-candidate
+          path: ${{ runner.temp }}/heritage-preservation/*.zip
+          retention-days: 14
+          if-no-files-found: error
+      - name: Prepare allowlisted static website candidate
+        run: python3 tools/package_site.py --output "$RUNNER_TEMP/heritage-static"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: static-website-release-candidate
+          path: ${{ runner.temp }}/heritage-static/*.zip
+          retention-days: 14
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned audit dependencies outside website
+        run: |
+          npm install --prefix "$RUNNER_TEMP/heritage-browser" --ignore-scripts playwright@1.56.1 axe-core@4.10.3
+          "$RUNNER_TEMP/heritage-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run local browser audits
+        run: |
+          mkdir -p "$RUNNER_TEMP/heritage-preview" "$RUNNER_TEMP/heritage-reports"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/heritage-preview/nz-national-heritage"
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory "$RUNNER_TEMP/heritage-preview" >"$RUNNER_TEMP/heritage-http.log" 2>&1 &
+          trap 'kill $! 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/nz-national-heritage/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          NODE_PATH="$RUNNER_TEMP/heritage-browser/node_modules" HERITAGE_REPORT_DIR="$RUNNER_TEMP/heritage-reports" node tests/browser.cjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: browser-quality-reports
+          path: ${{ runner.temp }}/heritage-reports
+          retention-days: 14
+          if-no-files-found: warn
+  performance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lighthouse audit tooling
+        run: npm install --prefix "$RUNNER_TEMP/heritage-lighthouse" --ignore-scripts lighthouse@13.4.1
+      - name: Measure representative pages with Lighthouse
+        run: |
+          mkdir -p "$RUNNER_TEMP/heritage-preview" "$RUNNER_TEMP/heritage-performance"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/heritage-preview/nz-national-heritage"
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory "$RUNNER_TEMP/heritage-preview" >"$RUNNER_TEMP/heritage-http.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/nz-national-heritage/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          "$CHROME_PATH" --version
+          record=$(python3 -c "import json; print(next(iter(json.load(open('data/record-paths.json')).values())))")
+          for page in index.html search.html "records/$record.html"; do
+            name=$(echo "$page" | tr '/' '-')
+            for mode in mobile desktop; do
+              flags=()
+              if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
+              "$RUNNER_TEMP/heritage-lighthouse/node_modules/.bin/lighthouse" "http://127.0.0.1:8000/nz-national-heritage/$page" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/heritage-performance/$name-$mode.report.json" --quiet "${flags[@]}"
+            done
+          done
+          python3 tests/performance.py "$RUNNER_TEMP/heritage-performance"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lighthouse-quality-reports
+          path: ${{ runner.temp }}/heritage-performance
+          retention-days: 14
+          if-no-files-found: warn
