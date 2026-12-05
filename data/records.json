@@ -1072,5 +1072,257 @@
     "status": "Reviewed factual summary",
     "summary": "NZHistory records James as third mate of Edward D. Baker, with his burial at Lae.",
     "title": "Frederick John Martin James"
+  },
+  {
+    "attribution": "National Library of New Zealand / Alexander Turnbull Library",
+    "collection": "lost-voices",
+    "date": "1899–1900",
+    "date_type": "catalogued diary period",
+    "id": "PR029-001",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "MS-Papers-1436; subject catalogue entry, lines 120–129",
+        "source_id": "PR029-S-CAT",
+        "title": "South African War, 1899-1902 - Military personnel, New Zealand",
+        "url": "https://natlib.govt.nz/records/22657872"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Turnbull Library subject catalogue describes a diary by Hugh Ross spanning 21 October 1899 to 11 November 1900, associated with his First Contingent service. The catalogue identifies voyage and campaign entries.",
+    "title": "Hugh Ross — South African War diary"
+  },
+  {
+    "attribution": "National Library of New Zealand / Alexander Turnbull Library",
+    "collection": "lost-voices",
+    "date": "1901–1951",
+    "date_type": "catalogued collection period",
+    "id": "PR029-002",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "MS-Papers-3653; subject catalogue entry, lines 108–115",
+        "source_id": "PR029-S-CAT",
+        "title": "South African War, 1899-1902 - Military personnel, New Zealand",
+        "url": "https://natlib.govt.nz/records/22657872"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Turnbull Library lists a collection containing a diary from 1901–1902, membership lists and reunion material relating to the Sixth New Zealand Mounted Rifles. It provides an archival route to both wartime and post-war records.",
+    "title": "Sixth New Zealand Mounted Rifles — surviving diary and papers"
+  },
+  {
+    "attribution": "National Library of New Zealand / Alexander Turnbull Library",
+    "collection": "photographs",
+    "date": "1901",
+    "date_type": "catalogued photograph year",
+    "id": "PR029-003",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "PAColl-9551; subject catalogue entry, lines 134–143",
+        "source_id": "PR029-S-CAT",
+        "title": "South African War, 1899-1902 - Military personnel, New Zealand",
+        "url": "https://natlib.govt.nz/records/22657872"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Turnbull Library attributes a group portrait at Newtown Park, Wellington, to Frederick William Weidner and dates it to April 1901. The catalogue records an inscription associated with a farewell to A. R. Falconer.",
+    "title": "Seventh Contingent at Newtown Park — April 1901"
+  },
+  {
+    "attribution": "National Library of New Zealand / Alexander Turnbull Library",
+    "collection": "photographs",
+    "date": "1899–1902",
+    "date_type": "catalogued photograph period",
+    "id": "PR029-004",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "1/1-006669-G; subject catalogue entry, lines 309–316",
+        "source_id": "PR029-S-CAT",
+        "title": "South African War, 1899-1902 - Military personnel, New Zealand",
+        "url": "https://natlib.govt.nz/records/22657872"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Turnbull Library catalogues a glass negative by Malcolm Ross showing a training camp for the South African War. Neither the soldiers nor the location are identified in the description.",
+    "title": "Unidentified South African War training camp — Malcolm Ross"
+  },
+  {
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "collection": "photographs",
+    "date": "1951–1954",
+    "date_type": "reported service period",
+    "id": "PR029-005",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Introduction and collection description, lines 5–15",
+        "source_id": "PR029-S-JAG",
+        "title": "The Bob Jagger photographs",
+        "url": "https://nzhistory.govt.nz/war/korean-war/bob-jagger-photographs"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "NZHistory describes Jagger’s photographs from his Kayforce service in Korea. The public collection includes captions developed from his recollections; Sue Corkill gathered images for a book published in 2014.",
+    "title": "Bob Jagger — Korean War photograph collection"
+  },
+  {
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "collection": "oral-history",
+    "date": "2011-03-01",
+    "date_type": "interview date",
+    "id": "PR029-006",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Interview description and credit, lines 6–7 and 57–66",
+        "source_id": "VOH-S006",
+        "title": "Interview reference: Cull, Alan",
+        "url": "https://nzhistory.govt.nz/media/sound/alan-cull-describes-being-dentist-korea"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "NZHistory identifies Cull as a Kayforce dentist interviewed by Pip Desmond on 1 March 2011 for the Korean War Oral History Project. It identifies the Alexander Turnbull Library as the repository of the original recording.",
+    "title": "Alan Cull — Korean War dental service interview"
+  },
+  {
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "collection": "oral-history",
+    "date": "2008-05-29",
+    "date_type": "interview date",
+    "id": "PR029-007",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Introduction, lines 23–29; interview credits, lines 41–48",
+        "source_id": "PR029-S-MAE",
+        "title": "Mae Carson remembers the war at home",
+        "url": "https://nzhistory.govt.nz/media/sound/i-thought-all-terrible-six-years-theyd-been"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "NZHistory identifies Carson as a Wellington Hospital nurse during the Second World War and credits an interview conducted by Alison Parr on 29 May 2008 for its civilian wartime oral history project.",
+    "title": "Mae Carson — wartime nursing recollections"
+  },
+  {
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; Canterbury Museum",
+    "collection": "photographs",
+    "date": "1899–1902",
+    "date_type": "historical conflict period, not exact photograph date",
+    "id": "PR029-008",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Caption and credit, lines 21–32; Morton Collection 14553",
+        "source_id": "PR029-S-NUR",
+        "title": "Nurses in the field during South African War",
+        "url": "https://nzhistory.govt.nz/media/photo/nurses-field-during-south-african-war"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "NZHistory identifies the pictured nurses as staff from Christchurch Public Hospital serving at a general hospital at Mooi River, Natal. Its published credit points to the Canterbury Museum Morton Collection, reference 14553.",
+    "title": "Christchurch nurses at Mooi River — museum photograph reference"
+  },
+  {
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "collection": "service-memory",
+    "date": "1903",
+    "date_type": "reported payment year",
+    "id": "PR029-009",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Nurses section, lines 22–25",
+        "source_id": "PR029-S-GRAT",
+        "title": "Women at war",
+        "url": "https://nzhistory.govt.nz/war/new-zealand-in-the-south-african-boer-war/women"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "NZHistory reports that New Zealand nurses sought the service gratuity of £37 10s and that it was granted in 1903, after their South African War service.",
+    "title": "South African War nurses — post-service gratuity"
+  },
+  {
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "collection": "military-families",
+    "date": "1915",
+    "date_type": "reported mail dispatch year",
+    "id": "PR029-010",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Mail totals and parcel discussion, lines 43 and 58–61",
+        "source_id": "PR029-S-MAIL",
+        "title": "Communications at Gallipoli",
+        "url": "https://nzhistory.govt.nz/war/first-world-war-postal-service/gallipoli"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "NZHistory reports that 2,340 mailbags were dispatched to New Zealand forces in the Middle East from April through August 1915. Its account describes the importance of correspondence and difficulties delivering parcels.",
+    "title": "Mail to New Zealand forces at Gallipoli — 1915"
+  },
+  {
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "collection": "lost-voices",
+    "date": "1914",
+    "date_type": "reported mail censorship extension year",
+    "id": "PR029-011",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Mail and press censorship, lines 13–15",
+        "source_id": "PR029-S-CENS",
+        "title": "Policing the war effort",
+        "url": "https://nzhistory.govt.nz/page/policing-war-effort"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "NZHistory describes the introduction of censorship of ordinary postal correspondence in December 1914, following wartime controls over wireless messages and telegrams.",
+    "title": "New Zealand wartime postal censorship — December 1914"
+  },
+  {
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "collection": "forgotten-conflicts",
+    "date": "1957-07-27",
+    "date_type": "reported withdrawal date",
+    "id": "PR029-012",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Opening narrative, lines 18–19",
+        "source_id": "PR029-S-KOR",
+        "title": "End of the conflict",
+        "url": "https://nzhistory.govt.nz/war/korean-war/end-of-the-conflict"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "NZHistory dates the final withdrawal of Kayforce to 27 July 1957, four years after the armistice. A New Zealand military liaison presence continued until 1971 according to the same account.",
+    "title": "Kayforce withdrawal from Korea — 1957"
   }
 ]
