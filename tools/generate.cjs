@@ -97,9 +97,10 @@ Object.assign(outputs,relationshipResources(publicRows,json('data/places.json'),
 const {galleryMarkup,validateGallery}=require('./gallery.cjs');
 const gallery=validateGallery(json('data/photograph-gallery.json'),json('data/places.json'),root);
 outputs['maps.html']=outputs['maps.html'].replace('</section></main>',()=>galleryMarkup(gallery)+'</section></main>');
-const {validateEditorial,editorialOutputs}=require('./editorial.cjs');
+const {validateEditorial,validateResponsive,editorialOutputs}=require('./editorial.cjs');
 const visuals=validateEditorial(json('data/editorial-visuals.json'),publicRows,json('data/collections.json'),root);
-editorialOutputs(outputs,visuals,gallery,publicRows,json('data/collections.json'),publicPaths,json('data/release.json'),read);
+const variants=validateResponsive(json('data/responsive-visuals.json'),[...visuals,...gallery],root);
+editorialOutputs(outputs,visuals,gallery,publicRows,json('data/collections.json'),publicPaths,json('data/release.json'),read,variants);
 function addIcon(p,h){if(/<link\b[^>]*\brel=["']icon["']/i.test(h))return h;if(!h.includes("</head>"))throw Error("No HTML head: "+p);const prefix=p==="404.html"?"/nz-national-heritage/":p.includes("/")?"../":"";return h.replace("</head>",`<link rel="icon" type="image/svg+xml" href="${prefix}assets/heritage-icon.svg"></head>`);}
 for(const p of new Set([...staticPages,...Object.keys(outputs).filter(p=>p.endsWith('.html'))])) outputs[p]=addIcon(p,outputs[p]??read(p));
 const check=process.argv.includes('--check');const expected=new Set(Object.keys(outputs));

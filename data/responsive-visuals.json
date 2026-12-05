@@ -1,0 +1,82 @@
+[
+  {
+    "id": "sixth-contingent-1901",
+    "file": "assets/responsive/sixth-contingent-1901.webp",
+    "sha256": "080e65bb40481240c7d3b8905c7cd11a58023bec87eb93be55c93aa930834503",
+    "source_sha256": "9d72de6f58107368e3157837ccfc6558458bfc638edcd9440969ec3ac4169491",
+    "width": 640,
+    "height": 480,
+    "bytes": 97900,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "hardham-1920",
+    "file": "assets/responsive/hardham-1920.webp",
+    "sha256": "5c3af6e1bf8c011dee71a69287e71f113e706dadc6b427ba5c0d992a773c7976",
+    "source_sha256": "5bd542c0a9fe6c7f99ef41ea1fde85c1b6dc41107fb7079b3210f869d7ec6d57",
+    "width": 454,
+    "height": 640,
+    "bytes": 23896,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "merchant-navy-1940",
+    "file": "assets/responsive/merchant-navy-1940.webp",
+    "sha256": "997993fcfb5c80fb1a73ef8d92f1dcc7b0e7afbce3ca3eb8d2e149a42c9142f2",
+    "source_sha256": "a35dec9260bffb0a17cc40073879a179e815c0ec4d5ddbf7cac0a54093907170",
+    "width": 640,
+    "height": 523,
+    "bytes": 11600,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "scott-base-2006",
+    "file": "assets/responsive/scott-base-2006.webp",
+    "sha256": "bff51aca0f05af3d34f921282ce668bdfc9bbf740acb06dc7224966609fc4a8d",
+    "source_sha256": "ae7e9dad7ab9de9bba1fe1ed381ed817b8ad2c209e6ce054c4ae5fe01950733f",
+    "width": 640,
+    "height": 366,
+    "bytes": 14056,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "cape-hallett-northwind-arneb",
+    "file": "assets/responsive/cape-hallett-northwind-arneb.webp",
+    "sha256": "cc6247ff817e8a8ba5533d322d93796e7d5b27e5c88b011d985c9bcab4c5545a",
+    "source_sha256": "2cf23b90457d1b2fc5ad9d496ab6091a7cb763976f6e01cc8d079fe32eceeec1",
+    "width": 640,
+    "height": 498,
+    "bytes": 35808,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "warner-letter-1915",
+    "file": "assets/responsive/warner-letter-1915.webp",
+    "sha256": "68d6bf99eda98bebe1a03917ff2749a66be4121f24e01c6d2393bd5680e186c6",
+    "source_sha256": "14b63b0c9c07dbff1495e0e76a34b62b27c00d4304470db2fd955810d569faca",
+    "width": 640,
+    "height": 331,
+    "bytes": 38082,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "korea-service-medal",
+    "file": "assets/responsive/korea-service-medal.webp",
+    "sha256": "31c705e1880f21460b91859a686d9b52ef480e33cd698f355cbd5e85c0e1d625",
+    "source_sha256": "2359916a6a958a6691647a2ddcf114f1dd1359aa3e516ca5782d6f91b0168d9e",
+    "width": 567,
+    "height": 640,
+    "bytes": 39506,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "parnell-korea-memorial",
+    "file": "assets/responsive/parnell-korea-memorial.webp",
+    "sha256": "692098382d030a90d7210aad44e4dba8a896fa7d7db16ba8679aa0d4b63a40bc",
+    "source_sha256": "fde578da634f49717fbc42b6f6f7c7c25c039ac80ce99aaf4bbb9ded966cbde8",
+    "width": 640,
+    "height": 480,
+    "bytes": 40922,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  }
+]
