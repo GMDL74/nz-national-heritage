@@ -84,7 +84,7 @@ const publicRows=json('data/records.json'),publicPaths=json('data/record-paths.j
 for(const col of json('data/collections.json')){const p='collections/'+col.id+'.html';outputs[p]=collectionPage(read(p),col.id,publicRows,publicPaths);}
 outputs['datasets.html']=datasetPage(read('datasets.html'),json('data/records.json'),json('data/release.json'));
 const staticPages=[...fs.readdirSync(root).filter(p=>p.endsWith('.html')),...fs.readdirSync(path.join(root,'guides')).filter(p=>p.endsWith('.html')).map(p=>'guides/'+p)];
-outputs['sitemap.xml']=makeSitemap(staticPages,json('data/collections.json'),json('data/records.json'),json('data/record-paths.json'),json('data/release.json'));
+outputs['sitemap.xml']=makeSitemap([...staticPages,'visual-archive.html'],json('data/collections.json'),json('data/records.json'),json('data/record-paths.json'),json('data/release.json'));
 outputs['exhibitions.html']=exhibitPage(publicRows,json('data/collections.json'),publicPaths,json('data/release.json'));
 const media=validateMedia(json('data/media.json'),publicRows,root);
 for(const r of publicRows){const p='records/'+publicPaths[r.id]+'.html',content=renderMedia(media,r.id);if(content)outputs[p]=outputs[p].replace('</div></article>',()=>content+'</div></article>');}
@@ -97,6 +97,9 @@ Object.assign(outputs,relationshipResources(publicRows,json('data/places.json'),
 const {galleryMarkup,validateGallery}=require('./gallery.cjs');
 const gallery=validateGallery(json('data/photograph-gallery.json'),json('data/places.json'),root);
 outputs['maps.html']=outputs['maps.html'].replace('</section></main>',()=>galleryMarkup(gallery)+'</section></main>');
+const {validateEditorial,editorialOutputs}=require('./editorial.cjs');
+const visuals=validateEditorial(json('data/editorial-visuals.json'),publicRows,json('data/collections.json'),root);
+editorialOutputs(outputs,visuals,gallery,publicRows,json('data/collections.json'),publicPaths,json('data/release.json'),read);
 function addIcon(p,h){if(/<link\b[^>]*\brel=["']icon["']/i.test(h))return h;if(!h.includes("</head>"))throw Error("No HTML head: "+p);const prefix=p==="404.html"?"/nz-national-heritage/":p.includes("/")?"../":"";return h.replace("</head>",`<link rel="icon" type="image/svg+xml" href="${prefix}assets/heritage-icon.svg"></head>`);}
 for(const p of new Set([...staticPages,...Object.keys(outputs).filter(p=>p.endsWith('.html'))])) outputs[p]=addIcon(p,outputs[p]??read(p));
 const check=process.argv.includes('--check');const expected=new Set(Object.keys(outputs));

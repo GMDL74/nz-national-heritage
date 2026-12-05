@@ -1,0 +1,77 @@
+[
+  {
+    "id": "sixth-contingent-1901",
+    "title": "The Sixth Contingent, Auckland, 1901",
+    "date": "1901-02-08",
+    "caption": "The contingent marches along Wellesley Street before departing for South Africa. Published in the Auckland Weekly News on 8 February 1901.",
+    "alt": "Historic black-and-white photograph of a military contingent marching along a crowded Auckland street.",
+    "credit": "Unknown photographer, Auckland Weekly News; Auckland Libraries, Sir George Grey Special Collections, AWNS-19010208-5-1",
+    "catalogue": "https://commons.wikimedia.org/wiki/File:Sixth_New_Zealand_Contingent_marching_down_Wellesley_Street,_Auckland.jpg",
+    "rights": "Public domain in New Zealand and the United States; published 1901.",
+    "rights_url": "https://commons.wikimedia.org/wiki/File:Sixth_New_Zealand_Contingent_marching_down_Wellesley_Street,_Auckland.jpg",
+    "collections": [
+      "lost-voices",
+      "photographs"
+    ],
+    "records": [],
+    "kind": "archival photograph",
+    "file": "assets/editorial/sixth-contingent-1901.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Sixth_New_Zealand_Contingent_marching_down_Wellesley_Street,_Auckland.jpg",
+    "original_sha256": "9cdf64877bf1eeacb322a67de1448ebb8f45ec8c5b71077b743dbfff646e0ea9",
+    "sha256": "9d72de6f58107368e3157837ccfc6558458bfc638edcd9440969ec3ac4169491",
+    "width": 988,
+    "height": 741,
+    "derivative_note": "Resized where needed to maximum 1200 pixels, JPEG re-encoded; no generative alterations.",
+    "publication_status": "approved"
+  },
+  {
+    "id": "hardham-1920",
+    "title": "William James Hardham, 1920",
+    "date": "1920",
+    "caption": "A painted portrait by Harry Linley Richardson, held in the National Collection of War Art. This is a later portrait, not an image of the gallantry action.",
+    "alt": "Painted portrait of a uniformed soldier, with medals visible.",
+    "credit": "Harry Linley Richardson; Archives New Zealand, National Collection of War Art, AAAC 898 87/NCWA 490",
+    "catalogue": "https://commons.wikimedia.org/wiki/File:William_James_Hardham,_by_Harry_Linley_Richardson,_1920_(12090911874).jpg",
+    "rights": "CC BY-SA 2.0. Resized reproduction shared under the same licence.",
+    "rights_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "collections": [
+      "gallantry"
+    ],
+    "records": [
+      "PR013-GB-001"
+    ],
+    "kind": "archival artwork",
+    "file": "assets/editorial/hardham-1920.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/62/William_James_Hardham,_by_Harry_Linley_Richardson,_1920_(12090911874).jpg",
+    "original_sha256": "bef3292d9fa273d5bfd3f15d79ccab774c064db98249fe3f81e28073414b7f95",
+    "sha256": "5bd542c0a9fe6c7f99ef41ea1fde85c1b6dc41107fb7079b3210f869d7ec6d57",
+    "width": 852,
+    "height": 1200,
+    "derivative_note": "Resized where needed to maximum 1200 pixels, JPEG re-encoded; no generative alterations.",
+    "publication_status": "approved"
+  },
+  {
+    "id": "merchant-navy-1940",
+    "title": "Merchant Navy portrait, 1940",
+    "date": "1940",
+    "caption": "Tudor Collins's photograph of two men; the catalogue describes one as wearing a Merchant Navy uniform. Their identities are not asserted here.",
+    "alt": "Black-and-white photograph of two men standing side by side, one in Merchant Navy uniform.",
+    "credit": "Tudor Washington Collins; Auckland Museum, object 79111 (AM 79111-1)",
+    "catalogue": "https://commons.wikimedia.org/wiki/File:Portrait_of_two_men_on_a_ship_(AM_79111-1).jpg",
+    "rights": "CC BY 4.0; resized reproduction.",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "collections": [
+      "service-memory"
+    ],
+    "records": [],
+    "kind": "archival photograph",
+    "file": "assets/editorial/merchant-navy-1940.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Portrait_of_two_men_on_a_ship_(AM_79111-1).jpg",
+    "original_sha256": "57ed8ccb3266ab5c1fa653709195efa3b90b4089cf9adf900a06db5fffe43769",
+    "sha256": "a35dec9260bffb0a17cc40073879a179e815c0ec4d5ddbf7cac0a54093907170",
+    "width": 1200,
+    "height": 981,
+    "derivative_note": "Resized where needed to maximum 1200 pixels, JPEG re-encoded; no generative alterations.",
+    "publication_status": "approved"
+  }
+]
