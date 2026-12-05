@@ -18,7 +18,7 @@ def files():
         p=loc.text[len(base):] or 'index.html'
         require(p.endswith('.html') and not p.startswith('/') and '..' not in PurePosixPath(p).parts and '\\' not in p,'Unsafe sitemap path')
         names.add(p)
-    names.update(['404.html','.nojekyll','robots.txt','sitemap.xml','assets/site.css','assets/heritage-icon.svg','assets/search.js','assets/citation.js','assets/gary-mitchell.webp','data/records.json','data/records.csv','data/collections.json','data/release.json','data/record-paths.json','data/verification-scope.json','data/public-coverage.json','data/search-index.json','data/media.json','data/places.json','data/places.geojson','data/source-catalogue.json','data/public-benefit.json','data/teaching-resources.json','data/institutional-candidates.json','docs/data-dictionary.md','docs/preservation.md'])
+    names.update(['404.html','.nojekyll','robots.txt','sitemap.xml','assets/site.css','assets/heritage-icon.svg','assets/search.js','assets/citation.js','assets/discovery-filter.js','assets/gary-mitchell.webp','data/records.json','data/records.csv','data/collections.json','data/release.json','data/record-paths.json','data/verification-scope.json','data/public-coverage.json','data/search-index.json','data/media.json','data/places.json','data/places.geojson','data/source-catalogue.json','data/public-benefit.json','data/teaching-resources.json','data/institutional-candidates.json','data/relationships.json','docs/data-dictionary.md','docs/preservation.md'])
     for shard in read('data/search-index.json')['shards']:
         names.add('data/search/'+shard['file'])
     for item in read('data/media.json'): names.add(item['file'])

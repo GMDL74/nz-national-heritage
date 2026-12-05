@@ -92,6 +92,8 @@ const {discovery}=require('./discovery.cjs');
 Object.assign(outputs,discovery(publicRows,json('data/collections.json'),publicPaths,json('data/release.json'),json('data/places.json'),read('maps.html')));
 const {learningResources}=require('./learning.cjs');
 Object.assign(outputs,learningResources(publicRows,json('data/verification-scope.json'),publicPaths,json('data/release.json'),read('learning.html')));
+const {relationshipResources}=require('./relationships.cjs');
+Object.assign(outputs,relationshipResources(publicRows,json('data/places.json'),publicPaths,json('data/release.json'),read('maps.html')));
 function addIcon(p,h){if(/<link\b[^>]*\brel=["']icon["']/i.test(h))return h;if(!h.includes("</head>"))throw Error("No HTML head: "+p);const prefix=p==="404.html"?"/nz-national-heritage/":p.includes("/")?"../":"";return h.replace("</head>",`<link rel="icon" type="image/svg+xml" href="${prefix}assets/heritage-icon.svg"></head>`);}
 for(const p of new Set([...staticPages,...Object.keys(outputs).filter(p=>p.endsWith('.html'))])) outputs[p]=addIcon(p,outputs[p]??read(p));
 const check=process.argv.includes('--check');const expected=new Set(Object.keys(outputs));

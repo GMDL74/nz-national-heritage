@@ -41,6 +41,8 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.locator('#clear').click();
   await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('#results article').count(),Math.min(25,rows.length));
+  await page.goto(base+'maps.html');await page.locator('#place-query').fill('Scott Base');assert.equal(await page.locator('[data-filter-list] article:visible').count(),1);
+  await page.goto(base+'relationships.html');await page.locator('#connection-kind').selectOption('shared-source');assert.ok(await page.locator('[data-evidence-group="shared-source"]:visible').count()>0);assert.equal(await page.locator('[data-evidence-group="shared-place-mention"]:visible').count(),0);
   assert.deepEqual(errors,[],'uncaught page errors');
   for(const width of [320,768,1440]){
    await page.setViewportSize({width,height:900});

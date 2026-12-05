@@ -83,3 +83,6 @@ nav[aria-label="Research directory sections"]{display:block;background:var(--whi
 
 /* Printable learning activities */
 .learning-tasks{padding-left:1.6rem}.learning-tasks li{margin-bottom:1.5rem;padding-left:.25rem}.worksheet-space{min-height:3rem;border-bottom:1px solid var(--line)}@media print{.worksheet-space{min-height:24mm;border-bottom:1px solid #555}.feature-record{break-inside:avoid}.notice{break-inside:avoid}}
+
+/* Local evidence browsing and coordinate-grid projection */
+.discovery-filter{max-width:40rem;border:1px solid var(--line);background:var(--white);padding:1.25rem;margin:1.5rem 0}.discovery-filter label{font-weight:650}.discovery-filter select{margin-bottom:.7rem}.discovery-filter [role=status]{margin:.5rem 0 0}.coordinate-grid{width:100%;height:auto;background:#e7eee9;border:1px solid var(--line)}.grid-lines{stroke:#80938c;stroke-width:.8;fill:none}.map-point{fill:#24564e;stroke:#fffdf8;stroke-width:2}.coordinate-grid a:focus .map-point,.coordinate-grid a:hover .map-point{stroke:#915100;stroke-width:4}.coordinate-view{max-width:60rem;margin:2rem 0}

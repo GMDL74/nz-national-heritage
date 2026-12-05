@@ -1,0 +1,123 @@
+{
+  "dataset_version": "0.9.0",
+  "meaning": "Shared source identifier or explicit place mention only. No inferred personal relationship, co-presence, causation or event sequence.",
+  "groups": [
+    {
+      "id": "place:christchurch",
+      "kind": "shared-place-mention",
+      "label": "Christchurch",
+      "members": [
+        {
+          "record_id": "PR001-GB-003",
+          "source_id": "GB-S-2021C",
+          "locator": "Christchurch mosque attacks"
+        },
+        {
+          "record_id": "PR001-GB-004",
+          "source_id": "GB-S-2021C",
+          "locator": "Christchurch mosque attacks"
+        }
+      ]
+    },
+    {
+      "id": "place:hallett-station",
+      "kind": "shared-place-mention",
+      "label": "Hallett Station",
+      "members": [
+        {
+          "record_id": "PR001-ANT-002",
+          "source_id": "ANT-S025",
+          "locator": "Hallett Station"
+        },
+        {
+          "record_id": "PR001-ANT-003",
+          "source_id": "ANT-S033",
+          "locator": "Hallett Station"
+        }
+      ]
+    },
+    {
+      "id": "place:scott-base",
+      "kind": "shared-place-mention",
+      "label": "Scott Base",
+      "members": [
+        {
+          "record_id": "PR001-ANT-001",
+          "source_id": "PR001-ANT-S001",
+          "locator": "near Scott Base"
+        },
+        {
+          "record_id": "PR001-ANT-002",
+          "source_id": "ANT-S025",
+          "locator": "Scott Base"
+        },
+        {
+          "record_id": "PR001-ANT-004",
+          "source_id": "ANT-S047",
+          "locator": "Scott Base affiliation"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S-1999",
+      "kind": "shared-source",
+      "label": "Special Honours List 1999",
+      "members": [
+        {
+          "record_id": "PR001-GB-001",
+          "source_id": "GB-S-1999",
+          "locator": "1999 list, New Zealand Cross, Amey citation (lines 40–49)"
+        },
+        {
+          "record_id": "PR001-GB-002",
+          "source_id": "GB-S-1999",
+          "locator": "1999 list, New Zealand Cross, Dixon citation (lines 50–54)"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S-2021C",
+      "kind": "shared-source",
+      "label": "2021 bravery citations",
+      "members": [
+        {
+          "record_id": "PR001-GB-003",
+          "source_id": "GB-S-2021C",
+          "locator": "2021 citations, heading for Dr Naeem Rashid"
+        },
+        {
+          "record_id": "PR001-GB-004",
+          "source_id": "GB-S-2021C",
+          "locator": "2021 citations, heading for Mr Abdul Aziz Wahabzadah"
+        }
+      ]
+    },
+    {
+      "id": "source:GB-S-NZC",
+      "kind": "shared-source",
+      "label": "DPMC New Zealand Bravery Awards",
+      "members": [
+        {
+          "record_id": "PR001-GB-001",
+          "source_id": "GB-S-NZC",
+          "locator": "New Zealand Cross, Amey (line 25)"
+        },
+        {
+          "record_id": "PR001-GB-002",
+          "source_id": "GB-S-NZC",
+          "locator": "New Zealand Cross, Dixon (line 26)"
+        },
+        {
+          "record_id": "PR001-GB-003",
+          "source_id": "GB-S-NZC",
+          "locator": "New Zealand Cross, Rashid (line 27)"
+        },
+        {
+          "record_id": "PR001-GB-004",
+          "source_id": "GB-S-NZC",
+          "locator": "New Zealand Cross, Wahabzadah (line 28)"
+        }
+      ]
+    }
+  ]
+}
