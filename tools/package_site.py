@@ -1,5 +1,5 @@
 """Build a deterministic, allowlisted static website candidate; never deploy."""
-import argparse, hashlib, json, subprocess, sys, zipfile
+import argparse, csv, hashlib, json, subprocess, sys, zipfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit, unquote
 from html.parser import HTMLParser
@@ -18,10 +18,14 @@ def files():
         p=loc.text[len(base):] or 'index.html'
         require(p.endswith('.html') and not p.startswith('/') and '..' not in PurePosixPath(p).parts and '\\' not in p,'Unsafe sitemap path')
         names.add(p)
-    names.update(['404.html','.nojekyll','robots.txt','sitemap.xml','assets/site.css','assets/heritage-icon.svg','assets/search.js','assets/citation.js','assets/discovery-filter.js','assets/gary-mitchell.webp','data/records.json','data/records.csv','data/collections.json','data/release.json','data/record-paths.json','data/verification-scope.json','data/public-coverage.json','data/search-index.json','data/media.json','data/photograph-gallery.json','data/places.json','data/places.geojson','data/source-catalogue.json','data/public-benefit.json','data/teaching-resources.json','data/institutional-candidates.json','data/relationships.json','data/lv01-source-guide-v1.json','data/lv01-source-guide-v1.csv','docs/data-dictionary.md','docs/preservation.md'])
+    names.update(['404.html','.nojekyll','robots.txt','sitemap.xml','assets/site.css','assets/heritage-icon.svg','assets/search.js','assets/citation.js','assets/discovery-filter.js','assets/gary-mitchell.webp','data/records.json','data/records.csv','data/collections.json','data/release.json','data/record-paths.json','data/verification-scope.json','data/public-coverage.json','data/search-index.json','data/media.json','data/photograph-gallery.json','data/editorial-visuals.json','data/places.json','data/places.geojson','data/source-catalogue.json','data/public-benefit.json','data/teaching-resources.json','data/institutional-candidates.json','data/relationships.json','data/lv01-source-guide-v1.json','data/lv01-source-guide-v1.csv','docs/data-dictionary.md','docs/preservation.md'])
+    guide=read('data/lv01-source-guide-v1.json')
+    require(guide.get('classification')=='Educational source guide, separate from reviewed historical record dataset','Guide classification mismatch')
+    with (ROOT/'data/lv01-source-guide-v1.csv').open(encoding='utf-8',newline='') as f:
+        require(list(csv.DictReader(f))==guide['entries'],'Lost Voices CSV/JSON mismatch')
     for shard in read('data/search-index.json')['shards']:
         names.add('data/search/'+shard['file'])
-    for item in read('data/media.json')+read('data/photograph-gallery.json'): names.add(item['file'])
+    for item in read('data/media.json')+read('data/photograph-gallery.json')+read('data/editorial-visuals.json'): names.add(item['file'])
     payload={}
     for p in sorted(names):
         target=ROOT/p
