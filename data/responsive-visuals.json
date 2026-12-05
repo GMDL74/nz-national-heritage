@@ -78,5 +78,15 @@
     "height": 480,
     "bytes": 40922,
     "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "mount-lifesaving-2008",
+    "file": "assets/responsive/mount-lifesaving-2008.webp",
+    "sha256": "1306324e93ef55d8bd081a618624efa23152eca259ef7a7f847760a386c8560b",
+    "source_sha256": "7efb5806cb1f521414fc0dbd40fe3496e610585f3681a1250b9b7c7b9066638d",
+    "width": 640,
+    "height": 427,
+    "bytes": 53232,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
   }
 ]
