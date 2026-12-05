@@ -37,6 +37,14 @@ jobs:
           path: ${{ runner.temp }}/heritage-static/*.zip
           retention-days: 14
           if-no-files-found: error
+      - name: Prepare teaching and institutional contribution candidates
+        run: python3 tools/package_resources.py --output "$RUNNER_TEMP/heritage-resources"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: educational-and-institutional-candidates
+          path: ${{ runner.temp }}/heritage-resources/*.zip
+          retention-days: 14
+          if-no-files-found: error
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
