@@ -14,7 +14,7 @@ function generate(rows,cols,scope,paths,release,pages){
  for(const r of rows){
  req(keys(r,allowed)&&allowed.filter(k=>!["metadata","sources"].includes(k)).every(k=>str(r[k]))&&r.status==="Reviewed factual summary"&&names.has(r.collection),"Invalid row "+r.id);
  req(/^[A-Z0-9-]+$/.test(r.id)&&/^[a-f0-9]{24}$/.test(paths[r.id])&&str(scope[r.id]),"Invalid path/scope "+r.id);
- req(/^\d{4}(?:-\d{2}-\d{2})?$/.test(r.date)&&(!r.date.includes("-")||(!Number.isNaN(Date.parse(r.date))&&new Date(r.date).toISOString().slice(0,10)===r.date)),"Invalid date "+r.id);
+ req((/^\d{4}–\d{4}$/.test(r.date)&&Number(r.date.slice(0,4))<=Number(r.date.slice(-4)))||(/^\d{4}(?:-\d{2}-\d{2})?$/.test(r.date)&&(!r.date.includes("-")||(!Number.isNaN(Date.parse(r.date))&&new Date(r.date).toISOString().slice(0,10)===r.date))),"Invalid date "+r.id);
  req(r.metadata&&typeof r.metadata==="object"&&!Array.isArray(r.metadata)&&Object.keys(r.metadata).every(k=>["author_display","conflict","locality"].includes(k)&&typeof r.metadata[k]==="string"),"Unexpected public metadata "+r.id);
  req(Array.isArray(r.sources)&&r.sources.length&&r.sources.every(s=>keys(s,["locator","source_id","title","url"])&&Object.values(s).every(str)&&/^https:\/\/[a-zA-Z0-9.-]+(?::[0-9]+)?(?:[/?#][^\s]*|$)$/.test(s.url)),"Invalid source "+r.id);
  }

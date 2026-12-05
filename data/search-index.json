@@ -1,15 +1,45 @@
 {
   "format": 2,
-  "total": 8,
+  "total": 42,
   "shards": [
     {
+      "collection": "service-memory",
+      "count": 6,
+      "file": "service-memory-00000.json"
+    },
+    {
       "collection": "gallantry",
-      "count": 4,
+      "count": 22,
       "file": "gallantry-00000.json"
     },
     {
+      "collection": "record-restoration",
+      "count": 1,
+      "file": "record-restoration-00000.json"
+    },
+    {
+      "collection": "war-dead",
+      "count": 1,
+      "file": "war-dead-00000.json"
+    },
+    {
+      "collection": "lifesaving",
+      "count": 3,
+      "file": "lifesaving-00000.json"
+    },
+    {
+      "collection": "document-recovery",
+      "count": 1,
+      "file": "document-recovery-00000.json"
+    },
+    {
+      "collection": "forgotten-conflicts",
+      "count": 2,
+      "file": "forgotten-conflicts-00000.json"
+    },
+    {
       "collection": "antarctic",
-      "count": 4,
+      "count": 6,
       "file": "antarctic-00000.json"
     }
   ]

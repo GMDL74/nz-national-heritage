@@ -37,6 +37,7 @@ def safe_url(v):
 def valid_date(v):
     if not isinstance(v,str): return False
     if re.fullmatch(r'[0-9]{4}',v): return 1<=int(v)<=9999
+    if re.fullmatch(r'[0-9]{4}–[0-9]{4}',v): return 1<=int(v[:4])<=int(v[-4:])<=9999
     if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}',v): return False
     try: date.fromisoformat(v);return True
     except ValueError: return False
