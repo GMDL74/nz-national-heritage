@@ -22,6 +22,17 @@
     ]
   },
   {
+    "source_id": "ANT-S042",
+    "title": "Glaciological Observations on the Ross Ice Shelf Near Scott Base, Antarctica",
+    "url": "https://www.cambridge.org/core/journals/journal-of-glaciology/article/glaciological-observations-on-the-ross-ice-shelf-near-scott-base-antarctica/DAA1ED7BD63392A3EA2028792B3EAEC4",
+    "records": [
+      {
+        "record_id": "PR013-ANT-010",
+        "locator": "Journal information and acknowledgements, lines 487–494 and 665–667"
+      }
+    ]
+  },
+  {
     "source_id": "ANT-S047",
     "title": "Colour Photography of the Aurora",
     "url": "https://www.nature.com/articles/184540a0",
@@ -29,6 +40,39 @@
       {
         "record_id": "PR001-ANT-004",
         "locator": "Article heading, author affiliations, bibliographic citation; lines 25–32 and 103–130"
+      }
+    ]
+  },
+  {
+    "source_id": "ANT-S048",
+    "title": "Glaciological Work of the 1959–60 U.S. Victoria Land Traverse",
+    "url": "https://www.cambridge.org/core/journals/journal-of-glaciology/article/glaciological-work-of-the-195960-us-victoria-land-traverse/7E56569B2665E210F3CD5BA26ECA14C5",
+    "records": [
+      {
+        "record_id": "PR013-ANT-011",
+        "locator": "Author lines and journal information, lines 451–471 and 520–526"
+      }
+    ]
+  },
+  {
+    "source_id": "FWD-S073",
+    "title": "Roll of Honour, Auckland Province 1914–1918, v2 — Zenodo dataset description",
+    "url": "https://zenodo.org/records/4456159",
+    "records": [
+      {
+        "record_id": "PR015-009",
+        "locator": "Version v2, lines 10, 35–45"
+      }
+    ]
+  },
+  {
+    "source_id": "FWD-S077",
+    "title": "Standing Corrected: Additions and Corrections to the Museum’s Memorial Halls (2021)",
+    "url": "https://www.aucklandmuseum.com/discover/stories/blog/2021/standing-corrected",
+    "records": [
+      {
+        "record_id": "PR015-010",
+        "locator": "First World War list, lines 156–167"
       }
     ]
   },
@@ -44,6 +88,17 @@
       {
         "record_id": "PR001-GB-002",
         "locator": "1999 list, New Zealand Cross, Dixon citation (lines 50–54)"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S-2007",
+    "title": "Special Honours List 2 July 2007",
+    "url": "https://www.dpmc.govt.nz/publications/special-honours-list-2-july-2007-gallantry-awards",
+    "records": [
+      {
+        "record_id": "PR013-GB-009",
+        "locator": "Special Honours List, issue date and Victoria Cross for New Zealand heading, lines 626–647"
       }
     ]
   },
@@ -86,6 +141,92 @@
     ]
   },
   {
+    "source_id": "GB-S-VC",
+    "title": "NZ Victoria Cross recipients",
+    "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients",
+    "records": [
+      {
+        "record_id": "PR013-GB-001",
+        "locator": "William Hardham entry, award date, lines 53–59"
+      },
+      {
+        "record_id": "PR013-GB-002",
+        "locator": "Cyril Bassett entry, award date, lines 60–66"
+      },
+      {
+        "record_id": "PR013-GB-003",
+        "locator": "Donald Brown entry, award date, lines 67–73"
+      },
+      {
+        "record_id": "PR013-GB-004",
+        "locator": "Samuel Frickleton entry, award date, lines 74–80"
+      },
+      {
+        "record_id": "PR013-GB-005",
+        "locator": "Richard Travis entry, award date, lines 96–102"
+      },
+      {
+        "record_id": "PR013-GB-006",
+        "locator": "James Allen Ward entry, award date, lines 145–152"
+      },
+      {
+        "record_id": "PR013-GB-007",
+        "locator": "Charles Hazlitt Upham entry, both award dates, lines 153–160"
+      },
+      {
+        "record_id": "PR019-001",
+        "locator": "Leslie Andrew, lines 81–88"
+      },
+      {
+        "record_id": "PR019-002",
+        "locator": "Henry Nicholas, lines 89–95"
+      },
+      {
+        "record_id": "PR019-003",
+        "locator": "Samuel Forsyth, lines 104–111"
+      },
+      {
+        "record_id": "PR019-004",
+        "locator": "Reginald Judson, lines 112–119"
+      },
+      {
+        "record_id": "PR019-005",
+        "locator": "James Crichton, lines 120–128"
+      },
+      {
+        "record_id": "PR019-008",
+        "locator": "Alfred Clive Hulme, lines 161–168"
+      },
+      {
+        "record_id": "PR019-009",
+        "locator": "John Daniel Hinton, lines 169–176"
+      },
+      {
+        "record_id": "PR019-010",
+        "locator": "Keith Elliott, lines 177–184"
+      },
+      {
+        "record_id": "PR019-011",
+        "locator": "Lloyd Allan Trigg, lines 193–200"
+      },
+      {
+        "record_id": "PR019-012",
+        "locator": "Leonard Henry Trent, lines 201–208"
+      }
+    ]
+  },
+  {
+    "source_id": "HRR-S017",
+    "title": "Patricia A. Sargison, Brooke, Evelyn Gertrude (1996)",
+    "url": "https://teara.govt.nz/en/biographies/3b51/brooke-evelyn-gertrude",
+    "records": [
+      {
+        "record_id": "PR015-011",
+        "locator": "Honours paragraph, line 1839; citation line 1853"
+      }
+    ]
+  },
+  {
     "source_id": "PR001-ANT-S001",
     "title": "Movement of the Ross Ice Shelf Near Scott Base",
     "url": "https://www.cambridge.org/core/journals/journal-of-glaciology/article/movement-of-the-ross-ice-shelf-near-scott-base/8D495F8CBF459582040371156FE1775C",
@@ -93,6 +234,99 @@
       {
         "record_id": "PR001-ANT-001",
         "locator": "Authors, affiliations, abstract and bibliographic information (lines 445–518)"
+      }
+    ]
+  },
+  {
+    "source_id": "PR017-S002",
+    "title": "NZ and the Malayan Emergency",
+    "url": "https://nzhistory.govt.nz/war/the-malayan-emergency",
+    "records": [
+      {
+        "record_id": "PR017-002",
+        "locator": "Opening overview and Further information; source updated 3 September 2024"
+      }
+    ]
+  },
+  {
+    "source_id": "PR017-S003",
+    "title": "Post Second World War",
+    "url": "https://nzhistory.govt.nz/war/post-second-world-war",
+    "records": [
+      {
+        "record_id": "PR017-003",
+        "locator": "NZ and Confrontation in Borneo section, lines 49–55"
+      }
+    ]
+  },
+  {
+    "source_id": "PR019-S005",
+    "title": "Tsukigawa, Kazuyuki Kiyohei",
+    "url": "https://teara.govt.nz/en/biographies/3t42/tsukigawa-kazuyuki-kiyohei",
+    "records": [
+      {
+        "record_id": "PR019-017",
+        "locator": "Biography by C. R. Bradwell, lines 1829 and 1835–1836"
+      }
+    ]
+  },
+  {
+    "source_id": "PR019-S006",
+    "title": "Heeney, Thomas",
+    "url": "https://teara.govt.nz/en/biographies/4h25/heeney-thomas/print",
+    "records": [
+      {
+        "record_id": "PR019-018",
+        "locator": "Biography by N. A. C. McMillan, lines 9–12"
+      }
+    ]
+  },
+  {
+    "source_id": "SM-S001",
+    "title": "Roll of Honour, 1939–45",
+    "url": "https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour",
+    "records": [
+      {
+        "record_id": "PR015-001",
+        "locator": "Brodie row, line 35"
+      },
+      {
+        "record_id": "PR015-002",
+        "locator": "Todd row, line 175"
+      },
+      {
+        "record_id": "PR015-003",
+        "locator": "Holland row, line 81"
+      },
+      {
+        "record_id": "PR015-004",
+        "locator": "Lewis Hughes row, line 87"
+      },
+      {
+        "record_id": "PR015-005",
+        "locator": "Inclusion note, line 7; Aherne row, line 15"
+      }
+    ]
+  },
+  {
+    "source_id": "SM-S006",
+    "title": "Keeping hope alive: the archives of Gratton J. (Colin) Grey",
+    "url": "https://www.maritimemuseum.co.nz/keeping-hope-alive-the-archives-of-gratton-j-colin-grey",
+    "records": [
+      {
+        "record_id": "PR015-006",
+        "locator": "Danielle Carter, 31 August 2021; lines 38–53, 124"
+      }
+    ]
+  },
+  {
+    "source_id": "SRC-71ff5fe1-bee4-4e9c-a9d5-923dc1af825b",
+    "title": "Steve McKelvey, A Local Lifesaving Hero – William Sinclair, Te Ūaka The Lyttelton Museum",
+    "url": "https://www.teuaka.org.nz/stories/tangata-people/a-local-lifesaving-hero-william-sinclair",
+    "records": [
+      {
+        "record_id": "PR015-007",
+        "locator": "Steve McKelvey article, lines 40–44"
       }
     ]
   }

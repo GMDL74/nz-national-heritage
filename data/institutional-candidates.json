@@ -3,7 +3,7 @@
     "collection": "antarctic",
     "status": "candidate-for-institutional-review",
     "purpose": "Evidence-linked finding aid and invitation to assess reuse or enrichment; not a submitted correction or a claimed discovery.",
-    "dataset_version": "0.9.0",
+    "dataset_version": "1.1.0",
     "records": [
       {
         "id": "PR001-ANT-001",
@@ -80,6 +80,44 @@
         ],
         "attribution": "Original factual summary; cited publication and author credits retained.",
         "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images."
+      },
+      {
+        "id": "PR013-ANT-010",
+        "title": "Ross Ice Shelf field research, 1959",
+        "summary": "A. W. Stuart and C. Bull published their ice-shelf research in 1963. The acknowledgements identify F. G. Van der Hoeven as a contributor to fieldwork.",
+        "date": "1963",
+        "date_type": "original publication year",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/2e321b2b8ed89a032210dcb0.html",
+        "sources": [
+          {
+            "locator": "Journal information and acknowledgements, lines 487–494 and 665–667",
+            "source_id": "ANT-S042",
+            "title": "Glaciological Observations on the Ross Ice Shelf Near Scott Base, Antarctica",
+            "url": "https://www.cambridge.org/core/journals/journal-of-glaciology/article/glaciological-observations-on-the-ross-ice-shelf-near-scott-base-antarctica/DAA1ED7BD63392A3EA2028792B3EAEC4"
+          }
+        ],
+        "attribution": "Journal of Glaciology / International Glaciological Society; Cambridge Core",
+        "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced."
+      },
+      {
+        "id": "PR013-ANT-011",
+        "title": "Victoria Land traverse research, 1959–60",
+        "summary": "A. W. Stuart and A. J. Heine published an article on the 1959–60 Victoria Land traverse in 1961.",
+        "date": "1961",
+        "date_type": "original publication year",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/c41dfbb63aef8356b8bc5eaf.html",
+        "sources": [
+          {
+            "locator": "Author lines and journal information, lines 451–471 and 520–526",
+            "source_id": "ANT-S048",
+            "title": "Glaciological Work of the 1959–60 U.S. Victoria Land Traverse",
+            "url": "https://www.cambridge.org/core/journals/journal-of-glaciology/article/glaciological-work-of-the-195960-us-victoria-land-traverse/7E56569B2665E210F3CD5BA26ECA14C5"
+          }
+        ],
+        "attribution": "Journal of Glaciology / International Glaciological Society; Cambridge Core",
+        "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced."
       }
     ],
     "external_submission": null,
@@ -89,7 +127,7 @@
     "collection": "gallantry",
     "status": "candidate-for-institutional-review",
     "purpose": "Evidence-linked finding aid and invitation to assess reuse or enrichment; not a submitted correction or a claimed discovery.",
-    "dataset_version": "0.9.0",
+    "dataset_version": "1.1.0",
     "records": [
       {
         "id": "PR001-GB-001",
@@ -190,6 +228,348 @@
         ],
         "attribution": "Department of the Prime Minister and Cabinet, New Zealand; adapted factual summary (CC BY 4.0 for eligible DPMC website material).",
         "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images."
+      },
+      {
+        "id": "PR013-GB-001",
+        "title": "William Hardham",
+        "summary": "Victoria Cross recipient, South African War. Award dated 4 October 1901.",
+        "date": "1901-10-04",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/b9d924665476cb2a7854d043.html",
+        "sources": [
+          {
+            "locator": "William Hardham entry, award date, lines 53–59",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced."
+      },
+      {
+        "id": "PR013-GB-002",
+        "title": "Cyril Bassett",
+        "summary": "Victoria Cross recipient, Gallipoli campaign. Award dated 15 October 1915.",
+        "date": "1915-10-15",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/e3219d03e06be92d9459e087.html",
+        "sources": [
+          {
+            "locator": "Cyril Bassett entry, award date, lines 60–66",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced."
+      },
+      {
+        "id": "PR013-GB-003",
+        "title": "Donald Forrester Brown",
+        "summary": "Posthumous Victoria Cross recipient, First World War. Award dated 14 June 1917.",
+        "date": "1917-06-14",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/f87c288b9f880a6d568f9232.html",
+        "sources": [
+          {
+            "locator": "Donald Brown entry, award date, lines 67–73",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced."
+      },
+      {
+        "id": "PR013-GB-004",
+        "title": "Samuel Frickleton",
+        "summary": "Victoria Cross recipient, First World War. Award dated 2 August 1917.",
+        "date": "1917-08-02",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/1f966efc015882621cdbc9ff.html",
+        "sources": [
+          {
+            "locator": "Samuel Frickleton entry, award date, lines 74–80",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced."
+      },
+      {
+        "id": "PR013-GB-005",
+        "title": "Richard Charles Travis",
+        "summary": "Posthumous Victoria Cross recipient, First World War. Award dated 27 September 1918.",
+        "date": "1918-09-27",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/fa98cf94690f9d7a4332099d.html",
+        "sources": [
+          {
+            "locator": "Richard Travis entry, award date, lines 96–102",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced."
+      },
+      {
+        "id": "PR013-GB-006",
+        "title": "James Allen Ward",
+        "summary": "Victoria Cross recipient, Second World War. Award dated 5 August 1941.",
+        "date": "1941-08-05",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/ee199f8bdbe65d1b5d6fcb50.html",
+        "sources": [
+          {
+            "locator": "James Allen Ward entry, award date, lines 145–152",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced."
+      },
+      {
+        "id": "PR013-GB-007",
+        "title": "Charles Hazlitt Upham",
+        "summary": "Victoria Cross dated 14 October 1941; Bar dated 26 September 1945. Both awards relate to the Second World War.",
+        "date": "1941-10-14",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/a03d2744d340a3aa6ad0f48d.html",
+        "sources": [
+          {
+            "locator": "Charles Hazlitt Upham entry, both award dates, lines 153–160",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced."
+      },
+      {
+        "id": "PR013-GB-009",
+        "title": "Bill Henry Apiata",
+        "summary": "Victoria Cross for New Zealand announced on 2 July 2007 for gallantry in Afghanistan.",
+        "date": "2007-07-02",
+        "date_type": "honours announcement",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/18e59ffe2f8057dd0da71d08.html",
+        "sources": [
+          {
+            "locator": "Special Honours List, issue date and Victoria Cross for New Zealand heading, lines 626–647",
+            "source_id": "GB-S-2007",
+            "title": "Special Honours List 2 July 2007",
+            "url": "https://www.dpmc.govt.nz/publications/special-honours-list-2-july-2007-gallantry-awards"
+          }
+        ],
+        "attribution": "Department of the Prime Minister and Cabinet",
+        "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced."
+      },
+      {
+        "id": "PR019-001",
+        "title": "Leslie Andrew",
+        "summary": "Victoria Cross; award date 1917-09-06.",
+        "date": "1917-09-06",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/62978282b7712ab1b1c7a47e.html",
+        "sources": [
+          {
+            "locator": "Leslie Andrew, lines 81–88",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga — Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and source link only; no source text, image, audio or other archival asset reproduced."
+      },
+      {
+        "id": "PR019-002",
+        "title": "Henry Nicholas",
+        "summary": "Victoria Cross; award date 1918-01-11.",
+        "date": "1918-01-11",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/efe6f2bc81186a9afc2cb75e.html",
+        "sources": [
+          {
+            "locator": "Henry Nicholas, lines 89–95",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga — Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and source link only; no source text, image, audio or other archival asset reproduced."
+      },
+      {
+        "id": "PR019-003",
+        "title": "Samuel Forsyth",
+        "summary": "Victoria Cross; posthumous award; award date 1918-10-22.",
+        "date": "1918-10-22",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/491954da6e2dc69f1031677f.html",
+        "sources": [
+          {
+            "locator": "Samuel Forsyth, lines 104–111",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga — Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and source link only; no source text, image, audio or other archival asset reproduced."
+      },
+      {
+        "id": "PR019-004",
+        "title": "Reginald Judson",
+        "summary": "Victoria Cross; award date 1918-10-30.",
+        "date": "1918-10-30",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/4db85904c1a42df7cbcfec63.html",
+        "sources": [
+          {
+            "locator": "Reginald Judson, lines 112–119",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga — Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and source link only; no source text, image, audio or other archival asset reproduced."
+      },
+      {
+        "id": "PR019-005",
+        "title": "James Crichton",
+        "summary": "Victoria Cross; award date 1918-11-15.",
+        "date": "1918-11-15",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/7514cc313d37a51c9bd7272a.html",
+        "sources": [
+          {
+            "locator": "James Crichton, lines 120–128",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga — Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and source link only; no source text, image, audio or other archival asset reproduced."
+      },
+      {
+        "id": "PR019-008",
+        "title": "Alfred Clive Hulme",
+        "summary": "Victoria Cross; award date 1941-10-14.",
+        "date": "1941-10-14",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/1d3a3f97cc83527347db0a5f.html",
+        "sources": [
+          {
+            "locator": "Alfred Clive Hulme, lines 161–168",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga — Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and source link only; no source text, image, audio or other archival asset reproduced."
+      },
+      {
+        "id": "PR019-009",
+        "title": "John Daniel Hinton",
+        "summary": "Victoria Cross; award date 1941-10-17.",
+        "date": "1941-10-17",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/a7f6a2397f5d7dd044e8bf85.html",
+        "sources": [
+          {
+            "locator": "John Daniel Hinton, lines 169–176",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga — Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and source link only; no source text, image, audio or other archival asset reproduced."
+      },
+      {
+        "id": "PR019-010",
+        "title": "Keith Elliott",
+        "summary": "Victoria Cross; award date 1942-09-24.",
+        "date": "1942-09-24",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/aea51a2b7117389fa9d55bd1.html",
+        "sources": [
+          {
+            "locator": "Keith Elliott, lines 177–184",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga — Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and source link only; no source text, image, audio or other archival asset reproduced."
+      },
+      {
+        "id": "PR019-011",
+        "title": "Lloyd Allan Trigg",
+        "summary": "Victoria Cross; posthumous award; award date 1943-11-02.",
+        "date": "1943-11-02",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/976fc99a0e2756c13d9f45d9.html",
+        "sources": [
+          {
+            "locator": "Lloyd Allan Trigg, lines 193–200",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga — Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and source link only; no source text, image, audio or other archival asset reproduced."
+      },
+      {
+        "id": "PR019-012",
+        "title": "Leonard Henry Trent",
+        "summary": "Victoria Cross; award date 1946-03-01.",
+        "date": "1946-03-01",
+        "date_type": "award date (NZHistory register)",
+        "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/b708e1b3a12334be6585b5e6.html",
+        "sources": [
+          {
+            "locator": "Leonard Henry Trent, lines 201–208",
+            "source_id": "GB-S-VC",
+            "title": "NZ Victoria Cross recipients",
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
+          }
+        ],
+        "attribution": "NZHistory, Manatū Taonga — Ministry for Culture and Heritage",
+        "reuse_notice": "Original factual summary and source link only; no source text, image, audio or other archival asset reproduced."
       }
     ],
     "external_submission": null,
