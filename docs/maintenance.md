@@ -43,3 +43,5 @@ Version 1.1 adds two printable source-linked teaching activities and two institu
 Evidence connections are generated from shared source identifiers and exact place mentions, without asserting personal or event relationships. The interactive filters are local and preserve static no-JavaScript access. The coordinate-grid renderer requires separately approved point data; an empty register generates no plotted points. Its synthetic projection test is not historical research.
 
 Use the offline handoff audit in integration-contract.md to compare exact reviewed website-normalised exports against the currently published baseline before transfer. It is deliberately not a SQLite importer or approval system. Private evidence review and stable ID history remain canonical upstream.
+
+The independent preservation verifier now tests the actual downloaded ZIP independently of repository data, checks its internal rights register, and compares exact hashes. Use the Zenodo deposit worksheet for owner-reviewed metadata and the actual registration procedure. No automatic upload or DOI assignment.

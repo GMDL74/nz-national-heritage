@@ -8,3 +8,7 @@ Run after private publication approval: `python3 tools/package_release.py --outp
 2. Confirm actual contributors, publication approval and an appropriate dataset licence. Do not assume third-party material can be relicensed or use a default licence without review.
 3. Sign in at https://zenodo.org/. Create a Dataset upload with actual contributors, title, description, version and project URL. Follow https://help.zenodo.org/docs/deposit/create-new-upload/ and https://help.zenodo.org/docs/deposit/describe-records/licenses/.
 4. Upload only approved files, review metadata and rights, select approved terms, and publish only after owner approval. Record the actual DOI after registration; none is asserted now. Use versioning for subsequent deposits.
+
+## Independent archive verification and deposit worksheet
+
+Run `python3 tools/verify_deposit.py /path/to/candidate.zip` from the development clone, including after copying to another storage device. The verifier reads without extracting, rejects unexpected/duplicate members, checks size and checksums, validates the embedded public projection and compares rights and deposit metadata. See [Zenodo deposit worksheet](zenodo-deposit.md) for verified instructions and unresolved metadata. The worksheet is repository documentation, not part of the approved dataset ZIP. No licence or DOI is assigned automatically.

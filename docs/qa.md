@@ -22,3 +22,5 @@ Pass 4: stable path/source checks, anchor checks and generator scaling changes; 
 - Version 1.1 initial discovery run 47565893513: all three jobs passed. New teaching and institutional output generation, citation/scope consistency tests and packaging are subject to the next run.
 
 - Run 47566691024: all three jobs completed successfully, 55 public pages checked at 320px, zero serious/critical axe findings, 11 Node tests passed, 66 generated files verified, 84-file website candidate and four resource packages reproduced. Added offline handoff comparison tests; results pending next workflow. No private SQLite connection or evidence verification asserted.
+
+Version 1.1 preservation extension adds an independent archive verifier and corruption, unexpected-member, incomplete-checksum and inconsistent-rights tests. Results must be recorded from CI. No external archive submission claimed.
