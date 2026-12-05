@@ -1,1 +1,16 @@
-{"format":1,"total":0,"shards":[]}
+{
+  "format": 1,
+  "total": 8,
+  "shards": [
+    {
+      "collection": "gallantry",
+      "count": 4,
+      "file": "gallantry-00000.json"
+    },
+    {
+      "collection": "antarctic",
+      "count": 4,
+      "file": "antarctic-00000.json"
+    }
+  ]
+}

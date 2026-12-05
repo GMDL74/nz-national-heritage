@@ -1,0 +1,10 @@
+{
+  "PR001-ANT-001": "Publisher HTML authors, affiliations, abstract and bibliographic details inspected; original print pages not inspected. No article text, figure or PDF reproduced.",
+  "PR001-ANT-002": "Publisher metadata and abstract inspected; full PDF not examined. Original factual description only, no verbatim abstract or article material.",
+  "PR001-ANT-003": "Published FRUS transcription, paragraph 13 inspected; original manuscript not inspected. The cited passage does not identify the leader. FRUS publisher identifies its information as public domain.",
+  "PR001-ANT-004": "Publisher metadata and affiliations inspected; subscription full text not accessed. Bibliographic description only, no article text or abstract copied.",
+  "PR001-GB-001": "Official honours list and citation inspected; factual summary only. No private biographical details or incident sequence added.",
+  "PR001-GB-002": "Official honours list and citation inspected; factual summary only. No private biographical details or incident sequence added.",
+  "PR001-GB-003": "Official honours list and citation inspected; factual summary only. No private biographical details or incident sequence added.",
+  "PR001-GB-004": "Official honours list and citation inspected; factual summary only. No private biographical details or incident sequence added."
+}

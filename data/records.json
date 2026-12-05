@@ -1,1 +1,194 @@
-[]
+[
+  {
+    "attribution": "Original factual summary; cited publication and author credits retained.",
+    "collection": "antarctic",
+    "date": "1961",
+    "date_type": "original publication year",
+    "id": "PR001-ANT-001",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images.",
+    "sources": [
+      {
+        "locator": "Authors, affiliations, abstract and bibliographic information (lines 445–518)",
+        "source_id": "PR001-ANT-S001",
+        "title": "Movement of the Ross Ice Shelf Near Scott Base",
+        "url": "https://www.cambridge.org/core/journals/journal-of-glaciology/article/movement-of-the-ross-ice-shelf-near-scott-base/8D495F8CBF459582040371156FE1775C"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "W. J. P. Macdonald and T. Hatherton, both affiliated with New Zealand’s Department of Scientific and Industrial Research, reported measurements made near Scott Base between March 1957 and October 1958. Their study appeared in the Journal of Glaciology in 1961, volume 3, issue 29, pages 859–866.",
+    "title": "Movement of the Ross Ice Shelf Near Scott Base"
+  },
+  {
+    "attribution": "Original factual summary; cited publication and author credits retained.",
+    "collection": "antarctic",
+    "date": "1960",
+    "date_type": "original publication year",
+    "id": "PR001-ANT-002",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images.",
+    "sources": [
+      {
+        "locator": "Publisher authors and affiliations (lines 1–48), summary (lines 73–74); volume 3, issue 3, pages 289–306",
+        "source_id": "ANT-S025",
+        "title": "Thickness of the Earth's Crust in Antarctica and the Surrounding Oceans",
+        "url": "https://academic.oup.com/gji/article/3/3/289/720639"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "A 1960 Geophysical Journal International article credits F. F. Evison, C. E. Ingham, R. H. Orr and J. H. Le Fort, all affiliated with New Zealand’s Department of Scientific and Industrial Research. Its summary describes research using earthquake observations recorded at Hallett Station, Scott Base and Mirny.",
+    "title": "Thickness of the Earth's Crust in Antarctica and the Surrounding Oceans"
+  },
+  {
+    "attribution": "US Department of State, Office of the Historian; original factual summary.",
+    "collection": "antarctic",
+    "date": "1960-04-27",
+    "date_type": "report date",
+    "id": "PR001-ANT-003",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images.",
+    "sources": [
+      {
+        "locator": "FRUS 1958–1960, volume II, document 326, paragraph 13 (line 61)",
+        "source_id": "ANT-S033",
+        "title": "Operations Coordinating Board report on Antarctica, 27 April 1960",
+        "url": "https://history.state.gov/historicaldocuments/frus1958-60v02/d326"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "A United States Operations Coordinating Board report dated 27 April 1960 records that New Zealand supplied the scientific leader at Hallett Station for that year under the joint scientific programme. The passage does not identify the individual.",
+    "title": "New Zealand scientific leadership at Hallett Station, 1960"
+  },
+  {
+    "attribution": "Original factual summary; cited publication and author credits retained.",
+    "collection": "antarctic",
+    "date": "1959-08-15",
+    "date_type": "publication date",
+    "id": "PR001-ANT-004",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images.",
+    "sources": [
+      {
+        "locator": "Article heading, author affiliations, bibliographic citation; lines 25–32 and 103–130",
+        "source_id": "ANT-S047",
+        "title": "Colour Photography of the Aurora",
+        "url": "https://www.nature.com/articles/184540a0"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "Nature published a letter by B. P. Sandford and P. Heiser on 15 August 1959. Both authors are listed with a Scott Base affiliation. The publication is identified as volume 184, page 540.",
+    "title": "Colour Photography of the Aurora"
+  },
+  {
+    "attribution": "Department of the Prime Minister and Cabinet, New Zealand; adapted factual summary (CC BY 4.0 for eligible DPMC website material).",
+    "collection": "gallantry",
+    "date": "1999-10-23",
+    "date_type": "honours announcement",
+    "id": "PR001-GB-001",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images.",
+    "sources": [
+      {
+        "locator": "1999 list, New Zealand Cross, Amey citation (lines 40–49)",
+        "source_id": "GB-S-1999",
+        "title": "Special Honours List 1999",
+        "url": "https://www.dpmc.govt.nz/publications/special-honours-list-1999-bravery-awards"
+      },
+      {
+        "locator": "New Zealand Cross, Amey (line 25)",
+        "source_id": "GB-S-NZC",
+        "title": "DPMC New Zealand Bravery Awards",
+        "url": "https://www.dpmc.govt.nz/our-programmes/new-zealand-royal-honours/honours-lists-and-recipients/honours-lists/new-zealand-bravery-awards"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The New Zealand Cross was announced for Jacinda Margaret Amey on 23 October 1999. The official citation recognises her rescue of a fellow member of a meteorological team following a shark attack near Campbell Island in April 1992.",
+    "title": "Jacinda Margaret Amey"
+  },
+  {
+    "attribution": "Department of the Prime Minister and Cabinet, New Zealand; adapted factual summary (CC BY 4.0 for eligible DPMC website material).",
+    "collection": "gallantry",
+    "date": "1999-10-23",
+    "date_type": "honours announcement",
+    "id": "PR001-GB-002",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images.",
+    "sources": [
+      {
+        "locator": "1999 list, New Zealand Cross, Dixon citation (lines 50–54)",
+        "source_id": "GB-S-1999",
+        "title": "Special Honours List 1999",
+        "url": "https://www.dpmc.govt.nz/publications/special-honours-list-1999-bravery-awards"
+      },
+      {
+        "locator": "New Zealand Cross, Dixon (line 26)",
+        "source_id": "GB-S-NZC",
+        "title": "DPMC New Zealand Bravery Awards",
+        "url": "https://www.dpmc.govt.nz/our-programmes/new-zealand-royal-honours/honours-lists-and-recipients/honours-lists/new-zealand-bravery-awards"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The New Zealand Cross was announced posthumously for Reginald John Dixon on 23 October 1999. The official citation recognises his efforts to rescue passengers after the crash of Ansett Flight 703 near Palmerston North in June 1995.",
+    "title": "Reginald John Dixon"
+  },
+  {
+    "attribution": "Department of the Prime Minister and Cabinet, New Zealand; adapted factual summary (CC BY 4.0 for eligible DPMC website material).",
+    "collection": "gallantry",
+    "date": "2021-12-16",
+    "date_type": "honours announcement",
+    "id": "PR001-GB-003",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images.",
+    "sources": [
+      {
+        "locator": "2021 citations, heading for Dr Naeem Rashid",
+        "source_id": "GB-S-2021C",
+        "title": "2021 bravery citations",
+        "url": "https://www.dpmc.govt.nz/honours/lists/br2021-citations"
+      },
+      {
+        "locator": "New Zealand Cross, Rashid (line 27)",
+        "source_id": "GB-S-NZC",
+        "title": "DPMC New Zealand Bravery Awards",
+        "url": "https://www.dpmc.govt.nz/our-programmes/new-zealand-royal-honours/honours-lists-and-recipients/honours-lists/new-zealand-bravery-awards"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "Dr Naeem Rashid received a posthumous New Zealand Cross, announced on 16 December 2021, for bravery during the Christchurch mosque attacks of 15 March 2019.",
+    "title": "Naeem Rashid"
+  },
+  {
+    "attribution": "Department of the Prime Minister and Cabinet, New Zealand; adapted factual summary (CC BY 4.0 for eligible DPMC website material).",
+    "collection": "gallantry",
+    "date": "2021-12-16",
+    "date_type": "honours announcement",
+    "id": "PR001-GB-004",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images.",
+    "sources": [
+      {
+        "locator": "2021 citations, heading for Mr Abdul Aziz Wahabzadah",
+        "source_id": "GB-S-2021C",
+        "title": "2021 bravery citations",
+        "url": "https://www.dpmc.govt.nz/honours/lists/br2021-citations"
+      },
+      {
+        "locator": "New Zealand Cross, Wahabzadah (line 28)",
+        "source_id": "GB-S-NZC",
+        "title": "DPMC New Zealand Bravery Awards",
+        "url": "https://www.dpmc.govt.nz/our-programmes/new-zealand-royal-honours/honours-lists-and-recipients/honours-lists/new-zealand-bravery-awards"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "Abdul Aziz Wahabzadah received the New Zealand Cross, announced on 16 December 2021, for bravery during the Christchurch mosque attacks of 15 March 2019.",
+    "title": "Abdul Aziz Wahabzadah"
+  }
+]
