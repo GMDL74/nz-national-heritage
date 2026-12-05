@@ -1,0 +1,10 @@
+# Public dataset preservation
+
+Run after private publication approval: `python3 tools/package_release.py --output ../heritage-preservation`. The script validates public exports, checks the static generator, prepares an allowlisted ZIP with record summaries, source references, scope, rights register, data dictionary, release metadata and draft deposit metadata, verifies all members and checksums, and rebuilds the ZIP for reproducibility. GitHub artifacts expire; download a copy and retain at least two independent backups, one offsite. Do not upload the private SQLite library or restricted evidence to the public repository, including public branches.
+
+## Owner-approved Zenodo deposit
+
+1. Download the candidate from a successful GitHub Actions run. Check the SHA-256 manifest and item-specific reuse notices.
+2. Confirm actual contributors, publication approval and an appropriate dataset licence. Do not assume third-party material can be relicensed or use a default licence without review.
+3. Sign in at https://zenodo.org/. Create a Dataset upload with actual contributors, title, description, version and project URL. Follow https://help.zenodo.org/docs/deposit/create-new-upload/ and https://help.zenodo.org/docs/deposit/describe-records/licenses/.
+4. Upload only approved files, review metadata and rights, select approved terms, and publish only after owner approval. Record the actual DOI after registration; none is asserted now. Use versioning for subsequent deposits.
