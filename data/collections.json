@@ -1,0 +1,67 @@
+[
+  {
+    "id": "lost-voices",
+    "title": "New Zealand Lost Voices",
+    "scope": "Recover historical correspondence and connect its authors with documentary evidence."
+  },
+  {
+    "id": "service-memory",
+    "title": "New Zealand Service Memory",
+    "scope": "Bring together documented service, personal histories and memorial references."
+  },
+  {
+    "id": "gallantry",
+    "title": "Gallantry and Bravery Archive",
+    "scope": "Research the evidence behind New Zealand-associated gallantry and bravery awards."
+  },
+  {
+    "id": "record-restoration",
+    "title": "Historical Record Restoration",
+    "scope": "Investigate discrepancies and prepare evidence-supported corrections to the historical record."
+  },
+  {
+    "id": "war-dead",
+    "title": "Forgotten New Zealand War Dead",
+    "scope": "Examine documented casualties and potential omissions from commemorative records."
+  },
+  {
+    "id": "lifesaving",
+    "title": "National Lifesaving and Civilian Courage",
+    "scope": "Recover documented acts of lifesaving and civilian courage."
+  },
+  {
+    "id": "document-recovery",
+    "title": "Historical Document Recovery",
+    "scope": "Locate overlooked documents and distinguish inspected evidence from catalogue leads."
+  },
+  {
+    "id": "education",
+    "title": "National History Education Library",
+    "scope": "Develop freely accessible resources that encourage critical historical reading."
+  },
+  {
+    "id": "military-families",
+    "title": "Military Families Research Service",
+    "scope": "Provide research guidance for tracing military service and related records."
+  },
+  {
+    "id": "oral-history",
+    "title": "Veterans’ Oral History Archive",
+    "scope": "Identify and preserve access to oral testimony where consent and rights permit."
+  },
+  {
+    "id": "photographs",
+    "title": "Historical Photograph Identification",
+    "scope": "Investigate historical photographs through documentary comparison and careful attribution."
+  },
+  {
+    "id": "forgotten-conflicts",
+    "title": "Forgotten Conflicts",
+    "scope": "Explore less widely documented conflicts and New Zealand connections."
+  },
+  {
+    "id": "antarctic",
+    "title": "Antarctic Heritage and Service Archive",
+    "scope": "Research New Zealand-associated Antarctic service, expeditions and their documentary record."
+  }
+]
