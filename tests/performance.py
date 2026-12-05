@@ -15,6 +15,14 @@ for p in reports:
     lcp=round(audits['largest-contentful-paint']['numericValue'])
     cls=round(audits['cumulative-layout-shift']['numericValue'],4)
     row={'report':p.name,'scores':scores,'LCP_ms':lcp,'CLS':cls}
+    exceptions=[]
+    for category,detail in r['categories'].items():
+        for ref in detail.get('auditRefs',[]):
+            audit=audits.get(ref['id'],{})
+            score=audit.get('score')
+            if ref.get('weight',0)>0 and score is not None and score<1:
+                exceptions.append({'category':category,'audit':ref['id'],'title':audit.get('title'),'score':score,'displayValue':audit.get('displayValue')})
+    row['exceptions']=exceptions
     results.append(row)
     print(json.dumps(row))
     if scores['performance']<95 or scores['seo']<95 or scores['accessibility']<100 or scores['best-practices']<100 or lcp>2500 or cls>0.1:

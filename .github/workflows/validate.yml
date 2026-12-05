@@ -29,6 +29,14 @@ jobs:
           path: ${{ runner.temp }}/heritage-preservation/*.zip
           retention-days: 14
           if-no-files-found: error
+      - name: Prepare allowlisted static website candidate
+        run: python3 tools/package_site.py --output "$RUNNER_TEMP/heritage-static"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: static-website-release-candidate
+          path: ${{ runner.temp }}/heritage-static/*.zip
+          retention-days: 14
+          if-no-files-found: error
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
