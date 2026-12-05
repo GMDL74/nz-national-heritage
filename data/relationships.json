@@ -1,5 +1,5 @@
 {
-  "dataset_version": "1.3.0",
+  "dataset_version": "1.4.0",
   "meaning": "Shared source identifier or explicit place mention only. No inferred personal relationship, co-presence, causation or event sequence.",
   "groups": [
     {
@@ -235,6 +235,60 @@
           "record_id": "PR029-004",
           "source_id": "PR029-S-CAT",
           "locator": "1/1-006669-G; subject catalogue entry, lines 309–316"
+        }
+      ]
+    },
+    {
+      "id": "source:PR030-S-HERALD",
+      "kind": "shared-source",
+      "label": "FOURTH CONTINGENT. — New Zealand Herald, 26 March 1900, p. 5",
+      "members": [
+        {
+          "record_id": "PR030-001",
+          "source_id": "PR030-S-HERALD",
+          "locator": "Volume XXXVII, issue 11329, p. 5; THE KNIGHT TEMPLAR, lines 335–338"
+        },
+        {
+          "record_id": "PR030-002",
+          "source_id": "PR030-S-HERALD",
+          "locator": "Volume XXXVII, issue 11329, p. 5; THE KNIGHT TEMPLAR, line 339"
+        },
+        {
+          "record_id": "PR030-003",
+          "source_id": "PR030-S-HERALD",
+          "locator": "Volume XXXVII, issue 11329, p. 5; THE LATE TROOPER CONNELL, lines 340–346"
+        }
+      ]
+    },
+    {
+      "id": "source:PR030-S-SCT",
+      "kind": "shared-source",
+      "label": "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2",
+      "members": [
+        {
+          "record_id": "PR030-004",
+          "source_id": "PR030-S-SCT",
+          "locator": "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 428–430 and 437–438"
+        },
+        {
+          "record_id": "PR030-005",
+          "source_id": "PR030-S-SCT",
+          "locator": "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 447–457 and 468–469"
+        },
+        {
+          "record_id": "PR030-006",
+          "source_id": "PR030-S-SCT",
+          "locator": "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 438–446"
+        },
+        {
+          "record_id": "PR030-007",
+          "source_id": "PR030-S-SCT",
+          "locator": "Issue 2689, p. 2; Wellington report, lines 409–411"
+        },
+        {
+          "record_id": "PR030-008",
+          "source_id": "PR030-S-SCT",
+          "locator": "Issue 2689, p. 2; Dunedin report, lines 404–406"
         }
       ]
     },

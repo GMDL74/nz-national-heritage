@@ -60,5 +60,13 @@
   "PR029-009": "Institutional historical account inspected. Individual payment records and entitlement documents not examined. No claim about total nurses who served.",
   "PR029-010": "Institutional historical account inspected. Original postal statistics and individual letters not examined; figures attributed to publisher.",
   "PR029-011": "Institutional historical account inspected. Original regulations and censored correspondence not examined.",
-  "PR029-012": "Institutional historical account inspected. Individual deployments and original withdrawal orders not examined."
+  "PR029-012": "Institutional historical account inspected. Individual deployments and original withdrawal orders not examined.",
+  "PR030-001": "Digitised newspaper OCR inspected; original page image and letter manuscript not examined. Attribution is to the published account, not independent verification of identity or events. No text or images reproduced. Full name not asserted; OCR initials unclear.",
+  "PR030-002": "Digitised newspaper OCR inspected; original page image and letter manuscript not examined. Attribution is to the published account, not independent verification of identity or events. No text or images reproduced.",
+  "PR030-003": "Digitised newspaper OCR inspected; original page image and letter manuscript not examined. Attribution is to the published account, not independent verification of identity or events. No text or images reproduced. Inconsistent names in the OCR are not reconciled; no new identity or death date assertion.",
+  "PR030-004": "Digitised newspaper OCR inspected; original page image and letter manuscript not examined. Attribution is to the published account, not independent verification of identity or events. No text or images reproduced.",
+  "PR030-005": "Digitised newspaper OCR inspected; original page image and letter manuscript not examined. Attribution is to the published account, not independent verification of identity or events. No text or images reproduced.",
+  "PR030-006": "Digitised newspaper OCR inspected; original page image and letter manuscript not examined. Attribution is to the published account, not independent verification of identity or events. No text or images reproduced. Writer not identified.",
+  "PR030-007": "Digitised newspaper OCR inspected; original page image and letter manuscript not examined. Attribution is to the published account, not independent verification of identity or events. No text or images reproduced. No individual letters inspected.",
+  "PR030-008": "Digitised newspaper OCR inspected; original page image and letter manuscript not examined. Attribution is to the published account, not independent verification of identity or events. No text or images reproduced. Existing identity and casualty-date investigations remain separate; no new resolution asserted."
 }
