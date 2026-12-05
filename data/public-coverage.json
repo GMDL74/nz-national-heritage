@@ -1,6 +1,6 @@
 {
-  "dataset_version": "0.9.0",
-  "total": 8,
+  "dataset_version": "1.1.0",
+  "total": 42,
   "collections": [
     {
       "id": "lost-voices",
@@ -8,27 +8,27 @@
     },
     {
       "id": "service-memory",
-      "count": 0
+      "count": 6
     },
     {
       "id": "gallantry",
-      "count": 4
+      "count": 22
     },
     {
       "id": "record-restoration",
-      "count": 0
+      "count": 1
     },
     {
       "id": "war-dead",
-      "count": 0
+      "count": 1
     },
     {
       "id": "lifesaving",
-      "count": 0
+      "count": 3
     },
     {
       "id": "document-recovery",
-      "count": 0
+      "count": 1
     },
     {
       "id": "education",
@@ -48,11 +48,11 @@
     },
     {
       "id": "forgotten-conflicts",
-      "count": 0
+      "count": 2
     },
     {
       "id": "antarctic",
-      "count": 4
+      "count": 6
     }
   ]
 }

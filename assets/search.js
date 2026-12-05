@@ -47,7 +47,7 @@ function prepare(data) {
 }
 function find(index,q='',collection='',conflict='',sort='title',from='',to='',type='') {
  const terms=norm(q).trim().split(/\s+/).filter(Boolean);
- const found=(sort==='date'?index.date:index.title).filter(r=>{const year=Number((r.metadata.record_date||'').slice(0,4));return (!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&(!type||r.metadata.record_type===type)&&(!from||(year>0&&year>=Number(from)))&&(!to||(year>0&&year<=Number(to)))&&terms.every(t=>r.search.includes(t));});
+ const found=(sort==='date'?index.date:index.title).filter(r=>{const recordDate=r.metadata.record_date||'',year=Number(recordDate.slice(0,4)),end=/^\d{4}–\d{4}$/.test(recordDate)?Number(recordDate.slice(-4)):year;return (!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&(!type||r.metadata.record_type===type)&&(!from||(year>0&&end>=Number(from)))&&(!to||(year>0&&year<=Number(to)))&&terms.every(t=>r.search.includes(t));});
  if(sort==='relevance'&&terms.length){const score=r=>terms.reduce((n,t)=>n+(norm(r.title).includes(t)?4:0)+(norm(r.id).includes(t)?2:0),0);found.sort((a,b)=>score(b)-score(a)||collator.compare(a.title,b.title));}return found;
 }
 if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader};
