@@ -1,0 +1,99 @@
+[
+  {
+    "source_id": "ANT-S025",
+    "title": "Thickness of the Earth's Crust in Antarctica and the Surrounding Oceans",
+    "url": "https://academic.oup.com/gji/article/3/3/289/720639",
+    "records": [
+      {
+        "record_id": "PR001-ANT-002",
+        "locator": "Publisher authors and affiliations (lines 1–48), summary (lines 73–74); volume 3, issue 3, pages 289–306"
+      }
+    ]
+  },
+  {
+    "source_id": "ANT-S033",
+    "title": "Operations Coordinating Board report on Antarctica, 27 April 1960",
+    "url": "https://history.state.gov/historicaldocuments/frus1958-60v02/d326",
+    "records": [
+      {
+        "record_id": "PR001-ANT-003",
+        "locator": "FRUS 1958–1960, volume II, document 326, paragraph 13 (line 61)"
+      }
+    ]
+  },
+  {
+    "source_id": "ANT-S047",
+    "title": "Colour Photography of the Aurora",
+    "url": "https://www.nature.com/articles/184540a0",
+    "records": [
+      {
+        "record_id": "PR001-ANT-004",
+        "locator": "Article heading, author affiliations, bibliographic citation; lines 25–32 and 103–130"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S-1999",
+    "title": "Special Honours List 1999",
+    "url": "https://www.dpmc.govt.nz/publications/special-honours-list-1999-bravery-awards",
+    "records": [
+      {
+        "record_id": "PR001-GB-001",
+        "locator": "1999 list, New Zealand Cross, Amey citation (lines 40–49)"
+      },
+      {
+        "record_id": "PR001-GB-002",
+        "locator": "1999 list, New Zealand Cross, Dixon citation (lines 50–54)"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S-2021C",
+    "title": "2021 bravery citations",
+    "url": "https://www.dpmc.govt.nz/honours/lists/br2021-citations",
+    "records": [
+      {
+        "record_id": "PR001-GB-003",
+        "locator": "2021 citations, heading for Dr Naeem Rashid"
+      },
+      {
+        "record_id": "PR001-GB-004",
+        "locator": "2021 citations, heading for Mr Abdul Aziz Wahabzadah"
+      }
+    ]
+  },
+  {
+    "source_id": "GB-S-NZC",
+    "title": "DPMC New Zealand Bravery Awards",
+    "url": "https://www.dpmc.govt.nz/our-programmes/new-zealand-royal-honours/honours-lists-and-recipients/honours-lists/new-zealand-bravery-awards",
+    "records": [
+      {
+        "record_id": "PR001-GB-001",
+        "locator": "New Zealand Cross, Amey (line 25)"
+      },
+      {
+        "record_id": "PR001-GB-002",
+        "locator": "New Zealand Cross, Dixon (line 26)"
+      },
+      {
+        "record_id": "PR001-GB-003",
+        "locator": "New Zealand Cross, Rashid (line 27)"
+      },
+      {
+        "record_id": "PR001-GB-004",
+        "locator": "New Zealand Cross, Wahabzadah (line 28)"
+      }
+    ]
+  },
+  {
+    "source_id": "PR001-ANT-S001",
+    "title": "Movement of the Ross Ice Shelf Near Scott Base",
+    "url": "https://www.cambridge.org/core/journals/journal-of-glaciology/article/movement-of-the-ross-ice-shelf-near-scott-base/8D495F8CBF459582040371156FE1775C",
+    "records": [
+      {
+        "record_id": "PR001-ANT-001",
+        "locator": "Authors, affiliations, abstract and bibliographic information (lines 445–518)"
+      }
+    ]
+  }
+]

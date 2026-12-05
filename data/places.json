@@ -1,0 +1,106 @@
+[
+  {
+    "id": "scott-base",
+    "label": "Scott Base",
+    "mentions": [
+      {
+        "record_id": "PR001-ANT-001",
+        "source_id": "PR001-ANT-S001",
+        "quote": "near Scott Base"
+      },
+      {
+        "record_id": "PR001-ANT-002",
+        "source_id": "ANT-S025",
+        "quote": "Scott Base"
+      },
+      {
+        "record_id": "PR001-ANT-004",
+        "source_id": "ANT-S047",
+        "quote": "Scott Base affiliation"
+      }
+    ],
+    "coordinate": null
+  },
+  {
+    "id": "ross-ice-shelf",
+    "label": "Ross Ice Shelf",
+    "mentions": [
+      {
+        "record_id": "PR001-ANT-001",
+        "source_id": "PR001-ANT-S001",
+        "quote": "Ross Ice Shelf"
+      }
+    ],
+    "coordinate": null
+  },
+  {
+    "id": "hallett-station",
+    "label": "Hallett Station",
+    "mentions": [
+      {
+        "record_id": "PR001-ANT-002",
+        "source_id": "ANT-S025",
+        "quote": "Hallett Station"
+      },
+      {
+        "record_id": "PR001-ANT-003",
+        "source_id": "ANT-S033",
+        "quote": "Hallett Station"
+      }
+    ],
+    "coordinate": null
+  },
+  {
+    "id": "mirny",
+    "label": "Mirny",
+    "mentions": [
+      {
+        "record_id": "PR001-ANT-002",
+        "source_id": "ANT-S025",
+        "quote": "Mirny"
+      }
+    ],
+    "coordinate": null
+  },
+  {
+    "id": "campbell-island",
+    "label": "Campbell Island",
+    "mentions": [
+      {
+        "record_id": "PR001-GB-001",
+        "source_id": "GB-S-1999",
+        "quote": "near Campbell Island"
+      }
+    ],
+    "coordinate": null
+  },
+  {
+    "id": "palmerston-north",
+    "label": "Palmerston North",
+    "mentions": [
+      {
+        "record_id": "PR001-GB-002",
+        "source_id": "GB-S-1999",
+        "quote": "near Palmerston North"
+      }
+    ],
+    "coordinate": null
+  },
+  {
+    "id": "christchurch",
+    "label": "Christchurch",
+    "mentions": [
+      {
+        "record_id": "PR001-GB-003",
+        "source_id": "GB-S-2021C",
+        "quote": "Christchurch mosque attacks"
+      },
+      {
+        "record_id": "PR001-GB-004",
+        "source_id": "GB-S-2021C",
+        "quote": "Christchurch mosque attacks"
+      }
+    ],
+    "coordinate": null
+  }
+]

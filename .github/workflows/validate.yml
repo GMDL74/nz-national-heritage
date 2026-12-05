@@ -20,7 +20,7 @@ jobs:
       - name: Verify deterministic static generation
         run: node tools/generate.cjs --check
       - name: Test search and benchmark synthetic fixtures
-        run: node --test tests/search.test.cjs tests/media.test.cjs
+        run: node --test tests/search.test.cjs tests/media.test.cjs tests/discovery.test.cjs
       - name: Prepare and restore-test dataset preservation candidate
         run: python3 tools/package_release.py --output "$RUNNER_TEMP/heritage-preservation"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
