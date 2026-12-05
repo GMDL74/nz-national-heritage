@@ -34,11 +34,13 @@ for shard in manifest['shards']:
     data=read('data/search/'+shard['file'])
     require(len(data)==shard['count'], 'shard count mismatch')
     for a in data:
-        require(len(a)==10 and a[0] not in seen, 'bad/duplicate search row')
+        require(len(a)==(13 if manifest['format']==2 else 10) and a[0] not in seen, 'bad/duplicate search row')
         seen.add(a[0])
         original=next(x for x in rows if x['id']==a[0])
         require(shard['collection']==original['collection'] and a[1:4]==[original['title'],original['summary'],original['status']], 'index content mismatch')
         require(a[7]==original['date'], 'index date mismatch')
+        if manifest['format']==2:
+            require(a[10:]==[original['record_type'],original['date_type'],' · '.join(s['title'] for s in original['sources'])], 'index extended metadata mismatch')
         require(re.fullmatch('[a-f0-9]{24}',a[4]) and (ROOT/'records'/ (a[4]+'.html')).is_file(), 'missing stable record page')
 require(seen==ids and manifest['total']==len(rows), 'search coverage mismatch')
 class Links(HTMLParser):

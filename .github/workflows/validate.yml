@@ -1,0 +1,19 @@
+name: Public archive validation
+on:
+  pull_request:
+  push:
+    branches:
+      - 'heritage/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate public data and internal links
+        run: python3 tools/validate.py
+      - name: Test search and benchmark synthetic fixtures
+        run: node --test tests/search.test.cjs

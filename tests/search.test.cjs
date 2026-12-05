@@ -8,6 +8,7 @@ test('all reviewed rows are searchable with accent-insensitive names and dates',
  for(const r of rows)assert.ok(core.find(idx,r.id).some(x=>x.id===r.id));
  assert.equal(core.norm('Māori'),'maori');
  assert.deepEqual(core.find(idx,'','','','date','1960','1960').map(x=>x.metadata.record_date).sort(),['1960','1960-04-27']);
+ assert.equal(core.find(idx,'','','','title','','','award-profile').length,4);
  assert.equal(core.find(idx,'','gallantry').length,rows.filter(r=>r.collection==='gallantry').length);
 });
 test('invalid manifest and missing shard fail closed',async()=>{

@@ -13,7 +13,7 @@ Static HTML/CSS/JavaScript, GitHub Pages project subpath, no private database or
 ## Decision register
 - Retain forest green, parchment, gold and native fonts: no external font/privacy/performance dependency.
 - Use selected records rather than unsupported imagery; no new historical claims or unapproved media.
-- Preserve existing sharded search; add year ranges, relevance and shareable queries. Dates are record dates, not necessarily event dates.
+- Preserve existing sharded search; add year ranges, record-type facets, source-title search, relevance and shareable queries. Dates are record dates, not necessarily event dates.
 - Chronology reflects published record dates, not inferred event sequences. Maps, oral histories, scanned document viewers and biographical enrichment require approved evidence and rights.
 - Benchmark references: DigitalNZ search filters (https://digitalnz.org/help/how-to-search-digitalnz), Papers Past search guidance (https://paperspast.natlib.govt.nz/help/searching-papers-past), Library of Congress item rights guidance (https://www.loc.gov/legal/security-copyright-and-privacy/understanding-copyright/), WCAG 2.2 (https://www.w3.org/TR/WCAG22/). Independent inspiration, no affiliation.
 
