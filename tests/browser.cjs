@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),axe=require('axe-core'),assert=require('n
 const base=process.env.HERITAGE_PREVIEW||'http://127.0.0.1:8000/nz-national-heritage/';
 const root=path.resolve(__dirname,'..'),json=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const rows=json('data/records.json'),stems=json('data/record-paths.json'),first=rows[0],record='records/'+stems[first.id]+'.html';
-const pages=['index.html','collections.html','search.html','coverage.html','timelines.html','datasets.html','learning.html','rights.html','accessibility.html','corrections.html','research-directory.html','about.html',...json('data/collections.json').map(c=>'collections/'+c.id+'.html'),...rows.map(r=>'records/'+stems[r.id]+'.html')];
+const pages=[...fs.readdirSync(root).filter(p=>p.endsWith('.html')),...fs.readdirSync(path.join(root,'guides')).filter(p=>p.endsWith('.html')).map(p=>'guides/'+p),...json('data/collections.json').map(c=>'collections/'+c.id+'.html'),...rows.map(r=>'records/'+stems[r.id]+'.html')].sort();
 const reportDir=process.env.HERITAGE_REPORT_DIR;
 (async()=>{
  const browser=await chromium.launch({headless:true});
@@ -55,7 +55,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   assert.equal(await np.locator('.search-fallback a:visible').count(),rows.length);
   await np.goto(base+record);assert.ok((await np.locator('main').innerText()).includes(first.id));
   await nojs.close();
-  console.log('PASS: Chromium search, keyboard skip link, citation copying, navigation, no-JS fallback and responsive widths 320/768/1440.');
+  console.log('PASS: Chromium search, keyboard skip link, citation copying, navigation, no-JS fallback and responsive widths 320/768/1440. All '+pages.length+' public pages checked at 320px.');
   const audit=await browser.newContext({bypassCSP:true,viewport:{width:1280,height:900}}),ap=await audit.newPage(),blockers=[];
   for(const p of pages){
    await ap.goto(base+p);if(p==='search.html')await ap.waitForFunction(()=>document.querySelector('#results article'));

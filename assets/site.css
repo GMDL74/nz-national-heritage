@@ -70,3 +70,7 @@ h3{font:400 clamp(1.23rem,2vw,1.55rem)/1.25 Georgia,serif;letter-spacing:-.015em
 
 /* Collection and open-data editorial layouts */
 .collection-page .lead{max-width:65ch}.collection-records{margin:2rem 0}.collection-records .section-heading{border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1rem}.collection-records .notice{max-width:72ch}.collection-back{margin:1.5rem 0 2.5rem}.dataset-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0 2.5rem;max-width:48rem}.dataset-overview>div{background:var(--white);border:1px solid var(--line);border-top:3px solid #987d4b;padding:1.25rem}.dataset-total{font:400 clamp(1.8rem,5vw,3rem)/1.1 Georgia,serif;margin:.5rem 0;color:var(--ink);font-variant-numeric:tabular-nums}.dataset-overview .eyebrow{margin:0}.collection a[download]{text-decoration-thickness:1px}@media(max-width:460px){.dataset-overview{grid-template-columns:1fr}}
+
+/* Content navigation is distinct from the dark masthead. */
+main nav a{color:var(--link);text-decoration:underline;text-underline-offset:.2em}main nav a:hover{color:var(--ink);text-decoration-thickness:2px}main nav a:focus-visible{outline-color:var(--focus)}
+nav[aria-label="Research directory sections"]{display:block;background:var(--white);border:1px solid var(--line);border-left:3px solid #987d4b;padding:.75rem 1.1rem;margin:1.5rem 0 2rem}nav[aria-label="Research directory sections"] ul{margin:0;padding-left:1.3rem}nav[aria-label="Research directory sections"] a{min-height:44px;padding:.5rem 0}
