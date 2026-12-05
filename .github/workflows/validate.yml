@@ -58,3 +58,42 @@ jobs:
           path: ${{ runner.temp }}/heritage-reports
           retention-days: 14
           if-no-files-found: warn
+  performance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lighthouse audit tooling
+        run: npm install --prefix "$RUNNER_TEMP/heritage-lighthouse" --ignore-scripts lighthouse@13.4.1
+      - name: Measure representative pages with Lighthouse
+        run: |
+          mkdir -p "$RUNNER_TEMP/heritage-preview" "$RUNNER_TEMP/heritage-performance"
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/heritage-preview/nz-national-heritage"
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory "$RUNNER_TEMP/heritage-preview" >"$RUNNER_TEMP/heritage-http.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/nz-national-heritage/index.html >/dev/null; then break; fi
+            sleep 1
+          done
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          "$CHROME_PATH" --version
+          record=$(python3 -c "import json; print(next(iter(json.load(open('data/record-paths.json')).values())))")
+          for page in index.html search.html "records/$record.html"; do
+            name=$(echo "$page" | tr '/' '-')
+            for mode in mobile desktop; do
+              flags=()
+              if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
+              "$RUNNER_TEMP/heritage-lighthouse/node_modules/.bin/lighthouse" "http://127.0.0.1:8000/nz-national-heritage/$page" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/heritage-performance/$name-$mode.report.json" --quiet "${flags[@]}"
+            done
+          done
+          python3 tests/performance.py "$RUNNER_TEMP/heritage-performance"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: lighthouse-quality-reports
+          path: ${{ runner.temp }}/heritage-performance
+          retention-days: 14
+          if-no-files-found: warn
