@@ -23,6 +23,7 @@ function siteShell(p,h){
  const hdr=/<header><div class="wrap mast(?: nav-enhanced)?">[\s\S]*?<\/header>/;
  const ftr=/<footer(?:\s[^>]*)?>[\s\S]*?<\/footer>/;
  if(!hdr.test(h)||!ftr.test(h)||!h.includes('</body>'))throw Error('Missing site shell: '+p);
- return h.replace(hdr,()=>header).replace(ftr,()=>foot).replace(/<script src="(?:\.\.\/|\/nz-national-heritage\/)?assets\/menu.js" defer><\/script>/g,'').replace('</body>',()=>'<script src="'+prefix+'assets/menu.js" defer></script></body>');
+ h=h.replace(hdr,()=>header).replace(ftr,()=>foot).replace(/<script src="(?:\.\.\/|\/nz-national-heritage\/)?assets\/menu.js" defer><\/script>/g,'').replace('</body>',()=>'<script src="'+prefix+'assets/menu.js" defer></script></body>');
+ return require('./social-presentation.cjs').socialPresentation(p,h);
 }
 module.exports={siteShell};

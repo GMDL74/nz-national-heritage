@@ -1,0 +1,13 @@
+/* Local share controls; no third-party resources. */
+.share-section{padding:0 0 2rem}
+.share-tools{background:var(--white);border:1px solid var(--line);border-left:3px solid #a5844b;padding:.7rem 1rem;max-width:72ch}
+.share-tools summary{cursor:pointer;min-height:44px;padding:.5rem 0;font-weight:650}
+.share-tools summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.share-tools p{margin:.5rem 0 1rem}
+.share-actions{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center}
+.share-actions a,.share-actions button{min-height:44px;display:inline-flex;align-items:center;max-width:100%;font:inherit;font-weight:600}
+.share-actions button{padding:.55rem .85rem;color:var(--white);background:var(--navy);border:1px solid var(--navy);border-radius:3px;cursor:pointer}
+.share-actions [hidden]{display:none!important}
+.share-note,.share-status{font-size:.83rem;color:var(--muted)}
+.share-status:empty{margin:0}
+@media print{.share-section{display:none}}
