@@ -101,6 +101,8 @@ const {validateEditorial,validateResponsive,editorialOutputs}=require('./editori
 const visuals=validateEditorial(json('data/editorial-visuals.json'),publicRows,json('data/collections.json'),root);
 const variants=validateResponsive(json('data/responsive-visuals.json'),[...visuals,...gallery],root);
 editorialOutputs(outputs,visuals,gallery,publicRows,json('data/collections.json'),publicPaths,json('data/release.json'),read,variants);
+const {peopleDirectory}=require('./people-directory.cjs');
+outputs['people.html']=peopleDirectory(outputs['people.html'],publicRows,publicPaths,json('data/collections.json'),visuals,variants);
 const {readingRooms}=require('./reading-rooms.cjs');
 outputs['exhibitions.html']=readingRooms(outputs['exhibitions.html'],publicRows,json('data/collections.json'),visuals,gallery,variants);
 function addIcon(p,h){if(/<link\b[^>]*\brel=["']icon["']/i.test(h))return h;if(!h.includes("</head>"))throw Error("No HTML head: "+p);const prefix=p==="404.html"?"/nz-national-heritage/":p.includes("/")?"../":"";return h.replace("</head>",`<link rel="icon" type="image/svg+xml" href="${prefix}assets/heritage-icon.svg"></head>`);}

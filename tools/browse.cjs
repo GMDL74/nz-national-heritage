@@ -9,7 +9,8 @@ function browsePresentation(p,h){
  // Existing rights-cleared image with worldwide public-domain dedication.
  const meta='<!-- BEGIN BROWSE SOCIAL METADATA --><meta property="og:type" content="website"><meta property="og:site_name" content="New Zealand National Heritage"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+description+'"><meta property="og:url" content="'+root+(home?'':p)+'"><meta property="og:image" content="'+root+'assets/photos/scott-base-2006.jpg"><meta property="og:image:alt" content="Scott Base from the air, January 2006; Andrew Mandemaker, via Wikimedia Commons."><meta name="twitter:card" content="summary_large_image"><!-- END BROWSE SOCIAL METADATA -->';
  h=h.replace(/<!-- BEGIN BROWSE SOCIAL METADATA -->[\s\S]*?<!-- END BROWSE SOCIAL METADATA -->/g,'').replace('</head>',()=>meta+'</head>');
- h=h.replace(/<script src="assets\/browse.js" defer><\/script>/g,'').replace('</body>',()=>'<script src="assets/browse.js" defer></script></body>');
+ h=h.replace(/<script src="assets\/browse.js" defer><\/script>/g,'');
+ if(!home)h=h.replace('</body>',()=>'<script src="assets/browse.js" defer></script></body>');
  if(home){
   const marker='</section><section class="wrap content">';
   const section='<section class="archive-pathways" aria-labelledby="pathways-title"><div class="wrap"><div class="pathways-intro"><p class="eyebrow">Discover your history</p><h2 id="pathways-title">Explore the archive your way</h2></div><div class="pathway-grid">'+[
