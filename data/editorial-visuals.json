@@ -174,5 +174,54 @@
     "height": 600,
     "derivative_note": "JPEG re-encoded without cropping; WebP display copy resized. No generative alteration.",
     "publication_status": "approved"
+  },
+  {
+    "id": "grant-lifesaving-medal-1929",
+    "title": "Royal Life Saving Society medal awarded to R. J. C. Grant",
+    "catalogue": "https://commons.wikimedia.org/wiki/File:Medal,_award_(AM_2001.25.451-1).jpg",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "collections": [
+      "lifesaving"
+    ],
+    "records": [],
+    "kind": "museum object photograph",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/3/31/Medal%2C_award_%28AM_2001.25.451-1%29.jpg",
+    "original_sha256": "6d60f830e3b4538098279a549992d58104e3079527fe041bf225caba27e8c40c",
+    "sha256": "e7a6ed475666f254c0391d64aa432684cfc54dceb7479909b049e3d8661e31be",
+    "width": 1200,
+    "height": 1200,
+    "derivative_note": "EXIF orientation respected; resized without cropping, converted to RGB and encoded as JPEG and WebP. No generative alteration.",
+    "date": "1929-08-06 (catalogued award date)",
+    "caption": "Auckland Museum records the award of this bronze medal to Reginald J. C. Grant on 6 August 1929. This photograph shows the front, not the reverse inscription. It illustrates lifesaving recognition, not a verified individual rescue.",
+    "credit": "Auckland Museum Tāmaki Paenga Hira, 2001.25.451, Brent Mackrell Collection; photograph released by Auckland Museum",
+    "alt": "Front of a circular bronze Royal Life Saving Society medal with a suspension loop and relief of a lifesaving scene.",
+    "file": "assets/editorial/grant-lifesaving-medal-1929.jpg",
+    "rights": "CC BY 4.0; resized, re-encoded reproductions.",
+    "publication_status": "approved"
+  },
+  {
+    "id": "cumming-british-war-medal",
+    "title": "British War Medal awarded to Sister Kathleen Susan Cumming",
+    "catalogue": "https://commons.wikimedia.org/wiki/File:Medal,_campaign_(AM_2006.44.2-3).jpg",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "collections": [
+      "service-memory",
+      "document-recovery"
+    ],
+    "records": [],
+    "kind": "museum object photograph",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/52/Medal%2C_campaign_%28AM_2006.44.2-3%29.jpg",
+    "original_sha256": "701285131b1803b4efef041d4fe7cb9cbfc569bfb7a15c749334e81ddd54b8b6",
+    "sha256": "9b3c905196d9ee6c31d461f3530316cac0d3d885e5868fb75e7445f47b23f5c2",
+    "width": 1200,
+    "height": 1200,
+    "derivative_note": "EXIF orientation respected; resized without cropping, converted to RGB and encoded as JPEG and WebP. No generative alteration.",
+    "date": "1919 (catalogued object date)",
+    "caption": "Auckland Museum identifies the British War Medal as awarded to Sister Kathleen Susan Cumming of the New Zealand Army Nursing Service. This photograph shows the inscribed edge, rather than the obverse or reverse. It illustrates documented nursing service recognition; it is a campaign medal, not a gallantry decoration.",
+    "credit": "William McMillan (medal designer); Auckland War Memorial Museum Tāmaki Paenga Hira, 2006.44.2; photograph released by Auckland Museum",
+    "alt": "Side view of the thin silver medal showing part of the recipient's impressed rim inscription against a pale background.",
+    "file": "assets/editorial/cumming-british-war-medal.jpg",
+    "rights": "CC BY 4.0; resized, re-encoded reproductions.",
+    "publication_status": "approved"
   }
 ]
