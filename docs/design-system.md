@@ -31,3 +31,7 @@ Performance follow-up: initial PR 14 audits found mobile homepage scores 87–99
 ## Source-led interactive chronology
 
 Recorded date span, archive coverage by decade of first recorded year, and native anchor navigation. Local filters by keyword, collection, date meaning and overlapping year interval; original dates and their meanings retained. Every original timeline list entry is compared verbatim after removing presentation attributes. No new event dates, frequency inference or historical claims. Full list and decade navigation available without JavaScript. Separate CSS and script loaded only on chronology. Rebuilt against production dataset 1.8.0 (196 records) following concurrent research release. Date range and date meaning tests added. No historical data files changed.
+
+## Geographical evidence atlas
+
+Responsive side-by-side polar and world coordinate diagrams; generated coverage counts; direct place-evidence navigation; local coordinate-review status and text filters; keyboard and no-JavaScript access. Native place links reset filters only when their target would otherwise be hidden. Original place cards are compared verbatim aside from presentation attributes, and no coordinates, place assertions, historical routes or evidence files are added. The two existing approved reference points remain distinct from the five unplotted place names. Diagrams are schematics, not coastline maps or navigation products. Full browser and deterministic regeneration checks required before release.

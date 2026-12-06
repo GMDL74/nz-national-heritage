@@ -1,5 +1,6 @@
 'use strict';
 const {siteShell}=require('../tools/site-shell.cjs');
+const {mapPresentation}=require('../tools/map-presentation.cjs');
 const {peopleDirectory}=require('../tools/people-directory.cjs');
 const {validateEditorial,validateResponsive}=require('../tools/editorial.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
@@ -12,7 +13,7 @@ test('public source, people, place and output metrics regenerate exactly',()=>{
  const photos=validateGallery(j('data/photograph-gallery.json'),args[4],root);
  const visuals=validateEditorial(j('data/editorial-visuals.json'),args[0],args[1],root),variants=validateResponsive(j('data/responsive-visuals.json'),[...visuals,...photos],root);
  out['people.html']=peopleDirectory(out['people.html'],args[0],args[2],args[1],visuals,variants);
- for(const [p,v] of Object.entries(out)){const rendered=p==='maps.html'?v.replace('</section></main>',()=>galleryMarkup(photos)+'</section></main>'):v;assert.equal(p.endsWith('.html')?siteShell(p,rendered):rendered,read(p),p);}
+ for(const [p,v] of Object.entries(out)){const rendered=p==='maps.html'?mapPresentation(v.replace('</section></main>',()=>galleryMarkup(photos)+'</section></main>'),args[4]):v;assert.equal(p.endsWith('.html')?siteShell(p,rendered):rendered,read(p),p);}
  const summary=JSON.parse(out['data/public-benefit.json']);
  assert.equal(summary.reviewed_records,args[0].length);
  assert.equal(summary.visitor_count,null);
