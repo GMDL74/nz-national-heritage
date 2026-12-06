@@ -19,3 +19,7 @@ Baseline: f45710db8620bd97d4b36940745ec9441cbe8622; Pages deployment 47620358692
 | FQ-12 | External preservation and impact | No DOI registration, visitor counts or independent adoption established in this pass. |
 
 Initial audit register, not a final pass certificate. No new historical findings, independent human review or external endorsement asserted. Review measured results and retest achievable repairs before declaring phase 14 complete.
+
+## Expanded baseline measurements
+
+Exact revision efd79042f102d3a9fe48334a4cc5e4cf353689f3, workflows 47621653150 and 47621657494. All 6 jobs passed. 54/56 measurements met all thresholds; both exceptions were mobile exhibitions (performance 94/95, LCP 2630/2552 ms, TBT zero, CLS zero). All 56 accessibility, best-practices and SEO scores 100. Mobile homepage six runs 95–100, LCP 1802–2252 ms; search six runs 98–100, LCP 1503–2254 ms. No unsolicited third-party HTTP(S) requests or axe violations in either browser run. Static site and preservation archives identical to prior production. FQ-01/02: baseline repeated tests meet targets; monitor subsequent runs. FQ-03/04/05: expanded automated checks passed. FQ-13: mobile exhibitions LCP consistently above target. Candidate remediation: restrict existing optional webfont stylesheet to desktop on exhibitions only, following the existing homepage breakpoint. Preserve all 196 record cards, images, source attribution and reading-room navigation. Confirm via exact-revision expanded measurement; do not assert improvement yet. No other presentation changes.
