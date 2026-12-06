@@ -1,0 +1,66 @@
+[
+  {
+    "id": "letters-from-the-veldt",
+    "title": "Letters from the Veldt",
+    "subtitle": "New Zealand voices of the South African War, 1899–1902",
+    "status": "Research in development",
+    "collection": "lost-voices",
+    "image": "sixth-contingent-1901",
+    "scope": "A proposed historical book exploring the South African War through surviving New Zealand correspondence, diaries and source-linked personal histories.",
+    "record_ids": [
+      "PR029-001",
+      "PR029-002",
+      "PR030-001",
+      "PR030-002",
+      "PR030-004",
+      "PR030-005",
+      "PR030-006"
+    ],
+    "featured_ids": [
+      "PR029-001",
+      "PR030-001",
+      "PR030-004"
+    ],
+    "resources": [
+      {
+        "label": "South African War source guide",
+        "href": "guides/lost-voices-south-african-war.html"
+      },
+      {
+        "label": "Educational source guide data (JSON)",
+        "href": "data/lv01-source-guide-v1.json"
+      },
+      {
+        "label": "Educational source guide data (CSV)",
+        "href": "data/lv01-source-guide-v1.csv"
+      }
+    ],
+    "note": "These selected archive records concern the conflict or its surviving papers. Some describe catalogued holdings rather than inspected original correspondence. The separate source guide is educational, not a register of authenticated letters."
+  },
+  {
+    "id": "for-valour",
+    "title": "For Valour",
+    "subtitle": "New Zealand’s highest awards for gallantry and bravery",
+    "status": "Research in development",
+    "collection": "gallantry",
+    "image": "hardham-1920",
+    "scope": "A proposed historical book exploring the evidence behind New Zealand-associated military gallantry and civilian bravery awards, including the original award sources and limits of verification.",
+    "record_ids": [],
+    "featured_ids": [
+      "PR013-GB-001",
+      "PR013-GB-007",
+      "PR001-GB-001"
+    ],
+    "resources": [
+      {
+        "label": "Gallantry and bravery teaching resource",
+        "href": "teaching-gallantry.html"
+      },
+      {
+        "label": "Related lifesaving research collection",
+        "href": "collections/lifesaving.html"
+      }
+    ],
+    "note": "The gallantry collection is a developing source base, not a verified book contents list or a complete national awards register. The separate lifesaving collection has its own inclusion criteria."
+  }
+]
