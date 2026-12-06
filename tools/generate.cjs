@@ -105,6 +105,8 @@ function addIcon(p,h){if(/<link\b[^>]*\brel=["']icon["']/i.test(h))return h;if(!
 for(const p of new Set([...staticPages,...Object.keys(outputs).filter(p=>p.endsWith('.html'))])) outputs[p]=addIcon(p,outputs[p]??read(p));
 const {browsePresentation}=require('./browse.cjs');
 for(const p of ['index.html','visual-archive.html']) outputs[p]=browsePresentation(p,outputs[p]);
+const {siteShell}=require('./site-shell.cjs');
+for(const p of Object.keys(outputs).filter(p=>p.endsWith('.html'))) outputs[p]=siteShell(p,outputs[p]);
 const check=process.argv.includes('--check');const expected=new Set(Object.keys(outputs));
 for(const dir of ['records','data/search']) for(const file of fs.readdirSync(path.join(root,dir))) if((dir==='records'?file.endsWith('.html'):file.endsWith('.json'))&&!expected.has(dir+'/'+file)) throw Error('Stale generated file; review withdrawal/redirect before removing: '+dir+'/'+file);
 for(const [p,v] of Object.entries(outputs)){const target=path.join(root,p);if(check){if(!fs.existsSync(target)||read(p)!==v)throw Error('Generated output differs: '+p);}else {fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,v);}}

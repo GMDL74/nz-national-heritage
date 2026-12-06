@@ -16,6 +16,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   for(const p of pages){
    assert.equal((await page.goto(base+p)).status(),200,p);
    assert.equal(await page.locator('h1').count(),1,p+' H1 count');
+   assert.equal(await page.locator('.mobile-menu').count(),1,p+' mobile menu');assert.equal(await page.locator('.site-footer .footer-group').count(),3,p+' unified footer');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,p+' overflow at 320px');
   }
   await page.goto(base+'index.html');await page.keyboard.press('Tab');
@@ -64,7 +65,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await np.goto(base+'search.html');await np.locator('.search-fallback summary').click();
   assert.equal(await np.locator('.search-fallback a:visible').count(),rows.length);
   await np.goto(base+record);assert.ok((await np.locator('main').innerText()).includes(first.id));
-  await np.goto(base+'visual-archive.html');assert.equal(await np.locator('.inspect-image').count(),0);assert.ok(await np.locator('.editorial-gallery figure > a').first().isVisible());await np.locator('.menu-toggle').click();assert.ok(await np.locator('#primary-navigation').isVisible());await nojs.close();
+  await np.goto(base+'visual-archive.html');assert.equal(await np.locator('.inspect-image').count(),0);assert.ok(await np.locator('.editorial-gallery figure > a').first().isVisible());await np.locator('.menu-toggle').click();assert.ok(await np.locator('#primary-navigation').isVisible());await np.goto(base+record);await np.locator('.menu-toggle').click();assert.ok(await np.locator('#primary-navigation').isVisible());assert.equal(await np.locator('.site-footer .footer-group').count(),3);await nojs.close();
   console.log('PASS: Chromium search, keyboard skip link, citation copying, navigation, no-JS fallback and responsive widths 320/768/1440. All '+pages.length+' public pages checked at 320px.');
   const audit=await browser.newContext({bypassCSP:true,viewport:{width:1280,height:900}}),ap=await audit.newPage(),blockers=[];
   for(const p of pages){
