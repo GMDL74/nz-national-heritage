@@ -21,3 +21,7 @@ PR 12 initial validation: deterministic generation and 215-page browser audit pa
 ## Source-led editorial reading rooms
 
 Stories now has a thematic directory and responsive museum-style reading-room banners. Existing approved collection-context imagery is reused only where the register permits; captions, source URLs, rights and context limitations remain visible. Unillustrated rooms use typographic covers. The first three chronological records are visible, with the remainder in native disclosure sections. All 166 generated record cards are compared byte-for-byte before and after the transformation; no new historical claims, complete-exhibition claims or new imagery. Browser tests cover theme navigation, record count, disclosures and no-JS access. Future collection counts and record listings remain generated from the reviewed projection.
+
+## Named award profile directory
+
+The People section uses generated coverage counts, a featured William Hardham record with the explicitly associated approved 1920 portrait and complete existing source/licence credits, responsive cards, and a local text/collection filter. All published award cards are preserved verbatim apart from an evidence-group attribute. The directory counts award profiles rather than unique persons; names retain published display order and no surname or identity resolution is inferred. Filtering is progressively enhanced; every record remains available without JavaScript. No biography expansion or new photographic acquisition claimed. Browser and deterministic output tests expanded.

@@ -354,3 +354,40 @@ body>header nav a[aria-current]{border-bottom-color:var(--gold)}
 @media(max-width:760px){.room-intro.room-illustrated{grid-template-columns:1fr}.room-photo img{max-height:320px}.room-index{gap:.7rem}}
 @media(max-width:560px){.room-index,.room-records{grid-template-columns:1fr}.room-intro{padding:1.15rem}.room-copy h2{font-size:2rem}.room-actions{align-items:flex-start;flex-direction:column}.room-photo figcaption{padding:.8rem}.reading-room{margin-bottom:2.5rem}}
 @media print{.room-directory,.room-return,.room-actions{display:none!important}.room-intro{background:white!important;color:black!important;border-color:#999}.room-copy h2,.room-copy .eyebrow,.room-copy .lead{color:black!important}.room-photo{break-inside:avoid}.room-more:not([open])>.room-records{display:block!important;content-visibility:visible!important}.room-records{display:block}.room-records article{break-inside:avoid}}
+
+
+/* Named award profiles: editorial feature and accessible directory. */
+.people-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding:1.35rem;background:#e9e4d7;border-top:2px solid #b69a60;margin:2rem 0}
+.people-metrics div{min-width:0;display:flex;flex-direction:column;gap:.45rem;padding-right:1rem;border-right:1px solid #c2b69f}
+.people-metrics div:last-child{border:0;padding-right:0}
+.people-metrics strong{font:400 clamp(2rem,4vw,3rem)/1 var(--display);color:var(--navy)}
+.people-metrics span{font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+.people-feature{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(1.3rem,4vw,3.5rem);align-items:center;background:var(--navy);color:var(--white);padding:clamp(1.15rem,3.5vw,2.6rem);border-top:3px solid #b69a60;margin:2rem 0 3.5rem}
+.people-portrait{background:var(--white);color:var(--ink);margin:0;min-width:0;border:1px solid #b5b09a}
+.people-portrait>a,.people-portrait picture{display:block;background:#e9e4d7}
+.people-portrait img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain}
+.people-portrait figcaption{padding:1rem;font-size:.8rem;line-height:1.5}
+.people-portrait figcaption strong{font:400 1.2rem/1.25 var(--display)}
+.people-portrait figcaption p{margin:.45rem 0}
+.people-portrait figcaption a{color:var(--link)}
+.people-feature-copy{min-width:0}
+.people-feature-copy h2{color:var(--white);font-size:clamp(2.2rem,4vw,3.5rem);margin:.45rem 0 1rem}
+.people-feature-copy .eyebrow{color:var(--gold)}
+.people-feature-copy .record-date{color:#e5e9df}
+.people-feature-copy .lead{font-family:var(--reading);color:var(--white)}
+.people-feature-copy a:not(.action){color:var(--white)}
+.people-feature-copy .action{background:var(--gold);color:var(--navy)}
+.people-feature-copy a:focus-visible{outline-color:var(--gold)}
+.people-browse{margin-bottom:2rem}
+.people-controls{max-width:none;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:.75rem 1.4rem;border-top:2px solid #b69a60}
+.people-controls[hidden],.people-grid [hidden]{display:none!important}
+.people-controls input,.people-controls select{width:100%;min-height:48px;margin:0}
+.people-controls [role=status]{grid-column:1/-1;color:var(--muted);font-size:.9rem}
+.people-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.people-grid .feature-record{box-shadow:none}
+.people-grid .feature-record h3{font-size:1.35rem}
+.people-grid .feature-record .record-date{font-size:.82rem;line-height:1.45}
+@media(max-width:960px){.people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.people-feature{grid-template-columns:1fr}.people-portrait img{max-height:340px}.people-controls{grid-template-columns:1fr}.people-metrics{grid-template-columns:1fr;gap:.8rem}.people-metrics div{border-right:0;border-bottom:1px solid #c2b69f;padding-bottom:.7rem}.people-metrics div:last-child{padding-bottom:0}}
+@media(max-width:560px){.people-grid{grid-template-columns:1fr}}
+@media print{.people-controls{display:none!important}.people-feature{background:white!important;color:black!important}.people-feature-copy h2,.people-feature-copy .eyebrow,.people-feature-copy .lead,.people-feature-copy .record-date,.people-feature-copy a{color:black!important}.people-grid{display:block}.people-grid article{break-inside:avoid}}
