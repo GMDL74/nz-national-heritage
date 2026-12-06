@@ -3754,5 +3754,635 @@
     "status": "Reviewed factual summary",
     "summary": "The Gazette records a silver medal for a separate rescue at Port Ahuriri in May 1901.",
     "title": "James Knowles — silver medal"
+  },
+  {
+    "id": "LCC-PRESS-18DDE4EB1FB7D95E7F1C",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Ethelbert W. Smith — certificate",
+    "summary": "The newspaper reports a certificate for Kaikōura water rescue.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-5C4A9D2CA24CFC7AEEE2",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Harry Haydon — letter of commendation",
+    "summary": "The newspaper reports a letter of commendation for Lyttelton water rescue.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-6BFCE98AC7062C67B9AF",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Mrs Nicoll — silver medal and framed certificate",
+    "summary": "The newspaper reports a silver medal and framed certificate for three rescues at the Devonport baths.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-747CAB8430837B5A766A",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "James K. Gunion — clasp",
+    "summary": "The newspaper reports a clasp for Napier water rescue; the report identifies the clasp as an addition to an earlier medal.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-F0495BC80595884F1E16",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Hugh Connor — letter of commendation",
+    "summary": "The newspaper reports a letter of commendation for Napier water rescue.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-9AC85A2A66D2262C1FA7",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "William Pool — framed certificate",
+    "summary": "The newspaper reports a framed certificate for Akaroa water rescue.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-B974D365534B7AE07131",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Thomas Slinn — silver medal",
+    "summary": "The newspaper reports a silver medal for Wellington water rescue.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-EE60D90C362EE804567F",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Constable Oliphant — vellum certificate",
+    "summary": "The newspaper reports a vellum certificate for attempted water rescue at Napier.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-9BB869CB7C91D552E7DA",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Constable Brookes — vellum certificate",
+    "summary": "The newspaper reports a vellum certificate for water rescue at Ross.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-D013DF379DE1755EB6C6",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "James Knowles — gold medal",
+    "summary": "The newspaper reports that a gold medal was awarded to James Knowles junior of Napier at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-E2153AA6D953DB6E4D23",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Frederick Kregar — silver medal",
+    "summary": "The newspaper reports that a silver medal was awarded to Frederick Kregar of Waverley at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-6AE5E565D8734B624211",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Charles Hansen — silver medal",
+    "summary": "The newspaper reports that a silver medal was awarded to Charles Hansen of Gisborne at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-E4197F4A77739FAB5577",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Richard Cassidy — bronze medal",
+    "summary": "The newspaper reports that a bronze medal was awarded to Richard Cassidy of Invercargill at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-EA225EC27F4FED5486F1",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Matthew Bennie — bronze medal",
+    "summary": "The newspaper reports that a bronze medal was awarded to Matthew Bennie of Brunnerton at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-CE650B61F904FBD4BEF7",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Walter William Hurley — bronze medal",
+    "summary": "The newspaper reports that a bronze medal was awarded to Walter William Hurley of Northcote at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-A2A77DDB3EB46BAFCBFD",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Hannah M. Mosley — framed certificate",
+    "summary": "The newspaper reports that a framed certificate was awarded to Hannah M. Mosley of Stirling at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-2EAB874B94DDA5539CA7",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Robert Hull — certificate",
+    "summary": "The newspaper reports that a certificate was awarded to Robert Hull of Christchurch at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-510A897848E81565450E",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "W. D. Reid — special letter of commendation",
+    "summary": "The newspaper reports that a special letter of commendation was awarded to W. D. Reid of Auckland at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-3FD3B52CE4BC793D1F77",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "A. Skinner — letter of commendation",
+    "summary": "The newspaper reports that a letter of commendation was awarded to A. Skinner of Auckland at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-6D553D51987828935F0C",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "James Cahill — letter of commendation",
+    "summary": "The newspaper reports that a letter of commendation was awarded to James Cahill of Auckland at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-9D4C6698067C9BA86F0E",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "James Kane — letter of commendation",
+    "summary": "The newspaper reports that a letter of commendation was awarded to James Kane of Timaru at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-8A2CD5ADFD63D5AE2EA6",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Mary Khouri — letter of commendation",
+    "summary": "The newspaper reports that a letter of commendation was awarded to Mary Khouri of Christchurch at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-48AA2307C720FF9F64B4",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Duncan Sinclair — gold medal",
+    "summary": "The newspaper reports a gold medal for protecting a fellow worker during a Petone earth collapse; the report distinguishes the society gold medal from the Stead medal.",
+    "date": "1904-12-03",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-556046ad-1094-51ae-9127-d32fb8fcf4d4",
+        "title": "Press, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/CHP19041203.2.11",
+        "locator": "3 December 1904, vol. LXI, issue 12056, p. 4, Conferment of Awards; named award entry"
+      }
+    ],
+    "attribution": "Press, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-5C4C34400A0F26B3C465",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "F. W. Holdsworth — silver medal",
+    "summary": "The newspaper reports a silver medal for New Plymouth water rescue.",
+    "date": "1904-12-07",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+        "title": "Evening Star, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19041207.2.82",
+        "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+      }
+    ],
+    "attribution": "Evening Star, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-A1477D18F417F3EAB0B2",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Henry Thompson — silver medal",
+    "summary": "The newspaper reports a silver medal for a rescue at Karangahake railway quarry.",
+    "date": "1904-12-07",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+        "title": "Evening Star, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19041207.2.82",
+        "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+      }
+    ],
+    "attribution": "Evening Star, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-B054160619A93B70B745",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "M. Denniston — bronze medal",
+    "summary": "The newspaper reports a bronze medal for Sumner water rescue.",
+    "date": "1904-12-07",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+        "title": "Evening Star, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19041207.2.82",
+        "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+      }
+    ],
+    "attribution": "Evening Star, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-C23E8E7C31B029019111",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Anders Lundin — bronze medal",
+    "summary": "The newspaper reports a bronze medal for helping save the crew of the Addenda at Palliser Bay.",
+    "date": "1904-12-07",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+        "title": "Evening Star, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19041207.2.82",
+        "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+      }
+    ],
+    "attribution": "Evening Star, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-387443ABE78F02A4F5E9",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Ansell Pickering — certificate",
+    "summary": "The newspaper reports a certificate for Wellington water rescue; a bronze medal was proposed but a certificate was decided.",
+    "date": "1904-12-03",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-556046ad-1094-51ae-9127-d32fb8fcf4d4",
+        "title": "Press, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/CHP19041203.2.11",
+        "locator": "3 December 1904, vol. LXI, issue 12056, p. 4, Conferment of Awards; named award entry"
+      }
+    ],
+    "attribution": "Press, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-4B0D4EB3624A8EFBF39A",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Patrick Francis Naughton — certificate",
+    "summary": "The newspaper reports a certificate for water rescue in July 1904.",
+    "date": "1904-12-03",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-556046ad-1094-51ae-9127-d32fb8fcf4d4",
+        "title": "Press, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/CHP19041203.2.11",
+        "locator": "3 December 1904, vol. LXI, issue 12056, p. 4, Conferment of Awards; named award entry"
+      }
+    ],
+    "attribution": "Press, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-83AC5BC3B8FBFE1F3EFD",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Gertrude Smith — certificate",
+    "summary": "The newspaper reports a certificate for Sumner water rescue.",
+    "date": "1904-12-07",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+        "title": "Evening Star, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19041207.2.82",
+        "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+      }
+    ],
+    "attribution": "Evening Star, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
   }
 ]
