@@ -83,7 +83,7 @@ const outputs=generate(json('data/records.json'),json('data/collections.json'),j
 const publicRows=json('data/records.json'),publicPaths=json('data/record-paths.json');
 for(const col of json('data/collections.json')){const p='collections/'+col.id+'.html';outputs[p]=collectionPage(read(p),col.id,publicRows,publicPaths);}
 outputs['datasets.html']=datasetPage(read('datasets.html'),json('data/records.json'),json('data/release.json'));
-const staticPages=[...fs.readdirSync(root).filter(p=>p.endsWith('.html')),...fs.readdirSync(path.join(root,'guides')).filter(p=>p.endsWith('.html')).map(p=>'guides/'+p)];
+const staticPages=[...fs.readdirSync(root).filter(p=>p.endsWith('.html')&&!/^google[a-f0-9]+\.html$/i.test(p)),...fs.readdirSync(path.join(root,'guides')).filter(p=>p.endsWith('.html')).map(p=>'guides/'+p)];
 outputs['sitemap.xml']=makeSitemap([...staticPages,'visual-archive.html'],json('data/collections.json'),json('data/records.json'),json('data/record-paths.json'),json('data/release.json'));
 outputs['exhibitions.html']=exhibitPage(publicRows,json('data/collections.json'),publicPaths,json('data/release.json'));
 const media=validateMedia(json('data/media.json'),publicRows,root);
