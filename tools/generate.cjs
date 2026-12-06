@@ -103,6 +103,8 @@ const {validateEditorial,validateResponsive,editorialOutputs}=require('./editori
 const visuals=validateEditorial(json('data/editorial-visuals.json'),publicRows,json('data/collections.json'),root);
 const variants=validateResponsive(json('data/responsive-visuals.json'),[...visuals,...gallery],root);
 editorialOutputs(outputs,visuals,gallery,publicRows,json('data/collections.json'),publicPaths,json('data/release.json'),read,variants);
+const {recordPresentation}=require('./record-presentation.cjs');
+for(const r of publicRows){const p='records/'+publicPaths[r.id]+'.html';outputs[p]=recordPresentation(outputs[p],r,publicPaths[r.id]);}
 const {peopleDirectory}=require('./people-directory.cjs');
 outputs['people.html']=peopleDirectory(outputs['people.html'],publicRows,publicPaths,json('data/collections.json'),visuals,variants);
 const {chronology}=require('./chronology.cjs');
