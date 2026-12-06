@@ -150,5 +150,29 @@
     "height": 900,
     "derivative_note": "Resized to a maximum edge of 1200 pixels; JPEG re-encoded, no generative alteration.",
     "publication_status": "approved"
+  },
+  {
+    "id": "mount-lifesaving-2008",
+    "title": "Surf lifesaving training, Mount Maunganui — 2008",
+    "date": "2008-02-03",
+    "caption": "Surf lifesavers training at Mount Maunganui Main Beach on 3 February 2008. A contextual view of lifesaving practice, not an image of a specific award recipient or rescue.",
+    "alt": "Surf lifesavers training on Mount Maunganui Main Beach.",
+    "credit": "QFSE Media; attribution requested: http://www.businesscompass.co.nz; via Wikimedia Commons",
+    "catalogue": "https://commons.wikimedia.org/wiki/File:New_Zealand-1842.jpg",
+    "rights": "CC BY-SA 3.0 NZ; re-encoded and resized copies under the same licence.",
+    "rights_url": "https://creativecommons.org/licenses/by-sa/3.0/nz/",
+    "collections": [
+      "lifesaving"
+    ],
+    "records": [],
+    "kind": "archival photograph",
+    "file": "assets/editorial/mount-lifesaving-2008.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/New_Zealand-1842.jpg",
+    "original_sha256": "826ed257e50587e4a02013babfe27583b131f030bd613af7e63a48df2e75e0e4",
+    "sha256": "7efb5806cb1f521414fc0dbd40fe3496e610585f3681a1250b9b7c7b9066638d",
+    "width": 900,
+    "height": 600,
+    "derivative_note": "JPEG re-encoded without cropping; WebP display copy resized. No generative alteration.",
+    "publication_status": "approved"
   }
 ]
