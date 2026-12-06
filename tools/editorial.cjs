@@ -45,7 +45,7 @@ function editorialOutputs(outputs,items,gallery,rows,cols,paths,release,read,var
  const get=p=>strip(outputs[p]??read(p));
  let h=get('index.html');
  h=h.replace('<aside class="hero-aside">',()=>'<aside class="hero-aside">'+figure(hero,'','hero'));
- for(const [id,pid] of Object.entries(cover)){const pic=byId.get(pid);
+ for(const [id,pid] of Object.entries(cover)){const pic=byId.get(id==='lost-voices'?'warner-letter-1915':pid);
  h=h.replace(/<article class="collection">[\s\S]*?<\/article>/g,a=>a.includes('href="collections/'+id+'.html"')?a.replace('<article class="collection">',()=>'<article class="collection">'+figure(pic,'','card')):a);}
  h=insert(h,'<p><a class="editorial-link" href="exhibitions.html">',begin+'<p class="visual-directory-link"><a href="visual-archive.html">Explore the visual archive</a> — authentic photographs and artwork, with original sources.</p>'+end);
  outputs['index.html']=h;

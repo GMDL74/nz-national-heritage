@@ -1,5 +1,5 @@
 """Build a deterministic, allowlisted static website candidate; never deploy."""
-import argparse, csv, hashlib, json, subprocess, sys, zipfile
+import argparse, csv, hashlib, json, re, subprocess, sys, zipfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit, unquote
 from html.parser import HTMLParser
@@ -25,6 +25,9 @@ def files():
         require(list(csv.DictReader(f))==guide['entries'],'Lost Voices CSV/JSON mismatch')
     for shard in read('data/search-index.json')['shards']:
         names.add('data/search/'+shard['file'])
+    # Preserve search-engine ownership tokens without indexing them as archival pages.
+    for p in ROOT.glob('google*.html'):
+        if re.fullmatch(r'google[a-f0-9]+\.html',p.name) and p.read_text(encoding='utf-8').strip()=='google-site-verification: '+p.name: names.add(p.name)
     for item in read('data/media.json')+read('data/photograph-gallery.json')+read('data/editorial-visuals.json')+read('data/responsive-visuals.json'): names.add(item['file'])
     payload={}
     for p in sorted(names):
