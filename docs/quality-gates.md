@@ -11,7 +11,7 @@ A successful workflow is necessary, but does not establish factual truth, legal 
 | Search | Full approved index coverage, accent-insensitive search, filters, failure handling and synthetic scale checks. |
 | Accessibility | Zero serious/critical automated findings; manual keyboard, screen reader, zoom and reflow review; no claim of certification. |
 | Browser | Search, citation copying, no-JavaScript fallback and representative mobile/tablet/desktop layouts. |
-| Performance and SEO | Six Lighthouse lab reports: homepage, search and record, mobile and desktop. Targets performance and SEO ≥95, accessibility and best practices 100 where achievable, LCP ≤2500ms, CLS ≤0.1. Exceptions logged and resolved or explicitly reviewed before approval. |
+| Performance and SEO | 28 Lighthouse lab reports across 12 representative page types, mobile and desktop, including three runs each for mobile homepage and search. Retain all measurements and report min/median/max. Targets performance and SEO ≥95, accessibility and best practices 100 where achievable, LCP ≤2500ms, CLS ≤0.1. Exceptions logged and resolved or explicitly reviewed before approval. |
 | Preservation | Reproducible ZIP, verified members/checksums, documented rights and restore procedure. |
 | Release authority | Owner approval of exact version, release note, backup/rollback and live verification after actual deployment. |
 
