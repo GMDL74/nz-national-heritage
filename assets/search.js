@@ -57,12 +57,13 @@ if (typeof document !== 'undefined') {
   const loader=createLoader(async path=>{const res=await fetch(path);if(!res.ok)throw Error('load');return res.json();});
   function render(append=false){if(!ready)return;
     const found=find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value,$('from').value,$('to').value,$('type').value);
- const url=new URL(location.href);for(const id of ['q','collection','conflict','sort','from','to','type']){const v=$(id).value;if(v)url.searchParams.set(id,v);else url.searchParams.delete(id);}history.replaceState(null,'',url);
+ const url=new URL(location.href);for(const id of ['q','collection','conflict','sort','from','to','type']){const v=$(id).value;if(v)url.searchParams.set(id,v);else url.searchParams.delete(id);}if(url.href!==location.href)history.replaceState(null,'',url);
     $('count').textContent=`${found.length} of ${index.title.length} reviewed records in scope · showing ${Math.min(visible,found.length)}`;
     if(!append)$('results').replaceChildren();
     if(!found.length)$('results').append(make('p',index.total===0?'No reviewed public records are available in this preview.':index.title.length?'No records match these filters. Try a shorter name or clear a filter.':'No reviewed records in this collection.'));
-    const start=append?Math.max(0,visible-limit):0;let firstNew=null;
-    for(const r of found.slice(start,visible)){const a=make('article',''),h=make('h2',''),link=make('a',r.title);link.href=r.path;h.append(link);a.append(h,make('p',r.summary),make('p',[r.metadata.author_display,r.metadata.conflict,r.metadata.record_date,r.metadata.date_type,r.metadata.record_type,r.metadata.locality,r.status].filter(Boolean).join(' · ')));$('results').append(a);if(!firstNew)firstNew=link;}
+    const start=append?Math.max(0,visible-limit):0;let firstNew=null;const fragment=document.createDocumentFragment();
+    for(const r of found.slice(start,visible)){const a=make('article',''),h=make('h2',''),link=make('a',r.title);link.href=r.path;h.append(link);a.append(h,make('p',r.summary),make('p',[r.metadata.author_display,r.metadata.conflict,r.metadata.record_date,r.metadata.date_type,r.metadata.record_type,r.metadata.locality,r.status].filter(Boolean).join(' · ')));fragment.append(a);if(!firstNew)firstNew=link;}
+    $('results').append(fragment);
     $('more').hidden=found.length<=visible;if(append&&firstNew)firstNew.focus();
   }
   async function changeScope(){const token=++generation;ready=false;visible=limit;$('count').textContent='Loading reviewed records…';$('results').setAttribute('aria-busy','true');$('results').replaceChildren();$('more').hidden=true;$('retry').hidden=true;$('conflict').disabled=true;$('type').disabled=true;

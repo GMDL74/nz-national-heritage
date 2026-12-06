@@ -302,3 +302,13 @@ footer .footer-links a{padding:.4rem 0}
  .mast.nav-enhanced .mobile-menu[open]>nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:absolute;top:100%;left:0;right:0;z-index:12;background:var(--navy);padding:.85rem;box-shadow:0 8px 20px #0003;border:1px solid #56726b}
  .mast.nav-enhanced .mobile-menu:not([open])>nav{display:none}
 }
+
+/* Unified institutional shell, all public pages. */
+.site-footer .foot{grid-template-columns:1.5fr 1fr 1fr 1.15fr;gap:2rem}
+.site-footer .footer-group a[aria-current]{color:var(--gold)}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem;border-top:1px solid #56726b;padding-top:1.15rem;margin-top:2rem;color:#e5e9df;font-size:.85rem}
+.footer-bottom a{color:var(--white)}
+body>header nav a[aria-current]{border-bottom-color:var(--gold)}
+@media(max-width:900px){.site-footer .foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.mast.nav-enhanced .mobile-menu[open]>nav{max-height:calc(100dvh - 90px);overflow:auto}.mobile-menu summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}}
+@media(max-width:560px){.site-footer .foot{grid-template-columns:1fr;gap:1.4rem}.footer-bottom{flex-direction:column}}

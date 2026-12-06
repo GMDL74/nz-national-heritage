@@ -1,11 +1,5 @@
 'use strict';
 (()=>{
- const menu=document.querySelector('.mobile-menu');
- if(menu){
-  const summary=menu.querySelector('summary');
-  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;summary.focus();}});
-  matchMedia('(max-width: 760px)').addEventListener?.('change',()=>{menu.open=false;});
- }
  const gallery=document.querySelector('div.editorial-gallery');
  if(!gallery||typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
  const items=[...gallery.querySelectorAll('figure.editorial-gallery')].map(figure=>({figure,link:figure.querySelector(':scope > a'),image:figure.querySelector('img'),caption:figure.querySelector('figcaption')})).filter(x=>x.link&&x.image&&x.caption);
