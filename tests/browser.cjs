@@ -10,6 +10,8 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
  const findings=[];
  try{
   const ctx=await browser.newContext({viewport:{width:320,height:900}}),page=await ctx.newPage(),errors=[];
+  const externalRequests=new Set();const localOrigin=new URL(base).origin;
+  ctx.on('request',r=>{const u=new URL(r.url());if(['http:','https:'].includes(u.protocol)&&u.origin!==localOrigin)externalRequests.add(u.origin+u.pathname);});
   page.on('pageerror',e=>errors.push(e.message));
   page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
   page.on('response',r=>{if(r.status()>=400)errors.push('HTTP '+r.status()+' '+r.url());});
@@ -63,13 +65,15 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   assert.deepEqual(errors,[],'uncaught page errors');
   for(const width of [320,768,1440]){
    await page.setViewportSize({width,height:900});
-   for(const p of ['index.html','search.html','collections.html','exhibitions.html','people.html','timelines.html','maps.html',record]){
+   for(const p of ['index.html','search.html','collections.html','exhibitions.html','people.html','timelines.html','maps.html','visual-archive.html','publications.html','learning.html','teaching-gallantry.html',record]){
     await page.goto(base+p);
     if(p==='search.html')await page.waitForFunction(()=>document.querySelector('#results article'));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,p+' overflow at '+width);
     if(reportDir){fs.mkdirSync(reportDir,{recursive:true});await page.screenshot({path:path.join(reportDir,p.replaceAll('/','-')+'-'+width+'.png'),fullPage:true});}
    }
   }
+  assert.deepEqual([...externalRequests],[],'unsolicited third-party network requests');
+  console.log('PASS: no third-party HTTP(S) requests in automated public browsing and responsive checks.');
   await ctx.close();
   const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:900}}),np=await nojs.newPage();
   await np.goto(base+'search.html');await np.locator('.search-fallback summary').click();
