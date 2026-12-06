@@ -88,5 +88,25 @@
     "height": 427,
     "bytes": 53232,
     "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "grant-lifesaving-medal-1929",
+    "file": "assets/responsive/grant-lifesaving-medal-1929.webp",
+    "sha256": "b243998da23964c89be7682ce9fb16d42f4bef6772bfdecb9c06265f6f6964a0",
+    "source_sha256": "e7a6ed475666f254c0391d64aa432684cfc54dceb7479909b049e3d8661e31be",
+    "width": 640,
+    "height": 640,
+    "bytes": 20556,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "cumming-british-war-medal",
+    "file": "assets/responsive/cumming-british-war-medal.webp",
+    "sha256": "56f402ab87a488eb11b881aee6091be281349a94139f6a3f6c5ee82e911b7db6",
+    "source_sha256": "9b3c905196d9ee6c31d461f3530316cac0d3d885e5868fb75e7445f47b23f5c2",
+    "width": 640,
+    "height": 640,
+    "bytes": 6188,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
   }
 ]
