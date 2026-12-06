@@ -1,0 +1,26 @@
+/* Local chronology presentation; no new historical dates or claims. */
+.chronology-summary{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1rem;background:var(--navy);border-top:3px solid #b69a60;color:var(--white);padding:1.5rem;margin:2rem 0}
+.chronology-summary div{min-width:0;display:flex;flex-direction:column;gap:.6rem}
+.chronology-summary strong{font:400 clamp(1.9rem,4vw,3.1rem)/1.15 var(--display);color:var(--gold);overflow-wrap:anywhere}
+.chronology-summary span{line-height:1.45;font-size:.85rem}
+.chronology-directory{margin:2.5rem 0}
+.decade-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}
+.decade-grid a{display:flex;min-width:0;flex-direction:column;gap:.45rem;border:1px solid var(--line);border-top:2px solid #b69a60;background:var(--white);padding:1rem;color:var(--ink);text-decoration:none}
+.decade-grid a:hover,.decade-grid a:focus-visible{background:#eee9dc;border-color:var(--link)}
+.decade-grid strong{font:400 1.5rem/1.2 var(--display);text-decoration:underline;text-underline-offset:.15em}
+.decade-grid span{font-size:.8rem;color:var(--muted)}
+.decade-grid meter{width:100%;height:.75rem;accent-color:var(--link)}
+.chronology-controls{background:var(--white);border:1px solid var(--line);border-top:2px solid #b69a60;padding:1.3rem;margin:2rem 0}
+.chronology-controls h2{margin-top:0}
+.chronology-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;align-items:end}
+.chronology-fields label{display:block;font-weight:650;margin-bottom:.4rem}
+.chronology-fields input,.chronology-fields select,.chronology-fields button{width:100%;min-width:0;min-height:48px;margin:0}
+.chronology-fields select{overflow:hidden;text-overflow:ellipsis}
+.chronology-controls[hidden],.chronology-directory[hidden],.timeline-list li[hidden]{display:none!important}
+.timeline-list li{scroll-margin-top:1.3rem}
+.timeline-list li:target{outline:2px solid #987d4b;outline-offset:4px}
+.timeline-list li .record-date:first-child{font:400 1.25rem/1.3 var(--display);color:var(--link)}
+.timeline-list-title,.chronology-list-title{margin-top:2rem}
+@media(max-width:900px){.decade-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.chronology-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.chronology-summary{grid-template-columns:1fr;gap:1.1rem}.decade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.chronology-fields{grid-template-columns:1fr}.chronology-controls{padding:1rem}}
+@media print{.chronology-controls,.chronology-directory{display:none!important}.chronology-summary{background:white!important;color:black!important}.chronology-summary strong{color:black!important}.timeline-list li{break-inside:avoid}}
