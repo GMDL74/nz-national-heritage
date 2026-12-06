@@ -21,7 +21,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.goto(base+'index.html');await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#main','skip link first focus');
   await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'main','skip link moves focus');
-  await page.locator('.menu-toggle').click();assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'),'true');assert.ok(await page.locator('#primary-navigation').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'),'false');assert.equal(await page.locator('#primary-navigation').isVisible(),false);assert.equal(await page.locator('.pathway').count(),5);
+  await page.locator('.menu-toggle').click();assert.equal(await page.locator('.mobile-menu').evaluate(el=>el.open),true);assert.ok(await page.locator('#primary-navigation').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('.mobile-menu').evaluate(el=>el.open),false);assert.equal(await page.locator('#primary-navigation').isVisible(),false);assert.equal(await page.locator('.pathway').count(),5);
   await page.locator('input[name=q]').fill(first.title);await page.locator('form[role=search] button').click();
   await page.waitForURL(/search\.html\?q=/);
   await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
@@ -64,7 +64,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await np.goto(base+'search.html');await np.locator('.search-fallback summary').click();
   assert.equal(await np.locator('.search-fallback a:visible').count(),rows.length);
   await np.goto(base+record);assert.ok((await np.locator('main').innerText()).includes(first.id));
-  await np.goto(base+'visual-archive.html');assert.equal(await np.locator('.inspect-image').count(),0);assert.ok(await np.locator('.editorial-gallery figure > a').first().isVisible());assert.ok(await np.locator('body>header nav').isVisible());await nojs.close();
+  await np.goto(base+'visual-archive.html');assert.equal(await np.locator('.inspect-image').count(),0);assert.ok(await np.locator('.editorial-gallery figure > a').first().isVisible());await np.locator('.menu-toggle').click();assert.ok(await np.locator('#primary-navigation').isVisible());await nojs.close();
   console.log('PASS: Chromium search, keyboard skip link, citation copying, navigation, no-JS fallback and responsive widths 320/768/1440. All '+pages.length+' public pages checked at 320px.');
   const audit=await browser.newContext({bypassCSP:true,viewport:{width:1280,height:900}}),ap=await audit.newPage(),blockers=[];
   for(const p of pages){

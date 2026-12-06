@@ -1,15 +1,10 @@
 'use strict';
 (()=>{
- const mast=document.querySelector('body>header .mast'),nav=mast?.querySelector('nav');
- if(mast&&nav&&typeof matchMedia==='function'){
-  const button=document.createElement('button');button.type='button';button.className='menu-toggle';button.textContent='Menu';
-  nav.id='primary-navigation';button.setAttribute('aria-controls',nav.id);button.setAttribute('aria-expanded','false');
-  mast.insertBefore(button,nav);mast.classList.add('nav-enhanced');
-  const small=matchMedia('(max-width: 760px)');
-  function set(open){mast.classList.toggle('menu-open',open);button.setAttribute('aria-expanded',String(open));button.textContent=open?'Close menu':'Menu';}
-  button.addEventListener('click',()=>set(!mast.classList.contains('menu-open')));
-  mast.addEventListener('keydown',e=>{if(e.key==='Escape'&&mast.classList.contains('menu-open')){set(false);button.focus();}});
-  small.addEventListener?.('change',()=>set(false));
+ const menu=document.querySelector('.mobile-menu');
+ if(menu){
+  const summary=menu.querySelector('summary');
+  menu.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;summary.focus();}});
+  matchMedia('(max-width: 760px)').addEventListener?.('change',()=>{menu.open=false;});
  }
  const gallery=document.querySelector('div.editorial-gallery');
  if(!gallery||typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;

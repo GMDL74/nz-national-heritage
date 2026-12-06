@@ -289,3 +289,16 @@ footer .footer-links a{padding:.4rem 0}
 }
 @media(max-width:420px){.mast.nav-enhanced .brand{font-size:1.1rem;padding-left:2.8rem;background-size:34px 34px;min-height:44px}.mast.nav-enhanced .brand strong{font-size:.83rem;letter-spacing:.035em}.pathway{padding:.85rem}.pathway-text strong{font-size:1.15rem}.pathway-text span{font-size:.8rem}.archive-viewer{width:calc(100vw - .75rem);max-height:calc(100dvh - .75rem);padding:.65rem}.viewer-tools button{padding:.4rem .55rem}.viewer-status{margin-left:0;width:100%}}
 @media print{.archive-pathways,.inspect-image,.archive-viewer,.menu-toggle{display:none!important}}
+
+/* Native disclosure avoids post-paint navigation layout shift. */
+.mobile-menu{display:none}
+@media(max-width:760px){
+ .mast.nav-enhanced{position:relative}
+ .mast.nav-enhanced>nav{display:none}
+ .mast.nav-enhanced .mobile-menu{display:block;justify-self:end}
+ .mast.nav-enhanced .mobile-menu summary{list-style:none;cursor:pointer;white-space:nowrap}
+ .mobile-menu summary::-webkit-details-marker{display:none}
+ .mobile-menu[open] summary{background:var(--gold);color:var(--navy)}
+ .mast.nav-enhanced .mobile-menu[open]>nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:absolute;top:100%;left:0;right:0;z-index:12;background:var(--navy);padding:.85rem;box-shadow:0 8px 20px #0003;border:1px solid #56726b}
+ .mast.nav-enhanced .mobile-menu:not([open])>nav{display:none}
+}
