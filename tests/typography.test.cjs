@@ -16,3 +16,5 @@ test('unmodified licensed webfont contains Māori macrons and combining macron',
  for(const ch of 'ĀĒĪŌŪāēīōū\u0304')assert.ok(glyph(ch.codePointAt(0)),'Missing glyph '+ch);
 });
 test('font allowance is restricted to the selected editorial pages',()=>{const selected=new Set(['index.html','exhibitions.html','people.html','timelines.html','maps.html','visual-archive.html']);for(const p of fs.readdirSync(root).filter(p=>p.endsWith('.html'))){const h=read(p).toString('utf8');assert.equal(h.includes('assets/typography.css'),selected.has(p),p);assert.equal(h.includes("font-src 'self';"),selected.has(p),p);}for(const p of fs.readdirSync(path.join(root,'records')).filter(p=>p.endsWith('.html')))assert.ok(!read('records/'+p).toString('utf8').includes('typography.css'),p);});
+
+test('homepage font stylesheet applies only above mobile breakpoint',()=>{assert.ok(read('index.html').toString('utf8').includes('<link rel="stylesheet" href="assets/typography.css" media="(min-width: 761px)">'));});

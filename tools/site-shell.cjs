@@ -9,10 +9,10 @@ const groups=[
 const typographyPages=new Set(['index.html','exhibitions.html','people.html','timelines.html','maps.html','visual-archive.html']);
 function siteShell(p,h){
  // A cloned discovery page must not inherit another page's optional font allowance.
- h=h.replace(/<link rel="stylesheet" href="assets\/typography.css">/g,'').replace(/ font-src 'self';/g,'');
+ h=h.replace(/<link rel="stylesheet" href="assets\/typography.css"(?: media="\(min-width: 761px\)")?>/g,'').replace(/ font-src 'self';/g,'');
  if(typographyPages.has(p)){
   if(!h.includes("img-src 'self';"))throw Error('Unexpected font CSP: '+p);
-  h=h.replace("img-src 'self';","img-src 'self'; font-src 'self';").replace('</head>',()=>'<link rel="stylesheet" href="assets/typography.css"></head>');
+  h=h.replace("img-src 'self';","img-src 'self'; font-src 'self';").replace('</head>',()=>'<link rel="stylesheet" href="assets/typography.css"'+(p==='index.html'?' media="(min-width: 761px)"':'')+'></head>');
  }
  const prefix=p==='404.html'?'/nz-national-heritage/':p.includes('/')?'../':'';
  const links=items=>items.map(([u,t])=>'<a'+(p===u?' aria-current="page"':'')+' href="'+prefix+u+'">'+t+'</a>').join('');
