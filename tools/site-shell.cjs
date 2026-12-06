@@ -6,7 +6,14 @@ const groups=[
 ['Research',[primary[4],primary[5],['sources.html','Source catalogue'],['datasets.html','Datasets'],['coverage.html','Coverage'],['releases.html','Release history']]],
 ['About &amp; contact',[primary[6],['publications.html','Publications'],['public-benefit.html','Public benefit'],['methodology.html','Methodology'],['rights.html','Rights and privacy'],['corrections.html','Corrections and contact'],['accessibility.html','Accessibility']]]
 ];
+const typographyPages=new Set(['index.html','exhibitions.html','people.html','timelines.html','maps.html','visual-archive.html']);
 function siteShell(p,h){
+ // A cloned discovery page must not inherit another page's optional font allowance.
+ h=h.replace(/<link rel="stylesheet" href="assets\/typography.css">/g,'').replace(/ font-src 'self';/g,'');
+ if(typographyPages.has(p)){
+  if(!h.includes("img-src 'self';"))throw Error('Unexpected font CSP: '+p);
+  h=h.replace("img-src 'self';","img-src 'self'; font-src 'self';").replace('</head>',()=>'<link rel="stylesheet" href="assets/typography.css"></head>');
+ }
  const prefix=p==='404.html'?'/nz-national-heritage/':p.includes('/')?'../':'';
  const links=items=>items.map(([u,t])=>'<a'+(p===u?' aria-current="page"':'')+' href="'+prefix+u+'">'+t+'</a>').join('');
  const header='<header><div class="wrap mast nav-enhanced"><a class="brand" href="'+prefix+'index.html">New Zealand<br><strong>National Heritage</strong></a><nav aria-label="Main navigation">'+links(primary)+'</nav><!-- BEGIN MOBILE NAV --><details class="mobile-menu"><summary class="menu-toggle">Menu</summary><nav id="primary-navigation" aria-label="Mobile navigation">'+links([...primary,...extra])+'</nav></details><!-- END MOBILE NAV --></div></header>';
