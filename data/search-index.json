@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "total": 149,
+  "total": 166,
   "shards": [
     {
       "collection": "lost-voices",
@@ -29,7 +29,7 @@
     },
     {
       "collection": "lifesaving",
-      "count": 40,
+      "count": 57,
       "file": "lifesaving-00000.json"
     },
     {

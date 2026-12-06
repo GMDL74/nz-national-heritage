@@ -1,6 +1,6 @@
 {
-  "dataset_version": "1.6.0",
-  "total": 149,
+  "dataset_version": "1.7.0",
+  "total": 166,
   "collections": [
     {
       "id": "lost-voices",
@@ -24,7 +24,7 @@
     },
     {
       "id": "lifesaving",
-      "count": 40
+      "count": 57
     },
     {
       "id": "document-recovery",

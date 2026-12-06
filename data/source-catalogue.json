@@ -862,6 +862,33 @@
     ]
   },
   {
+    "source_id": "LCC-NOTICE-SRC-a9d968ede7d5c33229ee",
+    "title": "New Zealand Gazette, No. 106, 19 December 1901",
+    "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=20",
+    "records": [
+      {
+        "record_id": "LCC-1901-46",
+        "locator": "p. 2426, case 46; PDF page 20; digitised text lines 2936–2942"
+      },
+      {
+        "record_id": "LCC-1901-47",
+        "locator": "p. 2426, case 47; PDF page 20; digitised text lines 2943–2957"
+      },
+      {
+        "record_id": "LCC-1901-48",
+        "locator": "p. 2426, case 48; PDF page 20; digitised text lines 2958–2976"
+      },
+      {
+        "record_id": "LCC-1901-50",
+        "locator": "p. 2426, case 50; PDF page 20; digitised text lines 2996–3002"
+      },
+      {
+        "record_id": "LCC-1901-51",
+        "locator": "p. 2426, case 51; PDF page 20; digitised text lines 2977–3002"
+      }
+    ]
+  },
+  {
     "source_id": "LCC-NOTICE-SRC-c034069c18905ef91a65",
     "title": "New Zealand Gazette, No. 66, 6 September 1894",
     "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1894/1894%20ISSUE%20066.pdf#page=9",
@@ -943,6 +970,26 @@
       {
         "record_id": "LCC-1901-42",
         "locator": "p. 2425, case 42; PDF page 19; digitised text lines 2890–2903"
+      },
+      {
+        "record_id": "LCC-1901-36",
+        "locator": "p. 2425, case 36; PDF page 19; digitised text lines 2811–2832"
+      },
+      {
+        "record_id": "LCC-1901-37",
+        "locator": "p. 2425, case 37; PDF page 19; digitised text lines 2811–2832"
+      },
+      {
+        "record_id": "LCC-1901-43",
+        "locator": "p. 2425, case 43; PDF page 19; digitised text lines 2904–2922"
+      },
+      {
+        "record_id": "LCC-1901-44",
+        "locator": "p. 2425, case 44; PDF page 19; digitised text lines 2904–2922"
+      },
+      {
+        "record_id": "LCC-1901-45",
+        "locator": "p. 2425–2426, case 45; PDF page 19 and following page; digitised text lines 2923–2935"
       }
     ]
   },
@@ -990,6 +1037,34 @@
       {
         "record_id": "LCC-1900-8",
         "locator": "p. 1529, case 8; PDF page 9; digitised text lines 1255–1262"
+      },
+      {
+        "record_id": "LCC-1900-14",
+        "locator": "p. 1529, case 14; PDF page 9; digitised text lines 1298–1302"
+      },
+      {
+        "record_id": "LCC-1900-15",
+        "locator": "p. 1529, case 15; PDF page 9; digitised text lines 1303–1312"
+      },
+      {
+        "record_id": "LCC-1900-16",
+        "locator": "p. 1529, case 16; PDF page 9; digitised text lines 1313–1321"
+      },
+      {
+        "record_id": "LCC-1900-17",
+        "locator": "p. 1529, case 17; PDF page 9; digitised text lines 1322–1328"
+      },
+      {
+        "record_id": "LCC-1900-18",
+        "locator": "p. 1529, case 18; PDF page 9; digitised text lines 1329–1336"
+      },
+      {
+        "record_id": "LCC-1900-19",
+        "locator": "p. 1529, case 19; PDF page 9; digitised text lines 1337–1345"
+      },
+      {
+        "record_id": "LCC-1900-20",
+        "locator": "p. 1529–1530, case 20; PDF page 9 and following page; digitised text lines 1346–1352"
       }
     ]
   },
