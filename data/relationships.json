@@ -1,5 +1,5 @@
 {
-  "dataset_version": "1.7.0",
+  "dataset_version": "1.8.0",
   "meaning": "Shared source identifier or explicit place mention only. No inferred personal relationship, co-presence, causation or event sequence.",
   "groups": [
     {
@@ -1004,6 +1004,191 @@
           "record_id": "PR027-008",
           "source_id": "SM-S001",
           "locator": "Named roll entry for Frederick John Martin James, line 89; inclusion scope, lines 3–8"
+        }
+      ]
+    },
+    {
+      "id": "source:SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+      "kind": "shared-source",
+      "label": "Feilding Star, Rewards for Bravery",
+      "members": [
+        {
+          "record_id": "LCC-PRESS-E2153AA6D953DB6E4D23",
+          "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+          "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-6AE5E565D8734B624211",
+          "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+          "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-E4197F4A77739FAB5577",
+          "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+          "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-EA225EC27F4FED5486F1",
+          "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+          "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-CE650B61F904FBD4BEF7",
+          "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+          "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-A2A77DDB3EB46BAFCBFD",
+          "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+          "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+        }
+      ]
+    },
+    {
+      "id": "source:SRC-556046ad-1094-51ae-9127-d32fb8fcf4d4",
+      "kind": "shared-source",
+      "label": "Press, Royal Humane Society",
+      "members": [
+        {
+          "record_id": "LCC-PRESS-48AA2307C720FF9F64B4",
+          "source_id": "SRC-556046ad-1094-51ae-9127-d32fb8fcf4d4",
+          "locator": "3 December 1904, vol. LXI, issue 12056, p. 4, Conferment of Awards; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-387443ABE78F02A4F5E9",
+          "source_id": "SRC-556046ad-1094-51ae-9127-d32fb8fcf4d4",
+          "locator": "3 December 1904, vol. LXI, issue 12056, p. 4, Conferment of Awards; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-4B0D4EB3624A8EFBF39A",
+          "source_id": "SRC-556046ad-1094-51ae-9127-d32fb8fcf4d4",
+          "locator": "3 December 1904, vol. LXI, issue 12056, p. 4, Conferment of Awards; named award entry"
+        }
+      ]
+    },
+    {
+      "id": "source:SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+      "kind": "shared-source",
+      "label": "Southland Times, Physical Training, Life-saving awards",
+      "members": [
+        {
+          "record_id": "LCC-PRESS-18DDE4EB1FB7D95E7F1C",
+          "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+          "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-5C4A9D2CA24CFC7AEEE2",
+          "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+          "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-6BFCE98AC7062C67B9AF",
+          "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+          "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-747CAB8430837B5A766A",
+          "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+          "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-F0495BC80595884F1E16",
+          "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+          "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-9AC85A2A66D2262C1FA7",
+          "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+          "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-B974D365534B7AE07131",
+          "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+          "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-EE60D90C362EE804567F",
+          "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+          "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-9BB869CB7C91D552E7DA",
+          "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+          "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+        }
+      ]
+    },
+    {
+      "id": "source:SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+      "kind": "shared-source",
+      "label": "Evening Star, Royal Humane Society",
+      "members": [
+        {
+          "record_id": "LCC-PRESS-5C4C34400A0F26B3C465",
+          "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+          "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-A1477D18F417F3EAB0B2",
+          "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+          "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-B054160619A93B70B745",
+          "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+          "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-C23E8E7C31B029019111",
+          "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+          "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-83AC5BC3B8FBFE1F3EFD",
+          "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+          "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+        }
+      ]
+    },
+    {
+      "id": "source:SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+      "kind": "shared-source",
+      "label": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+      "members": [
+        {
+          "record_id": "LCC-PRESS-D013DF379DE1755EB6C6",
+          "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+          "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-2EAB874B94DDA5539CA7",
+          "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+          "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-510A897848E81565450E",
+          "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+          "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-3FD3B52CE4BC793D1F77",
+          "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+          "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-6D553D51987828935F0C",
+          "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+          "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-9D4C6698067C9BA86F0E",
+          "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+          "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+        },
+        {
+          "record_id": "LCC-PRESS-8A2CD5ADFD63D5AE2EA6",
+          "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+          "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
         }
       ]
     }
