@@ -1,4 +1,5 @@
 'use strict';
+const {siteShell}=require('../tools/site-shell.cjs');
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {discovery}=require('../tools/discovery.cjs');
 const {galleryMarkup,validateGallery}=require('../tools/gallery.cjs');
@@ -7,7 +8,7 @@ const args=[j('data/records.json'),j('data/collections.json'),j('data/record-pat
 test('public source, people, place and output metrics regenerate exactly',()=>{
  const out=discovery(...args);
  const photos=validateGallery(j('data/photograph-gallery.json'),args[4],root);
- for(const [p,v] of Object.entries(out))assert.equal(p==='maps.html'?v.replace('</section></main>',()=>galleryMarkup(photos)+'</section></main>'):v,read(p),p);
+ for(const [p,v] of Object.entries(out)){const rendered=p==='maps.html'?v.replace('</section></main>',()=>galleryMarkup(photos)+'</section></main>'):v;assert.equal(p.endsWith('.html')?siteShell(p,rendered):rendered,read(p),p);}
  const summary=JSON.parse(out['data/public-benefit.json']);
  assert.equal(summary.reviewed_records,args[0].length);
  assert.equal(summary.visitor_count,null);
