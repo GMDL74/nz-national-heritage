@@ -1,0 +1,59 @@
+[
+  {
+    "id": "upham-war-art",
+    "filename": "Charles Upham (14071197975).jpg",
+    "title": "Charles Upham — portrait by Peter McIntyre",
+    "date": "2007-04-19 (catalogue image date; artwork date not established here)",
+    "caption": "Portrait of Charles Upham attributed to Peter McIntyre in the Archives New Zealand War Art Collection. The catalogue image date is not the date of the painting or the gallantry action.",
+    "credit": "Peter McIntyre; Archives New Zealand, AAAC 898 NCWA 72; via Wikimedia Commons",
+    "catalogue": "https://commons.wikimedia.org/wiki/File:Charles_Upham_(14071197975).jpg",
+    "rights": "CC BY-SA 2.0; retain the same licence on derivatives.",
+    "rights_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "collections": [
+      "gallantry"
+    ],
+    "records": [
+      "PR013-GB-007"
+    ],
+    "kind": "archival artwork",
+    "publication_status": "candidate",
+    "review_note": "Archives New Zealand Flickr release and Commons licence-review record identify CC BY-SA 2.0. Check the artwork and reproduction rights independently before approval."
+  },
+  {
+    "id": "grant-lifesaving-medal-1929",
+    "filename": "Medal, award (AM 2001.25.451-1).jpg",
+    "title": "Royal Life Saving Society medal awarded to R. J. C. Grant",
+    "date": "1929-08-06 (inscribed award date)",
+    "caption": "Auckland Museum catalogues this bronze medal as awarded to Reginald J. C. Grant on 6 August 1929. The object is a contextual example of lifesaving recognition, not evidence of any particular rescue.",
+    "credit": "Auckland Museum Tāmaki Paenga Hira, 2001.25.451, Brent Mackrell Collection; via Wikimedia Commons",
+    "catalogue": "https://commons.wikimedia.org/wiki/File:Medal,_award_(AM_2001.25.451-1).jpg",
+    "rights": "CC BY 4.0; identify changes to display copies.",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "collections": [
+      "lifesaving"
+    ],
+    "records": [],
+    "kind": "museum object photograph",
+    "publication_status": "candidate",
+    "review_note": "Commons catalogue attributes the photograph to Auckland Museum under CC BY 4.0. Do not conflate this medal with a gallantry or rescue award."
+  },
+  {
+    "id": "cumming-british-war-medal",
+    "filename": "Medal, campaign (AM 2006.44.2-3).jpg",
+    "title": "British War Medal awarded to Sister Kathleen Susan Cumming",
+    "date": "1919 (catalogued object date)",
+    "caption": "Auckland Museum identifies the British War Medal as awarded to Sister Kathleen Susan Cumming of the New Zealand Army Nursing Service. This is a campaign medal, not a gallantry award or a photograph of nursing activity.",
+    "credit": "William McMillan (maker); Auckland War Memorial Museum Tāmaki Paenga Hira, 2006.44.2; via Wikimedia Commons",
+    "catalogue": "https://commons.wikimedia.org/wiki/File:Medal,_campaign_(AM_2006.44.2-3).jpg",
+    "rights": "CC BY 4.0; identify changes to display copies.",
+    "rights_url": "https://creativecommons.org/licenses/by/4.0/",
+    "collections": [
+      "service-memory",
+      "document-recovery"
+    ],
+    "records": [],
+    "kind": "museum object photograph",
+    "publication_status": "candidate",
+    "review_note": "Auckland Museum CCBY release is recorded in the Commons file description. Candidate is contextual only; no new biographical claims."
+  }
+]

@@ -1,0 +1,30 @@
+name: Acquire reviewed archival image candidates
+on:
+  push:
+    branches:
+      - 'heritage/visual-acquisition-20261206'
+    paths:
+      - 'tools/acquire_visual_candidates.py'
+      - 'docs/visual-acquisition-candidates.json'
+      - '.github/workflows/acquire-visual-candidates.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned image processing dependency outside the website
+        run: python3 -m pip install --target "$RUNNER_TEMP/heritage-image-deps" Pillow==11.3.0
+      - name: Acquire explicit catalogue candidates, no publication
+        run: PYTHONPATH="$RUNNER_TEMP/heritage-image-deps" python3 tools/acquire_visual_candidates.py "$RUNNER_TEMP/heritage-image-candidates"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: archival-image-review-candidates
+          path: ${{ runner.temp }}/heritage-image-candidates/
+          retention-days: 14
+          if-no-files-found: error
