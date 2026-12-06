@@ -1,0 +1,29 @@
+/* Scoped public learning library and teaching worksheet presentation. */
+.learning-hero{background:var(--navy);color:var(--white);padding:clamp(2rem,6vw,4rem) 0;border-bottom:4px solid #b69a60}
+.learning-hero .eyebrow{color:var(--gold)}.learning-hero .lead{max-width:52rem}
+.learning-jump{gap:.4rem 1.4rem;margin-top:1rem}
+.learning-jump a{color:var(--white);border-bottom:1px solid var(--gold);font-weight:600}
+.learning-jump a:focus-visible{outline-color:var(--gold)}
+.learning-library section{margin:0 0 2.4rem;scroll-margin-top:1.5rem}
+.learning-library section:last-child{margin-bottom:0}
+.learning-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-bottom:2.5rem}
+.learning-metrics>div{padding:1rem;border-top:3px solid #a5844b;background:var(--white);min-width:0}
+.learning-metrics strong{display:block;font:400 clamp(1.7rem,4vw,2.7rem)/1.1 Georgia,serif}
+.learning-metrics span{font-size:.86rem;display:block;margin-top:.45rem;color:var(--muted)}
+.learning-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.2rem 0}
+.learning-card{padding:1.25rem;background:var(--white);border:1px solid var(--line);border-top:3px solid #a5844b;min-width:0}
+.learning-card h3{font:400 1.4rem/1.3 Georgia,serif;margin-bottom:.7rem}
+.learning-card .eyebrow{margin-bottom:.65rem}
+.learning-card .learning-meta{font-size:.85rem;color:var(--muted)}
+.learning-open{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.learning-review,.learning-source{background:var(--white);border-left:3px solid #a5844b;padding:1.15rem 1.3rem}
+.learning-review{margin:1.2rem 0}.learning-review p{margin:.5rem 0 0}
+.learning-repositories{display:flex;flex-wrap:wrap;gap:.65rem 2rem;padding-left:1.2rem}
+.activity-jump{padding:1rem;background:var(--white);border:1px solid var(--line);gap:.25rem 1rem;margin:1.5rem 0 2rem}
+.activity-jump a{color:var(--link);text-decoration:underline;font-size:.9rem}
+.learning-activity h2[id]{scroll-margin-top:1.5rem}
+.learning-activity .worksheet-instruction{font-size:.9rem;color:var(--muted)}
+.learning-activity .learning-tasks>li{border-top:1px solid var(--line);padding:1.1rem 0}
+.learning-activity .worksheet-space{min-height:3rem}
+@media(max-width:760px){.learning-grid{grid-template-columns:1fr}.learning-jump{flex-direction:column;align-items:flex-start}.learning-metrics{grid-template-columns:1fr}.activity-jump{flex-direction:column;align-items:flex-start}}
+@media print{.learning-hero{background:white;color:black;padding:0}.learning-hero .eyebrow{color:black}.learning-jump,.activity-jump,.worksheet-instruction{display:none}.learning-card,.learning-tasks>li{break-inside:avoid}.learning-activity .worksheet-space{min-height:5rem}}

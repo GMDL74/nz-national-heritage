@@ -6,3 +6,13 @@ const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p
 const args=[j('data/records.json'),j('data/verification-scope.json'),j('data/record-paths.json'),j('data/release.json'),read('learning.html')];
 test('teaching and institutional outputs reproduce exact files',()=>{for(const [p,v] of Object.entries(learningResources(...args)))assert.equal(p.endsWith('.html')?siteShell(p,v):v,read(p),p);});
 test('missing evidence prevents teaching generation; no submission or acceptance invented',()=>{assert.throws(()=>learningResources(args[0].slice(1),...args.slice(1)));for(const item of j('data/institutional-candidates.json')){assert.equal(item.external_submission,null);assert.equal(item.external_acceptance,null);for(const r of item.records)assert.equal(r.verification_scope,args[1][r.id]);}});
+
+test('learning library preserves teaching tasks, evidence and review limits',()=>{
+ const h=read('learning.html'),data=j('data/teaching-resources.json');
+ for(const id of ['classroom','source-guide','research-skills','external-resources']){assert.ok(h.includes('id="'+id+'"'));assert.ok(h.includes('href="#'+id+'"'));}
+ assert.equal([...h.matchAll(/Research skills · \d\d/g)].length,6);
+ assert.ok(h.includes('No curriculum approval, school adoption or external endorsement is claimed'));
+ const escape=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+ for(const p of data.packs){const html=read('teaching-'+p.id+'.html');assert.ok(html.includes('Teaching resource candidate'));assert.ok(html.includes(escape(p.sensitivity)));for(const v of [...p.objectives,...p.tasks.flat(),...p.teacher_notes])assert.ok(html.includes(escape(v)),v);for(const id of p.record_ids){assert.ok(html.includes('href="records/'+args[2][id]+'.html"'));assert.ok(html.includes(escape(args[1][id])));}for(const id of ['objectives','evidence','worksheet','teacher-notes','attribution']){assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('href="#'+id+'"'));}}
+ assert.ok(!read('institutions.html').includes('learning.css'));
+});
