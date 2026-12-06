@@ -97,6 +97,8 @@ Object.assign(outputs,relationshipResources(publicRows,json('data/places.json'),
 const {galleryMarkup,validateGallery}=require('./gallery.cjs');
 const gallery=validateGallery(json('data/photograph-gallery.json'),json('data/places.json'),root);
 outputs['maps.html']=outputs['maps.html'].replace('</section></main>',()=>galleryMarkup(gallery)+'</section></main>');
+const {mapPresentation}=require('./map-presentation.cjs');
+outputs['maps.html']=mapPresentation(outputs['maps.html'],json('data/places.json'));
 const {validateEditorial,validateResponsive,editorialOutputs}=require('./editorial.cjs');
 const visuals=validateEditorial(json('data/editorial-visuals.json'),publicRows,json('data/collections.json'),root);
 const variants=validateResponsive(json('data/responsive-visuals.json'),[...visuals,...gallery],root);
