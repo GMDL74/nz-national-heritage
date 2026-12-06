@@ -25,6 +25,6 @@ function readingRooms(h,rows,cols,visuals,gallery,variants){
  const original=[...h.matchAll(/<article class="feature-record">[\s\S]*?<\/article>/g)].map(m=>m[0]);
  const final=[...result.matchAll(/<article class="feature-record">[\s\S]*?<\/article>/g)].map(m=>m[0]);
  if(original.length!==rows.length||JSON.stringify(original)!==JSON.stringify(final))throw Error('Historical reading-room content altered');
- return result;
+ return result.replace(/<link rel="stylesheet" href="assets\/exhibitions.css">/g,'').replace('</head>',()=>'<link rel="stylesheet" href="assets/exhibitions.css"></head>');
 }
 module.exports={readingRooms};

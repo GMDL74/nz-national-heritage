@@ -20,6 +20,6 @@ function peopleDirectory(h,rows,paths,cols,visuals,variants){
  let result=h.replace(re,()=>metrics+portrait+controls+grid).replace(/<script src="assets\/discovery-filter.js" defer><\/script>/g,'').replace('</body>',()=>'<script src="assets/discovery-filter.js" defer></script></body>');
  const newCards=[...result.matchAll(/<article class="feature-record" data-evidence-group="[^"]+">[\s\S]*?<\/article>/g)].map(m=>m[0].replace(/ data-evidence-group="[^"]+"/,''));
  if(JSON.stringify(cards)!==JSON.stringify(newCards))throw Error('Profile evidence changed');
- return result;
+ return result.replace(/<link rel="stylesheet" href="assets\/people.css">/g,'').replace('</head>',()=>'<link rel="stylesheet" href="assets/people.css"></head>');
 }
 module.exports={peopleDirectory};
