@@ -14,6 +14,8 @@ function siteShell(p,h){
   if(!h.includes("img-src 'self';"))throw Error('Unexpected font CSP: '+p);
   h=h.replace("img-src 'self';","img-src 'self'; font-src 'self';").replace('</head>',()=>'<link rel="stylesheet" href="assets/typography.css"'+(p==='index.html'?' media="(min-width: 761px)"':'')+'></head>');
  }
+ h=h.replace(/<link rel="stylesheet" href="assets\/learning.css">/g,'');
+ if(['learning.html','teaching.html','teaching-antarctic.html','teaching-gallantry.html'].includes(p))h=h.replace('</head>','<link rel="stylesheet" href="assets/learning.css"></head>');
  const prefix=p==='404.html'?'/nz-national-heritage/':p.includes('/')?'../':'';
  const links=items=>items.map(([u,t])=>'<a'+(p===u?' aria-current="page"':'')+' href="'+prefix+u+'">'+t+'</a>').join('');
  const header='<header><div class="wrap mast nav-enhanced"><a class="brand" href="'+prefix+'index.html">New Zealand<br><strong>National Heritage</strong></a><nav aria-label="Main navigation">'+links(primary)+'</nav><!-- BEGIN MOBILE NAV --><details class="mobile-menu"><summary class="menu-toggle">Menu</summary><nav id="primary-navigation" aria-label="Mobile navigation">'+links([...primary,...extra])+'</nav></details><!-- END MOBILE NAV --></div></header>';
