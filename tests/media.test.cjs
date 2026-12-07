@@ -34,3 +34,19 @@ test('image header dimensions and malformed inputs',()=>{
  const extended=Buffer.alloc(30);extended.write('RIFF');extended.writeUInt32LE(22,4);extended.write('WEBPVP8X',8);extended.writeUInt32LE(10,16);extended.writeUIntLE(1,24,3);extended.writeUIntLE(2,27,3);
  assert.deepEqual(imageDimensions(extended,'.webp'),[2,3]);
 });
+
+test('visual reference links retain the public gallery and stable provenance anchor',()=>{
+ const {galleryReference}=require('../assets/browse.js');
+ const url='https://gmdl74.github.io/nz-national-heritage/visual-archive.html?unrelated=private#old';
+ assert.equal(galleryReference(url,'visual-sixth-contingent-1901'),'https://gmdl74.github.io/nz-national-heritage/visual-archive.html#visual-sixth-contingent-1901');
+ assert.equal(galleryReference('http://127.0.0.1:8000/nz-national-heritage/visual-archive.html','visual-test'),'http://127.0.0.1:8000/nz-national-heritage/visual-archive.html#visual-test');
+ for(const id of ['','other','visual-<script>','visual-test#extra',null])assert.equal(galleryReference(url,id),'');
+ for(const href of ['javascript:alert(1)','https://user:password@example.invalid/visual-archive.html','https://example.invalid/records/test.html'])assert.equal(galleryReference(href,'visual-test'),'');
+});
+test('late preview completion cannot overwrite newer selection or closed viewer',()=>{
+ const {imageLoadTracker}=require('../assets/browse.js'),track=imageLoadTracker();
+ const a=track.begin();assert.equal(track.current(a),true);
+ const b=track.begin();assert.equal(track.current(a),false);assert.equal(track.current(b),true);
+ track.cancel();assert.equal(track.current(b),false);
+ assert.equal(track.current(track.begin()),true);
+});
