@@ -4699,5 +4699,110 @@
     "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
     "status": "Reviewed factual summary",
     "metadata": {}
+  },
+  {
+    "collection": "oral-history",
+    "record_type": "document-summary",
+    "title": "Korean War — published oral history collection",
+    "summary": "NZHistory links to interviews with New Zealand Korean War veterans drawn from Pip Desmond’s 2013 book. The collection offers audio excerpts and written transcripts through the source website.",
+    "date": "2013",
+    "date_type": "book publication year",
+    "sources": [
+      {
+        "source_id": "PR017-S004",
+        "title": "Kiwi stories",
+        "url": "https://nzhistory.govt.nz/page/kiwi-stories",
+        "locator": "Introduction, line 6; citation line 50"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage; Pip Desmond, author of the source book.",
+    "reuse_notice": "Original factual description and link only. No source images, audio, full text or other archival assets reproduced.",
+    "metadata": {},
+    "id": "PR034-001",
+    "status": "Reviewed factual summary"
+  },
+  {
+    "collection": "military-families",
+    "record_type": "document-summary",
+    "title": "Finding New Zealand First World War personnel files",
+    "summary": "NZHistory’s research guide points to Archives New Zealand for First World War personnel records and identifies NZDF Archives as the repository for files of soldiers who enlisted again in the Second World War.",
+    "date": "1914–1918",
+    "date_type": "historical period",
+    "sources": [
+      {
+        "source_id": "PR017-S005",
+        "title": "Researching New Zealand soldiers in the First World War",
+        "url": "https://nzhistory.govt.nz/war/researching-first-world-war-soldiers",
+        "locator": "Personnel files section, lines 9–22"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory.",
+    "reuse_notice": "Original factual description and link only. No source images, audio, full text or other archival assets reproduced.",
+    "metadata": {},
+    "id": "PR034-002",
+    "status": "Reviewed factual summary"
+  },
+  {
+    "collection": "lost-voices",
+    "record_type": "document-summary",
+    "title": "Alexander Wynyard-Joss — published South African War letter",
+    "summary": "NZHistory identifies a letter by Alexander Wynyard-Joss published in The Queenslander on 22 June 1901. Its discussion of military transport contrasts illness among horses with the practical difficulties of using bicycles.",
+    "date": "1901-06-22",
+    "date_type": "reported newspaper publication date",
+    "sources": [
+      {
+        "source_id": "PR019-S001",
+        "title": "Capture of Boer soldiers by cyclists",
+        "url": "https://nzhistory.govt.nz/media/photo/capture-boer-soliders-cyclists",
+        "locator": "Published letter excerpts and biographical context, lines 23–32"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; The Queenslander, original publication.",
+    "reuse_notice": "Original factual description and link only. No source images, audio, full text or other archival assets reproduced.",
+    "metadata": {},
+    "id": "PR034-004",
+    "status": "Reviewed factual summary"
+  },
+  {
+    "collection": "lost-voices",
+    "record_type": "document-summary",
+    "title": "Francis Morphet Twisleton — letters and subsequent book",
+    "summary": "J. A. B. Crawford’s Te Ara biography describes how Twisleton used correspondence published in English newspapers during his South African service as the foundation for his later book about the campaign.",
+    "date": "1900–1901",
+    "date_type": "historical period",
+    "sources": [
+      {
+        "source_id": "PR019-S002",
+        "title": "Twisleton, Francis Morphet",
+        "url": "https://teara.govt.nz/en/biographies/3t47/twisleton-francis-morphet/print",
+        "locator": "Biography by J. A. B. Crawford, lines 9–13, bibliography lines 28–36"
+      }
+    ],
+    "attribution": "J. A. B. Crawford, Dictionary of New Zealand Biography, Te Ara.",
+    "reuse_notice": "Original factual description and link only. No source images, audio, full text or other archival assets reproduced.",
+    "metadata": {},
+    "id": "PR034-005",
+    "status": "Reviewed factual summary"
+  },
+  {
+    "collection": "oral-history",
+    "record_type": "document-summary",
+    "title": "Dewi Browne — Normandy hospital ship recollections",
+    "summary": "NZHistory presents Merchant Navy seafarer Dewi Browne’s recollections of service aboard Lady Connaught in 1944. His published account describes preparation for the evacuation of wounded personnel during the Normandy operation.",
+    "date": "1944",
+    "date_type": "reported service year",
+    "sources": [
+      {
+        "source_id": "PR019-S004",
+        "title": "D-Day memories, Dewi Browne",
+        "url": "https://nzhistory.govt.nz/media/photo/d-day-memories-dewi-browne",
+        "locator": "Introduction and interview transcript, lines 31–38 and 45–50"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; Dewi Browne, interview subject.",
+    "reuse_notice": "Original factual description and link only. No source images, audio, full text or other archival assets reproduced.",
+    "metadata": {},
+    "id": "PR034-006",
+    "status": "Reviewed factual summary"
   }
 ]

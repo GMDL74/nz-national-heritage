@@ -1102,6 +1102,50 @@
     ]
   },
   {
+    "source_id": "PR017-S004",
+    "title": "Kiwi stories",
+    "url": "https://nzhistory.govt.nz/page/kiwi-stories",
+    "records": [
+      {
+        "record_id": "PR034-001",
+        "locator": "Introduction, line 6; citation line 50"
+      }
+    ]
+  },
+  {
+    "source_id": "PR017-S005",
+    "title": "Researching New Zealand soldiers in the First World War",
+    "url": "https://nzhistory.govt.nz/war/researching-first-world-war-soldiers",
+    "records": [
+      {
+        "record_id": "PR034-002",
+        "locator": "Personnel files section, lines 9–22"
+      }
+    ]
+  },
+  {
+    "source_id": "PR019-S001",
+    "title": "Capture of Boer soldiers by cyclists",
+    "url": "https://nzhistory.govt.nz/media/photo/capture-boer-soliders-cyclists",
+    "records": [
+      {
+        "record_id": "PR034-004",
+        "locator": "Published letter excerpts and biographical context, lines 23–32"
+      }
+    ]
+  },
+  {
+    "source_id": "PR019-S002",
+    "title": "Twisleton, Francis Morphet",
+    "url": "https://teara.govt.nz/en/biographies/3t47/twisleton-francis-morphet/print",
+    "records": [
+      {
+        "record_id": "PR034-005",
+        "locator": "Biography by J. A. B. Crawford, lines 9–13, bibliography lines 28–36"
+      }
+    ]
+  },
+  {
     "source_id": "PR019-S003",
     "title": "Sound: life at sea in the Merchant Navy",
     "url": "https://nzhistory.govt.nz/media/sound/life-at-sea-les-watson",
@@ -1109,6 +1153,17 @@
       {
         "record_id": "PR033-003",
         "locator": "Introduction and published transcript, lines 5–12"
+      }
+    ]
+  },
+  {
+    "source_id": "PR019-S004",
+    "title": "D-Day memories, Dewi Browne",
+    "url": "https://nzhistory.govt.nz/media/photo/d-day-memories-dewi-browne",
+    "records": [
+      {
+        "record_id": "PR034-006",
+        "locator": "Introduction and interview transcript, lines 31–38 and 45–50"
       }
     ]
   },

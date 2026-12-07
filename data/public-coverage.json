@@ -1,10 +1,10 @@
 {
-  "dataset_version": "1.10.0",
-  "total": 211,
+  "dataset_version": "1.11.0",
+  "total": 216,
   "collections": [
     {
       "id": "lost-voices",
-      "count": 12
+      "count": 14
     },
     {
       "id": "service-memory",
@@ -36,11 +36,11 @@
     },
     {
       "id": "military-families",
-      "count": 4
+      "count": 5
     },
     {
       "id": "oral-history",
-      "count": 5
+      "count": 7
     },
     {
       "id": "photographs",

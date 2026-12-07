@@ -1,10 +1,10 @@
 {
   "format": 2,
-  "total": 211,
+  "total": 216,
   "shards": [
     {
       "collection": "lost-voices",
-      "count": 12,
+      "count": 14,
       "file": "lost-voices-00000.json"
     },
     {
@@ -39,12 +39,12 @@
     },
     {
       "collection": "military-families",
-      "count": 4,
+      "count": 5,
       "file": "military-families-00000.json"
     },
     {
       "collection": "oral-history",
-      "count": 5,
+      "count": 7,
       "file": "oral-history-00000.json"
     },
     {
