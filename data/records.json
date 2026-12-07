@@ -4699,5 +4699,143 @@
     "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
     "status": "Reviewed factual summary",
     "metadata": {}
+  },
+  {
+    "id": "PR034-001",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Te Puke — expansion of the First World War roll",
+    "summary": "NZHistory records that the 1963 First World War roll contained 22 names. Following research by Ernie Dix and Christine Clement, a new district memorial bearing 70 names was unveiled in 2012. Clement’s published account describes the sources used to compile the roll.",
+    "date": "2012-04-25",
+    "date_type": "reported unveiling date",
+    "sources": [
+      {
+        "source_id": "PR034-S-TEPUKE",
+        "title": "Te Puke war memorial community centre",
+        "url": "https://nzhistory.govt.nz/memorial/te-puke-war-memorial-community-centre",
+        "locator": "1963 and 2012 memorial paragraphs, lines 5–6; Bruce Ringer credit"
+      },
+      {
+        "source_id": "PR034-S-TEPUKE-ROLL",
+        "title": "Te Puke Roll of Honour — World War One",
+        "url": "https://www.sooty.nz/TE-PUKE-ROLL-OF-HONOURFrame1Source1.html",
+        "locator": "Introduction, lines 2–5"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR034-002",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Auckland War Memorial Museum — Merchant Navy commemoration",
+    "summary": "NZHistory records that 91 Merchant Navy names were added to the museum’s Second World War roll in 1996. It distinguishes the provincial world-war rolls from the museum’s national memorials for several other conflicts.",
+    "date": "1996",
+    "date_type": "reported year of roll addition",
+    "sources": [
+      {
+        "source_id": "PR034-S-AUCKLAND",
+        "title": "Auckland War Memorial Museum",
+        "url": "https://nzhistory.govt.nz/memorial/auckland-war-memorial-museum",
+        "locator": "Memorial additions and geographic scope, lines 13–15"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR034-003",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Pātūtahi — Second World War memorial tablet",
+    "summary": "NZHistory records the addition of 16 Second World War names to the Pātūtahi memorial in 1948. A Gisborne Herald report dated 26 April 1948 describes the preceding day’s dedication and identifies Mrs A. E. Stevens as the person who unveiled the tablet.",
+    "date": "1948-04-25",
+    "date_type": "reported dedication date",
+    "sources": [
+      {
+        "source_id": "PR034-S-PATUTAHI",
+        "title": "Pātūtahi war memorial",
+        "url": "https://nzhistory.govt.nz/memorial/patutahi-war-memorial",
+        "locator": "Memorial history and sources, lines 27–36"
+      },
+      {
+        "source_id": "PR034-S-GISH",
+        "title": "Tablet dedicated — Gisborne Herald, 26 April 1948",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/GISH19480426.2.31",
+        "locator": "Volume LXXV, issue 22621, page 4; article OCR lines 124–129"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR034-004",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Waiuku — First World War memorial inscriptions",
+    "summary": "NZHistory records that Waiuku’s memorial was unveiled in 1921 and that the names of 32 local men who had died on active service were added in 1923. The account also reports a further Second World War inscription ceremony in 1947.",
+    "date": "1923",
+    "date_type": "reported year of inscription addition",
+    "sources": [
+      {
+        "source_id": "PR034-S-WAIUKU",
+        "title": "Waiuku First World War memorial",
+        "url": "https://nzhistory.govt.nz/memorial/waiuku-first-world-war-memorial",
+        "locator": "Memorial history, lines 62–69; author credits lines 72–74"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR034-005",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Wellington Cathedral — memorial to wartime chaplains",
+    "summary": "NZHistory records that eleven red poppies were added to the Chunuk Bair memorial at Wellington Cathedral in August 2015 in remembrance of chaplains who died as a result of war service. A white poppy was included to express hope.",
+    "date": "2015",
+    "date_type": "reported year of memorial addition",
+    "sources": [
+      {
+        "source_id": "PR034-S-CATHEDRAL",
+        "title": "Wellington Cathedral of St Paul memorials",
+        "url": "https://nzhistory.govt.nz/memorial/wellington-cathedral-st-paul-memorials",
+        "locator": "Chunuk Bair memorial paragraph and sources, lines 21–24"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR034-006",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Harihari — memorial oak trees and names",
+    "summary": "NZHistory records that eleven oak trees were planted as a war memorial in 1920. Its account also describes the later placement of named white crosses beside the trees in remembrance of First World War soldiers.",
+    "date": "1920",
+    "date_type": "reported year of original memorial planting",
+    "sources": [
+      {
+        "source_id": "PR034-S-HARIHARI",
+        "title": "Harihari war memorial gate",
+        "url": "https://nzhistory.govt.nz/memorial/harihari-war-memorial",
+        "locator": "Oak tree memorial paragraph, line 44; image credits, line 47"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
   }
 ]

@@ -1399,6 +1399,94 @@
     ]
   },
   {
+    "source_id": "PR034-S-AUCKLAND",
+    "title": "Auckland War Memorial Museum",
+    "url": "https://nzhistory.govt.nz/memorial/auckland-war-memorial-museum",
+    "records": [
+      {
+        "record_id": "PR034-002",
+        "locator": "Memorial additions and geographic scope, lines 13–15"
+      }
+    ]
+  },
+  {
+    "source_id": "PR034-S-CATHEDRAL",
+    "title": "Wellington Cathedral of St Paul memorials",
+    "url": "https://nzhistory.govt.nz/memorial/wellington-cathedral-st-paul-memorials",
+    "records": [
+      {
+        "record_id": "PR034-005",
+        "locator": "Chunuk Bair memorial paragraph and sources, lines 21–24"
+      }
+    ]
+  },
+  {
+    "source_id": "PR034-S-GISH",
+    "title": "Tablet dedicated — Gisborne Herald, 26 April 1948",
+    "url": "https://paperspast.natlib.govt.nz/newspapers/GISH19480426.2.31",
+    "records": [
+      {
+        "record_id": "PR034-003",
+        "locator": "Volume LXXV, issue 22621, page 4; article OCR lines 124–129"
+      }
+    ]
+  },
+  {
+    "source_id": "PR034-S-HARIHARI",
+    "title": "Harihari war memorial gate",
+    "url": "https://nzhistory.govt.nz/memorial/harihari-war-memorial",
+    "records": [
+      {
+        "record_id": "PR034-006",
+        "locator": "Oak tree memorial paragraph, line 44; image credits, line 47"
+      }
+    ]
+  },
+  {
+    "source_id": "PR034-S-PATUTAHI",
+    "title": "Pātūtahi war memorial",
+    "url": "https://nzhistory.govt.nz/memorial/patutahi-war-memorial",
+    "records": [
+      {
+        "record_id": "PR034-003",
+        "locator": "Memorial history and sources, lines 27–36"
+      }
+    ]
+  },
+  {
+    "source_id": "PR034-S-TEPUKE",
+    "title": "Te Puke war memorial community centre",
+    "url": "https://nzhistory.govt.nz/memorial/te-puke-war-memorial-community-centre",
+    "records": [
+      {
+        "record_id": "PR034-001",
+        "locator": "1963 and 2012 memorial paragraphs, lines 5–6; Bruce Ringer credit"
+      }
+    ]
+  },
+  {
+    "source_id": "PR034-S-TEPUKE-ROLL",
+    "title": "Te Puke Roll of Honour — World War One",
+    "url": "https://www.sooty.nz/TE-PUKE-ROLL-OF-HONOURFrame1Source1.html",
+    "records": [
+      {
+        "record_id": "PR034-001",
+        "locator": "Introduction, lines 2–5"
+      }
+    ]
+  },
+  {
+    "source_id": "PR034-S-WAIUKU",
+    "title": "Waiuku First World War memorial",
+    "url": "https://nzhistory.govt.nz/memorial/waiuku-first-world-war-memorial",
+    "records": [
+      {
+        "record_id": "PR034-004",
+        "locator": "Memorial history, lines 62–69; author credits lines 72–74"
+      }
+    ]
+  },
+  {
     "source_id": "SM-S001",
     "title": "Roll of Honour, 1939–45",
     "url": "https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour",
