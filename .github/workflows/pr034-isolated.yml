@@ -1,0 +1,37 @@
+name: PR034 isolated public build
+on:
+  push:
+    branches:
+      - 'build/pr034-216'
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Generate and validate approved public inputs
+        run: |
+          node tools/generate.cjs
+          python3 tools/validate.py
+          node tools/generate.cjs --check
+          node --test tests/search.test.cjs
+          python3 tools/package_release.py --output "$RUNNER_TEMP/heritage-preservation"
+          python3 tools/verify_deposit.py "$RUNNER_TEMP/heritage-preservation/"*.zip --report "$RUNNER_TEMP/heritage-preservation/verification.json"
+          python3 tools/package_site.py --output "$RUNNER_TEMP/heritage-static"
+      - name: Create clean candidate commit based on exact production parent
+        run: |
+          git config user.name "heritage-release-builder"
+          git config user.email "heritage-release-builder@users.noreply.github.com"
+          git rm .github/workflows/pr034-isolated.yml
+          git add --all
+          tree=$(git write-tree)
+          commit=$(git commit-tree "$tree" -p fa5ecb04fc34979a7c625b84f0bd6725be4950a0 -m "Dataset v1.11.0: five reviewed source-attributed records")
+          git push origin "$commit:refs/heads/build/pr034-generated-216"
+          echo "Candidate commit $commit"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pr034-generated-public-site
+          path: ${{ runner.temp }}/heritage-static/*.zip
+          retention-days: 14
