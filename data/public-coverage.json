@@ -1,6 +1,6 @@
 {
-  "dataset_version": "1.9.0",
-  "total": 203,
+  "dataset_version": "1.10.0",
+  "total": 211,
   "collections": [
     {
       "id": "lost-voices",
@@ -40,11 +40,11 @@
     },
     {
       "id": "oral-history",
-      "count": 2
+      "count": 5
     },
     {
       "id": "photographs",
-      "count": 4
+      "count": 9
     },
     {
       "id": "forgotten-conflicts",

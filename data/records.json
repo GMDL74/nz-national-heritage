@@ -4531,5 +4531,173 @@
     "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
     "status": "Reviewed factual summary",
     "metadata": {}
+  },
+  {
+    "id": "PR033-001",
+    "collection": "oral-history",
+    "record_type": "document-summary",
+    "title": "Wiremu (Bill) Keiha — Korean War interview reference",
+    "summary": "NZHistory presents an interview extract in which Keiha recalls food during his Korean War service. The published credit names Pip Desmond as interviewer and the Alexander Turnbull Library as custodian.",
+    "date": "2012-05-05",
+    "date_type": "interview date as credited by NZHistory",
+    "sources": [
+      {
+        "source_id": "VOH-S003",
+        "title": "Interview reference: Keiha, Wiremu (Bill)",
+        "url": "https://nzhistory.govt.nz/media/sound/bill-keiha-describes-food-korea",
+        "locator": "Introduction and transcript, lines 24–40; interview credit, lines 48–51"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-002",
+    "collection": "oral-history",
+    "record_type": "document-summary",
+    "title": "Laurie Valentine — Kapyong interview reference",
+    "summary": "NZHistory presents an oral history extract concerning Valentine’s recollections of the Battle of Kapyong. The published credit identifies Pip Desmond as interviewer and the Alexander Turnbull Library as custodian.",
+    "date": "2012-03-01",
+    "date_type": "interview date as credited by NZHistory",
+    "sources": [
+      {
+        "source_id": "VOH-S004",
+        "title": "Interview reference: Valentine, Laurence (Laurie)",
+        "url": "https://nzhistory.govt.nz/media/sound/laurie-valentine-describes-battle-kapyong",
+        "locator": "Introduction and transcript, lines 6–18; interview credit, lines 24–27"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-003",
+    "collection": "oral-history",
+    "record_type": "document-summary",
+    "title": "Les Watson — life aboard Raranga",
+    "summary": "NZHistory identifies Watson as a steward aboard Raranga from 1942. Its published interview excerpt concerns differences in food and shipboard accommodation.",
+    "date": "1942",
+    "date_type": "reported year of joining ship",
+    "sources": [
+      {
+        "source_id": "PR019-S003",
+        "title": "Sound: life at sea in the Merchant Navy",
+        "url": "https://nzhistory.govt.nz/media/sound/life-at-sea-les-watson",
+        "locator": "Introduction and published transcript, lines 5–12"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-004",
+    "collection": "photographs",
+    "record_type": "document-summary",
+    "title": "First Contingent leaving Karori — archival photograph reference",
+    "summary": "NZHistory describes a photograph of First Contingent personnel marching along Karori Road towards Wellington Harbour on 21 October 1899. Its credit gives Alexander Turnbull Library reference MNZ-0915-1/4-F.",
+    "date": "1899-10-21",
+    "date_type": "depicted event date reported by NZHistory",
+    "sources": [
+      {
+        "source_id": "PR033-S-KARORI",
+        "title": "First Contingent leaves Karori",
+        "url": "https://nzhistory.govt.nz/media/photo/first-contingent-leaves-karori",
+        "locator": "Description line 29; credit lines 31–35"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-005",
+    "collection": "photographs",
+    "record_type": "document-summary",
+    "title": "Departure of the First Contingent — archival photograph reference",
+    "summary": "NZHistory describes the First Contingent’s departure aboard Waiwera from Wellington on 21 October 1899. The credit names Henry E. L. Brusewitz and cites Alexander Turnbull Library reference PA1-q-329-14.",
+    "date": "1899-10-21",
+    "date_type": "depicted event date reported by NZHistory",
+    "sources": [
+      {
+        "source_id": "PR033-S-WAIWERA",
+        "title": "Departure of First Contingent",
+        "url": "https://nzhistory.govt.nz/media/photo/departure-first-contingent",
+        "locator": "Description line 21; credit lines 23–27"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-006",
+    "collection": "photographs",
+    "record_type": "document-summary",
+    "title": "Fourth Contingent at Klerksdorp — archival photograph reference",
+    "summary": "NZHistory describes the Fourth Contingent on parade at Klerksdorp on 26 November 1900 and cites Alexander Turnbull Library reference 1/2-003312-F.",
+    "date": "1900-11-26",
+    "date_type": "depicted event date reported by NZHistory",
+    "sources": [
+      {
+        "source_id": "PR033-S-KLERKSDORP",
+        "title": "Fourth Contingent on parade in South Africa",
+        "url": "https://nzhistory.govt.nz/media/photo/fourth-contingent-parade-south-africa",
+        "locator": "Description line 21; credit lines 23–27"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-007",
+    "collection": "photographs",
+    "record_type": "document-summary",
+    "title": "Wellington Amazons — archival photograph reference",
+    "summary": "NZHistory describes a photograph of the Ladies Rifle Corps with Wellington Militia members, dated approximately 1899–1902. Its account connects the corps with a Government House fundraising event in March 1900 and cites Alexander Turnbull Library reference 1/2-020186-F.",
+    "date": "1900",
+    "date_type": "reported year of fundraising event, not exact photo date",
+    "sources": [
+      {
+        "source_id": "PR033-S-AMAZONS",
+        "title": "Wellington Amazons during the South African War",
+        "url": "https://nzhistory.govt.nz/media/photo/wellington-amazons-during-south-african-war",
+        "locator": "Description lines 21–23; credit lines 26–30"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-008",
+    "collection": "photographs",
+    "record_type": "document-summary",
+    "title": "Sixth Contingent in South Africa — Raynes collection reference",
+    "summary": "NZHistory describes a photograph of Sixth Contingent personnel in South Africa in 1901. It cites Alexander Turnbull Library reference qMS-1676-59f and treats William Raynes as a possible, not confirmed, photographer.",
+    "date": "1901",
+    "date_type": "depicted year reported by NZHistory",
+    "sources": [
+      {
+        "source_id": "PR033-S-RAYNES",
+        "title": "Sixth Contingent in South Africa",
+        "url": "https://nzhistory.govt.nz/media/photo/sixth-contingent-south-africa",
+        "locator": "Description line 29; credit lines 33–36"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
   }
 ]

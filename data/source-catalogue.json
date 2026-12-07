@@ -1102,6 +1102,17 @@
     ]
   },
   {
+    "source_id": "PR019-S003",
+    "title": "Sound: life at sea in the Merchant Navy",
+    "url": "https://nzhistory.govt.nz/media/sound/life-at-sea-les-watson",
+    "records": [
+      {
+        "record_id": "PR033-003",
+        "locator": "Introduction and published transcript, lines 5–12"
+      }
+    ]
+  },
+  {
     "source_id": "PR019-S005",
     "title": "Tsukigawa, Kazuyuki Kiyohei",
     "url": "https://teara.govt.nz/en/biographies/3t42/tsukigawa-kazuyuki-kiyohei",
@@ -1329,6 +1340,61 @@
       {
         "record_id": "PR032-004",
         "locator": "Lines 14 and 18; footnote 2 cites MS2011/3 via Glyn Harper, Johnny Enzed (2015), p. 271"
+      }
+    ]
+  },
+  {
+    "source_id": "PR033-S-AMAZONS",
+    "title": "Wellington Amazons during the South African War",
+    "url": "https://nzhistory.govt.nz/media/photo/wellington-amazons-during-south-african-war",
+    "records": [
+      {
+        "record_id": "PR033-007",
+        "locator": "Description lines 21–23; credit lines 26–30"
+      }
+    ]
+  },
+  {
+    "source_id": "PR033-S-KARORI",
+    "title": "First Contingent leaves Karori",
+    "url": "https://nzhistory.govt.nz/media/photo/first-contingent-leaves-karori",
+    "records": [
+      {
+        "record_id": "PR033-004",
+        "locator": "Description line 29; credit lines 31–35"
+      }
+    ]
+  },
+  {
+    "source_id": "PR033-S-KLERKSDORP",
+    "title": "Fourth Contingent on parade in South Africa",
+    "url": "https://nzhistory.govt.nz/media/photo/fourth-contingent-parade-south-africa",
+    "records": [
+      {
+        "record_id": "PR033-006",
+        "locator": "Description line 21; credit lines 23–27"
+      }
+    ]
+  },
+  {
+    "source_id": "PR033-S-RAYNES",
+    "title": "Sixth Contingent in South Africa",
+    "url": "https://nzhistory.govt.nz/media/photo/sixth-contingent-south-africa",
+    "records": [
+      {
+        "record_id": "PR033-008",
+        "locator": "Description line 29; credit lines 33–36"
+      }
+    ]
+  },
+  {
+    "source_id": "PR033-S-WAIWERA",
+    "title": "Departure of First Contingent",
+    "url": "https://nzhistory.govt.nz/media/photo/departure-first-contingent",
+    "records": [
+      {
+        "record_id": "PR033-005",
+        "locator": "Description line 21; credit lines 23–27"
       }
     ]
   },
@@ -1565,6 +1631,28 @@
       {
         "record_id": "LCC-PRESS-8A2CD5ADFD63D5AE2EA6",
         "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ]
+  },
+  {
+    "source_id": "VOH-S003",
+    "title": "Interview reference: Keiha, Wiremu (Bill)",
+    "url": "https://nzhistory.govt.nz/media/sound/bill-keiha-describes-food-korea",
+    "records": [
+      {
+        "record_id": "PR033-001",
+        "locator": "Introduction and transcript, lines 24–40; interview credit, lines 48–51"
+      }
+    ]
+  },
+  {
+    "source_id": "VOH-S004",
+    "title": "Interview reference: Valentine, Laurence (Laurie)",
+    "url": "https://nzhistory.govt.nz/media/sound/laurie-valentine-describes-battle-kapyong",
+    "records": [
+      {
+        "record_id": "PR033-002",
+        "locator": "Introduction and transcript, lines 6–18; interview credit, lines 24–27"
       }
     ]
   },

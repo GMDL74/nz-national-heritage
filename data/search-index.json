@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "total": 203,
+  "total": 211,
   "shards": [
     {
       "collection": "lost-voices",
@@ -44,12 +44,12 @@
     },
     {
       "collection": "oral-history",
-      "count": 2,
+      "count": 5,
       "file": "oral-history-00000.json"
     },
     {
       "collection": "photographs",
-      "count": 4,
+      "count": 9,
       "file": "photographs-00000.json"
     },
     {
