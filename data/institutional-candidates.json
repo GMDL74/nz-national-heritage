@@ -3,7 +3,7 @@
     "collection": "antarctic",
     "status": "candidate-for-institutional-review",
     "purpose": "Evidence-linked finding aid and invitation to assess reuse or enrichment; not a submitted correction or a claimed discovery.",
-    "dataset_version": "1.12.0",
+    "dataset_version": "1.13.0",
     "records": [
       {
         "id": "PR001-ANT-001",
@@ -118,6 +118,50 @@
         ],
         "attribution": "Journal of Glaciology / International Glaciological Society; Cambridge Core",
         "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced."
+      },
+      {
+        "id": "AR06-003",
+        "title": "Scott Base — International Geophysical Year scientific preparations",
+        "summary": "The Royal Society’s International Geophysical Year committee reported that the Scott Base scientific team had its equipment working in April 1957 and had constructed the buildings needed to house it.",
+        "date": "1957",
+        "date_type": "Year of equipment operation reported; April specified in summary",
+        "verification_scope": "Contemporary committee report digitised text inspected, original page image not inspected. Description is attributed to the committee; April retained in summary, year in date field. No independent corroboration of all construction details.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/a2ae2ed30e60ac44be10c82f.html",
+        "sources": [
+          {
+            "source_id": "ANT-S003",
+            "title": "The Royal Society of New Zealand — IGY and Antarctic Research Committee reports",
+            "url": "https://paperspast.natlib.govt.nz/periodicals/TPRSNZ1957-85.2.9.14",
+            "locator": "IGY committee report, paragraph beginning The National Committee now has pleasure"
+          }
+        ],
+        "attribution": "Royal Society of New Zealand, digitised by National Library of New Zealand — Papers Past; original factual description.",
+        "reuse_notice": "Original factual description and source references only; no source text or media reproduced."
+      },
+      {
+        "id": "AR06-004",
+        "title": "Peter MacDonald — Antarctic oral-history catalogue references",
+        "summary": "The National Library lists interviews with Peter MacDonald dated 20 October 2001 (OHInt-0608-02) and 29 November 2005 (OHInt-1008-10). The later interview is partly restricted; researchers should consult the library about access and reuse.",
+        "date": "2005-11-29",
+        "date_type": "Date of later catalogued interview",
+        "verification_scope": "National Library public catalogue metadata inspected only. No interview, abstract, image or restricted testimony accessed or reproduced. 2005 interview is partly restricted; permission requirements remain with custodian.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/5711f66ed35119cfff904e9d.html",
+        "sources": [
+          {
+            "source_id": "ANT-S005",
+            "title": "MacDonald, William James Peter, 1926–2022",
+            "url": "https://natlib.govt.nz/records/22514183",
+            "locator": "OHInt-0608-02; OHInt-1008-10"
+          },
+          {
+            "source_id": "ANT-S019",
+            "title": "Interview with Peter MacDonald, 29 November 2005",
+            "url": "https://natlib.govt.nz/records/35862724",
+            "locator": "OHInt-1008-10; date, finding aids, access"
+          }
+        ],
+        "attribution": "Alexander Turnbull Library, National Library of New Zealand; original factual description.",
+        "reuse_notice": "Original factual description and source references only; no source text or media reproduced."
       }
     ],
     "external_submission": null,
@@ -127,7 +171,7 @@
     "collection": "gallantry",
     "status": "candidate-for-institutional-review",
     "purpose": "Evidence-linked finding aid and invitation to assess reuse or enrichment; not a submitted correction or a claimed discovery.",
-    "dataset_version": "1.12.0",
+    "dataset_version": "1.13.0",
     "records": [
       {
         "id": "PR001-GB-001",

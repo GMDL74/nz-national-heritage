@@ -1,5 +1,38 @@
 [
   {
+    "source_id": "ANT-S003",
+    "title": "The Royal Society of New Zealand — IGY and Antarctic Research Committee reports",
+    "url": "https://paperspast.natlib.govt.nz/periodicals/TPRSNZ1957-85.2.9.14",
+    "records": [
+      {
+        "record_id": "AR06-003",
+        "locator": "IGY committee report, paragraph beginning The National Committee now has pleasure"
+      }
+    ]
+  },
+  {
+    "source_id": "ANT-S005",
+    "title": "MacDonald, William James Peter, 1926–2022",
+    "url": "https://natlib.govt.nz/records/22514183",
+    "records": [
+      {
+        "record_id": "AR06-004",
+        "locator": "OHInt-0608-02; OHInt-1008-10"
+      }
+    ]
+  },
+  {
+    "source_id": "ANT-S019",
+    "title": "Interview with Peter MacDonald, 29 November 2005",
+    "url": "https://natlib.govt.nz/records/35862724",
+    "records": [
+      {
+        "record_id": "AR06-004",
+        "locator": "OHInt-1008-10; date, finding aids, access"
+      }
+    ]
+  },
+  {
     "source_id": "ANT-S025",
     "title": "Thickness of the Earth's Crust in Antarctica and the Surrounding Oceans",
     "url": "https://academic.oup.com/gji/article/3/3/289/720639",
@@ -628,6 +661,17 @@
     ]
   },
   {
+    "source_id": "GB-S21-FL",
+    "title": "Archives New Zealand: Execution of David Russell, WW2",
+    "url": "https://www.flickr.com/photos/archivesnz/12640534793",
+    "records": [
+      {
+        "record_id": "AR06-005",
+        "locator": "Caption and archive link"
+      }
+    ]
+  },
+  {
     "source_id": "GB-S3-DALE-NAVY",
     "title": "National Museum of the Royal New Zealand Navy: Leading Stoker Donald Dale",
     "url": "https://navymuseum.co.nz/explore/by-themes/world-war-two-by-themes/people/leading-stoker-donald-dale/",
@@ -1102,6 +1146,28 @@
     ]
   },
   {
+    "source_id": "PR019-S001",
+    "title": "Capture of Boer soldiers by cyclists",
+    "url": "https://nzhistory.govt.nz/media/photo/capture-boer-soliders-cyclists",
+    "records": [
+      {
+        "record_id": "AR06-001",
+        "locator": "Published letter excerpts and biographical context, lines 23–32"
+      }
+    ]
+  },
+  {
+    "source_id": "PR019-S002",
+    "title": "Twisleton, Francis Morphet",
+    "url": "https://teara.govt.nz/en/biographies/3t47/twisleton-francis-morphet/print",
+    "records": [
+      {
+        "record_id": "AR06-002",
+        "locator": "Biography by J. A. B. Crawford, lines 9–13, bibliography lines 28–36"
+      }
+    ]
+  },
+  {
     "source_id": "PR019-S003",
     "title": "Sound: life at sea in the Merchant Navy",
     "url": "https://nzhistory.govt.nz/media/sound/life-at-sea-les-watson",
@@ -1109,6 +1175,17 @@
       {
         "record_id": "PR033-003",
         "locator": "Introduction and published transcript, lines 5–12"
+      }
+    ]
+  },
+  {
+    "source_id": "PR019-S004",
+    "title": "D-Day memories, Dewi Browne",
+    "url": "https://nzhistory.govt.nz/media/photo/d-day-memories-dewi-browne",
+    "records": [
+      {
+        "record_id": "AR06-006",
+        "locator": "Introduction and interview transcript, lines 31–38 and 45–50"
       }
     ]
   },
