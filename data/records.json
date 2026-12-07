@@ -5029,5 +5029,110 @@
     ],
     "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual description.",
     "reuse_notice": "Original factual description and source references only; no source text or media reproduced."
+  },
+  {
+    "id": "AR16-001",
+    "title": "Horatio Strange-Mure — South African War diary",
+    "collection": "lost-voices",
+    "summary": "The Alexander Turnbull Library lists a 1901 diary attributed to Horatio Alexander Henry Strange-Mure, describing daily movements and military encounters. Its catalogue notes that the latter portion contains entries copied by a different hand.",
+    "date": "1901",
+    "date_type": "Catalogued diary year",
+    "record_type": "document-summary",
+    "status": "Reviewed factual summary",
+    "metadata": {},
+    "sources": [
+      {
+        "source_id": "AR16-S002",
+        "title": "New Zealand. Army. New Zealand Mounted Rifles, Sixth",
+        "url": "https://natlib.govt.nz/records/22352781",
+        "locator": "MS-2077; subject catalogue lines 161–170"
+      }
+    ],
+    "attribution": "National Library of New Zealand / Alexander Turnbull Library",
+    "reuse_notice": "Original factual summary and source link only; no archival text, images, audio or other assets reproduced."
+  },
+  {
+    "id": "AR16-002",
+    "title": "Thomas Harry Koppert — South African War diary",
+    "collection": "lost-voices",
+    "summary": "The Alexander Turnbull Library lists Thomas Harry Koppert’s diary for 29 December 1900 to 15 August 1901. The catalogue associates it with the Sixth Contingent and records travel aboard Cornwall and Whakatane.",
+    "date": "1900–1901",
+    "date_type": "Catalogued diary period",
+    "record_type": "document-summary",
+    "status": "Reviewed factual summary",
+    "metadata": {},
+    "sources": [
+      {
+        "source_id": "AR16-S002",
+        "title": "New Zealand. Army. New Zealand Mounted Rifles, Sixth",
+        "url": "https://natlib.govt.nz/records/22352781",
+        "locator": "MS-Papers-2154; subject catalogue lines 189–197"
+      }
+    ],
+    "attribution": "National Library of New Zealand / Alexander Turnbull Library",
+    "reuse_notice": "Original factual summary and source link only; no archival text, images, audio or other assets reproduced."
+  },
+  {
+    "id": "AR16-003",
+    "title": "William Fletcher Wallis — South African War photograph album",
+    "collection": "photographs",
+    "summary": "The Alexander Turnbull Library lists an album associated with Lieutenant William Fletcher Wallis’s Sixth Contingent service. The description identifies photographs of shipboard travel and camp life, and notes that the photographer of one image of Wallis is unknown.",
+    "date": "1901",
+    "date_type": "Catalogued photograph year",
+    "record_type": "document-summary",
+    "status": "Reviewed factual summary",
+    "metadata": {},
+    "sources": [
+      {
+        "source_id": "AR16-S002",
+        "title": "New Zealand. Army. New Zealand Mounted Rifles, Sixth",
+        "url": "https://natlib.govt.nz/records/22352781",
+        "locator": "PA1-o-1894; subject catalogue lines 111–127"
+      }
+    ],
+    "attribution": "National Library of New Zealand / Alexander Turnbull Library",
+    "reuse_notice": "Original factual summary and source link only; no archival text, images, audio or other assets reproduced."
+  },
+  {
+    "id": "AR16-004",
+    "title": "South African War veterans — Manawatū association records",
+    "collection": "service-memory",
+    "summary": "The Alexander Turnbull Library lists records of the Palmerston North branch of the South African War Veterans’ Association, which the description says became the Manawatu branch in 1967. The catalogue description also refers to later branch records through 1974.",
+    "date": "1944–1967",
+    "date_type": "Displayed catalogue range; description extends to 1974",
+    "record_type": "document-summary",
+    "status": "Reviewed factual summary",
+    "metadata": {},
+    "sources": [
+      {
+        "source_id": "AR16-S001",
+        "title": "South African War, 1899-1902 - Military personnel, New Zealand",
+        "url": "https://natlib.govt.nz/records/22657872",
+        "locator": "MS-Group-1630; subject catalogue lines 80–88"
+      }
+    ],
+    "attribution": "National Library of New Zealand / Alexander Turnbull Library",
+    "reuse_notice": "Original factual summary and source link only; no archival text, images, audio or other assets reproduced."
+  },
+  {
+    "id": "AR16-005",
+    "title": "John Gethin Hughes — South African War papers and photographs",
+    "collection": "document-recovery",
+    "summary": "The Alexander Turnbull Library lists a collection of photographs and papers about John Gethin Hughes, assembled by his son Patrick Gethin Hughes. The catalogue describes the material as largely related to the South African War and notes that previously separated material was linked in 2017.",
+    "date": "1899–1923",
+    "date_type": "Principal catalogue date range; later material also listed",
+    "record_type": "document-summary",
+    "status": "Reviewed factual summary",
+    "metadata": {},
+    "sources": [
+      {
+        "source_id": "AR16-S001",
+        "title": "South African War, 1899-1902 - Military personnel, New Zealand",
+        "url": "https://natlib.govt.nz/records/22657872",
+        "locator": "ATL-Group-00271; subject catalogue lines 94–103"
+      }
+    ],
+    "attribution": "National Library of New Zealand / Alexander Turnbull Library",
+    "reuse_notice": "Original factual summary and source link only; no archival text, images, audio or other assets reproduced."
   }
 ]
