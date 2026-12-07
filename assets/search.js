@@ -75,11 +75,49 @@ function suggest(index,q,collection='',conflict='',from='',to='',type=''){
    return {r,score};
  }).filter(Boolean).sort((a,b)=>b.score-a.score||collator.compare(a.r.title,b.r.title)).slice(0,5).map(x=>x.r);
 }
-if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit};
+
+// Persist only explicitly saved public record IDs; never store queries, summaries or private notes.
+const shortlistLimit=100, shortlistKey='nz-national-heritage.shortlist.v1';
+function normaliseShortlist(value){
+ if(!Array.isArray(value))return [];
+ return [...new Set(value.filter(v=>typeof v==='string'&&/^[A-Z0-9-]{1,80}$/.test(v)))].slice(0,shortlistLimit);
+}
+function readShortlist(storage){
+ try{return normaliseShortlist(JSON.parse(storage.getItem(shortlistKey)||'[]'));}catch{return [];}
+}
+function writeShortlist(storage,ids){
+ try{const clean=normaliseShortlist(ids);if(clean.length)storage.setItem(shortlistKey,JSON.stringify(clean));else storage.removeItem(shortlistKey);return true;}catch{return false;}
+}
+if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey};
 if (typeof document !== 'undefined') {
   const $=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
   const limit=25; let index, visible=limit, ready=false, generation=0;
   const loader=createLoader(async path=>{const res=await fetch(path);if(!res.ok)throw Error('load');return res.json();});
+  const shortlist=$('research-shortlist'), shortlistItems=$('shortlist-items'), shortlistStatus=$('shortlist-status');
+  let storage;try{storage=window.localStorage;}catch{}
+  let saved=readShortlist(storage), shortlistGeneration=0;
+  const buttons=()=>{for(const b of document.querySelectorAll('button[data-save-record]')){const on=saved.includes(b.dataset.saveRecord);b.setAttribute('aria-pressed',String(on));}};
+  function updateCount(){$('shortlist-count').textContent=String(saved.length);$('shortlist-clear').hidden=!saved.length;buttons();}
+  async function showShortlist(focusAfter=false){
+   const token=++shortlistGeneration;updateCount();
+   if(!shortlist.open)return;
+   shortlistItems.replaceChildren();
+   if(!saved.length){shortlistItems.append(make('li','No saved records yet.'));if(focusAfter)shortlist.querySelector('summary').focus();return;}
+   shortlistItems.setAttribute('aria-busy','true');
+   try{
+    const all=await loader.load();if(token!==shortlistGeneration)return;
+    const byId=new Map(all.title.map(r=>[r.id,r]));
+    for(const id of saved){const li=make('li',''),r=byId.get(id);
+     if(r){const a=make('a',r.title);a.href=r.path;li.append(a,make('span',' · '+id));}
+     else li.append(make('span',id+' — no longer in the current public index.'));
+     const remove=make('button','Remove');remove.type='button';remove.setAttribute('aria-label','Remove '+(r?r.title:id)+' from shortlist');remove.addEventListener('click',()=>{saved=saved.filter(x=>x!==id);persist('Record removed.',true);});li.append(remove);shortlistItems.append(li);
+    }
+   }catch{if(token===shortlistGeneration)shortlistItems.append(make('li','Saved IDs retained; the public index is unavailable. Close and reopen the shortlist to retry.'));}
+   finally{if(token===shortlistGeneration){shortlistItems.removeAttribute('aria-busy');if(focusAfter)(shortlistItems.querySelector('button')||shortlist.querySelector('summary')).focus();}}
+  }
+  function persist(message,focusAfter=false){const ok=writeShortlist(storage,saved);shortlistStatus.textContent=message+(ok?'':' Browser storage unavailable; changes last only on this page.');showShortlist(focusAfter);}
+  function saveButton(r){const b=make('button','Save record');b.type='button';b.dataset.saveRecord=r.id;b.setAttribute('aria-label','Save record: '+r.title);b.setAttribute('aria-pressed',String(saved.includes(r.id)));b.addEventListener('click',()=>{if(saved.includes(r.id)){saved=saved.filter(x=>x!==r.id);persist('Record removed.');}else if(saved.length>=shortlistLimit){shortlist.open=true;shortlistStatus.textContent='Shortlist limit reached. Remove a record before saving another.';}else{saved=[...saved,r.id];persist('Record saved.');}});return b;}
+  if(shortlist){shortlist.hidden=false;updateCount();shortlist.addEventListener('toggle',()=>{if(shortlist.open)showShortlist();else{shortlistGeneration++;shortlistItems.removeAttribute('aria-busy');}});$('shortlist-clear').addEventListener('click',()=>{saved=[];persist('Shortlist cleared.',true);});window.addEventListener('storage',e=>{if(e.key===shortlistKey||e.key===null){saved=readShortlist(storage);showShortlist();}});}
   function render(append=false){if(!ready)return;
     const found=find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value,$('from').value,$('to').value,$('type').value);
  const url=new URL(location.href);for(const id of ['q','collection','conflict','sort','from','to','type']){const v=$(id).value;if(v)url.searchParams.set(id,v);else url.searchParams.delete(id);}if(url.href!==location.href)history.replaceState(null,'',url);
@@ -90,11 +128,11 @@ if (typeof document !== 'undefined') {
       const q=$('q').value,from=$('from').value,to=$('to').value;
       if(from&&to&&Number(from)>Number(to))$('results').append(make('p','From year must be no later than To year.'));
       else {const alternatives=suggest(index,q,$('collection').value,$('conflict').value,from,to,$('type').value);
-        if(alternatives.length){const section=make('section','');section.className='search-suggestions';section.append(make('h2','Possible title matches'),make('p','These are spelling or initial-based suggestions, not verified identities or exact search results. Check the original evidence.'));const list=make('ul','');for(const r of alternatives){const li=make('li',''),a=make('a',r.title);a.href=r.path;li.append(a);list.append(li);}section.append(list);$('results').append(section);}
+        if(alternatives.length){const section=make('section','');section.className='search-suggestions';section.append(make('h2','Possible title matches'),make('p','These are spelling or initial-based suggestions, not verified identities or exact search results. Check the original evidence.'));const list=make('ul','');for(const r of alternatives){const li=make('li',''),a=make('a',r.title);a.href=r.path;li.append(a);if(shortlist)li.append(saveButton(r));list.append(li);}section.append(list);$('results').append(section);}
       }
     }
     const start=append?Math.max(0,visible-limit):0;let firstNew=null;const fragment=document.createDocumentFragment();
-    for(const r of found.slice(start,visible)){const a=make('article',''),h=make('h2',''),link=make('a',r.title);link.href=r.path;h.append(link);a.append(h,make('p',r.summary),make('p',[r.metadata.author_display,r.metadata.conflict,r.metadata.record_date,r.metadata.date_type,r.metadata.record_type,r.metadata.locality,r.status].filter(Boolean).join(' · ')));fragment.append(a);if(!firstNew)firstNew=link;}
+    for(const r of found.slice(start,visible)){const a=make('article',''),h=make('h2',''),link=make('a',r.title);link.href=r.path;h.append(link);a.append(h,make('p',r.summary),make('p',[r.metadata.author_display,r.metadata.conflict,r.metadata.record_date,r.metadata.date_type,r.metadata.record_type,r.metadata.locality,r.status].filter(Boolean).join(' · ')));if(shortlist)a.append(saveButton(r));fragment.append(a);if(!firstNew)firstNew=link;}
     $('results').append(fragment);
     $('more').hidden=found.length<=visible;if(append&&firstNew)firstNew.focus();
   }

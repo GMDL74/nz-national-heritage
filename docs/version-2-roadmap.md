@@ -40,3 +40,7 @@ AI-assisted implementation; owner review and independent validation outstanding.
 ## Validation follow-up
 
 Phase one workflow 47751275129 completed successfully. In combined workflow 47752087768, data/generation/package validation passed; the browser suite reached the second suggestion assertion after exercising citation downloads, record correction links and the surname typo result. It timed out because the test supplied a middle initial not present in the actual published title (William Hardham). Corrected the browser fixture and added a regression test against the real public index. The revised workflow must pass; no accessibility or release certification is inferred.
+
+## Visitor research shortlist and SEO reconciliation
+
+Reconciled with main 0deacdeeb296351c4e9b8dedeb20569f9e17f593, retaining the merged SEO title, description, audit, IndexNow workflow and public verification key; homepage social preview still uses the attributed Sixth Contingent image. Added optional browser-local shortlist on search and spelling suggestions. Saves only explicit public record IDs (max 100), resolves titles/links against current index, identifies unavailable IDs without reproducing withdrawn content, supports remove/clear, handles blocked storage and requires no account, tracking or server storage. Existing search and static fallback retained. Browser and unit regression tests added. No personal notes or historic evidence stored in this feature. Fresh combined CI required; prior pass does not certify new code.

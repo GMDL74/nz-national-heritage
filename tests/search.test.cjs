@@ -67,3 +67,5 @@ test('real published title supports initials plus typo suggestions without addin
  assert.equal(core.find(idx,'W Hardhm','gallantry').length,0);
  assert.ok(core.suggest(idx,'W Hardhm','gallantry').some(r=>r.title==='William Hardham'));
 });
+
+test('shortlist stores only unique bounded public IDs and handles blocked storage',()=>{const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};assert.deepEqual(core.normaliseShortlist(['PR001-ANT-001','PR001-ANT-001','<bad>',42]),['PR001-ANT-001']);assert.equal(core.normaliseShortlist(Array.from({length:101},(_,i)=>'TEST-'+i)).length,100);assert.ok(core.writeShortlist(storage,['PR001-ANT-001','<bad>']));assert.deepEqual(core.readShortlist(storage),['PR001-ANT-001']);assert.ok(core.writeShortlist(storage,[]));assert.equal(store.size,0);assert.deepEqual(core.readShortlist({getItem(){throw Error('blocked')}}),[]);assert.equal(core.writeShortlist({setItem(){throw Error('blocked')}},['TEST-1']),false);});
