@@ -1487,6 +1487,43 @@
     ]
   },
   {
+    "source_id": "PR035-S-HUTS",
+    "title": "Restoring historic huts in Antarctica",
+    "url": "https://nzhistory.govt.nz/media/interactive/scott-hutt-restoration",
+    "records": [
+      {
+        "record_id": "PR035-ANT-001",
+        "locator": "Historical account, lines 43–49"
+      },
+      {
+        "record_id": "PR035-ANT-002",
+        "locator": "Historical account, line 50"
+      }
+    ]
+  },
+  {
+    "source_id": "PR035-S-Q",
+    "title": "Restoration of the Scott and Shackleton huts on Ross Island, 1960–61",
+    "url": "https://www.cambridge.org/core/journals/polar-record/article/abs/restoration-of-the-scott-and-shackleton-huts-on-ross-island-196061/FBBA40E28CD8BECEBA73187ABCD56E3D",
+    "records": [
+      {
+        "record_id": "PR035-ANT-001",
+        "locator": "Extract lines 472–474; bibliographic details lines 480–484"
+      }
+    ]
+  },
+  {
+    "source_id": "PR035-S-TENT",
+    "title": "Ross Sea Party Tent",
+    "url": "https://nzaht.org/conserve/famous-discoveries/ross-sea-party-tent/",
+    "records": [
+      {
+        "record_id": "PR035-ANT-003",
+        "locator": "Recovery and conservation account, lines 47–52"
+      }
+    ]
+  },
+  {
     "source_id": "SM-S001",
     "title": "Roll of Honour, 1939–45",
     "url": "https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour",

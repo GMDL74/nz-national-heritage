@@ -1,5 +1,5 @@
 {
-  "dataset_version": "1.12.0",
+  "dataset_version": "1.13.0",
   "meaning": "Shared source identifier or explicit place mention only. No inferred personal relationship, co-presence, causation or event sequence.",
   "groups": [
     {
@@ -954,6 +954,23 @@
           "record_id": "PR032-003",
           "source_id": "PR032-S-HERALD",
           "locator": "Volume XXXVII, issue 11269, page 5; second contingent report, line 299"
+        }
+      ]
+    },
+    {
+      "id": "source:PR035-S-HUTS",
+      "kind": "shared-source",
+      "label": "Restoring historic huts in Antarctica",
+      "members": [
+        {
+          "record_id": "PR035-ANT-001",
+          "source_id": "PR035-S-HUTS",
+          "locator": "Historical account, lines 43–49"
+        },
+        {
+          "record_id": "PR035-ANT-002",
+          "source_id": "PR035-S-HUTS",
+          "locator": "Historical account, line 50"
         }
       ]
     },
