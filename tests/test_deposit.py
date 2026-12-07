@@ -28,6 +28,40 @@ class Deposit(unittest.TestCase):
         p['SHA256SUMS']=''.join(hashlib.sha256(b).hexdigest()+'  '+k+'\n' for k,b in sorted(p.items()) if k!='SHA256SUMS').encode()
         self.build(p)
         with self.assertRaisesRegex(ValueError,'Rights register inconsistent'):verify(self.zip)
+    def rebuild_with_manifest(self,payload):
+        payload['SHA256SUMS']=''.join(hashlib.sha256(b).hexdigest()+'  '+k+'\n' for k,b in sorted(payload.items()) if k!='SHA256SUMS').encode()
+        self.build(payload)
+    def test_trusted_archive_digest(self):
+        self.build(self.payload)
+        digest=hashlib.sha256(self.zip.read_bytes()).hexdigest()
+        self.assertTrue(verify(self.zip,digest)['trusted_digest_matched'])
+        self.assertFalse(verify(self.zip)['trusted_digest_matched'])
+        with self.assertRaisesRegex(ValueError,'Trusted archive SHA-256 mismatch'):verify(self.zip,'0'*64)
+        with self.assertRaisesRegex(ValueError,'Invalid expected archive SHA-256'):verify(self.zip,'not-a-digest')
+    def test_coverage_mismatch_with_recomputed_manifest(self):
+        payload=dict(self.payload)
+        coverage=json.loads(payload['data/public-coverage.json'])
+        coverage['collections'][0]['count']+=1
+        payload['data/public-coverage.json']=json.dumps(coverage).encode()
+        self.rebuild_with_manifest(payload)
+        with self.assertRaisesRegex(ValueError,'Public coverage mismatch'):verify(self.zip)
+    def test_unexpected_deposit_fields_with_recomputed_manifest(self):
+        payload=dict(self.payload)
+        meta=json.loads(payload['deposit-draft.json']);meta['synthetic_private_field']='test only'
+        payload['deposit-draft.json']=json.dumps(meta).encode()
+        self.rebuild_with_manifest(payload)
+        with self.assertRaisesRegex(ValueError,'Unexpected deposit metadata fields'):verify(self.zip)
+    def test_unapproved_draft_statement_with_recomputed_manifest(self):
+        payload=dict(self.payload)
+        meta=json.loads(payload['deposit-draft.json']);meta['status']='Synthetic approved claim'
+        payload['deposit-draft.json']=json.dumps(meta).encode()
+        self.rebuild_with_manifest(payload)
+        with self.assertRaisesRegex(ValueError,'Unexpected deposit draft statements'):verify(self.zip)
+    def test_duplicate_deposit_key_with_recomputed_manifest(self):
+        payload=dict(self.payload)
+        payload['deposit-draft.json']=payload['deposit-draft.json'].replace(b'{',b'{"doi":null,',1)
+        self.rebuild_with_manifest(payload)
+        with self.assertRaisesRegex(ValueError,'Duplicate JSON key'):verify(self.zip)
 class EducationalGuide(unittest.TestCase):
     def setUp(self):
         import io
