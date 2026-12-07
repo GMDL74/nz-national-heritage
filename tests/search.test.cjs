@@ -172,3 +172,14 @@ test('larger synthetic search scopes retain bounded batches and reject failed sh
  const loader=core.createLoader(async p=>{if(p==='data/search-index.json')return manifest;const n=Number(p.slice(-10,-5));active++;peak=Math.max(peak,active);await new Promise(resolve=>setTimeout(resolve,1));active--;if(fail&&n===5)throw Error('synthetic shard failure');return [['TEST-'+n,'Synthetic '+n,'Test only','test',n.toString(16).padStart(24,'0'),'','','1960','',['TEST','fixture'],'','','']];});
  await assert.rejects(loader.load());fail=false;assert.equal((await loader.load()).title.length,13);assert.ok(peak<=4,'bounded concurrent shard loads');
 });
+
+test('search stylesheet is a smaller deterministic projection of the shared canonical stylesheet',()=>{
+ const {searchStylesheet,searchStylesheetLink}=require('../tools/search-style.cjs');
+ const full=fs.readFileSync(path.join(root,'assets/site.css'),'utf8'),reduced=fs.readFileSync(path.join(root,'assets/search.css'),'utf8'),html=fs.readFileSync(path.join(root,'search.html'),'utf8');
+ assert.equal(searchStylesheet(full),reduced);
+ assert.ok(Buffer.byteLength(reduced)<Buffer.byteLength(full)*0.8,'at least 20% reduction before compression');
+ assert.equal(searchStylesheetLink(html),html);
+ assert.throws(()=>searchStylesheet('invalid'));
+ for(const marker of ['.research-shortlist','.advanced-search','#compare-workspace','.recent-records','.search-record-card','.mobile-menu','.site-footer'])assert.ok(reduced.includes(marker),marker);
+ for(const marker of ['.geo-atlas{','.visual-index{','.archive-pathways{','.archive-viewer{','.media-spread{'])assert.ok(!reduced.includes(marker),marker);
+});

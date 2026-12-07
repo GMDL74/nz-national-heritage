@@ -21,6 +21,24 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
    assert.equal(await page.locator('.mobile-menu').count(),1,p+' mobile menu');assert.equal(await page.locator('.site-footer .footer-group').count(),3,p+' unified footer');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,p+' overflow at 320px');
   }
+
+  // Compare the search-only CSS against the original shared sheet on the SAME DOM.
+  // This deliberately exercises the live states rather than initial-load coverage alone.
+  async function verifySearchStyles(label){
+   const differences=await page.evaluate(async()=>{
+    const candidate=document.querySelector('link[href="assets/search.css"]');
+    if(!candidate||!candidate.sheet)throw Error('Missing search-specific stylesheet');
+    const original=document.createElement('link');original.rel='stylesheet';original.href='assets/site.css';original.media='not all';
+    await new Promise((resolve,reject)=>{original.onload=resolve;original.onerror=()=>reject(Error('Cannot load comparison stylesheet'));document.head.append(original);});
+    const properties=['display','visibility','position','grid-template-columns','grid-template-rows','flex-direction','flex-wrap','align-items','justify-content','gap','font-family','font-size','font-weight','line-height','letter-spacing','color','background-color','border-top-width','border-top-color','border-left-width','border-left-color','border-radius','padding-top','padding-right','padding-bottom','padding-left','margin-top','margin-right','margin-bottom','margin-left','text-decoration-line','outline-width','outline-color','overflow-x','overflow-y','white-space','box-shadow','min-height','max-width'];
+    const elements=[...document.querySelectorAll('body,body *')].filter(el=>el.getClientRects().length);
+    const capture=()=>elements.map(el=>{const s=getComputedStyle(el),rect=el.getBoundingClientRect();return [...properties.map(k=>s.getPropertyValue(k)),...['::before','::after'].map(p=>getComputedStyle(el,p).content),...[rect.width,rect.height].map(n=>Math.round(n*100)/100)];});
+    try{const reduced=capture();candidate.disabled=true;original.media='all';const full=capture(),diff=[];for(let i=0;i<elements.length;i++){for(let j=0;j<reduced[i].length;j++)if(reduced[i][j]!==full[i][j]){diff.push({tag:elements[i].tagName,id:elements[i].id,classes:elements[i].className,property:[...properties,'before content','after content','width','height'][j],reduced:reduced[i][j],full:full[i][j]});if(diff.length>=10)return diff;}}return diff;}
+    finally{original.remove();candidate.disabled=false;}
+   });
+   assert.deepEqual(differences,[],label+' search stylesheet equivalence');
+  }
+
   await page.goto(base+'index.html');await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#main','skip link first focus');
   await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'main','skip link moves focus');
@@ -37,6 +55,8 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   assert.ok(await page.locator('#research-tools').isVisible());
   const searchLayout=await page.evaluate(()=>{const q=document.querySelector('.controls'),tools=document.querySelector('#research-tools'),result=document.querySelector('#results');return !!(q.compareDocumentPosition(tools)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(tools.compareDocumentPosition(result)&Node.DOCUMENT_POSITION_FOLLOWING);});
   assert.ok(searchLayout,'search controls precede research tools and results');
+  await verifySearchStyles('mobile populated search');
+  await page.locator('.menu-toggle').click();await verifySearchStyles('mobile open navigation');await page.keyboard.press('Escape');
   const firstCard=page.locator('#results .search-record-card').first();
   assert.equal(await firstCard.locator('h3 a').innerText(),first.title);
   assert.ok((await firstCard.locator('.search-record-status').innerText()).includes(first.id));
@@ -67,6 +87,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false'&&document.querySelector('.search-suggestions'));
   assert.equal(await page.locator('#results article').count(),0);
   assert.ok((await page.locator('.search-suggestions').innerText()).includes('Hardham'));
+  await verifySearchStyles('spelling suggestions');
   await page.locator('#q').fill('W Hardhm');
   assert.ok((await page.locator('.search-suggestions').innerText()).includes('Hardham'));
   await page.goto(base+'index.html');await page.locator('.v2-discovery a[href="corrections.html#contribute"]').click();
@@ -108,7 +129,10 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   const cards=page.locator('#compare-results article');
   for(const [i,r] of [first,rows[1]].entries()){const txt=await cards.nth(i).innerText();assert.ok(txt.includes(r.title));assert.ok(txt.includes(r.date_type));assert.ok(txt.includes(json('data/verification-scope.json')[r.id]));assert.ok(txt.includes(r.reuse_notice));assert.ok(await cards.nth(i).locator('a').evaluateAll((links,u)=>links.some(a=>a.href===u),r.sources[0].url));}
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,'comparison mobile overflow');
+  await verifySearchStyles('expanded mobile research folder and comparison');
   await page.setViewportSize({width:1440,height:900});const bounds=await cards.evaluateAll(es=>es.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));assert.ok(bounds[1].x>bounds[0].x&&Math.abs(bounds[1].y-bounds[0].y)<2,'desktop comparison columns');
+  await verifySearchStyles('expanded desktop comparison');
+  await page.emulateMedia({media:'print'});await verifySearchStyles('print search');await page.emulateMedia({media:'screen'});
   await page.setViewportSize({width:320,height:900});await page.locator('#compare-second').selectOption(first.id);assert.equal(await page.locator('#compare-run').isDisabled(),true);assert.equal(await cards.count(),0);
   await page.locator('#shortlist-clear').click();
   assert.equal(await page.locator('#shortlist-count').innerText(),'0');
@@ -138,6 +162,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.getByRole('link',{name:'Recently viewed records',exact:true}).click();
   await page.waitForFunction(()=>document.querySelectorAll('#recent-items a').length===2);
   assert.deepEqual(await page.locator('#recent-items a').allTextContents(),[first.title,rows[1].title]);
+  await verifySearchStyles('opt-in recent records');
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('nz-national-heritage.recent-records.v1'))),[first.id,rows[1].id]);
   await page.locator('#recent-clear').click();assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-records.v1')),null);
   await page.goto(base+record);await page.goto(base+'search.html#recently-viewed');
@@ -150,6 +175,8 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.goto(base+'search.html?collection='+encodeURIComponent(first.collection)+'&date-meaning='+encodeURIComponent(first.date_type)+'&source-id='+encodeURIComponent(first.sources[0].source_id));
   await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false'&&document.querySelector('#source-id').value);
   assert.ok(await page.locator('#advanced-search').evaluate(el=>el.open));
+  await verifySearchStyles('advanced source filters');
+  console.log('PASS: search stylesheet equivalence across populated search, navigation, suggestions, comparison, print, recent records and advanced filters.');
   assert.equal(await page.locator('#date-meaning').inputValue(),first.date_type);
   assert.equal(await page.locator('#source-id').inputValue(),first.sources[0].source_id);
   const facetMatches=rows.filter(r=>r.collection===first.collection&&r.date_type===first.date_type&&r.sources.some(s=>s.source_id===first.sources[0].source_id));
