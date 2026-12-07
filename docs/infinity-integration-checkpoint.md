@@ -8,3 +8,7 @@
 - PR #44: ee66c9e22f907c2bf1c6bfbf028e77f5d1bcbd4b
 
 All component blobs retained except shared tests/browser.cjs, whose four additive blocks (94 total lines) were reconciled against the common base without removing original test lines. No historical data, generated HTML, images or release metadata changed. Independent branches retained. Other concurrent work excluded; must reconcile before production release. Fresh exact-head integrated CI, manual review, performance exception review and applicable release approval required. No publication implied.
+
+## Website usability reconciliation
+
+Added PR #37 exact head a94ff15ac1cafd3a40223edad43cee8fed3c6686, originally based on bf1830474e0df18ebabc3bb7ad1433b2b35870d1 (225 records). Five overlapping generated pages reconciled by applying uniquely matching, context-bounded presentation patches to current 230-record pages. Fourteen other nonoverlapping files copied by exact blob hash. Shared browser tests combined by inserting all four existing Infinity additive blocks (94 lines) into PR #37's test suite at unique original anchors. No data/records blobs changed. PR #37 remains unchanged. Fresh exact-head CI mandatory; earlier results not certification. Other concurrent branches excluded. No production merge, release approval or performance improvement asserted.

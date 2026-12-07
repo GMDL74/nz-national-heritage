@@ -138,3 +138,37 @@ test('prepared search scopes reuse index work, preserve ranking and recover afte
  let fail=true;const retry=core.createLoader(async p=>{if(fail&&p.includes('gallantry-'))throw Error('synthetic fetch failure');return get(p);});
  await assert.rejects(retry.load('gallantry'));fail=false;assert.equal((await retry.load('gallantry')).title.length,scoped.title.length);
 });
+
+test('reverse title/date sort and recorded locality facet use only reviewed fields',async()=>{
+ const rows=await get('data/records.json'),idx=await core.loadIndex(get),places=new Map(core.browsingFacets(idx).places);
+ assert.deepEqual(core.find(idx,'','','','title-desc').map(r=>r.id),core.find(idx,'','','','title').map(r=>r.id).reverse());
+ const dated=core.find(idx,'','','','date-desc').map(r=>r.metadata.record_date);
+ assert.deepEqual(dated,dated.slice().sort((a,b)=>(!a)-(!b)||b.localeCompare(a)));
+ for(const [place,n] of places){assert.equal(n,rows.filter(r=>r.metadata.locality===place).length);assert.equal(core.find(idx,'','','','title','','','','','',place).length,n);}
+ assert.equal(core.find(idx,'','','','title','','','','','','not an approved locality').length,0);
+});
+test('CSV research folder includes provenance, citation and spreadsheet formula protection',()=>{
+ const r={id:'TEST-1',title:' =HYPERLINK("example")',date:'1961',summary:'line one\nline two',verification_scope:'Reviewed scope',citation:'Archive citation',sources:[{source_id:'S1',locator:'Page 1',url:'https://example.invalid/'}],attribution:'@example',reuse_notice:'Rights retained'};
+ const csv=core.folderCsv({dataset_version:'1.2.3',unavailable_count:1,notice:'Public summaries only',records:[r]});
+ assert.ok(csv.startsWith('\uFEFF"dataset_version","unavailable_count"'));
+ assert.ok(csv.includes('"\' =HYPERLINK(""example"")"'));assert.ok(csv.includes('"\'@example"'));
+ assert.ok(csv.includes('"line one\nline two"'));assert.ok(csv.includes('Reviewed scope'));assert.ok(csv.includes('Archive citation'));assert.ok(csv.includes('Rights retained'));assert.ok(csv.includes('https://example.invalid/'));assert.ok(csv.endsWith('\r\n'));
+});
+
+
+test('small search scopes fetch all compact shards in one bounded wave',async()=>{
+ const manifest=await get('data/search-index.json'),events=[];
+ const loader=core.createLoader(async p=>{events.push(p);return get(p);},async()=>{events.push('yield');});
+ const idx=await loader.load();
+ assert.equal(idx.title.length,manifest.total);
+ if(manifest.shards.length<=12&&manifest.total<=1000){assert.equal(events.indexOf('yield'),manifest.shards.length+1);assert.equal(events.filter(x=>x==='yield').length,1);}
+ assert.strictEqual(idx.date,idx.date);
+ const expected=idx.title.slice().sort((a,b)=>(a.metadata.record_date||'9999').localeCompare(b.metadata.record_date||'9999')||new Intl.Collator('en-NZ').compare(a.title,b.title)||new Intl.Collator('en-NZ').compare(a.id,b.id));
+ assert.deepEqual(idx.date.map(r=>r.id),expected.map(r=>r.id));
+});
+test('larger synthetic search scopes retain bounded batches and reject failed shards',async()=>{
+ const shards=Array.from({length:13},(_,i)=>({collection:'gallantry',count:1,file:'gallantry-'+String(i).padStart(5,'0')+'.json'}));
+ const manifest={format:2,total:13,shards};let active=0,peak=0,fail=true;
+ const loader=core.createLoader(async p=>{if(p==='data/search-index.json')return manifest;const n=Number(p.slice(-10,-5));active++;peak=Math.max(peak,active);await new Promise(resolve=>setTimeout(resolve,1));active--;if(fail&&n===5)throw Error('synthetic shard failure');return [['TEST-'+n,'Synthetic '+n,'Test only','test',n.toString(16).padStart(24,'0'),'','','1960','',['TEST','fixture'],'','','']];});
+ await assert.rejects(loader.load());fail=false;assert.equal((await loader.load()).title.length,13);assert.ok(peak<=4,'bounded concurrent shard loads');
+});
