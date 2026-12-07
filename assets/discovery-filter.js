@@ -31,8 +31,8 @@ function initialiseDiscovery(doc,win){
   hint.textContent='Copy this link to share your current public filters. It contains your search terms; avoid including private information.';
   output.append(label,field,hint);share.append(button,output);panel.append(share);
   const hideLink=()=>{output.hidden=true;field.value='';};
-  const apply=()=>{let n=0;
-   entries.forEach((el,i)=>{el.hidden=!discoveryMatches(texts[i],el.dataset.evidenceGroup,q.value,kind?kind.value:'');if(!el.hidden)n++;});
+  const apply=()=>{let n=0;const terms=discoveryTerms(q.value),group=kind?kind.value:'';
+   entries.forEach((el,i)=>{el.hidden=!(terms.every(t=>texts[i].includes(t))&&(!group||el.dataset.evidenceGroup===group));if(!el.hidden)n++;});
    count.textContent=n+' of '+entries.length+' entries';hideLink();
   };
   let hadFilter=false;
