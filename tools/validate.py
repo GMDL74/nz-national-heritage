@@ -4,6 +4,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
+from html_references import html_references
 ROOT=Path(__file__).resolve().parents[1]
 def read(p): return json.loads((ROOT/p).read_text(encoding='utf-8'))
 def require(condition, message):
@@ -46,8 +47,8 @@ class Links(HTMLParser):
         if re.fullmatch(r'h[1-6]',tag): self.headings.append(int(tag[1]))
         if tag=='main': self.main.append(a.get('id'))
         if tag=='img': self.images.append(a)
+        self.links.extend(html_references(attrs))
         for k,v in attrs:
-            if k in ('href','src','action') and v: self.links.append(v)
             if k=='id' and v:
                 require(v not in self.ids, 'duplicate HTML ID: '+v)
                 self.ids.add(v)

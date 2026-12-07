@@ -5,6 +5,7 @@ from urllib.parse import urlsplit, unquote
 from html.parser import HTMLParser
 from xml.etree import ElementTree
 from audit_handoff import safe_url
+from html_references import html_references
 ROOT=Path(__file__).resolve().parents[1]
 def read(p): return json.loads((ROOT/p).read_text(encoding='utf-8'))
 def require(ok,message):
@@ -72,7 +73,7 @@ def files():
     class Links(HTMLParser):
         def __init__(self): super().__init__();self.urls=[]
         def handle_starttag(self,tag,attrs):
-            self.urls.extend(v for k,v in attrs if k in ('href','src','action','srcset') and v)
+            self.urls.extend(html_references(attrs))
     for p,b in payload.items():
         if not p.endswith('.html'): continue
         h=Links();h.feed(b.decode('utf-8'))

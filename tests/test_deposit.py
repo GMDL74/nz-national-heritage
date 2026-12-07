@@ -104,4 +104,16 @@ class PublicPaths(unittest.TestCase):
             (root/'assets'/'alias.txt').symlink_to(root/'assets'/'test.txt')
             with self.assertRaisesRegex(ValueError,'Missing/unsafe public file'):
                 checked_public_path(root,'assets/alias.txt')
+class ResponsiveReferences(unittest.TestCase):
+    def test_local_candidates_and_descriptors(self):
+        from html_references import image_candidates,html_references
+        self.assertEqual(image_candidates('assets/small.webp'),['assets/small.webp'])
+        self.assertEqual(image_candidates('../assets/small.webp 320w, ../assets/large.jpg 960w'),['../assets/small.webp','../assets/large.jpg'])
+        self.assertEqual(image_candidates('a.webp, b.webp 2x'),['a.webp','b.webp'])
+        self.assertEqual(list(html_references([('src','a.jpg'),('srcset','b.webp 1x, c.webp 2x'),('alt','text')])),['a.jpg','b.webp','c.webp'])
+    def test_ambiguous_or_nonlocal_candidates_blocked(self):
+        from html_references import image_candidates
+        for value in ('','a.webp,','a.webp 0w','a.webp 0x','a.webp 1x,b.webp 1.0x','a.webp 320w,b.webp 2x','a.webp 1x 2x','a.webp 1x,a.webp 2x','https://example.invalid/a.webp','//example.invalid/a.webp','data:image/png;base64,AAAA','a.webp?token=x','a.webp#fragment','a%2fb.webp','a\\b.webp','a.webp 1q','a.txt'):
+            with self.subTest(value=value),self.assertRaises(ValueError):
+                image_candidates(value)
 if __name__=='__main__':unittest.main()
