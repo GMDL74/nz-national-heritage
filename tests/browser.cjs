@@ -155,6 +155,22 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.locator('#clear').click();
   await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('#source-id').inputValue(),'');assert.equal(await page.locator('#date-meaning').inputValue(),'');assert.equal(await page.locator('#from').inputValue(),'');assert.equal(await page.locator('#to').inputValue(),'');
+  // New browsing controls: exact reviewed locality and reverse sort survive reload.
+  const localityRecord=rows.find(r=>r.metadata.locality);
+  if(localityRecord){
+   await page.goto(base+'search.html?locality='+encodeURIComponent(localityRecord.metadata.locality)+'&sort=date-desc');
+   await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false'&&document.querySelector('#locality').value);
+   assert.equal(await page.locator('#locality').inputValue(),localityRecord.metadata.locality);
+   assert.equal(await page.locator('#sort').inputValue(),'date-desc');
+   const matching=rows.filter(r=>r.metadata.locality===localityRecord.metadata.locality);
+   assert.equal(await page.locator('#results article').count(),Math.min(25,matching.length));
+   assert.equal(new URL(page.url()).searchParams.get('locality'),localityRecord.metadata.locality);
+   const dates=await page.locator('#results .search-record-date').allTextContents();
+   assert.deepEqual(dates.map(x=>x.split(' · ')[0]),dates.map(x=>x.split(' · ')[0]).sort((a,b)=>b.localeCompare(a)));
+   await page.locator('#sort').selectOption('title-desc');
+   const titles=await page.locator('#results article h3').allTextContents();
+   assert.deepEqual(titles,titles.slice().sort((a,b)=>new Intl.Collator('en-NZ').compare(b,a)));
+  }
   await page.goto(base+'search.html?collection=gallantry&type=award-profile');
   await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('#collection').inputValue(),'gallantry');
@@ -177,6 +193,12 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.setViewportSize({width:320,height:800});await page.goto(base+'index.html');assert.ok(!(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--display'))).includes('Source Serif 4'),'mobile homepage retains system font');assert.equal(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Source Serif 4'))),false);await page.goto(base+'exhibitions.html');assert.ok(!(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--display'))).includes('Source Serif 4'),'mobile exhibitions retain system font');assert.equal(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Source Serif 4'))),false);await page.setViewportSize({width:1440,height:900});
   for(const typographyPage of ["index.html","exhibitions.html","people.html","timelines.html","maps.html","visual-archive.html"]){await page.goto(base+typographyPage);assert.equal(await page.locator('link[href="assets/typography.css"]').count(),1);const font=await page.evaluate(async()=>{const faces=await document.fonts.load('400 32px "Source Serif 4"','ĀĒĪŌŪāēīōū');return {loaded:faces.some(f=>f.status==='loaded'),display:getComputedStyle(document.documentElement).getPropertyValue('--display')};});assert.ok(font.loaded,typographyPage+' font not loaded');assert.ok(font.display.includes('Source Serif 4'));}await page.goto(base+record);assert.equal(await page.locator('link[href="assets/typography.css"]').count(),0);
   await page.goto(base+record);assert.equal(await page.locator('.record-jump a').count(),5);assert.equal(await page.locator('.record-overview>div').count(),3);await page.locator('.record-jump a[href="#record-verification"]').click();assert.equal(await page.evaluate(()=>location.hash),'#record-verification');assert.ok(await page.locator('#record-verification').isVisible());await page.locator('.record-overview-context a').click();assert.ok((await page.evaluate(()=>location.hash)).startsWith('#timeline-'));assert.ok(await page.locator('.timeline-list li:target').isVisible());
+  await page.goto(base+record);await page.emulateMedia({media:'print'});
+  assert.ok(await page.locator('.record-heading h1').isVisible(),'printed historical title');
+  assert.ok(await page.locator('#record-evidence').isVisible(),'printed evidence');
+  assert.ok(await page.locator('#record-rights').isVisible(),'printed attribution');
+  assert.equal(await page.locator('body>header').isVisible(),false);
+  await page.emulateMedia({media:'screen'});
   await page.goto(base+'publications.html');assert.equal(await page.locator('.publication-project').count(),2);assert.equal(await page.locator('.publication-project .status').allTextContents().then(xs=>xs.every(x=>x==='Research in development')),true);await page.locator('.publication-index a[href="#for-valour"]').click();assert.equal(await page.evaluate(()=>location.hash),'#for-valour');assert.ok(await page.locator('#for-valour .publication-primary').isVisible());
   await page.goto(base+'learning.html');assert.equal(await page.locator('#classroom .learning-card').count(),2);assert.equal(await page.locator('#research-skills .learning-card').count(),6);await page.locator('.learning-jump a[href="#research-skills"]').click();assert.equal(await page.evaluate(()=>location.hash),'#research-skills');await page.goto(base+'teaching-antarctic.html');await page.locator('.activity-jump a[href="#worksheet"]').click();assert.equal(await page.evaluate(()=>location.hash),'#worksheet');assert.equal(await page.locator('.learning-tasks>li').count(),4);assert.ok(await page.locator('#teacher-notes').isVisible());
   await page.goto(base+record);await page.locator('.share-tools summary').click();const shareUrl='https://gmdl74.github.io/nz-national-heritage/'+record;assert.equal(await page.locator('[data-permanent-link]').getAttribute('href'),shareUrl);await page.locator('[data-copy-link]').click();await page.waitForFunction(()=>document.querySelector('.share-status').textContent==='Permanent link copied.');assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),shareUrl);assert.ok((await page.locator('.share-actions a[href^="mailto:"]').getAttribute('href')).includes(encodeURIComponent(shareUrl)));await page.goto(base+'publications.html');await page.locator('.share-tools summary').click();assert.equal(await page.locator('[data-permanent-link]').getAttribute('href'),'https://gmdl74.github.io/nz-national-heritage/publications.html');

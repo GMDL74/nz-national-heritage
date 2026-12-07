@@ -1,5 +1,6 @@
 """Validate the public export, not the private evidence library."""
 import csv, json, re, sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
@@ -52,8 +53,16 @@ paths=read('data/record-paths.json')
 require(set(paths)==ids and len(set(paths.values()))==len(ids), 'stable record path mismatch')
 require(all(re.fullmatch('[a-f0-9]{24}',s) for s in paths.values()), 'invalid stable path')
 class Links(HTMLParser):
-    def __init__(self): super().__init__(); self.links=[]; self.ids=set()
+    def __init__(self):
+        super().__init__(); self.links=[]; self.ids=set()
+        self.language=[]; self.viewport=[]; self.headings=[]; self.main=[]; self.images=[]
     def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='html': self.language.append(a.get('lang'))
+        if tag=='meta' and a.get('name')=='viewport': self.viewport.append(a.get('content',''))
+        if re.fullmatch(r'h[1-6]',tag): self.headings.append(int(tag[1]))
+        if tag=='main': self.main.append(a.get('id'))
+        if tag=='img': self.images.append(a)
         for k,v in attrs:
             if k in ('href','src','action') and v: self.links.append(v)
             if k=='id' and v:
@@ -62,6 +71,28 @@ class Links(HTMLParser):
 html_pages={}
 for p in ROOT.rglob('*.html'):
     parser=Links();parser.feed(p.read_text(encoding='utf-8'));html_pages[p.resolve()]=parser
+# Search-engine verification tokens and separate printable educational files are
+# not part of the ordinary navigable archive. Audit exactly the sitemap and 404.
+base=read('data/release.json')['site_url']
+ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+locations=[x.text for x in ET.parse(ROOT/'sitemap.xml').findall('s:url/s:loc',ns)]
+audit_pages=[]
+for url in locations:
+    require(url and url.startswith(base), 'Sitemap URL outside archive')
+    audit_pages.append((ROOT/(url[len(base):] or 'index.html')).resolve())
+audit_pages.append((ROOT/'404.html').resolve())
+for p in audit_pages:
+    require(p in html_pages, 'Missing audited HTML: '+str(p))
+    h=html_pages[p]; label=str(p.relative_to(ROOT))
+    require(h.language==['en-NZ'], 'Document language: '+label)
+    require(len(h.viewport)==1 and 'width=device-width' in h.viewport[0] and 'initial-scale=1' in h.viewport[0] and 'user-scalable=no' not in h.viewport[0], 'Responsive viewport: '+label)
+    require(h.headings.count(1)==1, 'Single main heading: '+label)
+    require(h.main==['main'], 'Single main landmark: '+label)
+    require(all(b<=a+1 for a,b in zip([0]+h.headings,h.headings)), 'Skipped heading level: '+label)
+    for image in h.images:
+        require('alt' in image, 'Missing image alternative: '+label)
+        require(all(re.fullmatch(r'[1-9][0-9]*',image.get(k) or '') for k in ['width','height']), 'Missing intrinsic image dimensions: '+label)
+print(f'PASS: semantic HTML, language, viewport, heading order and image attributes on {len(audit_pages)} public pages.')
 for p,parser in html_pages.items():
     for url in parser.links:
         u=urlsplit(url)
