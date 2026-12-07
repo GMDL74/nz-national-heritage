@@ -1,15 +1,15 @@
 {
   "format": 2,
-  "total": 225,
+  "total": 230,
   "shards": [
     {
       "collection": "lost-voices",
-      "count": 14,
+      "count": 16,
       "file": "lost-voices-00000.json"
     },
     {
       "collection": "service-memory",
-      "count": 20,
+      "count": 21,
       "file": "service-memory-00000.json"
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "collection": "document-recovery",
-      "count": 2,
+      "count": 3,
       "file": "document-recovery-00000.json"
     },
     {
@@ -49,7 +49,7 @@
     },
     {
       "collection": "photographs",
-      "count": 9,
+      "count": 10,
       "file": "photographs-00000.json"
     },
     {

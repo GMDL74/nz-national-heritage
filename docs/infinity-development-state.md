@@ -2,11 +2,15 @@
 
 Directive: V4.0 sections 41–80, additive to existing safeguards. Exact V3.0 sections 1–40 not recovered in this session; do not infer their text or weaken existing controls. The private SQLite library and its approval process remain authoritative. No private receipt or data is stored here.
 
-## Baseline — 7 December 2026 (NZDT)
+## Initial baseline — 7 December 2026 (NZDT)
 
 - Repository: GMDL74/nz-national-heritage; branch main; baseline commit bf1830474e0df18ebabc3bb7ad1433b2b35870d1; dataset 1.13.0 (repository metadata); website version not independently verified.
 - Existing open PRs at reconciliation: #40 (dataset 1.14.0), #37 (draft website usability), #28 (preservation/reporting), #25 (founder governance), #15 (chronology), #5 (Lost Voices preservation). Keep their scope intact.
 - Exact baseline push workflow 47787805319 was in progress when first examined; search discovery 47784050472 succeeded. Neither establishes private review or live deployment.
+
+## Concurrent reconciliation
+
+Main advanced to 78a92b19ac5aa151f9748c24132dbdbe1501e34a, dataset 1.14.0. Comparison to the initial baseline showed 264 changed paths, none overlapping this candidate. Reconcile onto this exact main tree, preserving its released public data byte-for-byte. The previous candidate 810ca4341eae765f4a55dc3cb0c5d8ce66c5dda9 is retained as first parent and the new main commit as second parent. Current acceptance baseline: 78a92b19ac5aa151f9748c24132dbdbe1501e34a; exact candidate SHA is resolved from PR #41. Initial tests are superseded by the reconciled head; new exact-head CI is required. Live Pages deployment is not verified here.
 
 ## Bounded engineering candidate
 

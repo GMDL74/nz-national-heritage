@@ -223,5 +223,10 @@
   "AR06-003": "Contemporary committee report digitised text inspected, original page image not inspected. Description is attributed to the committee; April retained in summary, year in date field. No independent corroboration of all construction details.",
   "AR06-004": "National Library public catalogue metadata inspected only. No interview, abstract, image or restricted testimony accessed or reproduced. 2005 interview is partly restricted; permission requirements remain with custodian.",
   "AR06-005": "Archives New Zealand public Flickr caption and archival reference inspected. Date is platform upload date, not date of original document. Original letter and full service file not inspected; direct catalogue identifier not independently validated.",
-  "AR06-006": "NZHistory introduction and published recollections inspected. Date refers to service described; no original audio or photograph examined or reproduced. Testimony is attributed, not independently authenticated."
+  "AR06-006": "NZHistory introduction and published recollections inspected. Date refers to service described; no original audio or photograph examined or reproduced. Testimony is attributed, not independently authenticated.",
+  "AR16-001": "Catalogue description only; no diary leaves, handwriting, service number or identity independently examined. Do not infer who copied the entries.",
+  "AR16-002": "Subject catalogue only; no diary pages, family notes, certificates or military file examined. Family material is not reproduced or described further.",
+  "AR16-003": "Catalogue metadata only; no pixels, inscriptions, album pages or publication variants inspected. No depicted individual identified or image reproduced. Album compilation is described as probable, not certain.",
+  "AR16-004": "Subject catalogue only. Displayed date range is 1944–1967, while the description extends to 1974; complete collection chronology not resolved. No membership list or personal details examined.",
+  "AR16-005": "Subject catalogue only; displayed date also includes approximately the 1930s–1940s. No underlying photographs, papers, service file or personal correspondence inspected or reproduced."
 }
