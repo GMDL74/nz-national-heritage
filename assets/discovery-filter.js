@@ -39,6 +39,8 @@ function initialiseDiscovery(doc,win){
   const restore=()=>{const state=filterState(win.location.hash,allowed);
    if(state||hadFilter){q.value=state?state.q:'';if(kind)kind.value=state?state.kind:'';apply();}
    hadFilter=!!state;
+   // A direct group link takes precedence over a filter that hides that group.
+   if(!state&&win.location.hash.startsWith('#connection-')){const target=entries.find(el=>el.id===win.location.hash.slice(1));if(target&&target.hidden){q.value='';if(kind)kind.value='';apply();target.scrollIntoView();}}
   };
   button.addEventListener('click',()=>{field.value=filterLink(win.location.href,q.value,kind?kind.value:'',allowed);output.hidden=false;field.focus();field.select();});
   // Native place links must still work when a filter has hidden their target.

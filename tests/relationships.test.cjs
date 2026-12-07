@@ -15,3 +15,5 @@ test('map shows only supplied approved features; synthetic projection uses no re
  assert.ok(svg.includes('href="#place-synthetic"'));
  assert.ok(svg.includes('Test &amp; check'));
 });
+
+test('stable evidence group links preserve exact group identifiers and all existing members',()=>{const {connectionAnchor}=require('../tools/relationships.cjs'),groups=j('data/relationships.json').groups,h=read('relationships.html'),ids=groups.map(g=>connectionAnchor(g.id));assert.equal(new Set(ids).size,groups.length);for(const id of ids){assert.equal(h.split('id="'+id+'"').length,2);assert.equal(h.split('href="#'+id+'"').length,2);}assert.equal(connectionAnchor('source:SRC-abc123'),'connection-source-SRC-abc123');assert.throws(()=>connectionAnchor('source:<invalid>'));});

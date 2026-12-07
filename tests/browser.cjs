@@ -264,6 +264,21 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   assert.ok(await page.locator('#place-scott-base').isVisible());
   assert.equal(await page.locator('#place-query').inputValue(),'');
   console.log('PASS: actual browser shareable discovery links, keyboard activation, explicit privacy boundary and native anchors.');
+  await page.goto(base+'relationships.html');
+  const groupAnchor='#connection-place-scott-base';
+  assert.ok(await page.locator(groupAnchor).isVisible());
+  await page.locator(groupAnchor+' a[href="'+groupAnchor+'"]').click();
+  assert.equal(await page.evaluate(()=>location.hash),groupAnchor);
+  await page.locator('#connection-kind').selectOption('shared-source');
+  assert.equal(await page.locator(groupAnchor).isVisible(),false);
+  await page.evaluate(()=>{location.hash='connection-place-christchurch';});
+  await page.waitForFunction(()=>!document.querySelector('#connection-place-christchurch').hidden);
+  assert.equal(await page.locator('#connection-kind').inputValue(),'');
+  await page.goto(base+'relationships.html#connection-place-scott-base');
+  assert.ok(await page.locator(groupAnchor).isVisible());
+  assert.ok(await page.locator(groupAnchor+' li .record-date').count()>0);
+  console.log('PASS: stable Heritage Nexus group links and native filter recovery.');
+
 
   await page.goto(base+'exhibitions.html');const roomCount=json('data/collections.json').filter(c=>rows.some(r=>r.collection===c.id)).length;assert.equal(await page.locator('.room-index a').count(),roomCount);assert.equal(await page.locator('.reading-room').count(),roomCount);assert.equal(await page.locator('.reading-room article.feature-record').count(),rows.length);assert.ok(await page.locator('.room-photo img').count()>0);await page.locator('.room-index a').first().click();assert.equal(await page.evaluate(()=>location.hash),'#exhibit-lost-voices');const firstMore=page.locator('.room-more').first();assert.equal(await firstMore.evaluate(el=>el.open),false);await firstMore.locator('summary').click();assert.equal(await firstMore.evaluate(el=>el.open),true);assert.ok(await firstMore.locator('article').first().isVisible());await firstMore.locator('summary').click();
   await page.goto(base+'people.html');const profiles=rows.filter(r=>r.record_type==='award-profile');assert.equal(await page.locator('.people-grid article').count(),profiles.length);await page.locator('#people-query').fill('Hardham');assert.equal(await page.locator('.people-grid article:visible').count(),1);await page.locator('#people-query').fill('');await page.locator('#people-kind').selectOption('gallantry');assert.equal(await page.locator('.people-grid article:visible').count(),profiles.filter(r=>r.collection==='gallantry').length);await page.locator('#people-kind').selectOption('');assert.equal(await page.locator('.people-grid article:visible').count(),profiles.length);assert.equal(await page.locator('.people-portrait img').count(),1);await page.locator('.people-portrait img').evaluate(el=>el.decode());
@@ -342,6 +357,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   console.log('PASS: no third-party HTTP(S) requests in automated public browsing and responsive checks.');
   await ctx.close();
   const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:900}}),np=await nojs.newPage();
+  await np.goto(base+'relationships.html#connection-place-scott-base');assert.ok(await np.locator('#connection-place-scott-base').isVisible());assert.ok(await np.locator('#connection-place-scott-base a[href="#connection-place-scott-base"]').isVisible());
 
   for(const spec of ['people.html','maps.html','relationships.html']){
    await np.goto(base+spec+'#filters?q=SYNTHETIC-NO-MATCH');
