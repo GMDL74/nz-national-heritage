@@ -1,0 +1,5 @@
+#gateway-controls[hidden],#gateway-external[hidden],.resource-list[hidden],.resource-list li[hidden],nav[aria-label="Research directory sections"] li[hidden],main h2[hidden]{display:none!important}
+#gateway-controls .controls{display:flex;flex-wrap:wrap;align-items:end;gap:1rem}
+#gateway-controls label,#gateway-external label{display:block;min-width:0;max-width:100%}
+#gateway-controls input,#gateway-controls select,#gateway-external input{display:block;max-width:100%;min-height:44px;padding:.5rem;font:inherit}
+#gateway-controls button{min-height:44px;font:inherit;padding:.5rem .8rem}
