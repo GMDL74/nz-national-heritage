@@ -4897,5 +4897,137 @@
     "record_type": "document-summary",
     "reuse_notice": "Original factual summary and source links only; no source text, images, audio or other archival assets reproduced.",
     "status": "Reviewed factual summary"
+  },
+  {
+    "id": "AR06-001",
+    "collection": "lost-voices",
+    "title": "Alexander Wynyard-Joss — wartime letter reference",
+    "summary": "NZHistory identifies a letter by Wynyard-Joss published in The Queenslander on 22 June 1901. The excerpt discusses horse sickness and problems with bicycle tyres.",
+    "record_type": "document-summary",
+    "status": "Reviewed factual summary",
+    "date": "1901-06-22",
+    "date_type": "Reported newspaper publication date",
+    "metadata": {},
+    "sources": [
+      {
+        "source_id": "PR019-S001",
+        "title": "Capture of Boer soldiers by cyclists",
+        "url": "https://nzhistory.govt.nz/media/photo/capture-boer-soliders-cyclists",
+        "locator": "Published letter excerpts and biographical context, lines 23–32"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual description.",
+    "reuse_notice": "Original factual description and source references only; no source text or media reproduced."
+  },
+  {
+    "id": "AR06-002",
+    "collection": "lost-voices",
+    "title": "Francis Morphet Twisleton — published letters and subsequent book",
+    "summary": "J. A. B. Crawford’s Te Ara biography identifies Twisleton’s letters published in English newspapers during the South African War as the basis of a later book on his service.",
+    "record_type": "document-summary",
+    "status": "Reviewed factual summary",
+    "date": "1900–1901",
+    "date_type": "South African service period; not letter or book publication date",
+    "metadata": {},
+    "sources": [
+      {
+        "source_id": "PR019-S002",
+        "title": "Twisleton, Francis Morphet",
+        "url": "https://teara.govt.nz/en/biographies/3t47/twisleton-francis-morphet/print",
+        "locator": "Biography by J. A. B. Crawford, lines 9–13, bibliography lines 28–36"
+      }
+    ],
+    "attribution": "J. A. B. Crawford, Dictionary of New Zealand Biography, Te Ara — Manatū Taonga; original factual description.",
+    "reuse_notice": "Original factual description and source references only; no source text or media reproduced."
+  },
+  {
+    "id": "AR06-003",
+    "collection": "antarctic",
+    "title": "Scott Base — International Geophysical Year scientific preparations",
+    "summary": "The Royal Society’s International Geophysical Year committee reported that the Scott Base scientific team had its equipment working in April 1957 and had constructed the buildings needed to house it.",
+    "record_type": "document-summary",
+    "status": "Reviewed factual summary",
+    "date": "1957",
+    "date_type": "Year of equipment operation reported; April specified in summary",
+    "metadata": {},
+    "sources": [
+      {
+        "source_id": "ANT-S003",
+        "title": "The Royal Society of New Zealand — IGY and Antarctic Research Committee reports",
+        "url": "https://paperspast.natlib.govt.nz/periodicals/TPRSNZ1957-85.2.9.14",
+        "locator": "IGY committee report, paragraph beginning The National Committee now has pleasure"
+      }
+    ],
+    "attribution": "Royal Society of New Zealand, digitised by National Library of New Zealand — Papers Past; original factual description.",
+    "reuse_notice": "Original factual description and source references only; no source text or media reproduced."
+  },
+  {
+    "id": "AR06-004",
+    "collection": "antarctic",
+    "title": "Peter MacDonald — Antarctic oral-history catalogue references",
+    "summary": "The National Library lists interviews with Peter MacDonald dated 20 October 2001 (OHInt-0608-02) and 29 November 2005 (OHInt-1008-10). The later interview is partly restricted; researchers should consult the library about access and reuse.",
+    "record_type": "document-summary",
+    "status": "Reviewed factual summary",
+    "date": "2005-11-29",
+    "date_type": "Date of later catalogued interview",
+    "metadata": {},
+    "sources": [
+      {
+        "source_id": "ANT-S005",
+        "title": "MacDonald, William James Peter, 1926–2022",
+        "url": "https://natlib.govt.nz/records/22514183",
+        "locator": "OHInt-0608-02; OHInt-1008-10"
+      },
+      {
+        "source_id": "ANT-S019",
+        "title": "Interview with Peter MacDonald, 29 November 2005",
+        "url": "https://natlib.govt.nz/records/35862724",
+        "locator": "OHInt-1008-10; date, finding aids, access"
+      }
+    ],
+    "attribution": "Alexander Turnbull Library, National Library of New Zealand; original factual description.",
+    "reuse_notice": "Original factual description and source references only; no source text or media reproduced."
+  },
+  {
+    "id": "AR06-005",
+    "collection": "document-recovery",
+    "title": "David Russell — military personnel file reference",
+    "summary": "An Archives New Zealand description identifies a letter from David Russell’s military personnel file and gives the archival reference AAAL 18806 W478 Box 3 and record identifier R23523711.",
+    "record_type": "document-summary",
+    "status": "Reviewed factual summary",
+    "date": "2014-02-19",
+    "date_type": "Date Archives New Zealand uploaded the Flickr description; not original letter date",
+    "metadata": {},
+    "sources": [
+      {
+        "source_id": "GB-S21-FL",
+        "title": "Archives New Zealand: Execution of David Russell, WW2",
+        "url": "https://www.flickr.com/photos/archivesnz/12640534793",
+        "locator": "Caption and archive link"
+      }
+    ],
+    "attribution": "Archives New Zealand, official Flickr account; original factual description.",
+    "reuse_notice": "Original factual description and source references only; no source text or media reproduced."
+  },
+  {
+    "id": "AR06-006",
+    "collection": "service-memory",
+    "title": "Dewi Browne — Merchant Navy oral-history reference",
+    "summary": "NZHistory describes Browne’s service aboard the hospital ship Lady Connaught during the Normandy landings in 1944. His published recollections describe work evacuating wounded personnel.",
+    "record_type": "document-summary",
+    "status": "Reviewed factual summary",
+    "date": "1944",
+    "date_type": "Year of service described by NZHistory",
+    "metadata": {},
+    "sources": [
+      {
+        "source_id": "PR019-S004",
+        "title": "D-Day memories, Dewi Browne",
+        "url": "https://nzhistory.govt.nz/media/photo/d-day-memories-dewi-browne",
+        "locator": "Introduction and interview transcript, lines 31–38 and 45–50"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual description.",
+    "reuse_notice": "Original factual description and source references only; no source text or media reproduced."
   }
 ]
