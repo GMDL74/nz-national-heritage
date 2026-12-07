@@ -13,6 +13,30 @@ KEY = "a7f3c291b6e8490f8c27d15e4b63a902"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 STATE = ROOT / ".seo-state" / "submitted.json"
 SITEMAP = ROOT / "sitemap.xml"
+# Explicit public runtime probes, separate from sitemap/indexing notification.
+# This is representative release verification, not a full asset inventory.
+RUNTIME_PATHS = (
+    "assets/site.css",
+    "assets/search.css",
+    "assets/search.js",
+    "assets/menu.js",
+    "assets/share.js",
+    "assets/share.css",
+    "assets/citation.js",
+    "assets/discovery-filter.js",
+    "assets/chronology.js",
+    "assets/chronology.css",
+    "assets/browse.js",
+    "assets/records.css",
+    "assets/research-gateway.js",
+    "assets/research-gateway.css",
+    "data/release.json",
+    "data/search-index.json",
+    "data/records.json",
+    "data/verification-scope.json",
+    "data/record-paths.json",
+)
+
 
 class Head(HTMLParser):
     def __init__(self):
@@ -99,31 +123,44 @@ def fetch(url):
             raise ValueError("HTTP noindex: " + url)
         return r.read()
 
+def runtime_fingerprints():
+    return {BASE+p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in RUNTIME_PATHS}
+
+def verify_live(current,changed,runtime):
+    # Always verify representative pages, even when only JS/CSS/data changed.
+    pages=sorted(set(changed)|({BASE,BASE+"search.html",BASE+"research-directory.html"}&set(current)))
+    live=sitemap_urls(fetch(BASE+"sitemap.xml"))
+    if set(live)!=set(current): raise ValueError("Live sitemap does not match checkout")
+    if fetch(BASE+KEY+".txt").decode().strip()!=KEY:
+        raise ValueError("Public IndexNow key not available")
+    for u in pages:
+        if hashlib.sha256(fetch(u)).hexdigest()!=current[u]:
+            raise ValueError("Live page differs from checkout: "+u)
+        time.sleep(0.1)
+    for u,sha in sorted(runtime.items()):
+        if hashlib.sha256(fetch(u)).hexdigest()!=sha:
+            raise ValueError("Live runtime file differs from checkout: "+u)
+        time.sleep(0.1)
+    print(f"PASS: live sitemap and {len(pages)} canonical page(s), {len(runtime)} critical runtime file(s) match checkout.")
+
 def submit(current):
     if (ROOT / (KEY + ".txt")).read_text().strip() != KEY:
         raise ValueError("Invalid local key file")
     old = json.loads(STATE.read_text()) if STATE.exists() else {}
     changed = sorted(u for u, h in current.items() if old.get(u) != h)
-    if not changed:
-        print("No new or changed public sitemap URLs."); return
-    # Confirm the matching release is live before notifying; no private/deleted URLs submitted.
-    # Pages can still be deploying after a main-branch push. Retry verification only,
-    # never blindly retry a notification whose outcome is unknown.
+    runtime=runtime_fingerprints()
+    # Pages can still be deploying after a main-branch push. Retry verification
+    # only, never blindly retry a notification whose outcome is unknown.
     for attempt in range(1, 7):
         try:
-            live = sitemap_urls(fetch(BASE + "sitemap.xml"))
-            if set(live) != set(current): raise ValueError("Live sitemap does not match checkout")
-            if fetch(BASE + KEY + ".txt").decode().strip() != KEY:
-                raise ValueError("Public IndexNow key not available")
-            for u in changed:
-                if hashlib.sha256(fetch(u)).hexdigest() != current[u]:
-                    raise ValueError("Live page differs from checkout: " + u)
-                time.sleep(0.1)
+            verify_live(current,changed,runtime)
             break
         except (ValueError, OSError, ET.ParseError) as exc:
             if attempt == 6: raise
             print(f"Live verification attempt {attempt}/6: {exc}; retrying in 60 seconds.", flush=True)
             time.sleep(60)
+    if not changed:
+        print("No new or changed public sitemap URLs; no IndexNow notification required."); return
     payload = {"host":urlsplit(BASE).netloc,"key":KEY,"keyLocation":BASE+KEY+".txt","urlList":changed}
     req = Request("https://api.indexnow.org/indexnow", data=json.dumps(payload).encode(),
                   headers={"Content-Type":"application/json; charset=utf-8"}, method="POST")
