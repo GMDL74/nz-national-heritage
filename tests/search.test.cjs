@@ -94,3 +94,18 @@ test('comparison requires distinct explicitly saved IDs and resolves current evi
  assert.deepEqual(pair.records[0].sources,a.sources);
  let count=0;await assert.rejects(core.loadPublicFolder(ids,async p=>{const v=await get(p);if(p==='data/release.json'&&++count===2)return {...v,dataset_version:'99.0.0'};return v;}),/Release changed/);
 });
+
+test('browsing facets match published date meanings and distinct source identifiers',async()=>{
+ const rows=await get('data/records.json'),idx=await core.loadIndex(get),a=rows[0],id=a.sources[0].source_id;
+ const facets=core.browsingFacets(idx);
+ assert.equal(new Map(facets.dates).get(a.date_type),rows.filter(r=>r.date_type===a.date_type).length);
+ assert.equal(new Map(facets.sources).get(id),rows.filter(r=>r.sources.some(s=>s.source_id===id)).length);
+ assert.deepEqual(core.find(idx,'','','','title','','','',a.date_type,id).map(r=>r.id).sort(),rows.filter(r=>r.date_type===a.date_type&&r.sources.some(s=>s.source_id===id)).map(r=>r.id).sort());
+ assert.deepEqual(core.find(idx,'','','','title','1961','1960'),[]);
+ assert.deepEqual(core.find(idx,'','','','title','1.5','2020'),[]);
+ assert.equal(core.validYears('',''),true);
+ assert.equal(core.validYears('1','9999'),true);
+ const decade=1960;
+ assert.equal(new Map(facets.decades).get(String(decade)),core.find(idx,'','','','title',String(decade),String(decade+9)).length);
+ assert.deepEqual(core.suggest(idx,'Hardhm','gallantry','','','','','',id),[]);
+});

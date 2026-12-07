@@ -110,6 +110,24 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
    assert.equal(await bp.locator('#shortlist-count').innerText(),'1');
   }finally{await blocked.close();}
 
+  await page.goto(base+'search.html?collection='+encodeURIComponent(first.collection)+'&date-meaning='+encodeURIComponent(first.date_type)+'&source-id='+encodeURIComponent(first.sources[0].source_id));
+  await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false'&&document.querySelector('#source-id').value);
+  assert.ok(await page.locator('#advanced-search').evaluate(el=>el.open));
+  assert.equal(await page.locator('#date-meaning').inputValue(),first.date_type);
+  assert.equal(await page.locator('#source-id').inputValue(),first.sources[0].source_id);
+  const facetMatches=rows.filter(r=>r.collection===first.collection&&r.date_type===first.date_type&&r.sources.some(s=>s.source_id===first.sources[0].source_id));
+  assert.equal(await page.locator('#results article').count(),Math.min(25,facetMatches.length));
+  await page.locator('#date-meaning').selectOption('');await page.locator('#source-id').selectOption('');
+  const decadeValue=String(Math.floor(Number(first.date.slice(0,4))/10)*10);
+  await page.locator('#decade').selectOption(decadeValue);
+  assert.equal(await page.locator('#from').inputValue(),decadeValue);
+  assert.equal(await page.locator('#to').inputValue(),String(Number(decadeValue)+9));
+  await page.locator('#from').fill('2020');await page.locator('#from').press('Tab');await page.locator('#to').fill('1900');await page.locator('#to').press('Tab');
+  assert.equal(await page.locator('#results article').count(),0);
+  assert.ok((await page.locator('#results').innerText()).includes('From year no later than To year'));
+  await page.locator('#clear').click();
+  await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false');
+  assert.equal(await page.locator('#source-id').inputValue(),'');assert.equal(await page.locator('#date-meaning').inputValue(),'');assert.equal(await page.locator('#from').inputValue(),'');assert.equal(await page.locator('#to').inputValue(),'');
   await page.goto(base+'search.html?collection=gallantry&type=award-profile');
   await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('#collection').inputValue(),'gallantry');

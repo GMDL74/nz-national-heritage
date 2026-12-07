@@ -45,9 +45,26 @@ function prepare(data) {
   const date = rows.slice().sort((a,b)=>(a.metadata.record_date||'9999').localeCompare(b.metadata.record_date||'9999')||collator.compare(a.title,b.title)||collator.compare(a.id,b.id));
   return {title,date};
 }
-function find(index,q='',collection='',conflict='',sort='title',from='',to='',type='') {
+function validYears(from,to){
+ const valid=v=>v===''||(/^\d{1,4}$/.test(String(v))&&Number(v)>=1&&Number(v)<=9999);
+ return valid(from)&&valid(to)&&(!from||!to||Number(from)<=Number(to));
+}
+function recordedYears(r){
+ const d=r.metadata.record_date||'',start=Number(d.slice(0,4)),end=/^\d{4}–\d{4}$/.test(d)?Number(d.slice(-4)):start;
+ return [start,end];
+}
+function browsingFacets(index){
+ const dates=new Map(),sources=new Map(),decades=new Map(),add=(map,key)=>{if(key)map.set(key,(map.get(key)||0)+1);};
+ for(const r of index.title){
+  add(dates,r.metadata.date_type);for(const id of new Set(r.sources.map(s=>s.source_id)))add(sources,id);
+  const [a,b]=recordedYears(r);if(a>=1&&b>=a&&b<=9999)for(let y=Math.floor(a/10)*10;y<=b;y+=10)add(decades,String(y));
+ }
+ return {dates:[...dates].sort((a,b)=>collator.compare(a[0],b[0])),sources:[...sources].sort((a,b)=>collator.compare(a[0],b[0])),decades:[...decades].sort((a,b)=>Number(a[0])-Number(b[0]))};
+}
+function find(index,q='',collection='',conflict='',sort='title',from='',to='',type='',dateMeaning='',sourceId='') {
+ if(!validYears(from,to))return [];
  const terms=norm(q).trim().split(/\s+/).filter(Boolean);
- const found=(sort==='date'?index.date:index.title).filter(r=>{const recordDate=r.metadata.record_date||'',year=Number(recordDate.slice(0,4)),end=/^\d{4}–\d{4}$/.test(recordDate)?Number(recordDate.slice(-4)):year;return (!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&(!type||r.metadata.record_type===type)&&(!from||(year>0&&end>=Number(from)))&&(!to||(year>0&&year<=Number(to)))&&terms.every(t=>r.search.includes(t));});
+ const found=(sort==='date'?index.date:index.title).filter(r=>{const [year,end]=recordedYears(r);return (!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&(!type||r.metadata.record_type===type)&&(!dateMeaning||r.metadata.date_type===dateMeaning)&&(!sourceId||r.sources.some(s=>s.source_id===sourceId))&&(!from||(year>0&&end>=Number(from)))&&(!to||(year>0&&year<=Number(to)))&&terms.every(t=>r.search.includes(t));});
  if(sort==='relevance'&&terms.length){const score=r=>terms.reduce((n,t)=>n+(norm(r.title).includes(t)?4:0)+(norm(r.id).includes(t)?2:0),0);found.sort((a,b)=>score(b)-score(a)||collator.compare(a.title,b.title));}return found;
 }
 
@@ -59,10 +76,10 @@ function oneEdit(a,b){
  if(a.length>b.length)[a,b]=[b,a];
  let i=0,j=0,skips=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else{if(++skips>1)return false;j++;}}return true;
 }
-function suggest(index,q,collection='',conflict='',from='',to='',type=''){
+function suggest(index,q,collection='',conflict='',from='',to='',type='',dateMeaning='',sourceId=''){
  const terms=nameWords(q);
  if(!terms.length||terms.length>6||terms.join('').length<4||terms.some(t=>/\d/.test(t)))return [];
- const candidates=find(index,'',collection,conflict,'title',from,to,type);
+ const candidates=find(index,'',collection,conflict,'title',from,to,type,dateMeaning,sourceId);
  return candidates.map(r=>{
    const words=nameWords(r.title);
    // Assign query terms to distinct title words; repeated initials cannot match one word twice.
@@ -125,7 +142,7 @@ function comparisonPair(first,second,saved){
  const ids=normaliseShortlist(saved);
  return first!==second&&ids.includes(first)&&ids.includes(second)?[first,second]:[];
 }
-if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey,researchFolder,folderText,loadPublicFolder,comparisonPair};
+if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey,researchFolder,folderText,loadPublicFolder,comparisonPair,browsingFacets,validYears};
 if (typeof document !== 'undefined') {
   const $=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
   const limit=25; let index, visible=limit, ready=false, generation=0;
@@ -209,16 +226,26 @@ if (typeof document !== 'undefined') {
    finally{exporting=false;controls.forEach(b=>b.disabled=false);}
   }
   if(shortlist){compareFirst.addEventListener('change',invalidateComparison);compareSecond.addEventListener('change',invalidateComparison);compareRun.addEventListener('click',runComparison);$('folder-text').addEventListener('click',()=>downloadFolder('text'));$('folder-json').addEventListener('click',()=>downloadFolder('json'));shortlist.hidden=false;updateCount();shortlist.addEventListener('toggle',()=>{if(shortlist.open)showShortlist();else{shortlistGeneration++;shortlistItems.removeAttribute('aria-busy');invalidateComparison();}});$('shortlist-clear').addEventListener('click',()=>{saved=[];persist('Shortlist cleared.',true);});window.addEventListener('storage',e=>{if(e.key===shortlistKey||e.key===null){saved=readShortlist(storage);showShortlist();}});}
+  const advanced=$('advanced-search'),dateMeaning=$('date-meaning'),sourceId=$('source-id'),decade=$('decade');
+  let facetIndex=null;
+  function syncDecade(){const from=Number($('from').value),to=Number($('to').value);const v=String(from);decade.value=from>0&&to===Math.min(from+9,9999)&&from%10===0&&[...decade.options].some(o=>o.value===v)?v:'';}
+  function populateAdvanced(){
+   if(!index||facetIndex===index)return;
+   const facets=browsingFacets(index),query=new URLSearchParams(location.search);
+   const fill=(field,entries,label,format)=>{const prev=field.value||query.get(field.id)||'';const first=make('option',label);first.value='';field.replaceChildren(first);const fragment=document.createDocumentFragment();for(const [value,n] of entries){const o=make('option',format(value)+' ('+n+')');o.value=value;fragment.append(o);}field.append(fragment);if([...field.options].some(o=>o.value===prev))field.value=prev;};
+   fill(dateMeaning,facets.dates,'All date meanings',x=>x);fill(sourceId,facets.sources,'All source identifiers',x=>x);fill(decade,facets.decades,'Custom or all years',x=>x+'s');
+   facetIndex=index;syncDecade();
+  }
   function render(append=false){if(!ready)return;
-    const found=find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value,$('from').value,$('to').value,$('type').value);
- const url=new URL(location.href);for(const id of ['q','collection','conflict','sort','from','to','type']){const v=$(id).value;if(v)url.searchParams.set(id,v);else url.searchParams.delete(id);}if(url.href!==location.href)history.replaceState(null,'',url);
+    const found=find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value,$('from').value,$('to').value,$('type').value,dateMeaning.value,sourceId.value);
+ const url=new URL(location.href);for(const id of ['q','collection','conflict','sort','from','to','type','date-meaning','source-id']){const v=$(id).value;if(v)url.searchParams.set(id,v);else url.searchParams.delete(id);}if(url.href!==location.href)history.replaceState(null,'',url);
     $('count').textContent=`${found.length} of ${index.title.length} reviewed records in scope · showing ${Math.min(visible,found.length)}`;
     if(!append)$('results').replaceChildren();
     if(!found.length)$('results').append(make('p',index.total===0?'No reviewed public records are available in this preview.':index.title.length?'No records match these filters. Try a shorter name or clear a filter.':'No reviewed records in this collection.'));
     if(!found.length){
       const q=$('q').value,from=$('from').value,to=$('to').value;
-      if(from&&to&&Number(from)>Number(to))$('results').append(make('p','From year must be no later than To year.'));
-      else {const alternatives=suggest(index,q,$('collection').value,$('conflict').value,from,to,$('type').value);
+      if(!validYears(from,to)||!$('from').validity.valid||!$('to').validity.valid)$('results').append(make('p','Enter whole years from 1 to 9999, with From year no later than To year.'));
+      else {const alternatives=suggest(index,q,$('collection').value,$('conflict').value,from,to,$('type').value,dateMeaning.value,sourceId.value);
         if(alternatives.length){const section=make('section','');section.className='search-suggestions';section.append(make('h2','Possible title matches'),make('p','These are spelling or initial-based suggestions, not verified identities or exact search results. Check the original evidence.'));const list=make('ul','');for(const r of alternatives){const li=make('li',''),a=make('a',r.title);a.href=r.path;li.append(a);if(shortlist)li.append(saveButton(r));list.append(li);}section.append(list);$('results').append(section);}
       }
     }
@@ -227,19 +254,25 @@ if (typeof document !== 'undefined') {
     $('results').append(fragment);
     $('more').hidden=found.length<=visible;if(append&&firstNew)firstNew.focus();
   }
-  async function changeScope(){const token=++generation;ready=false;visible=limit;$('count').textContent='Loading reviewed records…';$('results').setAttribute('aria-busy','true');$('results').replaceChildren();$('more').hidden=true;$('retry').hidden=true;$('conflict').disabled=true;$('type').disabled=true;
+  async function changeScope(){const token=++generation;ready=false;visible=limit;$('count').textContent='Loading reviewed records…';$('results').setAttribute('aria-busy','true');$('results').replaceChildren();$('more').hidden=true;$('retry').hidden=true;$('conflict').disabled=true;$('type').disabled=true;for(const field of [dateMeaning,sourceId,decade])field.disabled=true;
     try{const next=await loader.load($('collection').value);if(token!==generation)return;index=next;
       const selected=$('conflict').value||new URLSearchParams(location.search).get('conflict')||'';$('conflict').replaceChildren(make('option','All conflicts'));$('conflict').firstChild.value='';
       for(const c of [...new Set(index.title.map(r=>r.metadata.conflict).filter(Boolean))].sort()){const o=make('option',c);o.value=c;$('conflict').append(o);}if([...$('conflict').options].some(o=>o.value===selected))$('conflict').value=selected;
       const selectedType=$('type').value||new URLSearchParams(location.search).get('type')||'';$('type').replaceChildren(make('option','All record types'));$('type').firstChild.value='';for(const t of [...new Set(index.title.map(r=>r.metadata.record_type).filter(Boolean))].sort()){const o=make('option',t.replaceAll('-',' '));o.value=t;$('type').append(o);}if([...$('type').options].some(o=>o.value===selectedType))$('type').value=selectedType;
-      ready=true;$('conflict').disabled=false;$('type').disabled=false;render();
+      if(advanced.open||dateMeaning.value||sourceId.value||new URLSearchParams(location.search).has('date-meaning')||new URLSearchParams(location.search).has('source-id')){advanced.open=true;populateAdvanced();}
+      ready=true;$('conflict').disabled=false;$('type').disabled=false;for(const field of [dateMeaning,sourceId,decade])field.disabled=false;render();
     }catch(e){if(token!==generation)return;$('count').textContent='Search unavailable';$('results').replaceChildren(make('p','The search index could not be loaded. Retry or browse collection pages.'));$('retry').hidden=false;}
     finally{if(token===generation)$('results').setAttribute('aria-busy','false');}}
   const params=new URLSearchParams(location.search);for(const id of ['q','sort','from','to']){const v=params.get(id);if(v!==null)$(id).value=v;}const param=params.get('collection');if([...$('collection').options].some(o=>o.value===param))$('collection').value=param;
   for(const id of ['q','collection','sort','clear','from','to'])$(id).disabled=false;
   for(const id of ['q','conflict','sort','from','to','type'])$(id).addEventListener(id==='q'?'input':'change',()=>{visible=limit;render();});
+  advanced.hidden=false;
+  advanced.addEventListener('toggle',()=>{if(advanced.open&&ready)populateAdvanced();});
+  for(const field of [dateMeaning,sourceId])field.addEventListener('change',()=>{visible=limit;render();});
+  decade.addEventListener('change',()=>{const y=decade.value;if(y){$('from').value=String(Math.max(1,Number(y)));$('to').value=String(Math.min(9999,Number(y)+9));}else{$('from').value='';$('to').value='';}visible=limit;render();});
+  for(const id of ['from','to'])$(id).addEventListener('change',syncDecade);
   $('collection').addEventListener('change',changeScope);
-  $('clear').addEventListener('click',()=>{$('q').value='';$('collection').value='';$('conflict').value='';$('sort').value='relevance';$('from').value='';$('to').value='';$('type').value='';history.replaceState(null,'',location.pathname);changeScope();$('q').focus();});
+  $('clear').addEventListener('click',()=>{$('q').value='';$('collection').value='';$('conflict').value='';$('sort').value='relevance';$('from').value='';$('to').value='';$('type').value='';dateMeaning.value='';sourceId.value='';decade.value='';history.replaceState(null,'',location.pathname);changeScope();$('q').focus();});
   $('retry').addEventListener('click',()=>{changeScope();$('q').focus();});
   $('more').addEventListener('click',()=>{visible+=limit;render(true);});changeScope();
 }
