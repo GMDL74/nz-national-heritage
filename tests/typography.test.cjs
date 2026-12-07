@@ -20,3 +20,5 @@ test('font allowance is restricted to the selected editorial pages',()=>{const s
 test('homepage font stylesheet applies only above mobile breakpoint',()=>{assert.ok(read('index.html').toString('utf8').includes('<link rel="stylesheet" href="assets/typography.css" media="(min-width: 761px)">'));});
 
 test('exhibitions font stylesheet applies only above mobile breakpoint',()=>{assert.ok(read('exhibitions.html').toString('utf8').includes('<link rel="stylesheet" href="assets/typography.css" media="(min-width: 761px)">'));});
+
+test('chronology retains desktop typography but avoids the optional font on mobile',()=>{assert.ok(read('timelines.html').toString('utf8').includes('<link rel="stylesheet" href="assets/typography.css" media="(min-width: 761px)">'));});
