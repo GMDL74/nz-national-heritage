@@ -4,6 +4,7 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit, unquote
 from html.parser import HTMLParser
 from xml.etree import ElementTree
+from audit_handoff import safe_url
 ROOT=Path(__file__).resolve().parents[1]
 def read(p): return json.loads((ROOT/p).read_text(encoding='utf-8'))
 def require(ok,message):
@@ -20,16 +21,17 @@ def validate_educational_guide(guide,csv_stream,expected_version):
     require(all(isinstance(e,dict) and set(e)==set(GUIDE_FIELDS) and all(isinstance(e[k],str) and (k=='date' or e[k].strip()) for k in GUIDE_FIELDS) for e in entries),'Unexpected guide fields')
     require(all(e['date'].strip() or (e['date']=='' and e['date_type']=='Catalogue/context entry, not a dated event') for e in entries),'Undated guide entry lacks explicit catalogue context')
     require(len({e['id'] for e in entries})==len(entries),'Duplicate guide identifiers')
-    def safe_url(value):
-        try:
-            u=urlsplit(value)
-            return u.scheme=='https' and bool(u.hostname) and u.username is None and u.password is None and not any(c.isspace() or ord(c)<32 or ord(c)==127 for c in value)
-        except ValueError:
-            return False
     require(all(safe_url(e['url']) for e in entries),'Invalid guide source URL')
     reader=csv.DictReader(csv_stream)
     require(reader.fieldnames==GUIDE_FIELDS and list(reader)==entries,'Lost Voices CSV/JSON mismatch')
     return entries
+def checked_public_path(root,name):
+    require(isinstance(name,str) and bool(name) and not any(c.isspace() or ord(c)<32 or ord(c)==127 for c in name) and '\\' not in name,'Unsafe public path')
+    posix=PurePosixPath(name)
+    require(not posix.is_absolute() and posix.as_posix()==name and all(p not in ('.','..') for p in posix.parts),'Unsafe public path: '+name)
+    target=root/name
+    require(target.is_file() and target.resolve().is_relative_to(root.resolve()) and not any((root.joinpath(*posix.parts[:i])).is_symlink() for i in range(1,len(posix.parts)+1)),'Missing/unsafe public file '+name)
+    return target
 def files():
     release=read('data/release.json')
     sitemap=ElementTree.parse(ROOT/'sitemap.xml')
@@ -53,16 +55,19 @@ def files():
     require((ROOT/(key+'.txt')).read_text(encoding='utf-8').strip()==key,'Invalid public IndexNow token')
     names.add(key+'.txt')
     for shard in read('data/search-index.json')['shards']:
+        require(re.fullmatch(r'[a-z0-9-]+-[0-9]{5}\.json',shard['file']),'Unsafe search shard path')
         names.add('data/search/'+shard['file'])
     # Preserve search-engine ownership tokens without indexing them as archival pages.
     for p in ROOT.glob('google*.html'):
         if re.fullmatch(r'google[a-f0-9]+\.html',p.name) and p.read_text(encoding='utf-8').strip()=='google-site-verification: '+p.name: names.add(p.name)
-    for item in read('data/media.json')+read('data/photograph-gallery.json')+read('data/editorial-visuals.json')+read('data/responsive-visuals.json'): names.add(item['file'])
+    for register,folder in [('media','media'),('photograph-gallery','photos'),('editorial-visuals','editorial'),('responsive-visuals','responsive')]:
+        for item in read('data/'+register+'.json'):
+            name=item['file']
+            require(isinstance(name,str) and re.fullmatch(r'assets/'+folder+r'/[a-z0-9][a-z0-9-]*\.(?:jpg|jpeg|png|webp)',name),'Unexpected registered media path')
+            names.add(name)
     payload={}
     for p in sorted(names):
-        target=ROOT/p
-        require(target.is_file() and target.resolve().is_relative_to(ROOT) and not target.is_symlink(),'Missing/unsafe public file '+p)
-        payload[p]=target.read_bytes()
+        payload[p]=checked_public_path(ROOT,p).read_bytes()
     class Links(HTMLParser):
         def __init__(self): super().__init__();self.urls=[]
         def handle_starttag(self,tag,attrs):

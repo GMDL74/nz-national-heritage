@@ -87,4 +87,21 @@ class EducationalGuide(unittest.TestCase):
         import io
         raw=self.csv.replace('id,title,','id,id,',1)
         with self.assertRaisesRegex(ValueError,'CSV/JSON mismatch'):self.validate(self.guide,io.StringIO(raw,newline=''),self.version)
+class PublicPaths(unittest.TestCase):
+    def test_canonical_relative_path(self):
+        from package_site import checked_public_path
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            (root/'assets').mkdir()
+            (root/'assets'/'test.txt').write_text('synthetic',encoding='utf-8')
+            self.assertEqual(checked_public_path(root,'assets/test.txt'),root/'assets/test.txt')
+            for name in ('../test.txt','assets/../assets/test.txt','assets//test.txt','./assets/test.txt','/assets/test.txt','assets\\test.txt','assets/test.txt\n'):
+                with self.subTest(name=name),self.assertRaisesRegex(ValueError,'Unsafe public path'):
+                    checked_public_path(root,name)
+            (root/'alias').symlink_to(root/'assets',target_is_directory=True)
+            with self.assertRaisesRegex(ValueError,'Missing/unsafe public file'):
+                checked_public_path(root,'alias/test.txt')
+            (root/'assets'/'alias.txt').symlink_to(root/'assets'/'test.txt')
+            with self.assertRaisesRegex(ValueError,'Missing/unsafe public file'):
+                checked_public_path(root,'assets/alias.txt')
 if __name__=='__main__':unittest.main()

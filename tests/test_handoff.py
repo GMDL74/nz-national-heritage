@@ -63,4 +63,11 @@ class Handoff(unittest.TestCase):
         for url in ('https://user:pass@example.org/','https://example.org/?access_token=abc','https://example.org/?X-Amz-Credential=abc','http://example.org/'):
             self.assertFalse(safe_url(url))
         self.assertTrue(safe_url('https://example.org/catalogue?id=123'))
+    def test_empty_credentials_controls_and_fragment_credentials(self):
+        for url in ('https://@example.org/','https://example.org/#ACCESS_TOKEN=synthetic','https://example.org/#id=1&token=synthetic','https://example.org/?%61pi_key=synthetic','https://example.org/a\x01b'):
+            with self.subTest(url=url): self.assertFalse(safe_url(url))
+        self.assertTrue(safe_url('https://example.org/catalogue#section-1'))
+    def test_duplicate_json_keys_blocked(self):
+        files=dict(self.base);files['release.json']=files['release.json'].replace(b'{',b'{"dataset_version":"1.0.0",',1)
+        with self.assertRaisesRegex(ValueError,'Duplicate JSON key'):validate(files)
 if __name__=='__main__':unittest.main()
