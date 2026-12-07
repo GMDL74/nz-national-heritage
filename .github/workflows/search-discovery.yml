@@ -1,0 +1,41 @@
+name: Public search discovery
+on:
+  pull_request:
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'data/record-paths.json'
+      - 'tools/search_discovery.py'
+      - '.github/workflows/search-discovery.yml'
+  schedule:
+    - cron: '37 17 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: search-discovery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate approved public URLs
+        run: python3 tools/search_discovery.py
+      - name: Restore previous notification state
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/cache/restore@v4
+        with:
+          path: .seo-state/submitted.json
+          key: indexnow-v1-${{ github.run_id }}
+          restore-keys: indexnow-v1-
+      - name: Notify IndexNow after matching public deployment
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python3 tools/search_discovery.py --submit
+      - name: Save successful notification state
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && hashFiles('.seo-state/submitted.json') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .seo-state/submitted.json
+          key: indexnow-v1-${{ github.run_id }}
