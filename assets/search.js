@@ -50,7 +50,28 @@ function find(index,q='',collection='',conflict='',sort='title',from='',to='',ty
  const found=(sort==='date'?index.date:index.title).filter(r=>{const recordDate=r.metadata.record_date||'',year=Number(recordDate.slice(0,4)),end=/^\d{4}–\d{4}$/.test(recordDate)?Number(recordDate.slice(-4)):year;return (!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&(!type||r.metadata.record_type===type)&&(!from||(year>0&&end>=Number(from)))&&(!to||(year>0&&year<=Number(to)))&&terms.every(t=>r.search.includes(t));});
  if(sort==='relevance'&&terms.length){const score=r=>terms.reduce((n,t)=>n+(norm(r.title).includes(t)?4:0)+(norm(r.id).includes(t)?2:0),0);found.sort((a,b)=>score(b)-score(a)||collator.compare(a.title,b.title));}return found;
 }
-if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader};
+
+// Suggestions are deliberately separate from exact results; they never assert identity or aliases.
+const nameWords=s=>norm(s).replace(/[^\p{L}\p{N}]+/gu,' ').trim().split(/\s+/).filter(Boolean);
+function oneEdit(a,b){
+ if(Math.abs(a.length-b.length)>1)return false;
+ if(a.length===b.length){let d=[];for(let i=0;i<a.length;i++)if(a[i]!==b[i])d.push(i);return d.length===1||(d.length===2&&d[1]===d[0]+1&&a[d[0]]===b[d[1]]&&a[d[1]]===b[d[0]]);}
+ if(a.length>b.length)[a,b]=[b,a];
+ let i=0,j=0,skips=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else{if(++skips>1)return false;j++;}}return true;
+}
+function suggest(index,q,collection='',conflict='',from='',to='',type=''){
+ const terms=nameWords(q);
+ if(!terms.length||terms.length>6||terms.join('').length<4||terms.some(t=>/\d/.test(t)))return [];
+ const candidates=find(index,'',collection,conflict,'title',from,to,type);
+ return candidates.map(r=>{
+   const words=nameWords(r.title);
+   if(!terms.every(t=>words.some(w=>w===t||(t.length===1&&w.startsWith(t))||(t.length>=4&&w.length>=4&&oneEdit(t,w)))))return null;
+   if(!terms.some(t=>t.length>=3))return null;
+   const score=terms.reduce((n,t)=>n+(words.includes(t)?3:0),0);
+   return {r,score};
+ }).filter(Boolean).sort((a,b)=>b.score-a.score||collator.compare(a.r.title,b.r.title)).slice(0,5).map(x=>x.r);
+}
+if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit};
 if (typeof document !== 'undefined') {
   const $=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
   const limit=25; let index, visible=limit, ready=false, generation=0;
@@ -61,6 +82,13 @@ if (typeof document !== 'undefined') {
     $('count').textContent=`${found.length} of ${index.title.length} reviewed records in scope · showing ${Math.min(visible,found.length)}`;
     if(!append)$('results').replaceChildren();
     if(!found.length)$('results').append(make('p',index.total===0?'No reviewed public records are available in this preview.':index.title.length?'No records match these filters. Try a shorter name or clear a filter.':'No reviewed records in this collection.'));
+    if(!found.length){
+      const q=$('q').value,from=$('from').value,to=$('to').value;
+      if(from&&to&&Number(from)>Number(to))$('results').append(make('p','From year must be no later than To year.'));
+      else {const alternatives=suggest(index,q,$('collection').value,$('conflict').value,from,to,$('type').value);
+        if(alternatives.length){const section=make('section','');section.className='search-suggestions';section.append(make('h2','Possible title matches'),make('p','These are spelling or initial-based suggestions, not verified identities or exact search results. Check the original evidence.'));const list=make('ul','');for(const r of alternatives){const li=make('li',''),a=make('a',r.title);a.href=r.path;li.append(a);list.append(li);}section.append(list);$('results').append(section);}
+      }
+    }
     const start=append?Math.max(0,visible-limit):0;let firstNew=null;const fragment=document.createDocumentFragment();
     for(const r of found.slice(start,visible)){const a=make('article',''),h=make('h2',''),link=make('a',r.title);link.href=r.path;h.append(link);a.append(h,make('p',r.summary),make('p',[r.metadata.author_display,r.metadata.conflict,r.metadata.record_date,r.metadata.date_type,r.metadata.record_type,r.metadata.locality,r.status].filter(Boolean).join(' · ')));fragment.append(a);if(!firstNew)firstNew=link;}
     $('results').append(fragment);

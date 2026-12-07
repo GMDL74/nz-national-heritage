@@ -21,7 +21,7 @@ function socialPresentation(p,h){
   info=pageInfo(p,head);
   const prop=(name,v)=>'<meta property="'+name+'" content="'+e(v)+'">',named=(name,v)=>'<meta name="'+name+'" content="'+e(v)+'">';
   let meta=prop('og:type',p.startsWith('records/')?'article':'website')+prop('og:site_name','New Zealand National Heritage')+prop('og:locale','en_NZ')+prop('og:title',info.title)+prop('og:description',info.description)+prop('og:url',info.url);
-  if(imagePages.has(p))meta+=prop('og:image',root+'assets/photos/scott-base-2006.jpg')+prop('og:image:type','image/jpeg')+prop('og:image:width','1000')+prop('og:image:height','572')+prop('og:image:alt','Scott Base from the air, January 2006; Andrew Mandemaker (Snowwayout), via Wikimedia Commons.');
+  if(imagePages.has(p)){const home=p==='index.html',file=home?'assets/editorial/sixth-contingent-1901.jpg':'assets/photos/scott-base-2006.jpg';meta+=prop('og:image',root+file)+prop('og:image:type','image/jpeg')+prop('og:image:width',home?'988':'1000')+prop('og:image:height',home?'741':'572')+prop('og:image:alt',home?'Sixth Contingent marching along Wellesley Street, Auckland, 1901; Auckland Libraries, AWNS-19010208-5-1.':'Scott Base from the air, January 2006; Andrew Mandemaker (Snowwayout), via Wikimedia Commons.');}
   meta+=named('twitter:card',imagePages.has(p)?'summary_large_image':'summary')+named('twitter:title',info.title)+named('twitter:description',info.description);
   return head.replace('</head>',()=> '<!-- BEGIN HERITAGE SOCIAL METADATA -->'+meta+'<!-- END HERITAGE SOCIAL METADATA --></head>');
  });

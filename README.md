@@ -8,3 +8,6 @@ Serve with `python3 -m http.server 8000` from the repository root. Run `python3 
 Public archive: https://gmdl74.github.io/nz-national-heritage/
 
 Automated browser tests and screenshots run through GitHub Actions. The preservation candidate is uploaded as an expiring artifact, not an archival deposit. See [quality assurance](docs/qa.md), [design system](docs/design-system.md) and [preservation guide](docs/preservation.md).
+
+## Website version 2.0 candidate
+See [upgrade scope and release gates](docs/version-2-roadmap.md). This is a website feature candidate, not a new historical dataset release.

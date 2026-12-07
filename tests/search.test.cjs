@@ -21,3 +21,28 @@ test('synthetic search fixtures never enter public datasets',()=>{
   const start=performance.now();const idx=core.prepare(rows);const build=performance.now()-start;const q=performance.now();assert.equal(core.find(idx,'TEST-'+(n-1)).length,1);console.log(n+' synthetic records: build '+Math.round(build)+' ms, search '+Math.round(performance.now()-q)+' ms');
  }
 });
+
+test('optional spelling and initial suggestions remain separate from exact results',()=>{
+ const row=(id,title,collection='gallantry')=>({id,title,summary:'Synthetic test only',status:'test',collection,path:'records/'+id.padStart(24,'0')+'.html',metadata:{record_date:'1901',record_type:'award-profile'},sources:[{source_id:'TEST',locator:'fixture'}]});
+ const idx=core.prepare([row('1','William James Hardham'),row('2','Moana Ngārimu','lost-voices')]);
+ assert.equal(core.find(idx,'Hardhm').length,0);
+ assert.deepEqual(core.suggest(idx,'Hardhm').map(r=>r.id),['1']);
+ assert.deepEqual(core.suggest(idx,'W J Hardham').map(r=>r.id),['1']);
+ assert.deepEqual(core.suggest(idx,'Ngarimu','gallantry'),[]);
+ assert.deepEqual(core.suggest(idx,'Hardhm','','','1902','1905'),[]);
+ assert.deepEqual(core.suggest(idx,'1901'),[]);
+ assert.equal(core.oneEdit('hardham','hardahm'),true);
+ assert.equal(core.oneEdit('hardham','xxxxxxx'),false);
+});
+
+test('citation exports preserve version and scope and reject unsafe identifiers',()=>{
+ const {citationFormats}=require('../assets/citation.js');
+ const input={title:'A & B\nER  - example',id:'TEST-1',version:'1.10.0',url:'https://gmdl74.github.io/nz-national-heritage/records/0123456789abcdef01234567.html',scope:'Catalogue only; not the original item.'};
+ const result=citationFormats(input);
+ assert.ok(result.ris.includes('ET  - 1.10.0'));
+ assert.ok(result.ris.includes('Catalogue only'));
+ assert.equal(result.ris.split('\r\n').filter(l=>l.startsWith('ER  -')).length,1);
+ assert.ok(result.bib.includes('NZNH-TEST-1'));
+ assert.ok(result.bib.includes('dataset v1.10.0'));
+ assert.throws(()=>citationFormats({...input,id:'../bad'}));
+});

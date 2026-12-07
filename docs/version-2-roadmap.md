@@ -1,0 +1,28 @@
+# Website version 2.0 candidate — 7 December 2026
+
+Website feature upgrade only; dataset 1.10.0 remains unchanged. No additional evidence, reviewed records, external adoption, traffic or DOI is claimed. The private SQLite database must never enter this repository.
+
+## Implemented in this candidate
+
+- Homepage visitor pathways for family research, learning, release history and evidence contributions.
+- Separate scoped spelling/initial suggestions for otherwise empty exact search results; no inferred aliases are stored.
+- RIS and BibTeX exports using existing record title, ID, dataset version, canonical URL and verification scope; no new biographical claims.
+- Contribution centre on the existing corrections page with email-first privacy and permissions guidance; no upload service or automatic publication.
+- Homepage social preview uses the existing attributed Sixth Contingent image.
+- Public-benefit measurement plan and annual reporting guidance; no tracking.
+- Existing responsive design, stable URLs, archival provenance and educational content retained. Added regression tests.
+
+## Remaining release gates and dependencies
+
+- All GitHub Actions data, deterministic generation, browser/axe, performance and packaging checks must pass; manual keyboard and screen-reader testing remains required.
+- Expand the archive, biographies, geographical points and genuine aliases only through approved public projections from the private evidence library. Preserve date meanings and independent source locators. No artificial record-count targets.
+- Maps already offer reviewed gazetteer points and evidence cards. Add further points only after source and precision review; no guessed coordinates.
+- Expand teaching packs after evidence and educator review; the current learning centre and teaching packs remain available.
+- Define cultural governance in consultation with relevant Māori knowledge holders; the contribution notice is not a claim of endorsement.
+- Establish a correction register only for actual approved decisions, with withdrawal/privacy safeguards.
+- Owner must approve contributor/licence metadata and complete Zenodo upload; use the existing preservation workflow and independently verify the downloaded archive. Record only a registered DOI.
+- Verify Search Console coverage, external links, and a custom domain only after account access, ownership and DNS approval. Keep canonical URLs unchanged until migration is tested.
+- No analytics until privacy assessment, method and reporting definitions are approved. Record actual feedback and uptake rather than inferred impact.
+- Do not merge over the existing chronology, founder governance or Lost Voices branches without reviewing overlaps. No production deployment is authorised by this candidate.
+
+AI-assisted implementation; owner review and independent validation outstanding.

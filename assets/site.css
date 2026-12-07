@@ -336,3 +336,13 @@ body>header nav a[aria-current]{border-bottom-color:var(--gold)}
 @media(max-width:760px){.geo-diagrams,.geo-cards{grid-template-columns:1fr}.geo-index{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.geo-summary,.geo-index{grid-template-columns:1fr}.geo-atlas{padding:1rem}.geo-diagrams .polar-view,.geo-world{padding:.75rem}}
 @media print{.geo-filters,.geo-index{display:none!important}.geo-summary{background:white!important;color:black!important}.geo-summary strong{color:black!important}.geo-diagrams,.geo-cards{display:block}.geo-cards article{break-inside:avoid}}
+
+/* V2 public discovery and contribution pathways; existing visual system retained. */
+.v2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0}
+.v2-grid article,.search-suggestions{min-width:0;padding:1.25rem;background:var(--white);border:1px solid var(--line);border-top:3px solid #987d4b}
+.v2-grid article h3{margin:0 0 .6rem}.v2-grid article p:last-child{margin-bottom:0}
+.v2-contribute{margin-top:2rem;scroll-margin-top:1rem}
+.v2-citation-actions{margin:1rem 0}.v2-citation-actions button{margin:.25rem .5rem .25rem 0;min-height:44px}
+.search-suggestions{margin-top:1rem}.search-suggestions li{margin:.5rem 0}
+@media(max-width:640px){.v2-grid{grid-template-columns:1fr}}
+@media print{.v2-citation-actions button{display:none!important}}
