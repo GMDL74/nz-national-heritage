@@ -137,6 +137,9 @@ for(const p of Object.keys(outputs).filter(p=>p.endsWith('.html'))) outputs[p]=s
 const {searchStylesheet,searchStylesheetLink}=require('./search-style.cjs');
 outputs['search.html']=searchStylesheetLink(outputs['search.html']);
 outputs['assets/search.css']=searchStylesheet(read('assets/site.css'));
+const {homeStylesheet,homeStylesheetLink}=require('./home-style.cjs');
+outputs['index.html']=homeStylesheetLink(outputs['index.html']);
+outputs['assets/home.css']=homeStylesheet(read('assets/site.css'));
 const check=process.argv.includes('--check');const expected=new Set(Object.keys(outputs));
 for(const dir of ['records','data/search']) for(const file of fs.readdirSync(path.join(root,dir))) if((dir==='records'?file.endsWith('.html'):file.endsWith('.json'))&&!expected.has(dir+'/'+file)) throw Error('Stale generated file; review withdrawal/redirect before removing: '+dir+'/'+file);
 for(const [p,v] of Object.entries(outputs)){const target=path.join(root,p);if(check){if(!fs.existsSync(target)||read(p)!==v)throw Error('Generated output differs: '+p);}else {fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,v);}}

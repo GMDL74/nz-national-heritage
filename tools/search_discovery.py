@@ -17,6 +17,7 @@ SITEMAP = ROOT / "sitemap.xml"
 # This is representative release verification, not a full asset inventory.
 RUNTIME_PATHS = (
     "assets/site.css",
+    "assets/home.css",
     "assets/search.css",
     "assets/search.js",
     "assets/menu.js",
