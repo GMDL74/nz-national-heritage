@@ -2,6 +2,51 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const e=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const fields=['record_id','source_id','file','sha256','kind','page','width','height','alt','caption','credit','rights_statement','publication_status','transcription_status','transcription'].sort();
+// Read declared image dimensions from bounded container/frame headers.
+// This is structural validation, not full pixel decoding or rights review.
+function imageDimensions(b,ext){
+ if(ext==='.png'){
+  const sig=Buffer.from([137,80,78,71,13,10,26,10]);
+  if(b.length<33||!b.subarray(0,8).equals(sig)||b.readUInt32BE(8)!==13||b.toString('ascii',12,16)!=='IHDR')throw Error('Invalid PNG header');
+  return [b.readUInt32BE(16),b.readUInt32BE(20)];
+ }
+ if(ext==='.jpg'||ext==='.jpeg'){
+  if(b.length<4||b[0]!==255||b[1]!==216)throw Error('Invalid JPEG header');
+  const sof=new Set([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf]);
+  let pos=2;
+  while(pos<b.length){
+   if(b[pos++]!==255)break;
+   while(pos<b.length&&b[pos]===255)pos++;
+   const marker=b[pos++];
+   if(marker===0xda||marker===0xd9||marker===0||marker===0xd8)break;
+   if(marker===1||(marker>=0xd0&&marker<=0xd7))continue;
+   if(pos+2>b.length)break;
+   const len=b.readUInt16BE(pos);
+   if(len<2||pos+len>b.length)break;
+   if(sof.has(marker)){
+    if(len<8||!b[pos+7]||len!==8+3*b[pos+7])break;
+    return [b.readUInt16BE(pos+5),b.readUInt16BE(pos+3)];
+   }
+   pos+=len;
+  }
+  throw Error('Missing or invalid JPEG frame');
+ }
+ if(ext==='.webp'){
+  if(b.length<20||b.toString('ascii',0,4)!=='RIFF'||b.toString('ascii',8,12)!=='WEBP'||b.readUInt32LE(4)+8!==b.length)throw Error('Invalid WebP container');
+  const kind=b.toString('ascii',12,16),size=b.readUInt32LE(16),p=20;
+  if(p+size+(size%2)>b.length)throw Error('Truncated WebP chunk');
+  if(kind==='VP8X'&&size===10)return [1+b.readUIntLE(p+4,3),1+b.readUIntLE(p+7,3)];
+  if(kind==='VP8L'&&size>=5&&b[p]===0x2f){
+   const bits=b.readUInt32LE(p+1);
+   if((bits>>>29)!==0)throw Error('Invalid WebP lossless version');
+   return [1+(bits&0x3fff),1+((bits>>>14)&0x3fff)];
+  }
+  if(kind==='VP8 '&&size>=10&&(b[p]&1)===0&&b[p+3]===0x9d&&b[p+4]===1&&b[p+5]===0x2a)
+   return [b.readUInt16LE(p+6)&0x3fff,b.readUInt16LE(p+8)&0x3fff];
+  throw Error('Invalid WebP image header');
+ }
+ throw Error('Unsupported media format');
+}
 function validateMedia(media,rows,root){
  if(!Array.isArray(media))throw Error('Invalid public media register');
  const records=new Map(rows.map(r=>[r.id,r])),files=new Set(),pages=new Set();
@@ -23,8 +68,8 @@ function validateMedia(media,rows,root){
   if(!fs.existsSync(actual)||!fs.lstatSync(actual).isFile()||fs.lstatSync(actual).isSymbolicLink())throw Error('Missing or unsafe media file');
   const b=fs.readFileSync(actual);
   if(crypto.createHash('sha256').update(b).digest('hex')!==m.sha256)throw Error('Media digest mismatch');
-  const ext=path.extname(actual),valid=ext==='.png'?b.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])):ext==='.webp'?b.toString('ascii',0,4)==='RIFF'&&b.toString('ascii',8,12)==='WEBP':b[0]===255&&b[1]===216&&b[2]===255;
-  if(!valid)throw Error('Media signature mismatch');
+  const [width,height]=imageDimensions(b,path.extname(actual));
+  if(width!==m.width||height!==m.height)throw Error('Media dimensions mismatch');
   files.add(m.file);
  }
  const dir=path.join(root,'assets','media');
@@ -36,4 +81,4 @@ function renderMedia(media,recordId){
  if(!entries.length)return '';
  return '<section class="record-media"><h2>Archival images and documents</h2>'+entries.map((m,i)=>'<article class="media-item" id="media-'+(i+1)+'"><h3>'+e(m.kind==='document-page'?'Document page '+m.page:'Archival image')+'</h3><div class="media-spread"><figure><a href="../'+e(m.file)+'"><img src="../'+e(m.file)+'" width="'+m.width+'" height="'+m.height+'" alt="'+e(m.alt)+'" loading="lazy" decoding="async"></a><figcaption>'+e(m.caption)+'</figcaption><p><a href="../'+e(m.file)+'">Open full-size image</a></p><p class="record-date">'+e(m.credit)+' · '+e(m.rights_statement)+' · Source '+e(m.source_id)+'</p></figure>'+(m.kind==='document-page'?'<div class="media-transcription"><h4>Transcription</h4>'+(m.transcription_status==='reviewed'?'<p class="transcribed-text">'+e(m.transcription)+'</p>':'<p>No reviewed transcription is available. The original document remains the source.</p>')+'</div>':'')+'</div></article>').join('')+(entries.length>1?'<nav aria-label="Document and image navigation">'+entries.map((m,i)=>'<a href="#media-'+(i+1)+'">'+e(m.kind==='document-page'?'Page '+m.page:'Image '+(i+1))+'</a>').join('')+'</nav>':'')+'</section>';
 }
-module.exports={validateMedia,renderMedia};
+module.exports={validateMedia,renderMedia,imageDimensions};
