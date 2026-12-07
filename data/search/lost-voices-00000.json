@@ -214,5 +214,41 @@
     "document-summary",
     "date of published diary excerpt",
     "George Bollinger"
+  ],
+  [
+    "AR06-001",
+    "Alexander Wynyard-Joss — wartime letter reference",
+    "NZHistory identifies a letter by Wynyard-Joss published in The Queenslander on 22 June 1901. The excerpt discusses horse sickness and problems with bicycle tyres.",
+    "Reviewed factual summary",
+    "c5b2bef817de6f8eb0b10ee2",
+    "",
+    "",
+    "1901-06-22",
+    "",
+    [
+      "PR019-S001",
+      "Published letter excerpts and biographical context, lines 23–32"
+    ],
+    "document-summary",
+    "Reported newspaper publication date",
+    "Capture of Boer soldiers by cyclists"
+  ],
+  [
+    "AR06-002",
+    "Francis Morphet Twisleton — published letters and subsequent book",
+    "J. A. B. Crawford’s Te Ara biography identifies Twisleton’s letters published in English newspapers during the South African War as the basis of a later book on his service.",
+    "Reviewed factual summary",
+    "4b26d085c9849fc9b2b5fc38",
+    "",
+    "",
+    "1900–1901",
+    "",
+    [
+      "PR019-S002",
+      "Biography by J. A. B. Crawford, lines 9–13, bibliography lines 28–36"
+    ],
+    "document-summary",
+    "South African service period; not letter or book publication date",
+    "Twisleton, Francis Morphet"
   ]
 ]
