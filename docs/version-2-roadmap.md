@@ -58,3 +58,7 @@ Visitors select two distinct available saved IDs and explicitly request comparis
 ## Enhanced source-led browsing filters
 
 Added optional date-meaning and exact public source-identifier facets with counts scoped to the selected collection (before other filters), plus recorded-decade shortcuts that populate the existing year range. Date ranges count overlapping recorded periods, not event frequency. Facets are derived from the existing compact index; no new dates, categories or evidence. Lazy-populate optional controls on opening or a deep link, keep the existing keyword/collection/conflict/type and date controls, preserve shareable filters and scope spelling suggestions to exact filters. Reject reversed or non-integer year ranges. Added real-data unit and deep-link/clear browser checks. No public evidence changes; new CI required.
+
+## Optional recently viewed records
+
+Off by default. Explicit opt-in in the search page; record-page citation script records only valid public IDs, newest first, capped at 12, with no timestamps, search terms, titles or notes stored. Search panel resolves IDs against a fresh public index, omits unavailable records, supports clear and disable, and states local/shared-browser limits. Record pages link back to this panel without altering generated historical HTML. No server-side tracking, account or data collection; browser history is separate. Privacy page updated. Unit and browser tests cover opt-in, ordering, deduplication, disabling, clearing and blocked storage. No evidence edits. Fresh CI required.

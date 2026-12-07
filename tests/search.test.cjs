@@ -109,3 +109,19 @@ test('browsing facets match published date meanings and distinct source identifi
  assert.equal(new Map(facets.decades).get(String(decade)),core.find(idx,'','','','title',String(decade),String(decade+9)).length);
  assert.deepEqual(core.suggest(idx,'Hardhm','gallantry','','','','','',id),[]);
 });
+
+test('recent record history is opt-in, deduplicated, bounded and separate from shortlist',()=>{
+ const {rememberRecord,normaliseRecent,recentKey,recentOptInKey}=require('../assets/citation.js');
+ const map=new Map(),store={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+ assert.equal(rememberRecord(store,'PR001-ANT-001'),false);assert.equal(map.size,0);
+ assert.ok(core.setRecentEnabled(store,true));assert.equal(map.get(recentOptInKey),'yes');
+ for(let i=0;i<15;i++)assert.ok(rememberRecord(store,'TEST-'+i));
+ assert.equal(core.recentState(store).ids.length,12);assert.equal(core.recentState(store).ids[0],'TEST-14');
+ assert.ok(rememberRecord(store,'TEST-10'));assert.equal(core.recentState(store).ids[0],'TEST-10');
+ assert.equal(new Set(core.recentState(store).ids).size,12);assert.equal(rememberRecord(store,'<bad>'),false);
+ assert.deepEqual(normaliseRecent(['TEST-1','TEST-1','<bad>']),['TEST-1']);
+ core.writeShortlist(store,['TEST-1']);assert.ok(core.clearRecent(store));assert.equal(map.has(recentKey),false);assert.equal(core.recentState(store).enabled,true);
+ assert.ok(core.setRecentEnabled(store,false));assert.equal(map.has(recentOptInKey),false);assert.deepEqual(core.readShortlist(store),['TEST-1']);
+ assert.equal(core.recentState({getItem(){throw Error('blocked')}}).available,false);
+ assert.equal(rememberRecord({getItem(){throw Error('blocked')}},'TEST-1'),false);
+});

@@ -142,7 +142,25 @@ function comparisonPair(first,second,saved){
  const ids=normaliseShortlist(saved);
  return first!==second&&ids.includes(first)&&ids.includes(second)?[first,second]:[];
 }
-if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey,researchFolder,folderText,loadPublicFolder,comparisonPair,browsingFacets,validYears};
+
+// Same versioned storage contract as the record-page citation script.
+const recentKey='nz-national-heritage.recent-records.v1',recentOptInKey='nz-national-heritage.recent-enabled.v1';
+function recentState(storage){
+ try{
+  const enabled=storage.getItem(recentOptInKey)==='yes';
+  let ids=[];if(enabled){try{ids=normaliseShortlist(JSON.parse(storage.getItem(recentKey)||'[]')).slice(0,12);}catch{}}
+  return {enabled,ids,available:true};
+ }catch{return {enabled:false,ids:[],available:false};}
+}
+function setRecentEnabled(storage,enabled){
+ try{
+  if(enabled){storage.removeItem(recentKey);storage.setItem(recentOptInKey,'yes');}
+  else{storage.removeItem(recentOptInKey);storage.removeItem(recentKey);}
+  return true;
+ }catch{return false;}
+}
+function clearRecent(storage){try{storage.removeItem(recentKey);return true;}catch{return false;}}
+if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey,researchFolder,folderText,loadPublicFolder,comparisonPair,browsingFacets,validYears,recentState,setRecentEnabled,clearRecent};
 if (typeof document !== 'undefined') {
   const $=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
   const limit=25; let index, visible=limit, ready=false, generation=0;
@@ -226,6 +244,36 @@ if (typeof document !== 'undefined') {
    finally{exporting=false;controls.forEach(b=>b.disabled=false);}
   }
   if(shortlist){compareFirst.addEventListener('change',invalidateComparison);compareSecond.addEventListener('change',invalidateComparison);compareRun.addEventListener('click',runComparison);$('folder-text').addEventListener('click',()=>downloadFolder('text'));$('folder-json').addEventListener('click',()=>downloadFolder('json'));shortlist.hidden=false;updateCount();shortlist.addEventListener('toggle',()=>{if(shortlist.open)showShortlist();else{shortlistGeneration++;shortlistItems.removeAttribute('aria-busy');invalidateComparison();}});$('shortlist-clear').addEventListener('click',()=>{saved=[];persist('Shortlist cleared.',true);});window.addEventListener('storage',e=>{if(e.key===shortlistKey||e.key===null){saved=readShortlist(storage);showShortlist();}});}
+  const recentPanel=$('recently-viewed'),recentToggle=$('recent-toggle'),recentClear=$('recent-clear'),recentStatus=$('recent-status'),recentItems=$('recent-items');
+  let recentGeneration=0;
+  async function showRecent(message=''){
+   const token=++recentGeneration,state=recentState(storage);
+   recentToggle.textContent=state.enabled?'Turn off and clear recent records':'Enable recent records';
+   recentToggle.disabled=!state.available;recentClear.hidden=!state.enabled||!state.ids.length;
+   recentItems.replaceChildren();recentItems.removeAttribute('aria-busy');recentItems.hidden=!state.enabled||!state.ids.length;
+   recentStatus.textContent=message||(!state.available?'Browser storage is unavailable.':state.enabled?(state.ids.length?'Recent records are enabled.':'Enabled. Open a record page to begin.'):'Recent records are off.');
+   if(!recentPanel.open||!state.enabled||!state.ids.length)return;
+   recentItems.setAttribute('aria-busy','true');
+   try{
+    // Resolve only against the current public index; never display cached titles.
+    const all=await createLoader(freshGet).load();if(token!==recentGeneration)return;
+    const now=recentState(storage);if(!now.enabled||JSON.stringify(now.ids)!==JSON.stringify(state.ids))return;
+    const byId=new Map(all.title.map(r=>[r.id,r]));let missing=0;
+    for(const id of state.ids){const r=byId.get(id);if(!r){missing++;continue;}const li=make('li',''),a=make('a',r.title);a.href=r.path;li.append(a);recentItems.append(li);}
+    if(missing)recentStatus.textContent=missing+' previously viewed record(s) are unavailable in the current index and omitted.';
+    if(!recentItems.children.length)recentItems.hidden=true;
+   }catch{if(token===recentGeneration)recentStatus.textContent='Current public index unavailable. Reopen this panel to retry.';}
+   finally{if(token===recentGeneration)recentItems.removeAttribute('aria-busy');}
+  }
+  if(recentPanel){
+   recentPanel.hidden=false;
+   recentToggle.addEventListener('click',()=>{const enable=!recentState(storage).enabled;const ok=setRecentEnabled(storage,enable);showRecent(ok?(enable?'Enabled. Open a record page to begin.':'Recent records turned off and cleared.'):'Browser storage could not be updated. Use browser site-data settings if needed.');});
+   recentClear.addEventListener('click',()=>{const ok=clearRecent(storage);showRecent(ok?'Recently viewed records cleared.':'Could not clear browser storage. Use browser site-data settings.');recentToggle.focus();});
+   recentPanel.addEventListener('toggle',()=>{if(recentPanel.open)showRecent();else{recentGeneration++;recentItems.removeAttribute('aria-busy');}});
+   window.addEventListener('storage',e=>{if(e.key===recentKey||e.key===recentOptInKey||e.key===null)showRecent();});
+   window.addEventListener('pageshow',e=>{if(e.persisted)showRecent();});
+   if(location.hash==='#recently-viewed')recentPanel.open=true;
+  }
   const advanced=$('advanced-search'),dateMeaning=$('date-meaning'),sourceId=$('source-id'),decade=$('decade');
   let facetIndex=null;
   function syncDecade(){const from=Number($('from').value),to=Number($('to').value);const v=String(from);decade.value=from>0&&to===Math.min(from+9,9999)&&from%10===0&&[...decade.options].some(o=>o.value===v)?v:'';}

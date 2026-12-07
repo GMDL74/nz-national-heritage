@@ -358,3 +358,6 @@ body>header nav a[aria-current]{border-bottom-color:var(--gold)}
 
 /* Advanced archive browsing: optional, local, source-led facets. */
 .advanced-search{margin:0 0 1rem;padding:.8rem 1rem;border:1px solid var(--line);background:var(--white)}.advanced-search summary{font-weight:650;cursor:pointer;padding:.5rem 0;min-height:44px}.advanced-search summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.advanced-search-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}.advanced-search-fields label{min-width:0;font-weight:650}.advanced-search-fields select{width:100%;min-width:0;text-overflow:ellipsis}.advanced-search p{margin:.6rem 0}@media(max-width:700px){.advanced-search-fields{grid-template-columns:1fr}}@media print{.advanced-search{display:none!important}}
+
+/* Opt-in local recent-record panel. */
+.recent-records{margin:1rem 0;padding:.8rem 1rem;border:1px solid var(--line);background:var(--white)}.recent-records summary{font-weight:650;cursor:pointer;min-height:44px;padding:.5rem 0}.recent-records summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.recent-records button{margin:.3rem .5rem .3rem 0;text-align:left}.recent-records li{margin:.55rem 0}.recent-records p{margin:.7rem 0}@media print{.recent-records{display:none!important}}

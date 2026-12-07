@@ -110,6 +110,25 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
    assert.equal(await bp.locator('#shortlist-count').innerText(),'1');
   }finally{await blocked.close();}
 
+  // Recent history must not record the earlier all-page browser crawl or ordinary browsing until opt-in.
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-records.v1')),null);
+  await page.goto(base+'search.html#recently-viewed');
+  await page.waitForFunction(()=>!document.querySelector('#recently-viewed').hidden&&document.querySelector('#recently-viewed').open);
+  await page.locator('#recent-toggle').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-enabled.v1')),'yes');
+  await page.goto(base+record);await page.goto(base+'records/'+stems[rows[1].id]+'.html');await page.goto(base+record);
+  await page.getByRole('link',{name:'Recently viewed records',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelectorAll('#recent-items a').length===2);
+  assert.deepEqual(await page.locator('#recent-items a').allTextContents(),[first.title,rows[1].title]);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('nz-national-heritage.recent-records.v1'))),[first.id,rows[1].id]);
+  await page.locator('#recent-clear').click();assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-records.v1')),null);
+  await page.goto(base+record);await page.goto(base+'search.html#recently-viewed');
+  await page.waitForFunction(()=>document.querySelector('#recent-items a'));
+  await page.locator('#recent-toggle').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-enabled.v1')),null);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-records.v1')),null);
+  await page.goto(base+record);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-records.v1')),null);
   await page.goto(base+'search.html?collection='+encodeURIComponent(first.collection)+'&date-meaning='+encodeURIComponent(first.date_type)+'&source-id='+encodeURIComponent(first.sources[0].source_id));
   await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false'&&document.querySelector('#source-id').value);
   assert.ok(await page.locator('#advanced-search').evaluate(el=>el.open));

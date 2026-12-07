@@ -13,7 +13,21 @@ function correctionMail(data){
  const body=['Record: '+data.id,'Dataset version: '+data.version,'Public record URL: '+data.url,'','Concern or proposed correction:','','Public source reference and locator:','','Requested outcome:','','For privacy or rights concerns, describe the issue briefly and request a suitable transfer method. Do not include restricted evidence or unnecessary personal details.'].join('\n');
  return 'mailto:nznationalheritage@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={citationFormats,correctionMail};
+
+// Opt-in, local-only record history. No titles, timestamps, queries or personal notes are stored.
+const recentKey='nz-national-heritage.recent-records.v1',recentOptInKey='nz-national-heritage.recent-enabled.v1';
+function normaliseRecent(ids){
+ return Array.isArray(ids)?[...new Set(ids.filter(id=>typeof id==='string'&&/^[A-Z0-9-]{1,80}$/.test(id)))].slice(0,12):[];
+}
+function rememberRecord(storage,id){
+ try{
+  if(storage.getItem(recentOptInKey)!=='yes'||typeof id!=='string'||!(/^[A-Z0-9-]{1,80}$/.test(id)))return false;
+  let old=[];try{old=normaliseRecent(JSON.parse(storage.getItem(recentKey)||'[]'));}catch{}
+  storage.setItem(recentKey,JSON.stringify(normaliseRecent([id,...old])));
+  return true;
+ }catch{return false;}
+}
+if(typeof module!=='undefined'&&module.exports)module.exports={citationFormats,correctionMail,normaliseRecent,rememberRecord,recentKey,recentOptInKey};
 if(typeof document!=='undefined'){
  const b=document.getElementById('copy-citation'),c=document.getElementById('record-citation'),s=document.getElementById('copy-status');
  if(b&&c&&s){
@@ -22,7 +36,8 @@ if(typeof document!=='undefined'){
    const text=selector=>document.querySelector(selector)?.textContent.trim()||'';
    const data={title:text('h1[itemprop="name"]'),id:text('[itemprop="identifier"]'),version:text('[itemprop="version"]'),url:document.querySelector('link[rel="canonical"]')?.href,scope:text('#record-verification .notice')};
    if(!data.title||!data.scope)throw Error('Missing metadata');
-   const formats=citationFormats(data),group=document.createElement('div');group.className='v2-citation-actions';
+   const formats=citationFormats(data);try{rememberRecord(window.localStorage,data.id);}catch{}
+   const group=document.createElement('div');group.className='v2-citation-actions';
    const hint=document.createElement('p');hint.textContent='Export a citation for this reviewed summary, including its dataset version and verification scope. Cite the original historical source separately.';group.append(hint);
    for(const [key,label,mime] of [['ris','Download RIS','application/x-research-info-systems'],['bib','Download BibTeX','application/x-bibtex']]){
     const button=document.createElement('button');button.type='button';button.textContent=label;
@@ -32,7 +47,8 @@ if(typeof document!=='undefined'){
    const related=document.createElement('p'),correction=document.createElement('a'),history=document.createElement('a');
    correction.href=correctionMail(data);correction.textContent='Prepare a record-specific correction email';
    history.href='../releases.html';history.textContent='Dataset release history';
-   related.append(correction,document.createTextNode(' · '),history);group.append(related);s.before(group);
+   const resume=document.createElement('a');resume.href='../search.html#recently-viewed';resume.textContent='Recently viewed records';
+   related.append(correction,document.createTextNode(' · '),history,document.createTextNode(' · '),resume);group.append(related);s.before(group);
   }catch{/* Keep the original citation and copy control available. */}
  }
 }
