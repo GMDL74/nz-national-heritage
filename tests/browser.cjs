@@ -267,7 +267,10 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.goto(base+'relationships.html');
   const groupAnchor='#connection-place-scott-base';
   assert.ok(await page.locator(groupAnchor).isVisible());
+  // Await the native hashchange handler before applying the next filter.
+  await page.evaluate(()=>{window.__heritageGroupHashReady=false;window.addEventListener('hashchange',()=>{window.__heritageGroupHashReady=true;},{once:true});});
   await page.locator(groupAnchor+' a[href="'+groupAnchor+'"]').click();
+  await page.waitForFunction(()=>window.__heritageGroupHashReady===true);
   assert.equal(await page.evaluate(()=>location.hash),groupAnchor);
   await page.locator('#connection-kind').selectOption('shared-source');
   assert.equal(await page.locator(groupAnchor).isVisible(),false);

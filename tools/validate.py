@@ -106,7 +106,15 @@ for p,parser in html_pages.items():
         require(target.exists(), f'Broken link {p.relative_to(ROOT)}: {url}')
         if target.is_dir(): target=target/'index.html'
         if u.fragment and target in html_pages:
-            require(unquote(u.fragment) in html_pages[target].ids, f'Broken anchor {p.relative_to(ROOT)}: {url}')
+            # Only the explicit, generated exhibition-to-chronology collection route
+            # is a recognised virtual fragment. All ordinary anchors remain strict.
+            match=re.fullmatch(r'chronology\?collection=([a-z0-9-]+)',u.fragment)
+            if p==(ROOT/'exhibitions.html').resolve() and target==(ROOT/'timelines.html').resolve() and not u.query and match:
+                collection=match.group(1)
+                require(collection in {r['collection'] for r in rows},f'Unknown chronology collection: {url}')
+                require('timeline-collection' in html_pages[target].ids and any(r['collection']==collection and 'timeline-'+paths[r['id']] in html_pages[target].ids for r in rows),f'Missing chronology destination: {url}')
+            else:
+                require(unquote(u.fragment) in html_pages[target].ids, f'Broken anchor {p.relative_to(ROOT)}: {url}')
 for p in ROOT.rglob('*'):
     if '.git' in p.parts: continue
     require(p.suffix.lower() not in {'.sqlite','.sqlite3','.db','.pem','.key'} and p.name!='.env', 'private file type: '+p.name)
