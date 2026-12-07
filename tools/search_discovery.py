@@ -2,7 +2,7 @@
 import argparse, hashlib, json, re, sys, time
 from pathlib import Path
 from html.parser import HTMLParser
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 import xml.etree.ElementTree as ET
@@ -20,9 +20,12 @@ class Head(HTMLParser):
         self.canon, self.desc, self.robots = [], [], []
         self.in_title = False
         self.title = ""
+        self.links = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "title": self.in_title = True
+        if tag == "a" and a.get("href") and "nofollow" not in a.get("rel", "").lower().split():
+            self.links.append(a["href"])
         if tag == "link" and "canonical" in a.get("rel", "").lower().split():
             self.canon.append(a.get("href", ""))
         if tag == "meta":
@@ -47,15 +50,29 @@ def sitemap_urls(raw):
             raise ValueError("Noncanonical or non-public sitemap entry: " + u)
     return urls
 
+def reachable_pages(graph):
+    """Follow ordinary internal hyperlinks, ignoring query strings and fragments."""
+    visited, pending = set(), [BASE]
+    while pending:
+        u = pending.pop()
+        if u in visited or u not in graph: continue
+        visited.add(u)
+        for href in graph[u]:
+            target = urlsplit(urljoin(u, href))._replace(query="", fragment="").geturl()
+            if target == BASE + "index.html": target = BASE
+            if target in graph and target not in visited: pending.append(target)
+    return visited
+
 def audit():
     urls = sitemap_urls(SITEMAP.read_bytes())
-    fingerprints, errors = {}, []
+    fingerprints, errors, graph = {}, [], {}
     for u in urls:
         p = ROOT / (u.removeprefix(BASE) or "index.html")
         if not p.is_file() or not p.resolve().is_relative_to(ROOT):
             errors.append("Missing page: " + u); continue
         raw = p.read_bytes()
         h = Head(); h.feed(raw.decode("utf-8"))
+        graph[u] = h.links
         if h.canon != [u]: errors.append("Canonical mismatch: " + u)
         if len(h.desc) != 1 or not h.desc[0].strip(): errors.append("Missing/duplicate description: " + u)
         if not h.title.strip(): errors.append("Missing title: " + u)
@@ -67,6 +84,11 @@ def audit():
     actual = {u for u in urls if u.startswith(BASE + "records/")}
     if expected != actual: errors.append("Sitemap record coverage differs from public path register")
     if errors: raise ValueError("\n".join(errors))
+    reached = reachable_pages(graph)
+    orphaned = sorted(set(urls) - reached)
+    print(f"HTML link discovery: {len(reached)}/{len(urls)} sitemap pages reachable from the homepage.")
+    for u in orphaned:
+        print("REVIEW: sitemap page not reachable through ordinary HTML links:", u)
     print(f"PASS: {len(urls)} sitemap URLs, {len(expected)} public record pages; canonical, title, description and robots directives checked.")
     return fingerprints
 
@@ -85,14 +107,23 @@ def submit(current):
     if not changed:
         print("No new or changed public sitemap URLs."); return
     # Confirm the matching release is live before notifying; no private/deleted URLs submitted.
-    live = sitemap_urls(fetch(BASE + "sitemap.xml"))
-    if set(live) != set(current): raise ValueError("Live sitemap does not match checkout; retry after deployment")
-    if fetch(BASE + KEY + ".txt").decode().strip() != KEY:
-        raise ValueError("Public IndexNow key not available")
-    for u in changed:
-        if hashlib.sha256(fetch(u)).hexdigest() != current[u]:
-            raise ValueError("Live page differs from checkout: " + u)
-        time.sleep(0.1)
+    # Pages can still be deploying after a main-branch push. Retry verification only,
+    # never blindly retry a notification whose outcome is unknown.
+    for attempt in range(1, 7):
+        try:
+            live = sitemap_urls(fetch(BASE + "sitemap.xml"))
+            if set(live) != set(current): raise ValueError("Live sitemap does not match checkout")
+            if fetch(BASE + KEY + ".txt").decode().strip() != KEY:
+                raise ValueError("Public IndexNow key not available")
+            for u in changed:
+                if hashlib.sha256(fetch(u)).hexdigest() != current[u]:
+                    raise ValueError("Live page differs from checkout: " + u)
+                time.sleep(0.1)
+            break
+        except (ValueError, OSError, ET.ParseError) as exc:
+            if attempt == 6: raise
+            print(f"Live verification attempt {attempt}/6: {exc}; retrying in 60 seconds.", flush=True)
+            time.sleep(60)
     payload = {"host":urlsplit(BASE).netloc,"key":KEY,"keyLocation":BASE+KEY+".txt","urlList":changed}
     req = Request("https://api.indexnow.org/indexnow", data=json.dumps(payload).encode(),
                   headers={"Content-Type":"application/json; charset=utf-8"}, method="POST")
