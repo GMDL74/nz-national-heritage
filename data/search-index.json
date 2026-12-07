@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "total": 211,
+  "total": 217,
   "shards": [
     {
       "collection": "lost-voices",
@@ -19,7 +19,7 @@
     },
     {
       "collection": "record-restoration",
-      "count": 2,
+      "count": 8,
       "file": "record-restoration-00000.json"
     },
     {

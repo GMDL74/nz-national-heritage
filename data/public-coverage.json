@@ -1,6 +1,6 @@
 {
-  "dataset_version": "1.10.0",
-  "total": 211,
+  "dataset_version": "1.11.0",
+  "total": 217,
   "collections": [
     {
       "id": "lost-voices",
@@ -16,7 +16,7 @@
     },
     {
       "id": "record-restoration",
-      "count": 2
+      "count": 8
     },
     {
       "id": "war-dead",

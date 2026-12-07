@@ -1,6 +1,6 @@
 # Website version 2.0 candidate — 7 December 2026
 
-Website feature upgrade only; dataset 1.10.0 remains unchanged. No additional evidence, reviewed records, external adoption, traffic or DOI is claimed. The private SQLite database must never enter this repository.
+Website feature upgrade only; dataset 1.11.0 is retained from main; no historical evidence changed by this website candidate. No additional evidence, reviewed records, external adoption, traffic or DOI is claimed. The private SQLite database must never enter this repository.
 
 ## Implemented in this candidate
 
@@ -13,6 +13,8 @@ Website feature upgrade only; dataset 1.10.0 remains unchanged. No additional ev
 - Existing responsive design, stable URLs, archival provenance and educational content retained. Added regression tests.
 
 ## Phase two additions
+
+Reconciled with dataset 1.11.0 on main. All 211 prior record objects were checked against the new public export, and all six additional record objects retained. The website candidate changes no public evidence data.
 
 - Separate spelling/initial suggestions now require distinct title words.
 - Record-specific email drafts prefill only public identifiers, canonical URL and dataset version, with privacy guidance; sending remains a visitor action.
