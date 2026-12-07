@@ -19,3 +19,6 @@ The Public search discovery workflow checks pull requests and runs daily on main
 
 ## Measurement and release checklist
 Track submitted sitemap URLs, actual indexed pages and exclusions in Search Console/Bing, search impressions/clicks, verified referral links and independently documented institutional adoption. Unknown metrics remain unknown. Technical audit success and HTTP notifications are not measures of public usage. No tracking scripts are added. Keep stable record URLs, descriptive metadata, internal links, source attribution and explicit uncertainty on every future approved release. Never generate thin keyword pages or speculative biographies.
+
+## Release-triggered discovery v1.1
+The workflow also runs after main-branch changes to public HTML or sitemap inputs. Live verification retries up to six attempts before failing closed; IndexNow POST itself is not blindly retried. Daily and manual runs remain available. The audit reports the number of sitemap pages reachable through ordinary HTML links from the homepage and lists disconnected pages for review. This is a static crawl approximation, not a search engine crawl or indexing result. Unit tests cover relative link resolution, exclusion of nofollow links, and sitemap scope rejection.
