@@ -51,6 +51,11 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
    const exported=fs.readFileSync(await download.path(),'utf8');
    assert.ok(exported.includes(first.id));assert.ok(exported.includes(json('data/release.json').dataset_version));assert.ok(exported.includes('Verification scope:'));
   }
+  const [evidenceDownload]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download evidence snapshot (JSON)',exact:true}).click()]);
+  const evidence=JSON.parse(fs.readFileSync(await evidenceDownload.path(),'utf8'));
+  assert.equal(evidenceDownload.suggestedFilename(),'NZNH-'+first.id+'-v'+json('data/release.json').dataset_version+'-evidence.json');
+  assert.equal(evidence.record_id,first.id);assert.equal(evidence.summary,first.summary);assert.equal(evidence.verification_scope,json('data/verification-scope.json')[first.id]);assert.deepEqual(evidence.sources,first.sources);assert.equal(evidence.attribution,first.attribution);assert.equal(evidence.reuse_notice,first.reuse_notice);
+  console.log('PASS: downloadable record evidence snapshot preserves reviewed public sources and limits.');
   const correction=page.getByRole('link',{name:'Prepare a record-specific correction email'});
   assert.ok(decodeURIComponent(await correction.getAttribute('href')).includes('Record: '+first.id));
   await page.goto(base+'search.html?q=Hardhm&collection=gallantry');
