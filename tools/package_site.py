@@ -8,6 +8,28 @@ ROOT=Path(__file__).resolve().parents[1]
 def read(p): return json.loads((ROOT/p).read_text(encoding='utf-8'))
 def require(ok,message):
     if not ok: raise ValueError(message)
+GUIDE_FIELDS=['id','title','date','date_type','summary','source_id','url','locator','verification_scope','attribution','reuse_notice','review_date','review_type']
+GUIDE_EDITIONS=(('lv01-source-guide-v1','1.0.0'),('lv01-source-guide-v1.1.0','1.1.0'),('lv01-source-guide-v1.2.0','1.2.0'))
+def validate_educational_guide(guide,csv_stream,expected_version):
+    require(expected_version in {v for _,v in GUIDE_EDITIONS},'Unapproved guide edition')
+    require(isinstance(guide,dict) and set(guide)=={'classification','version','entries'},'Unexpected guide metadata')
+    require(guide['classification']=='Educational source guide, separate from reviewed historical record dataset','Guide classification mismatch')
+    require(guide['version']==expected_version,'Review source guide version before packaging')
+    entries=guide['entries']
+    require(isinstance(entries,list) and len(entries)>0,'Empty educational source guide')
+    require(all(isinstance(e,dict) and set(e)==set(GUIDE_FIELDS) and all(isinstance(e[k],str) and (k=='date' or e[k].strip()) for k in GUIDE_FIELDS) for e in entries),'Unexpected guide fields')
+    require(all(e['date'].strip() or (e['date']=='' and e['date_type']=='Catalogue/context entry, not a dated event') for e in entries),'Undated guide entry lacks explicit catalogue context')
+    require(len({e['id'] for e in entries})==len(entries),'Duplicate guide identifiers')
+    def safe_url(value):
+        try:
+            u=urlsplit(value)
+            return u.scheme=='https' and bool(u.hostname) and u.username is None and u.password is None and not any(c.isspace() or ord(c)<32 or ord(c)==127 for c in value)
+        except ValueError:
+            return False
+    require(all(safe_url(e['url']) for e in entries),'Invalid guide source URL')
+    reader=csv.DictReader(csv_stream)
+    require(reader.fieldnames==GUIDE_FIELDS and list(reader)==entries,'Lost Voices CSV/JSON mismatch')
+    return entries
 def files():
     release=read('data/release.json')
     sitemap=ElementTree.parse(ROOT/'sitemap.xml')
@@ -19,11 +41,10 @@ def files():
         require(p.endswith('.html') and not p.startswith('/') and '..' not in PurePosixPath(p).parts and '\\' not in p,'Unsafe sitemap path')
         names.add(p)
     names.update(['404.html','.nojekyll','robots.txt','sitemap.xml','assets/site.css','assets/search.css','assets/share.css','assets/share.js','assets/learning.css','assets/publications.css','data/publication-projects.json','assets/records.css','assets/typography.css','assets/fonts/SourceSerif4-Regular.woff2','assets/fonts/LICENSE-SourceSerif4.txt','assets/people.css','assets/exhibitions.css','assets/chronology.css','assets/chronology.js','assets/heritage-icon.svg','assets/search.js','assets/citation.js','assets/discovery-filter.js','assets/browse.js','assets/menu.js','assets/gary-mitchell.webp','data/records.json','data/records.csv','data/collections.json','data/release.json','data/record-paths.json','data/verification-scope.json','data/public-coverage.json','data/search-index.json','data/media.json','data/photograph-gallery.json','data/editorial-visuals.json','data/responsive-visuals.json','data/places.json','data/places.geojson','data/source-catalogue.json','data/public-benefit.json','data/teaching-resources.json','data/institutional-candidates.json','data/relationships.json','data/lv01-source-guide-v1.json','data/lv01-source-guide-v1.csv','docs/data-dictionary.md','docs/preservation.md'])
-    for stem,version in [('lv01-source-guide-v1','1.0.0'),('lv01-source-guide-v1.1.0','1.1.0'),('lv01-source-guide-v1.2.0','1.2.0')]:
+    for stem,version in GUIDE_EDITIONS:
         guide=read('data/'+stem+'.json')
-        require(guide.get('version')==version and guide.get('classification')=='Educational source guide, separate from reviewed historical record dataset','Guide version/classification mismatch')
         with (ROOT/('data/'+stem+'.csv')).open(encoding='utf-8',newline='') as f:
-            require(list(csv.DictReader(f))==guide['entries'],'Lost Voices CSV/JSON mismatch: '+version)
+            validate_educational_guide(guide,f,version)
         names.update(['data/'+stem+'.json','data/'+stem+'.csv'])
     # Owner-authorised educational previews; not part of the historical record dataset.
     names.update(["education/EDU_Biography_Teacher.css","education/EDU_Biography_Teacher.html","education/EDU_Biography_Teacher.pdf","education/EDU_Biography_Workbook.css","education/EDU_Biography_Workbook.html","education/EDU_Biography_Workbook.pdf","education/EDU_Maps_Chronology_Teacher.css","education/EDU_Maps_Chronology_Teacher.html","education/EDU_Maps_Chronology_Teacher.pdf","education/EDU_Maps_Chronology_Workbook.css","education/EDU_Maps_Chronology_Workbook.html","education/EDU_Maps_Chronology_Workbook.pdf","education/EDU_Research_Skills_Teacher.css","education/EDU_Research_Skills_Teacher.html","education/EDU_Research_Skills_Teacher.pdf","education/EDU_Research_Skills_Workbook.css","education/EDU_Research_Skills_Workbook.html","education/EDU_Research_Skills_Workbook.pdf","education/index.css","education/index.html"])
