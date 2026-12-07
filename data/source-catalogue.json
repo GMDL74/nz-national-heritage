@@ -1270,6 +1270,69 @@
     ]
   },
   {
+    "source_id": "PR032-S-BOLLINGER",
+    "title": "George Bollinger",
+    "url": "https://nzhistory.govt.nz/media/photo/george-bollinger",
+    "records": [
+      {
+        "record_id": "PR032-006",
+        "locator": "Diary entry Wednesday 28 April, line 21; biography line 7"
+      }
+    ]
+  },
+  {
+    "source_id": "PR032-S-HERALD",
+    "title": "THE BOER WAR. — New Zealand Herald, 12 January 1900, p. 5",
+    "url": "https://paperspast.natlib.govt.nz/newspapers/NZH19000112.2.48",
+    "records": [
+      {
+        "record_id": "PR032-001",
+        "locator": "Volume XXXVII, issue 11269, page 5; LETTER FROM AN AUCKLANDER IN THE CAPE MOUNTED RIFLES, lines 315–317"
+      },
+      {
+        "record_id": "PR032-002",
+        "locator": "Volume XXXVII, issue 11269, page 5; NURSES FOR SOUTH AFRICA, lines 311–312"
+      },
+      {
+        "record_id": "PR032-003",
+        "locator": "Volume XXXVII, issue 11269, page 5; second contingent report, line 299"
+      }
+    ]
+  },
+  {
+    "source_id": "PR032-S-LOTTIE",
+    "title": "Lottie Le Gallais Great War Story",
+    "url": "https://nzhistory.govt.nz/media/video/lottie-le-gallais-great-war-story",
+    "records": [
+      {
+        "record_id": "PR032-005",
+        "locator": "Historical narrative lines 19–27; further sources lines 30–34"
+      }
+    ]
+  },
+  {
+    "source_id": "PR032-S-OMATA",
+    "title": "Ōmata war memorial",
+    "url": "https://nzhistory.govt.nz/memorial/omata-war-memorial",
+    "records": [
+      {
+        "record_id": "PR032-007",
+        "locator": "Main historical account line 30; source leads lines 31–33; text credit Bruce Ringer, 2021"
+      }
+    ]
+  },
+  {
+    "source_id": "PR032-S-PRINCE",
+    "title": "New Zealand Division arrives in France",
+    "url": "https://nzhistory.govt.nz/page/new-zealand-division-arrives-france",
+    "records": [
+      {
+        "record_id": "PR032-004",
+        "locator": "Lines 14 and 18; footnote 2 cites MS2011/3 via Glyn Harper, Johnny Enzed (2015), p. 271"
+      }
+    ]
+  },
+  {
     "source_id": "SM-S001",
     "title": "Roll of Honour, 1939–45",
     "url": "https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour",

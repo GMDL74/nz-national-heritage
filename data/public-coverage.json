@@ -1,14 +1,14 @@
 {
-  "dataset_version": "1.8.0",
-  "total": 196,
+  "dataset_version": "1.9.0",
+  "total": 203,
   "collections": [
     {
       "id": "lost-voices",
-      "count": 8
+      "count": 12
     },
     {
       "id": "service-memory",
-      "count": 16
+      "count": 17
     },
     {
       "id": "gallantry",
@@ -16,7 +16,7 @@
     },
     {
       "id": "record-restoration",
-      "count": 1
+      "count": 2
     },
     {
       "id": "war-dead",
@@ -36,7 +36,7 @@
     },
     {
       "id": "military-families",
-      "count": 3
+      "count": 4
     },
     {
       "id": "oral-history",

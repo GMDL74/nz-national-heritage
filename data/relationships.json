@@ -1,5 +1,5 @@
 {
-  "dataset_version": "1.8.0",
+  "dataset_version": "1.9.0",
   "meaning": "Shared source identifier or explicit place mention only. No inferred personal relationship, co-presence, causation or event sequence.",
   "groups": [
     {
@@ -932,6 +932,28 @@
           "record_id": "PR030-008",
           "source_id": "PR030-S-SCT",
           "locator": "Issue 2689, p. 2; Dunedin report, lines 404–406"
+        }
+      ]
+    },
+    {
+      "id": "source:PR032-S-HERALD",
+      "kind": "shared-source",
+      "label": "THE BOER WAR. — New Zealand Herald, 12 January 1900, p. 5",
+      "members": [
+        {
+          "record_id": "PR032-001",
+          "source_id": "PR032-S-HERALD",
+          "locator": "Volume XXXVII, issue 11269, page 5; LETTER FROM AN AUCKLANDER IN THE CAPE MOUNTED RIFLES, lines 315–317"
+        },
+        {
+          "record_id": "PR032-002",
+          "source_id": "PR032-S-HERALD",
+          "locator": "Volume XXXVII, issue 11269, page 5; NURSES FOR SOUTH AFRICA, lines 311–312"
+        },
+        {
+          "record_id": "PR032-003",
+          "source_id": "PR032-S-HERALD",
+          "locator": "Volume XXXVII, issue 11269, page 5; second contingent report, line 299"
         }
       ]
     },
