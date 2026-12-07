@@ -190,6 +190,53 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
     if(reportDir){fs.mkdirSync(reportDir,{recursive:true});await page.screenshot({path:path.join(reportDir,p.replaceAll('/','-')+'-'+width+'.png'),fullPage:true});}
    }
   }
+
+  // Evidence Lens: inspect the actual reviewed gallery, and isolate deliberate decode failure.
+  await page.setViewportSize({width:320,height:800});
+  await page.goto(base+'visual-archive.html');
+  const firstFigure=page.locator('div.editorial-gallery figure.editorial-gallery').first();
+  const firstAnchor=await firstFigure.getAttribute('id');
+  const firstCaption=await firstFigure.locator('figcaption').innerText();
+  await firstFigure.locator('.inspect-image').click();
+  const viewer=page.locator('#archive-viewer'),reference=viewer.getByLabel('Shareable image and provenance link');
+  await viewer.locator('.viewer-image').evaluate(el=>el.decode());
+  await viewer.getByRole('button',{name:'Create image reference link'}).focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await reference.isVisible());assert.equal(await reference.inputValue(),base+'visual-archive.html#'+firstAnchor);
+  assert.ok(await reference.evaluate(el=>el.readOnly&&el===document.activeElement));
+  assert.equal(page.url(),base+'visual-archive.html');
+  assert.equal(await viewer.locator('.viewer-caption').innerText(),firstCaption);
+  await viewer.getByRole('button',{name:'Next',exact:true}).click();
+  assert.equal(await reference.isVisible(),false);assert.equal(await reference.inputValue(),'');
+  await viewer.getByRole('button',{name:'Close',exact:true}).click();
+  await page.goto(base+'visual-archive.html#'+firstAnchor);
+  assert.ok(await page.locator('#'+firstAnchor).isVisible());
+  assert.ok(await page.locator('#'+firstAnchor+' figcaption a').count()>0);
+  // Do not contaminate the primary browser's unexpected-error accounting.
+  const failureContext=await browser.newContext({viewport:{width:320,height:800}});
+  try{
+   const failurePage=await failureContext.newPage();
+   // Corrupt just the first full-resolution JPEG response, not the local WebP thumbnail.
+   const failPath=await firstFigure.locator(':scope > a').evaluate(el=>el.href);
+   await failurePage.route(failPath,route=>route.fulfill({status:200,contentType:'image/jpeg',body:'synthetic invalid JPEG bytes'}));
+   await failurePage.goto(base+'visual-archive.html');
+   await failurePage.locator('.inspect-image').first().click();
+   const failed=failurePage.locator('#archive-viewer');
+   await failed.locator('.viewer-load-status').filter({hasText:'could not load'}).waitFor({state:'visible'});
+   assert.equal(await failed.getByRole('button',{name:'Zoom in'}).isDisabled(),true);
+   assert.equal(await failed.locator('.viewer-caption').innerText(),firstCaption);
+   assert.equal(await failed.locator('.viewer-original').getAttribute('href'),failPath);
+   await failed.getByRole('button',{name:'Create image reference link'}).click();
+   assert.equal(await failed.getByLabel('Shareable image and provenance link').inputValue(),base+'visual-archive.html#'+firstAnchor);
+   await failed.getByRole('button',{name:'Next',exact:true}).click();
+   await failed.locator('.viewer-image').evaluate(el=>el.decode());
+   await failurePage.waitForFunction(()=>document.querySelector('.viewer-load-status').textContent==='');
+   assert.equal(await failed.getByRole('button',{name:'Zoom in'}).isDisabled(),false);
+   await failurePage.keyboard.press('Escape');
+   assert.equal(await failed.isVisible(),false);
+  }finally{await failureContext.close();}
+  console.log('PASS: Evidence Lens provenance links, keyboard creation, actual decode failure and recovery.');
+
   assert.deepEqual([...externalRequests],[],'unsolicited third-party network requests');
   console.log('PASS: no third-party HTTP(S) requests in automated public browsing and responsive checks.');
   await ctx.close();
