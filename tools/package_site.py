@@ -25,6 +25,11 @@ def files():
     require(guide.get('classification')=='Educational source guide, separate from reviewed historical record dataset','Guide classification mismatch')
     with (ROOT/'data/lv01-source-guide-v1.csv').open(encoding='utf-8',newline='') as f:
         require(list(csv.DictReader(f))==guide['entries'],'Lost Voices CSV/JSON mismatch')
+    names.update(['data/lv01-source-guide-v1.1.0.json','data/lv01-source-guide-v1.1.0.csv'])
+    guide_11=read('data/lv01-source-guide-v1.1.0.json')
+    require(guide_11.get('classification')==guide.get('classification'),'Lost Voices 1.1.0 classification mismatch')
+    with (ROOT/'data/lv01-source-guide-v1.1.0.csv').open(encoding='utf-8',newline='') as f:
+        require(list(csv.DictReader(f))==guide_11['entries'],'Lost Voices 1.1.0 CSV/JSON mismatch')
     for shard in read('data/search-index.json')['shards']:
         names.add('data/search/'+shard['file'])
     # Preserve search-engine ownership tokens without indexing them as archival pages.
