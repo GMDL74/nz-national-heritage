@@ -12,7 +12,7 @@ function evidenceSnapshot(data,sources){
  citationFormats(data);
  if(![data.title,data.scope,data.summary,data.citation,data.attribution,data.reuse_notice].every(v=>typeof v==='string'&&v.trim())||!Array.isArray(sources)||!sources.length)throw Error('Missing public evidence metadata');
  const refs=sources.map(s=>{
-  if(!s||![s.source_id,s.title,s.locator,s.url].every(v=>typeof v==='string'&&v.trim())||!/^[A-Z0-9-]+$/.test(s.source_id))throw Error('Invalid public source reference');
+  if(!s||![s.source_id,s.title,s.locator,s.url].every(v=>typeof v==='string'&&v.trim())||!/^[A-Za-z0-9-]+$/.test(s.source_id))throw Error('Invalid public source reference');
   const u=new URL(s.url);if(u.protocol!=='https:'||u.username||u.password)throw Error('Unsafe public source URL');
   return {source_id:s.source_id,title:s.title,locator:s.locator,url:s.url};
  });
