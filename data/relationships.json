@@ -1,5 +1,5 @@
 {
-  "dataset_version": "1.13.0",
+  "dataset_version": "1.14.0",
   "meaning": "Shared source identifier or explicit place mention only. No inferred personal relationship, co-presence, causation or event sequence.",
   "groups": [
     {
@@ -55,6 +55,45 @@
           "record_id": "PR001-ANT-004",
           "source_id": "ANT-S047",
           "locator": "Scott Base affiliation"
+        }
+      ]
+    },
+    {
+      "id": "source:AR16-S001",
+      "kind": "shared-source",
+      "label": "South African War, 1899-1902 - Military personnel, New Zealand",
+      "members": [
+        {
+          "record_id": "AR16-004",
+          "source_id": "AR16-S001",
+          "locator": "MS-Group-1630; subject catalogue lines 80–88"
+        },
+        {
+          "record_id": "AR16-005",
+          "source_id": "AR16-S001",
+          "locator": "ATL-Group-00271; subject catalogue lines 94–103"
+        }
+      ]
+    },
+    {
+      "id": "source:AR16-S002",
+      "kind": "shared-source",
+      "label": "New Zealand. Army. New Zealand Mounted Rifles, Sixth",
+      "members": [
+        {
+          "record_id": "AR16-001",
+          "source_id": "AR16-S002",
+          "locator": "MS-2077; subject catalogue lines 161–170"
+        },
+        {
+          "record_id": "AR16-002",
+          "source_id": "AR16-S002",
+          "locator": "MS-Papers-2154; subject catalogue lines 189–197"
+        },
+        {
+          "record_id": "AR16-003",
+          "source_id": "AR16-S002",
+          "locator": "PA1-o-1894; subject catalogue lines 111–127"
         }
       ]
     },

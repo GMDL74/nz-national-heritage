@@ -1,14 +1,14 @@
 {
-  "dataset_version": "1.13.0",
-  "total": 225,
+  "dataset_version": "1.14.0",
+  "total": 230,
   "collections": [
     {
       "id": "lost-voices",
-      "count": 14
+      "count": 16
     },
     {
       "id": "service-memory",
-      "count": 20
+      "count": 21
     },
     {
       "id": "gallantry",
@@ -28,7 +28,7 @@
     },
     {
       "id": "document-recovery",
-      "count": 2
+      "count": 3
     },
     {
       "id": "education",
@@ -44,7 +44,7 @@
     },
     {
       "id": "photographs",
-      "count": 9
+      "count": 10
     },
     {
       "id": "forgotten-conflicts",
