@@ -32,7 +32,14 @@ function createLoader(get,yieldTask=async()=>{}){
       // scopes retain batches of four to avoid unbounded requests and parsing.
       const small=shards.length<=12&&shards.reduce((n,s)=>n+s.count,0)<=1000;
       const batchSize=small?12:4;
-      for(let i=0;i<shards.length;i+=batchSize){for(const batch of await Promise.all(shards.slice(i,i+batchSize).map(s=>chunk(s,m.format))))rows.push(...batch);if(i+batchSize<shards.length)await yieldTask();}
+      for(let i=0;i<shards.length;i+=batchSize){
+        // Drain this wave before reporting failure, so an immediate retry does
+        // not overlap unfinished requests from the failed wave.
+        const settled=await Promise.allSettled(shards.slice(i,i+batchSize).map(s=>chunk(s,m.format)));
+        const failed=settled.find(x=>x.status==='rejected');if(failed)throw failed.reason;
+        for(const batch of settled)rows.push(...batch.value);
+        if(i+batchSize<shards.length)await yieldTask();
+      }
       await yieldTask();
       const index=prepare(rows);index.total=m.total;return index;
     })().catch(e=>{prepared.delete(collection);throw e;});
