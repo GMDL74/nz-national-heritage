@@ -217,5 +217,8 @@
   "PR034-005": "Institutional account inspected; cathedral’s underlying records, physical memorial and individual chaplain records not examined. No new correction or attribution claimed.",
   "PR034-006": "Institutional account inspected; date of cross placement not established. Original memorial, inscriptions and individual service records not examined. 1920 dates the planting only. No new correction claimed.",
   "SM021-001": "NZHistory institutional HTML paragraphs and dated heading inspected on 7 December 2026. Auckland Museum entry checked through indexed text only; full record inaccessible. No underlying original crew agreement, civil certificate or naval service file examined. This is a source-attributed summary, not a verified full biography.",
-  "SM021-002": "NZHistory roll row and institutional ship history inspected on 7 December 2026. Both are published secondary accounts and may share underlying evidence. Original birth registration and seafarer file not inspected; no inference of citizenship."
+  "SM021-002": "NZHistory roll row and institutional ship history inspected on 7 December 2026. Both are published secondary accounts and may share underlying evidence. Original birth registration and seafarer file not inspected; no inference of citizenship.",
+  "PR035-ANT-001": "Institutional account and contemporary article extract inspected. Full article, original records and images not examined. The accounts may share source lineage; no independent authentication asserted.",
+  "PR035-ANT-002": "Institutional historical account inspected; underlying field records, oral histories and images not examined. No claim of complete expedition roster.",
+  "PR035-ANT-003": "Institutional artefact account inspected; physical object, original records, video and photographs not examined or reproduced. Recovery is attributed to the Trust’s account, not a new discovery."
 }

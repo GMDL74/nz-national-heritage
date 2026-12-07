@@ -4897,5 +4897,74 @@
     "record_type": "document-summary",
     "reuse_notice": "Original factual summary and source links only; no source text, images, audio or other archival assets reproduced.",
     "status": "Reviewed factual summary"
+  },
+  {
+    "id": "PR035-ANT-001",
+    "collection": "antarctic",
+    "record_type": "document-summary",
+    "title": "Early restoration of the Ross Island expedition huts",
+    "summary": "NZHistory records that a dedicated restoration team began work in December 1960 under Les Quartermain, assisted by builder J. Sandman, at Cape Evans and Cape Royds. Quartermain’s 1961 Polar Record extract describes earlier repairs and cleaning by naval parties and Scott Base personnel.",
+    "date": "1960–1961",
+    "date_type": "reported restoration period",
+    "sources": [
+      {
+        "source_id": "PR035-S-HUTS",
+        "title": "Restoring historic huts in Antarctica",
+        "url": "https://nzhistory.govt.nz/media/interactive/scott-hutt-restoration",
+        "locator": "Historical account, lines 43–49"
+      },
+      {
+        "source_id": "PR035-S-Q",
+        "title": "Restoration of the Scott and Shackleton huts on Ross Island, 1960–61",
+        "url": "https://www.cambridge.org/core/journals/polar-record/article/abs/restoration-of-the-scott-and-shackleton-huts-on-ross-island-196061/FBBA40E28CD8BECEBA73187ABCD56E3D",
+        "locator": "Extract lines 472–474; bibliographic details lines 480–484"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; L. B. Quartermain, Polar Record, Cambridge University Press",
+    "reuse_notice": "Original factual summary and source links only; no archival text, scans, images or other assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR035-ANT-002",
+    "collection": "antarctic",
+    "record_type": "document-summary",
+    "title": "Eric Gibbs — restoration of Discovery Hut",
+    "summary": "NZHistory records that Eric Gibbs led a New Zealand Antarctic Society volunteer team restoring Scott’s hut at Hut Point during the 1963–64 summer. The account also names Rodney Smith and naval contributor N. T. Greenhall in subsequent work.",
+    "date": "1963–1964",
+    "date_type": "reported restoration season",
+    "sources": [
+      {
+        "source_id": "PR035-S-HUTS",
+        "title": "Restoring historic huts in Antarctica",
+        "url": "https://nzhistory.govt.nz/media/interactive/scott-hutt-restoration",
+        "locator": "Historical account, line 50"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "reuse_notice": "Original factual summary and source links only; no archival text, scans, images or other assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR035-ANT-003",
+    "collection": "antarctic",
+    "record_type": "document-summary",
+    "title": "Ross Sea Party tent — recovery by New Zealand restoration team",
+    "summary": "The Antarctic Heritage Trust attributes recovery of the surviving Ross Sea Party tent to the New Zealand Antarctic Division restoration expedition led by Leslie Quartermain in 1960–61. The Trust describes repairs visible in its fabric and poles.",
+    "date": "1960–1961",
+    "date_type": "reported artefact recovery period",
+    "sources": [
+      {
+        "source_id": "PR035-S-TENT",
+        "title": "Ross Sea Party Tent",
+        "url": "https://nzaht.org/conserve/famous-discoveries/ross-sea-party-tent/",
+        "locator": "Recovery and conservation account, lines 47–52"
+      }
+    ],
+    "attribution": "Antarctic Heritage Trust",
+    "reuse_notice": "Original factual summary and source links only; no archival text, scans, images or other assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
   }
 ]
