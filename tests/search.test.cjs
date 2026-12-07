@@ -21,3 +21,120 @@ test('synthetic search fixtures never enter public datasets',()=>{
   const start=performance.now();const idx=core.prepare(rows);const build=performance.now()-start;const q=performance.now();assert.equal(core.find(idx,'TEST-'+(n-1)).length,1);console.log(n+' synthetic records: build '+Math.round(build)+' ms, search '+Math.round(performance.now()-q)+' ms');
  }
 });
+
+test('optional spelling and initial suggestions remain separate from exact results',()=>{
+ const row=(id,title,collection='gallantry')=>({id,title,summary:'Synthetic test only',status:'test',collection,path:'records/'+id.padStart(24,'0')+'.html',metadata:{record_date:'1901',record_type:'award-profile'},sources:[{source_id:'TEST',locator:'fixture'}]});
+ const idx=core.prepare([row('1','William James Hardham'),row('2','Moana Ngārimu','lost-voices')]);
+ assert.equal(core.find(idx,'Hardhm').length,0);
+ assert.deepEqual(core.suggest(idx,'Hardhm').map(r=>r.id),['1']);
+ assert.deepEqual(core.suggest(idx,'W J Hardham').map(r=>r.id),['1']);
+ assert.deepEqual(core.suggest(idx,'W W Hardham'),[]);
+ assert.deepEqual(core.suggest(idx,'Ngarimu','gallantry'),[]);
+ assert.deepEqual(core.suggest(idx,'Hardhm','','','1902','1905'),[]);
+ assert.deepEqual(core.suggest(idx,'1901'),[]);
+ assert.equal(core.oneEdit('hardham','hardahm'),true);
+ assert.equal(core.oneEdit('hardham','xxxxxxx'),false);
+});
+
+test('citation exports preserve version and scope and reject unsafe identifiers',()=>{
+ const {citationFormats}=require('../assets/citation.js');
+ const input={title:'A & B\nER  - example',id:'TEST-1',version:'1.10.0',url:'https://gmdl74.github.io/nz-national-heritage/records/0123456789abcdef01234567.html',scope:'Catalogue only; not the original item.'};
+ const result=citationFormats(input);
+ assert.ok(result.ris.includes('ET  - 1.10.0'));
+ assert.ok(result.ris.includes('Catalogue only'));
+ assert.equal(result.ris.split('\r\n').filter(l=>l.startsWith('ER  -')).length,1);
+ assert.ok(result.bib.includes('NZNH-TEST-1'));
+ assert.ok(result.bib.includes('dataset v1.10.0'));
+ assert.throws(()=>citationFormats({...input,id:'../bad'}));
+});
+
+test('record correction draft includes public identity but no personal information',()=>{
+ const {correctionMail,citationFormats}=require('../assets/citation.js');
+ const data={title:'A \\ B ~ C ^ D',id:'TEST-1',version:'1.10.0',url:'https://gmdl74.github.io/nz-national-heritage/records/0123456789abcdef01234567.html',scope:'Catalogue only'};
+ const draft=correctionMail(data),body=decodeURIComponent(draft);
+ assert.ok(body.startsWith('mailto:nznationalheritage@gmail.com?subject='));
+ assert.ok(body.includes('Record: TEST-1'));
+ assert.ok(body.includes('Dataset version: 1.10.0'));
+ assert.ok(body.includes(data.url));
+ assert.ok(body.includes('Do not include restricted evidence'));
+ assert.ok(citationFormats(data).bib.includes('\\textbackslash{}'));
+ assert.ok(citationFormats(data).bib.includes('\\textasciitilde{}'));
+ assert.throws(()=>correctionMail({...data,url:'https://example.com/'}));
+});
+
+test('real published title supports initials plus typo suggestions without adding an alias',async()=>{
+ const idx=await core.loadIndex(get);
+ assert.equal(core.find(idx,'W Hardhm','gallantry').length,0);
+ assert.ok(core.suggest(idx,'W Hardhm','gallantry').some(r=>r.title==='William Hardham'));
+});
+
+test('shortlist stores only unique bounded public IDs and handles blocked storage',()=>{const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};assert.deepEqual(core.normaliseShortlist(['PR001-ANT-001','PR001-ANT-001','<bad>',42]),['PR001-ANT-001']);assert.equal(core.normaliseShortlist(Array.from({length:101},(_,i)=>'TEST-'+i)).length,100);assert.ok(core.writeShortlist(storage,['PR001-ANT-001','<bad>']));assert.deepEqual(core.readShortlist(storage),['PR001-ANT-001']);assert.ok(core.writeShortlist(storage,[]));assert.equal(store.size,0);assert.deepEqual(core.readShortlist({getItem(){throw Error('blocked')}}),[]);assert.equal(core.writeShortlist({setItem(){throw Error('blocked')}},['TEST-1']),false);});
+
+test('research folder resolves current public evidence and excludes unavailable IDs',async()=>{
+ const [rows,scope,paths,release,idx]=await Promise.all([get('data/records.json'),get('data/verification-scope.json'),get('data/record-paths.json'),get('data/release.json'),core.loadIndex(get)]);
+ const a=rows[0],b=rows[1],folder=core.researchFolder([b.id,a.id,b.id,'TEST-NOT-PUBLIC'],rows,scope,paths,release,idx);
+ assert.equal(folder.dataset_version,release.dataset_version);assert.equal(folder.unavailable_count,1);
+ assert.deepEqual(folder.records.map(r=>r.id),[b.id,a.id]);assert.deepEqual(folder.records[1].sources,a.sources);
+ assert.equal(folder.records[1].verification_scope,scope[a.id]);assert.equal(folder.records[1].reuse_notice,a.reuse_notice);assert.equal(folder.records[1].attribution,a.attribution);
+ assert.ok(folder.records[1].citation.includes(paths[a.id]));assert.ok(core.folderText(folder).includes(scope[a.id]));assert.ok(!JSON.stringify(folder).includes('TEST-NOT-PUBLIC'));
+ assert.throws(()=>core.researchFolder([a.id],rows,{...scope,[a.id]:''},paths,release,idx));
+ assert.throws(()=>core.researchFolder([a.id],rows,scope,{...paths,[a.id]:'0'.repeat(24)},release,idx));
+ assert.throws(()=>core.researchFolder([a.id],[{...a,summary:'Synthetic mismatch'},...rows.slice(1)],scope,paths,release,idx));
+ assert.throws(()=>core.researchFolder([a.id],rows,scope,paths,{...release,site_url:'https://example.invalid/'},idx));
+ assert.throws(()=>core.researchFolder([a.id],[{...a,sources:[{...a.sources[0],url:'https://user:secret@example.invalid/'}]},...rows.slice(1)],scope,paths,release,idx));
+});
+
+test('comparison requires distinct explicitly saved IDs and resolves current evidence',async()=>{
+ const rows=await get('data/records.json'),a=rows[0],b=rows[1],ids=[a.id,b.id];
+ assert.deepEqual(core.comparisonPair(a.id,b.id,ids),ids);
+ assert.deepEqual(core.comparisonPair(a.id,a.id,ids),[]);
+ assert.deepEqual(core.comparisonPair(a.id,'TEST-UNSAVED',ids),[]);
+ const pair=await core.loadPublicFolder(ids,get);
+ assert.deepEqual(pair.records.map(r=>r.id),ids);
+ assert.deepEqual(pair.records[0].sources,a.sources);
+ let count=0;await assert.rejects(core.loadPublicFolder(ids,async p=>{const v=await get(p);if(p==='data/release.json'&&++count===2)return {...v,dataset_version:'99.0.0'};return v;}),/Release changed/);
+});
+
+test('browsing facets match published date meanings and distinct source identifiers',async()=>{
+ const rows=await get('data/records.json'),idx=await core.loadIndex(get),a=rows[0],id=a.sources[0].source_id;
+ const facets=core.browsingFacets(idx);
+ assert.equal(new Map(facets.dates).get(a.date_type),rows.filter(r=>r.date_type===a.date_type).length);
+ assert.equal(new Map(facets.sources).get(id),rows.filter(r=>r.sources.some(s=>s.source_id===id)).length);
+ assert.deepEqual(core.find(idx,'','','','title','','','',a.date_type,id).map(r=>r.id).sort(),rows.filter(r=>r.date_type===a.date_type&&r.sources.some(s=>s.source_id===id)).map(r=>r.id).sort());
+ assert.deepEqual(core.find(idx,'','','','title','1961','1960'),[]);
+ assert.deepEqual(core.find(idx,'','','','title','1.5','2020'),[]);
+ assert.equal(core.validYears('',''),true);
+ assert.equal(core.validYears('1','9999'),true);
+ const decade=1960;
+ assert.equal(new Map(facets.decades).get(String(decade)),core.find(idx,'','','','title',String(decade),String(decade+9)).length);
+ assert.deepEqual(core.suggest(idx,'Hardhm','gallantry','','','','','',id),[]);
+});
+
+test('recent record history is opt-in, deduplicated, bounded and separate from shortlist',()=>{
+ const {rememberRecord,normaliseRecent,recentKey,recentOptInKey}=require('../assets/citation.js');
+ const map=new Map(),store={getItem:k=>map.get(k),setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)};
+ assert.equal(rememberRecord(store,'PR001-ANT-001'),false);assert.equal(map.size,0);
+ assert.ok(core.setRecentEnabled(store,true));assert.equal(map.get(recentOptInKey),'yes');
+ for(let i=0;i<15;i++)assert.ok(rememberRecord(store,'TEST-'+i));
+ assert.equal(core.recentState(store).ids.length,12);assert.equal(core.recentState(store).ids[0],'TEST-14');
+ assert.ok(rememberRecord(store,'TEST-10'));assert.equal(core.recentState(store).ids[0],'TEST-10');
+ assert.equal(new Set(core.recentState(store).ids).size,12);assert.equal(rememberRecord(store,'<bad>'),false);
+ assert.deepEqual(normaliseRecent(['TEST-1','TEST-1','<bad>']),['TEST-1']);
+ core.writeShortlist(store,['TEST-1']);assert.ok(core.clearRecent(store));assert.equal(map.has(recentKey),false);assert.equal(core.recentState(store).enabled,true);
+ assert.ok(core.setRecentEnabled(store,false));assert.equal(map.has(recentOptInKey),false);assert.deepEqual(core.readShortlist(store),['TEST-1']);
+ assert.equal(core.recentState({getItem(){throw Error('blocked')}}).available,false);
+ assert.equal(rememberRecord({getItem(){throw Error('blocked')}},'TEST-1'),false);
+});
+
+test('prepared search scopes reuse index work, preserve ranking and recover after failed fetches',async()=>{
+ let yields=0,reads=0;
+ const loader=core.createLoader(async p=>{reads++;return get(p);},async()=>{yields++;});
+ const all=await loader.load();const n=reads, y=yields;
+ assert.ok(y>0);assert.strictEqual(await loader.load(),all);assert.equal(reads,n);assert.equal(yields,y);
+ const scoped=await loader.load('gallantry');assert.strictEqual(await loader.load('gallantry'),scoped);
+ assert.equal(reads,n);
+ const terms=['william'],expected=core.find(all,'william','','','title').map(r=>({r,score:terms.reduce((n,t)=>n+(core.norm(r.title).includes(t)?4:0)+(core.norm(r.id).includes(t)?2:0),0)})).sort((a,b)=>b.score-a.score||new Intl.Collator('en-NZ').compare(a.r.title,b.r.title)).map(x=>x.r.id);
+ assert.deepEqual(core.find(all,'william','','','relevance').map(r=>r.id),expected);
+ let fail=true;const retry=core.createLoader(async p=>{if(fail&&p.includes('gallantry-'))throw Error('synthetic fetch failure');return get(p);});
+ await assert.rejects(retry.load('gallantry'));fail=false;assert.equal((await retry.load('gallantry')).title.length,scoped.title.length);
+});

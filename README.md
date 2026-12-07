@@ -10,3 +10,6 @@ Public archive: https://gmdl74.github.io/nz-national-heritage/
 Automated browser tests and screenshots run through GitHub Actions. The preservation candidate is uploaded as an expiring artifact, not an archival deposit. See [quality assurance](docs/qa.md), [design system](docs/design-system.md) and [preservation guide](docs/preservation.md).
 
 Search discovery: run `python3 tools/search_discovery.py` before release. See [public search discovery and indexing](docs/seo-discovery.md) for automated IndexNow and owner-authorised search engine and heritage submissions.
+
+## Website version 2.0 candidate
+See [upgrade scope and release gates](docs/version-2-roadmap.md). This is a website feature candidate, not a new historical dataset release.

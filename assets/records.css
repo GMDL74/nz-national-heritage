@@ -21,3 +21,12 @@
 @media(max-width:760px){.record-overview{grid-template-columns:1fr;gap:1rem}.record-overview>div:not(:last-child){border-bottom:1px solid #ffffff36;padding-bottom:.8rem}.record-jump ul{display:grid;grid-template-columns:1fr 1fr}.record-jump{padding:.9rem}}
 @media(max-width:400px){.record-jump ul{grid-template-columns:1fr}}
 @media print{.record-jump{display:none}.record-overview{background:white!important;color:black!important;border:1px solid #aaa;display:block}.record-overview strong,.record-overview a{color:black!important}.record-overview>div{margin-bottom:.6rem}.record-panel{break-inside:avoid}.record-facts{box-shadow:none}}
+
+/* Quiet reading-room refinements: no changes to generated archival content. */
+.record-body>section{margin-bottom:2.25rem}.record-body .record-panel h2{margin-top:.35rem}
+.record-body .source-list li>a{overflow-wrap:anywhere}.record-body .source-locator{line-height:1.55}
+.record-body .record-scope .notice{line-height:1.65;background:var(--white)}
+.record-body .citation{font-size:.92rem;line-height:1.65;overflow-wrap:anywhere}
+.record-facts dd{line-height:1.55}.record-jump a{text-underline-offset:.25em}
+@media(min-width:1000px){.record-body{min-width:0}.record-body .record-panel{max-width:78ch}}
+@media(max-width:400px){.record-overview{padding:1rem}.record-jump{margin-bottom:1.5rem}}

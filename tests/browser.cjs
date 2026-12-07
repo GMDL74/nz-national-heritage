@@ -29,6 +29,14 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.waitForURL(/search\.html\?q=/);
   await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.ok((await page.locator('#results').innerText()).includes(first.title),'homepage search result');
+  assert.ok(await page.locator('#research-tools').isVisible());
+  const searchLayout=await page.evaluate(()=>{const q=document.querySelector('.controls'),tools=document.querySelector('#research-tools'),result=document.querySelector('#results');return !!(q.compareDocumentPosition(tools)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(tools.compareDocumentPosition(result)&Node.DOCUMENT_POSITION_FOLLOWING);});
+  assert.ok(searchLayout,'search controls precede research tools and results');
+  const firstCard=page.locator('#results .search-record-card').first();
+  assert.equal(await firstCard.locator('h3 a').innerText(),first.title);
+  assert.ok((await firstCard.locator('.search-record-status').innerText()).includes(first.id));
+  assert.ok((await firstCard.locator('.search-record-date').innerText()).includes(first.date_type));
+
   await page.locator('#q').fill(first.id);
   await page.waitForFunction(()=>document.querySelector('#count').textContent.includes('1 of'));
   await page.locator('#results article a').first().click();await page.waitForURL('**/'+record);
@@ -37,6 +45,116 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.locator('#copy-citation').click();
   await page.waitForFunction(()=>document.querySelector('#copy-status').textContent==='Citation copied.');
   assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes(first.id));
+  for(const [label,extension] of [['Download RIS','ris'],['Download BibTeX','bib']]){
+   const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:label,exact:true}).click()]);
+   assert.equal(download.suggestedFilename(),'NZNH-'+first.id+'.'+extension);
+   const exported=fs.readFileSync(await download.path(),'utf8');
+   assert.ok(exported.includes(first.id));assert.ok(exported.includes(json('data/release.json').dataset_version));assert.ok(exported.includes('Verification scope:'));
+  }
+  const correction=page.getByRole('link',{name:'Prepare a record-specific correction email'});
+  assert.ok(decodeURIComponent(await correction.getAttribute('href')).includes('Record: '+first.id));
+  await page.goto(base+'search.html?q=Hardhm&collection=gallantry');
+  await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false'&&document.querySelector('.search-suggestions'));
+  assert.equal(await page.locator('#results article').count(),0);
+  assert.ok((await page.locator('.search-suggestions').innerText()).includes('Hardham'));
+  await page.locator('#q').fill('W Hardhm');
+  assert.ok((await page.locator('.search-suggestions').innerText()).includes('Hardham'));
+  await page.goto(base+'index.html');await page.locator('.v2-discovery a[href="corrections.html#contribute"]').click();
+  assert.equal(await page.evaluate(()=>location.hash),'#contribute');
+  assert.equal(await page.locator('#contribute .v2-grid article').count(),4);
+  assert.equal(await page.locator('#contribute form').count(),0);
+  await page.goto(base+'learning.html');await page.locator('.learning-jump a[href="#catalogue-exercise"]').click();
+  assert.ok(await page.locator('#catalogue-exercise').isVisible());
+  assert.equal(await page.locator('#catalogue-exercise ol li').count(),4);
+  await page.locator('#catalogue-exercise a[href^="records/"]').click();
+  assert.ok((await page.locator('#record-verification').innerText()).includes('not the underlying item'));
+
+  await page.goto(base+'search.html?q='+encodeURIComponent(first.id));
+  await page.waitForFunction(()=>document.querySelector('#results article [data-save-record]')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
+  await page.locator('#results article [data-save-record]').click();
+  assert.equal(await page.locator('#shortlist-count').innerText(),'1');
+  assert.equal(await page.locator('#results article [data-save-record]').getAttribute('aria-pressed'),'true');
+  await page.goto(base+'search.html?collection=gallantry');
+  await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false');
+  await page.locator('#research-shortlist summary').click();
+  await page.waitForFunction(()=>document.querySelector('#shortlist-items a'));
+  assert.equal(await page.locator('#shortlist-items a').innerText(),first.title);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('nz-national-heritage.shortlist.v1'))),[first.id]);
+  for(const [button,ext] of [['#folder-text','txt'],['#folder-json','json']]){
+   const [download]=await Promise.all([page.waitForEvent('download'),page.locator(button).click()]);
+   assert.equal(download.suggestedFilename(),'NZNH-research-folder-v'+json('data/release.json').dataset_version+'.'+ext);
+   const contents=fs.readFileSync(await download.path(),'utf8');
+   if(ext==='json'){const f=JSON.parse(contents);assert.equal(f.records.length,1);assert.equal(f.records[0].id,first.id);assert.deepEqual(f.records[0].sources,first.sources);assert.equal(f.records[0].verification_scope,json('data/verification-scope.json')[first.id]);}
+   else{assert.ok(contents.includes(first.id));assert.ok(contents.includes(first.sources[0].url));assert.ok(contents.includes(first.reuse_notice));}
+  }
+  await page.goto(base+'search.html?q='+encodeURIComponent(rows[1].id));
+  await page.waitForFunction(()=>document.querySelector('#results article [data-save-record]')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
+  await page.locator('#results article [data-save-record]').click();
+  await page.locator('#research-shortlist summary').click();
+  await page.waitForFunction(()=>!document.querySelector('#compare-workspace').hidden);
+  await page.locator('#compare-first').selectOption(first.id);await page.locator('#compare-second').selectOption(rows[1].id);
+  await page.locator('#compare-run').click();
+  await page.waitForFunction(()=>document.querySelectorAll('#compare-results article').length===2);
+  const cards=page.locator('#compare-results article');
+  for(const [i,r] of [first,rows[1]].entries()){const txt=await cards.nth(i).innerText();assert.ok(txt.includes(r.title));assert.ok(txt.includes(r.date_type));assert.ok(txt.includes(json('data/verification-scope.json')[r.id]));assert.ok(txt.includes(r.reuse_notice));assert.ok(await cards.nth(i).locator('a').evaluateAll((links,u)=>links.some(a=>a.href===u),r.sources[0].url));}
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,'comparison mobile overflow');
+  await page.setViewportSize({width:1440,height:900});const bounds=await cards.evaluateAll(es=>es.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));assert.ok(bounds[1].x>bounds[0].x&&Math.abs(bounds[1].y-bounds[0].y)<2,'desktop comparison columns');
+  await page.setViewportSize({width:320,height:900});await page.locator('#compare-second').selectOption(first.id);assert.equal(await page.locator('#compare-run').isDisabled(),true);assert.equal(await cards.count(),0);
+  await page.locator('#shortlist-clear').click();
+  assert.equal(await page.locator('#shortlist-count').innerText(),'0');
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.shortlist.v1')),null);
+  await page.evaluate(()=>localStorage.setItem('nz-national-heritage.shortlist.v1',JSON.stringify(['TEST-NOT-IN-PUBLIC-INDEX'])));
+  await page.reload();await page.locator('#research-shortlist summary').click();
+  await page.waitForFunction(()=>document.querySelector('#shortlist-items').textContent.includes('no longer in the current public index'));
+  assert.equal(await page.locator('#shortlist-items a').count(),0);
+  await page.locator('#shortlist-items button').click();assert.equal(await page.locator('#shortlist-count').innerText(),'0');
+  const blocked=await browser.newContext({viewport:{width:320,height:800}});try{
+   await blocked.addInitScript(()=>{Object.defineProperty(Storage.prototype,'setItem',{value(){throw new Error('blocked for synthetic test')}});});
+   const bp=await blocked.newPage();await bp.goto(base+'search.html?q='+encodeURIComponent(first.id));
+   await bp.waitForFunction(()=>document.querySelector('#results article [data-save-record]')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
+   await bp.locator('#results article [data-save-record]').click();
+   assert.ok((await bp.locator('#shortlist-status').innerText()).includes('Browser storage unavailable'));
+   assert.ok(await bp.locator('#shortlist-status').isVisible());
+   assert.equal(await bp.locator('#shortlist-count').innerText(),'1');
+  }finally{await blocked.close();}
+
+  // Recent history must not record the earlier all-page browser crawl or ordinary browsing until opt-in.
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-records.v1')),null);
+  await page.goto(base+'search.html#recently-viewed');
+  await page.waitForFunction(()=>!document.querySelector('#recently-viewed').hidden&&document.querySelector('#recently-viewed').open);
+  await page.locator('#recent-toggle').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-enabled.v1')),'yes');
+  await page.goto(base+record);await page.goto(base+'records/'+stems[rows[1].id]+'.html');await page.goto(base+record);
+  await page.getByRole('link',{name:'Recently viewed records',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelectorAll('#recent-items a').length===2);
+  assert.deepEqual(await page.locator('#recent-items a').allTextContents(),[first.title,rows[1].title]);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('nz-national-heritage.recent-records.v1'))),[first.id,rows[1].id]);
+  await page.locator('#recent-clear').click();assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-records.v1')),null);
+  await page.goto(base+record);await page.goto(base+'search.html#recently-viewed');
+  await page.waitForFunction(()=>document.querySelector('#recent-items a'));
+  await page.locator('#recent-toggle').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-enabled.v1')),null);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-records.v1')),null);
+  await page.goto(base+record);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.recent-records.v1')),null);
+  await page.goto(base+'search.html?collection='+encodeURIComponent(first.collection)+'&date-meaning='+encodeURIComponent(first.date_type)+'&source-id='+encodeURIComponent(first.sources[0].source_id));
+  await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false'&&document.querySelector('#source-id').value);
+  assert.ok(await page.locator('#advanced-search').evaluate(el=>el.open));
+  assert.equal(await page.locator('#date-meaning').inputValue(),first.date_type);
+  assert.equal(await page.locator('#source-id').inputValue(),first.sources[0].source_id);
+  const facetMatches=rows.filter(r=>r.collection===first.collection&&r.date_type===first.date_type&&r.sources.some(s=>s.source_id===first.sources[0].source_id));
+  assert.equal(await page.locator('#results article').count(),Math.min(25,facetMatches.length));
+  await page.locator('#date-meaning').selectOption('');await page.locator('#source-id').selectOption('');
+  const decadeValue=String(Math.floor(Number(first.date.slice(0,4))/10)*10);
+  await page.locator('#decade').selectOption(decadeValue);
+  assert.equal(await page.locator('#from').inputValue(),decadeValue);
+  assert.equal(await page.locator('#to').inputValue(),String(Number(decadeValue)+9));
+  await page.locator('#from').fill('2020');await page.locator('#from').press('Tab');await page.locator('#to').fill('1900');await page.locator('#to').press('Tab');
+  assert.equal(await page.locator('#results article').count(),0);
+  assert.ok((await page.locator('#results').innerText()).includes('From year no later than To year'));
+  await page.locator('#clear').click();
+  await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false');
+  assert.equal(await page.locator('#source-id').inputValue(),'');assert.equal(await page.locator('#date-meaning').inputValue(),'');assert.equal(await page.locator('#from').inputValue(),'');assert.equal(await page.locator('#to').inputValue(),'');
   await page.goto(base+'search.html?collection=gallantry&type=award-profile');
   await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('#collection').inputValue(),'gallantry');
