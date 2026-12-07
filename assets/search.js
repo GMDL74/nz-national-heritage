@@ -59,17 +59,19 @@ function recordedYears(r){
  return [start,end];
 }
 function browsingFacets(index){
- const dates=new Map(),sources=new Map(),decades=new Map(),add=(map,key)=>{if(key)map.set(key,(map.get(key)||0)+1);};
+ const dates=new Map(),sources=new Map(),decades=new Map(),places=new Map(),add=(map,key)=>{if(key)map.set(key,(map.get(key)||0)+1);};
  for(const r of index.title){
-  add(dates,r.metadata.date_type);for(const id of new Set(r.sources.map(s=>s.source_id)))add(sources,id);
+  add(dates,r.metadata.date_type);add(places,r.metadata.locality);for(const id of new Set(r.sources.map(s=>s.source_id)))add(sources,id);
   const [a,b]=recordedYears(r);if(a>=1&&b>=a&&b<=9999)for(let y=Math.floor(a/10)*10;y<=b;y+=10)add(decades,String(y));
  }
- return {dates:[...dates].sort((a,b)=>collator.compare(a[0],b[0])),sources:[...sources].sort((a,b)=>collator.compare(a[0],b[0])),decades:[...decades].sort((a,b)=>Number(a[0])-Number(b[0]))};
+ return {places:[...places].sort((a,b)=>collator.compare(a[0],b[0])),dates:[...dates].sort((a,b)=>collator.compare(a[0],b[0])),sources:[...sources].sort((a,b)=>collator.compare(a[0],b[0])),decades:[...decades].sort((a,b)=>Number(a[0])-Number(b[0]))};
 }
-function find(index,q='',collection='',conflict='',sort='title',from='',to='',type='',dateMeaning='',sourceId='') {
+function find(index,q='',collection='',conflict='',sort='title',from='',to='',type='',dateMeaning='',sourceId='',locality='') {
  if(!validYears(from,to))return [];
  const terms=norm(q).trim().split(/\s+/).filter(Boolean);
- const found=(sort==='date'?index.date:index.title).filter(r=>{const [year,end]=recordedYears(r);return (!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&(!type||r.metadata.record_type===type)&&(!dateMeaning||r.metadata.date_type===dateMeaning)&&(!sourceId||r.sources.some(s=>s.source_id===sourceId))&&(!from||(year>0&&end>=Number(from)))&&(!to||(year>0&&year<=Number(to)))&&terms.every(t=>r.search.includes(t));});
+ const found=(sort==='date'||sort==='date-desc'?index.date:index.title).filter(r=>{const [year,end]=recordedYears(r);return (!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&(!type||r.metadata.record_type===type)&&(!dateMeaning||r.metadata.date_type===dateMeaning)&&(!locality||r.metadata.locality===locality)&&(!sourceId||r.sources.some(s=>s.source_id===sourceId))&&(!from||(year>0&&end>=Number(from)))&&(!to||(year>0&&year<=Number(to)))&&terms.every(t=>r.search.includes(t));});
+ if(sort==='date-desc')found.sort((a,b)=>{const x=a.metadata.record_date||'',y=b.metadata.record_date||'';return (!x)-(!y)||y.localeCompare(x)||collator.compare(a.title,b.title)||collator.compare(a.id,b.id);});
+ else if(sort==='title-desc')found.reverse();
  if(sort==='relevance'&&terms.length){
   // Compute relevance once per matching record rather than repeatedly inside the sort comparator.
   const scores=new Map(found.map(r=>{const title=norm(r.title),id=norm(r.id);return [r.id,terms.reduce((n,t)=>n+(title.includes(t)?4:0)+(id.includes(t)?2:0),0)];}));
@@ -85,10 +87,10 @@ function oneEdit(a,b){
  if(a.length>b.length)[a,b]=[b,a];
  let i=0,j=0,skips=0;while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++;}else{if(++skips>1)return false;j++;}}return true;
 }
-function suggest(index,q,collection='',conflict='',from='',to='',type='',dateMeaning='',sourceId=''){
+function suggest(index,q,collection='',conflict='',from='',to='',type='',dateMeaning='',sourceId='',locality=''){
  const terms=nameWords(q);
  if(!terms.length||terms.length>6||terms.join('').length<4||terms.some(t=>/\d/.test(t)))return [];
- const candidates=find(index,'',collection,conflict,'title',from,to,type,dateMeaning,sourceId);
+ const candidates=find(index,'',collection,conflict,'title',from,to,type,dateMeaning,sourceId,locality);
  return candidates.map(r=>{
    const words=nameWords(r.title);
    // Assign query terms to distinct title words; repeated initials cannot match one word twice.
@@ -139,6 +141,14 @@ function folderText(folder){
  return out.join('\n')+'\n';
 }
 
+// Spreadsheet-safe, lossless-in-JSON companion export. Prefix potentially executable
+// formula cells; quote every field and preserve original sources as JSON.
+function folderCsv(folder){
+ const cell=value=>{let text=String(value??'');if(/^[\s\uFEFF]*[=+\-@]|^[\t\r\n]/u.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"';};
+ const fields=['dataset_version','unavailable_count','id','title','collection','date','date_type','record_type','status','summary','verification_scope','attribution','reuse_notice','url','citation','sources_json','notice'];
+ return '\uFEFF'+[fields.map(cell).join(','),...folder.records.map(r=>fields.map(k=>cell(k==='dataset_version'?folder.dataset_version:k==='unavailable_count'?folder.unavailable_count:k==='notice'?folder.notice:k==='sources_json'?JSON.stringify(r.sources):r[k])).join(','))].join('\r\n')+'\r\n';
+}
+
 // A single evidence-resolution path for exports and explicit comparisons.
 async function loadPublicFolder(ids,get){
  const before=await get('data/release.json');
@@ -169,7 +179,7 @@ function setRecentEnabled(storage,enabled){
  }catch{return false;}
 }
 function clearRecent(storage){try{storage.removeItem(recentKey);return true;}catch{return false;}}
-if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey,researchFolder,folderText,loadPublicFolder,comparisonPair,browsingFacets,validYears,recentState,setRecentEnabled,clearRecent};
+if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey,researchFolder,folderText,folderCsv,loadPublicFolder,comparisonPair,browsingFacets,validYears,recentState,setRecentEnabled,clearRecent};
 if (typeof document !== 'undefined') {
   const $=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
   const limit=25; let index, visible=limit, ready=false, generation=0;
@@ -241,20 +251,20 @@ if (typeof document !== 'undefined') {
   function saveButton(r){const b=make('button','Save record');b.type='button';b.dataset.saveRecord=r.id;b.setAttribute('aria-label','Save record: '+r.title);b.setAttribute('aria-pressed',String(saved.includes(r.id)));b.addEventListener('click',()=>{if(saved.includes(r.id)){saved=saved.filter(x=>x!==r.id);persist('Record removed.');}else if(saved.length>=shortlistLimit){shortlist.open=true;shortlistStatus.textContent='Shortlist limit reached. Remove a record before saving another.';}else{saved=[...saved,r.id];persist('Record saved.');}});return b;}
   async function downloadFolder(format){
    if(exporting||!saved.length)return;
-   exporting=true;const selected=saved.slice();const controls=[$('folder-text'),$('folder-json')];controls.forEach(b=>b.disabled=true);
+   exporting=true;const selected=saved.slice();const controls=[$('folder-text'),$('folder-json'),$('folder-csv')];controls.forEach(b=>b.disabled=true);
    shortlistStatus.textContent='Preparing research folder from public records…';
    try{
     const folder=await loadPublicFolder(selected,freshGet);
     if(JSON.stringify(selected)!==JSON.stringify(saved))throw Error('Shortlist changed');
     if(!folder.records.length){shortlistStatus.textContent='No saved records remain in the current public archive. No file downloaded.';return;}
-    const json=format==='json',content=json?JSON.stringify(folder,null,2)+'\n':folderText(folder);
-    const blobUrl=URL.createObjectURL(new Blob([content],{type:(json?'application/json':'text/plain')+';charset=utf-8'})),a=make('a','');
-    a.href=blobUrl;a.download='NZNH-research-folder-v'+folder.dataset_version+(json?'.json':'.txt');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);
+    const json=format==='json',csv=format==='csv',content=json?JSON.stringify(folder,null,2)+'\n':csv?folderCsv(folder):folderText(folder);
+    const blobUrl=URL.createObjectURL(new Blob([content],{type:(json?'application/json':csv?'text/csv':'text/plain')+';charset=utf-8'})),a=make('a','');
+    a.href=blobUrl;a.download='NZNH-research-folder-v'+folder.dataset_version+(json?'.json':csv?'.csv':'.txt');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);
     shortlistStatus.textContent='Research folder prepared: '+folder.records.length+' available record(s). '+folder.unavailable_count+' unavailable saved record(s) omitted.';
    }catch{shortlistStatus.textContent='Research folder unavailable. The public data or shortlist may have changed; retry. No incomplete folder downloaded.';}
    finally{exporting=false;controls.forEach(b=>b.disabled=false);}
   }
-  if(shortlist){compareFirst.addEventListener('change',invalidateComparison);compareSecond.addEventListener('change',invalidateComparison);compareRun.addEventListener('click',runComparison);$('folder-text').addEventListener('click',()=>downloadFolder('text'));$('folder-json').addEventListener('click',()=>downloadFolder('json'));shortlist.hidden=false;updateCount();shortlist.addEventListener('toggle',()=>{if(shortlist.open)showShortlist();else{shortlistGeneration++;shortlistItems.removeAttribute('aria-busy');invalidateComparison();}});$('shortlist-clear').addEventListener('click',()=>{saved=[];persist('Shortlist cleared.',true);});window.addEventListener('storage',e=>{if(e.key===shortlistKey||e.key===null){saved=readShortlist(storage);showShortlist();}});}
+  if(shortlist){compareFirst.addEventListener('change',invalidateComparison);compareSecond.addEventListener('change',invalidateComparison);compareRun.addEventListener('click',runComparison);$('folder-text').addEventListener('click',()=>downloadFolder('text'));$('folder-json').addEventListener('click',()=>downloadFolder('json'));$('folder-csv').addEventListener('click',()=>downloadFolder('csv'));shortlist.hidden=false;updateCount();shortlist.addEventListener('toggle',()=>{if(shortlist.open)showShortlist();else{shortlistGeneration++;shortlistItems.removeAttribute('aria-busy');invalidateComparison();}});$('shortlist-clear').addEventListener('click',()=>{saved=[];persist('Shortlist cleared.',true);});window.addEventListener('storage',e=>{if(e.key===shortlistKey||e.key===null){saved=readShortlist(storage);showShortlist();}});}
   const recentPanel=$('recently-viewed'),recentToggle=$('recent-toggle'),recentClear=$('recent-clear'),recentStatus=$('recent-status'),recentItems=$('recent-items');
   let recentGeneration=0;
   async function showRecent(message=''){
@@ -285,27 +295,27 @@ if (typeof document !== 'undefined') {
    window.addEventListener('pageshow',e=>{if(e.persisted)showRecent();});
    if(location.hash==='#recently-viewed')recentPanel.open=true;
   }
-  const advanced=$('advanced-search'),dateMeaning=$('date-meaning'),sourceId=$('source-id'),decade=$('decade');
+  const advanced=$('advanced-search'),dateMeaning=$('date-meaning'),sourceId=$('source-id'),locality=$('locality'),decade=$('decade');
   let facetIndex=null;
   function syncDecade(){const from=Number($('from').value),to=Number($('to').value);const v=String(from);decade.value=from>0&&to===Math.min(from+9,9999)&&from%10===0&&[...decade.options].some(o=>o.value===v)?v:'';}
   function populateAdvanced(){
    if(!index||facetIndex===index)return;
    const facets=browsingFacets(index),query=new URLSearchParams(location.search);
    const fill=(field,entries,label,format)=>{const prev=field.value||query.get(field.id)||'';const first=make('option',label);first.value='';field.replaceChildren(first);const fragment=document.createDocumentFragment();for(const [value,n] of entries){const o=make('option',format(value)+' ('+n+')');o.value=value;fragment.append(o);}field.append(fragment);if([...field.options].some(o=>o.value===prev))field.value=prev;};
-   fill(dateMeaning,facets.dates,'All date meanings',x=>x);fill(sourceId,facets.sources,'All source identifiers',x=>x);fill(decade,facets.decades,'Custom or all years',x=>x+'s');
+   fill(dateMeaning,facets.dates,'All date meanings',x=>x);fill(sourceId,facets.sources,'All source identifiers',x=>x);fill(locality,facets.places,'All recorded localities',x=>x);fill(decade,facets.decades,'Custom or all years',x=>x+'s');
    facetIndex=index;syncDecade();
   }
   function render(append=false){if(!ready)return;
     const yearsValid=validYears($('from').value,$('to').value)&&$('from').validity.valid&&$('to').validity.valid;
-    const found=yearsValid?find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value,$('from').value,$('to').value,$('type').value,dateMeaning.value,sourceId.value):[];
- const url=new URL(location.href);for(const id of ['q','collection','conflict','sort','from','to','type','date-meaning','source-id']){const v=$(id).value;if(v)url.searchParams.set(id,v);else url.searchParams.delete(id);}if(url.href!==location.href)history.replaceState(null,'',url);
+    const found=yearsValid?find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value,$('from').value,$('to').value,$('type').value,dateMeaning.value,sourceId.value,locality.value):[];
+ const url=new URL(location.href);for(const id of ['q','collection','conflict','sort','from','to','type','date-meaning','source-id','locality']){const v=$(id).value;if(v)url.searchParams.set(id,v);else url.searchParams.delete(id);}if(url.href!==location.href)history.replaceState(null,'',url);
     $('count').textContent=`${found.length} of ${index.title.length} reviewed records in scope · showing ${Math.min(visible,found.length)}`;
     if(!append)$('results').replaceChildren();
     if(!found.length)$('results').append(make('p',index.total===0?'No reviewed public records are available in this preview.':index.title.length?'No records match these filters. Try a shorter name or clear a filter.':'No reviewed records in this collection.'));
     if(!found.length){
       const q=$('q').value,from=$('from').value,to=$('to').value;
       if(!validYears(from,to)||!$('from').validity.valid||!$('to').validity.valid)$('results').append(make('p','Enter whole years from 1 to 9999, with From year no later than To year.'));
-      else {const alternatives=suggest(index,q,$('collection').value,$('conflict').value,from,to,$('type').value,dateMeaning.value,sourceId.value);
+      else {const alternatives=suggest(index,q,$('collection').value,$('conflict').value,from,to,$('type').value,dateMeaning.value,sourceId.value,locality.value);
         if(alternatives.length){const section=make('section','');section.className='search-suggestions';section.append(make('h2','Possible title matches'),make('p','These are spelling or initial-based suggestions, not verified identities or exact search results. Check the original evidence.'));const list=make('ul','');for(const r of alternatives){const li=make('li',''),a=make('a',r.title);a.href=r.path;li.append(a);if(shortlist)li.append(saveButton(r));list.append(li);}section.append(list);$('results').append(section);}
       }
     }
@@ -324,25 +334,25 @@ if (typeof document !== 'undefined') {
     $('results').append(fragment);
     $('more').hidden=found.length<=visible;if(append&&firstNew)firstNew.focus();
   }
-  async function changeScope(){const token=++generation;ready=false;visible=limit;$('count').textContent='Loading reviewed records…';$('results').setAttribute('aria-busy','true');$('results').replaceChildren();$('more').hidden=true;$('retry').hidden=true;$('conflict').disabled=true;$('type').disabled=true;for(const field of [dateMeaning,sourceId,decade])field.disabled=true;
+  async function changeScope(){const token=++generation;ready=false;visible=limit;$('count').textContent='Loading reviewed records…';$('results').setAttribute('aria-busy','true');$('results').replaceChildren();$('more').hidden=true;$('retry').hidden=true;$('conflict').disabled=true;$('type').disabled=true;for(const field of [dateMeaning,sourceId,locality,decade])field.disabled=true;
     try{const next=await loader.load($('collection').value);if(token!==generation)return;index=next;
       const selected=$('conflict').value||new URLSearchParams(location.search).get('conflict')||'';$('conflict').replaceChildren(make('option','All conflicts'));$('conflict').firstChild.value='';
       for(const c of [...new Set(index.title.map(r=>r.metadata.conflict).filter(Boolean))].sort()){const o=make('option',c);o.value=c;$('conflict').append(o);}if([...$('conflict').options].some(o=>o.value===selected))$('conflict').value=selected;
       const selectedType=$('type').value||new URLSearchParams(location.search).get('type')||'';$('type').replaceChildren(make('option','All record types'));$('type').firstChild.value='';for(const t of [...new Set(index.title.map(r=>r.metadata.record_type).filter(Boolean))].sort()){const o=make('option',t.replaceAll('-',' '));o.value=t;$('type').append(o);}if([...$('type').options].some(o=>o.value===selectedType))$('type').value=selectedType;
-      if(advanced.open||dateMeaning.value||sourceId.value||new URLSearchParams(location.search).has('date-meaning')||new URLSearchParams(location.search).has('source-id')){advanced.open=true;populateAdvanced();}
-      ready=true;$('conflict').disabled=false;$('type').disabled=false;for(const field of [dateMeaning,sourceId,decade])field.disabled=false;render();
+      if(advanced.open||dateMeaning.value||sourceId.value||locality.value||new URLSearchParams(location.search).has('date-meaning')||new URLSearchParams(location.search).has('source-id')||new URLSearchParams(location.search).has('locality')){advanced.open=true;populateAdvanced();}
+      ready=true;$('conflict').disabled=false;$('type').disabled=false;for(const field of [dateMeaning,sourceId,locality,decade])field.disabled=false;render();
     }catch(e){if(token!==generation)return;$('count').textContent='Search unavailable';$('results').replaceChildren(make('p','The search index could not be loaded. Retry or browse collection pages.'));$('retry').hidden=false;}
     finally{if(token===generation)$('results').setAttribute('aria-busy','false');}}
-  const params=new URLSearchParams(location.search);for(const id of ['q','sort','from','to']){const v=params.get(id);if(v!==null)$(id).value=v;}const param=params.get('collection');if([...$('collection').options].some(o=>o.value===param))$('collection').value=param;
+  const params=new URLSearchParams(location.search);for(const id of ['q','sort','from','to']){const v=params.get(id);if(v!==null&& (id!=='sort'||[...$(id).options].some(o=>o.value===v)))$(id).value=v;}const param=params.get('collection');if([...$('collection').options].some(o=>o.value===param))$('collection').value=param;
   for(const id of ['q','collection','sort','clear','from','to'])$(id).disabled=false;
   for(const id of ['q','conflict','sort','from','to','type'])$(id).addEventListener(id==='q'?'input':'change',()=>{visible=limit;render();});
   advanced.hidden=false;
   advanced.addEventListener('toggle',()=>{if(advanced.open&&ready)populateAdvanced();});
-  for(const field of [dateMeaning,sourceId])field.addEventListener('change',()=>{visible=limit;render();});
+  for(const field of [dateMeaning,sourceId,locality])field.addEventListener('change',()=>{visible=limit;render();});
   decade.addEventListener('change',()=>{const y=decade.value;if(y){$('from').value=String(Math.max(1,Number(y)));$('to').value=String(Math.min(9999,Number(y)+9));}else{$('from').value='';$('to').value='';}visible=limit;render();});
   for(const id of ['from','to'])$(id).addEventListener('change',syncDecade);
   $('collection').addEventListener('change',changeScope);
-  $('clear').addEventListener('click',()=>{$('q').value='';$('collection').value='';$('conflict').value='';$('sort').value='relevance';$('from').value='';$('to').value='';$('type').value='';dateMeaning.value='';sourceId.value='';decade.value='';history.replaceState(null,'',location.pathname);changeScope();$('q').focus();});
+  $('clear').addEventListener('click',()=>{$('q').value='';$('collection').value='';$('conflict').value='';$('sort').value='relevance';$('from').value='';$('to').value='';$('type').value='';dateMeaning.value='';sourceId.value='';locality.value='';decade.value='';history.replaceState(null,'',location.pathname);changeScope();$('q').focus();});
   $('retry').addEventListener('click',()=>{changeScope();$('q').focus();});
   $('more').addEventListener('click',()=>{visible+=limit;render(true);});changeScope();
 }

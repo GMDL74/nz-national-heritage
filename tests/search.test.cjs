@@ -138,3 +138,19 @@ test('prepared search scopes reuse index work, preserve ranking and recover afte
  let fail=true;const retry=core.createLoader(async p=>{if(fail&&p.includes('gallantry-'))throw Error('synthetic fetch failure');return get(p);});
  await assert.rejects(retry.load('gallantry'));fail=false;assert.equal((await retry.load('gallantry')).title.length,scoped.title.length);
 });
+
+test('reverse title/date sort and recorded locality facet use only reviewed fields',async()=>{
+ const rows=await get('data/records.json'),idx=await core.loadIndex(get),places=new Map(core.browsingFacets(idx).places);
+ assert.deepEqual(core.find(idx,'','','','title-desc').map(r=>r.id),core.find(idx,'','','','title').map(r=>r.id).reverse());
+ const dated=core.find(idx,'','','','date-desc').map(r=>r.metadata.record_date);
+ assert.deepEqual(dated,dated.slice().sort((a,b)=>(!a)-(!b)||b.localeCompare(a)));
+ for(const [place,n] of places){assert.equal(n,rows.filter(r=>r.metadata.locality===place).length);assert.equal(core.find(idx,'','','','title','','','','','',place).length,n);}
+ assert.equal(core.find(idx,'','','','title','','','','','','not an approved locality').length,0);
+});
+test('CSV research folder includes provenance, citation and spreadsheet formula protection',()=>{
+ const r={id:'TEST-1',title:' =HYPERLINK("example")',date:'1961',summary:'line one\nline two',verification_scope:'Reviewed scope',citation:'Archive citation',sources:[{source_id:'S1',locator:'Page 1',url:'https://example.invalid/'}],attribution:'@example',reuse_notice:'Rights retained'};
+ const csv=core.folderCsv({dataset_version:'1.2.3',unavailable_count:1,notice:'Public summaries only',records:[r]});
+ assert.ok(csv.startsWith('\uFEFF"dataset_version","unavailable_count"'));
+ assert.ok(csv.includes('"\' =HYPERLINK(""example"")"'));assert.ok(csv.includes('"\'@example"'));
+ assert.ok(csv.includes('"line one\nline two"'));assert.ok(csv.includes('Reviewed scope'));assert.ok(csv.includes('Archive citation'));assert.ok(csv.includes('Rights retained'));assert.ok(csv.includes('https://example.invalid/'));assert.ok(csv.endsWith('\r\n'));
+});

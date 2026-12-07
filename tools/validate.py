@@ -41,6 +41,7 @@ for shard in manifest['shards']:
         original=by_id[a[0]]
         require(shard['collection']==original['collection'] and a[1:4]==[original['title'],original['summary'],original['status']], 'index content mismatch')
         require(a[7]==original['date'], 'index date mismatch')
+        require(a[5:7]==[original['metadata'].get('author_display',''),original['metadata'].get('conflict','')] and a[8]==original['metadata'].get('locality',''), 'index author/conflict/locality mismatch')
         require(a[4]==read_paths[a[0]], 'search stable path mismatch')
         require(a[9]==[v for s in original['sources'] for v in (s['source_id'],s['locator'])], 'search source mismatch')
         if manifest['format']==2:
