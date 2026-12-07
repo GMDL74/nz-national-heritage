@@ -154,3 +154,21 @@ test('CSV research folder includes provenance, citation and spreadsheet formula 
  assert.ok(csv.includes('"\' =HYPERLINK(""example"")"'));assert.ok(csv.includes('"\'@example"'));
  assert.ok(csv.includes('"line one\nline two"'));assert.ok(csv.includes('Reviewed scope'));assert.ok(csv.includes('Archive citation'));assert.ok(csv.includes('Rights retained'));assert.ok(csv.includes('https://example.invalid/'));assert.ok(csv.endsWith('\r\n'));
 });
+
+
+test('small search scopes fetch all compact shards in one bounded wave',async()=>{
+ const manifest=await get('data/search-index.json'),events=[];
+ const loader=core.createLoader(async p=>{events.push(p);return get(p);},async()=>{events.push('yield');});
+ const idx=await loader.load();
+ assert.equal(idx.title.length,manifest.total);
+ if(manifest.shards.length<=12&&manifest.total<=1000){assert.equal(events.indexOf('yield'),manifest.shards.length+1);assert.equal(events.filter(x=>x==='yield').length,1);}
+ assert.strictEqual(idx.date,idx.date);
+ const expected=idx.title.slice().sort((a,b)=>(a.metadata.record_date||'9999').localeCompare(b.metadata.record_date||'9999')||new Intl.Collator('en-NZ').compare(a.title,b.title)||new Intl.Collator('en-NZ').compare(a.id,b.id));
+ assert.deepEqual(idx.date.map(r=>r.id),expected.map(r=>r.id));
+});
+test('larger synthetic search scopes retain bounded batches and reject failed shards',async()=>{
+ const shards=Array.from({length:13},(_,i)=>({collection:'gallantry',count:1,file:'gallantry-'+String(i).padStart(5,'0')+'.json'}));
+ const manifest={format:2,total:13,shards};let active=0,peak=0,fail=true;
+ const loader=core.createLoader(async p=>{if(p==='data/search-index.json')return manifest;const n=Number(p.match(/(\\d{5})\\.json$/)[1]);active++;peak=Math.max(peak,active);await new Promise(resolve=>setTimeout(resolve,1));active--;if(fail&&n===5)throw Error('synthetic shard failure');return [['TEST-'+n,'Synthetic '+n,'Test only','test',n.toString(16).padStart(24,'0'),'','','1960','',['TEST','fixture'],'','','']];});
+ await assert.rejects(loader.load());fail=false;assert.equal((await loader.load()).title.length,13);assert.ok(peak<=4,'bounded concurrent shard loads');
+});

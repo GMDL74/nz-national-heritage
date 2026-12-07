@@ -28,9 +28,13 @@ function createLoader(get,yieldTask=async()=>{}){
     if(prepared.has(collection))return prepared.get(collection);
     const task=(async()=>{
       const m=await manifest(), shards=m.shards.filter(s=>!collection||s.collection===collection), rows=[];
-      for(let i=0;i<shards.length;i+=4){for(const batch of await Promise.all(shards.slice(i,i+4).map(s=>chunk(s,m.format))))rows.push(...batch);if(i+4<shards.length)await yieldTask();}
+      // A small archive can fetch its compact shards in one bounded wave. Larger
+      // scopes retain batches of four to avoid unbounded requests and parsing.
+      const small=shards.length<=12&&shards.reduce((n,s)=>n+s.count,0)<=1000;
+      const batchSize=small?12:4;
+      for(let i=0;i<shards.length;i+=batchSize){for(const batch of await Promise.all(shards.slice(i,i+batchSize).map(s=>chunk(s,m.format))))rows.push(...batch);if(i+batchSize<shards.length)await yieldTask();}
       await yieldTask();
-      return {...prepare(rows),total:m.total};
+      const index=prepare(rows);index.total=m.total;return index;
     })().catch(e=>{prepared.delete(collection);throw e;});
     prepared.set(collection,task);return task;
   }
@@ -47,8 +51,10 @@ function prepare(data) {
     return {...r,search:norm([r.id,r.title,r.summary,r.status,...Object.values(r.metadata),...r.sources.flatMap(s=>[s.source_id,s.locator])].join(' '))};
   });
   const title = rows.slice().sort((a,b)=>collator.compare(a.title,b.title)||collator.compare(a.id,b.id));
-  const date = rows.slice().sort((a,b)=>(a.metadata.record_date||'9999').localeCompare(b.metadata.record_date||'9999')||collator.compare(a.title,b.title)||collator.compare(a.id,b.id));
-  return {title,date};
+  // Most visitors use relevance or title order. Defer the second sort until
+  // date ordering is actually requested; stable sorting retains title/ID ties.
+  let date;
+  return {title,get date(){return date??=(title.slice().sort((a,b)=>(a.metadata.record_date||'9999').localeCompare(b.metadata.record_date||'9999')));}};
 }
 function validYears(from,to){
  const valid=v=>v===''||(/^\d{1,4}$/.test(String(v))&&Number(v)>=1&&Number(v)<=9999);
