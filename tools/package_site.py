@@ -25,6 +25,8 @@ def files():
         with (ROOT/('data/'+stem+'.csv')).open(encoding='utf-8',newline='') as f:
             require(list(csv.DictReader(f))==guide['entries'],'Lost Voices CSV/JSON mismatch: '+version)
         names.update(['data/'+stem+'.json','data/'+stem+'.csv'])
+    # Owner-authorised educational previews; not part of the historical record dataset.
+    names.update(["education/EDU_Biography_Teacher.css","education/EDU_Biography_Teacher.html","education/EDU_Biography_Teacher.pdf","education/EDU_Biography_Workbook.css","education/EDU_Biography_Workbook.html","education/EDU_Biography_Workbook.pdf","education/EDU_Maps_Chronology_Teacher.css","education/EDU_Maps_Chronology_Teacher.html","education/EDU_Maps_Chronology_Teacher.pdf","education/EDU_Maps_Chronology_Workbook.css","education/EDU_Maps_Chronology_Workbook.html","education/EDU_Maps_Chronology_Workbook.pdf","education/EDU_Research_Skills_Teacher.css","education/EDU_Research_Skills_Teacher.html","education/EDU_Research_Skills_Teacher.pdf","education/EDU_Research_Skills_Workbook.css","education/EDU_Research_Skills_Workbook.html","education/EDU_Research_Skills_Workbook.pdf","education/index.css","education/index.html"])
     # Include the intentionally public IndexNow ownership token, not credentials.
     key='a7f3c291b6e8490f8c27d15e4b63a902'
     require((ROOT/(key+'.txt')).read_text(encoding='utf-8').strip()==key,'Invalid public IndexNow token')
