@@ -103,6 +103,21 @@ const {validateEditorial,validateResponsive,editorialOutputs}=require('./editori
 const visuals=validateEditorial(json('data/editorial-visuals.json'),publicRows,json('data/collections.json'),root);
 const variants=validateResponsive(json('data/responsive-visuals.json'),[...visuals,...gallery],root);
 editorialOutputs(outputs,visuals,gallery,publicRows,json('data/collections.json'),publicPaths,json('data/release.json'),read,variants);
+// Add approved images already displayed on the visual archive to the existing sitemap.
+// Keep the page URL count unchanged; no unapproved media or external source URLs.
+{
+ const site=json('data/release.json').site_url;
+ const imageFiles=[...new Set([...visuals,...gallery].filter(p=>p.publication_status==='approved').map(p=>p.file))].sort();
+ const landing=outputs['visual-archive.html'];
+ for(const file of imageFiles){
+  if(!/^assets\/(?:editorial|photos)\/[a-z0-9-]+\.jpg$/.test(file)||!landing.includes('src="'+file+'"'))throw Error('Image sitemap: missing or unsafe approved image '+file);
+ }
+ const target='<url><loc>'+site+'visual-archive.html</loc></url>';
+ const xml=outputs['sitemap.xml'];
+ if(!xml.includes(target))throw Error('Image sitemap: missing visual archive URL');
+ outputs['sitemap.xml']=xml.replace('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">').replace(target,'<url><loc>'+site+'visual-archive.html</loc>'+imageFiles.map(f=>'<image:image><image:loc>'+site+f+'</image:loc></image:image>').join('')+'</url>');
+}
+
 const {recordPresentation}=require('./record-presentation.cjs');
 for(const r of publicRows){const p='records/'+publicPaths[r.id]+'.html';outputs[p]=recordPresentation(outputs[p],r,publicPaths[r.id]);}
 const {peopleDirectory}=require('./people-directory.cjs');

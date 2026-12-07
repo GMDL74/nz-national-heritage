@@ -19,18 +19,16 @@ def files():
         require(p.endswith('.html') and not p.startswith('/') and '..' not in PurePosixPath(p).parts and '\\' not in p,'Unsafe sitemap path')
         names.add(p)
     names.update(['404.html','.nojekyll','robots.txt','sitemap.xml','assets/site.css','assets/share.css','assets/share.js','assets/learning.css','assets/publications.css','data/publication-projects.json','assets/records.css','assets/typography.css','assets/fonts/SourceSerif4-Regular.woff2','assets/fonts/LICENSE-SourceSerif4.txt','assets/people.css','assets/exhibitions.css','assets/chronology.css','assets/chronology.js','assets/heritage-icon.svg','assets/search.js','assets/citation.js','assets/discovery-filter.js','assets/browse.js','assets/menu.js','assets/gary-mitchell.webp','data/records.json','data/records.csv','data/collections.json','data/release.json','data/record-paths.json','data/verification-scope.json','data/public-coverage.json','data/search-index.json','data/media.json','data/photograph-gallery.json','data/editorial-visuals.json','data/responsive-visuals.json','data/places.json','data/places.geojson','data/source-catalogue.json','data/public-benefit.json','data/teaching-resources.json','data/institutional-candidates.json','data/relationships.json','data/lv01-source-guide-v1.json','data/lv01-source-guide-v1.csv','docs/data-dictionary.md','docs/preservation.md'])
-    guide=read('data/lv01-source-guide-v1.json')
-    require(guide.get('classification')=='Educational source guide, separate from reviewed historical record dataset','Guide classification mismatch')
-    with (ROOT/'data/lv01-source-guide-v1.csv').open(encoding='utf-8',newline='') as f:
-        require(list(csv.DictReader(f))==guide['entries'],'Lost Voices CSV/JSON mismatch')
-    # Preserve the separately versioned educational guide linked by current public pages.
-    guide_json='data/lv01-source-guide-v1.1.0.json'
-    guide_csv='data/lv01-source-guide-v1.1.0.csv'
-    updated_guide=read(guide_json)
-    require(updated_guide.get('classification')==guide['classification'] and updated_guide.get('version')=='1.1.0','Updated educational guide classification/version mismatch')
-    with (ROOT/guide_csv).open(encoding='utf-8',newline='') as f:
-        require(list(csv.DictReader(f))==updated_guide['entries'],'Updated educational guide CSV/JSON mismatch')
-    names.update([guide_json,guide_csv])
+    for stem,version in [('lv01-source-guide-v1','1.0.0'),('lv01-source-guide-v1.1.0','1.1.0')]:
+        guide=read('data/'+stem+'.json')
+        require(guide.get('version')==version and guide.get('classification')=='Educational source guide, separate from reviewed historical record dataset','Guide version/classification mismatch')
+        with (ROOT/('data/'+stem+'.csv')).open(encoding='utf-8',newline='') as f:
+            require(list(csv.DictReader(f))==guide['entries'],'Lost Voices CSV/JSON mismatch: '+version)
+        names.update(['data/'+stem+'.json','data/'+stem+'.csv'])
+    # Include the intentionally public IndexNow ownership token, not credentials.
+    key='a7f3c291b6e8490f8c27d15e4b63a902'
+    require((ROOT/(key+'.txt')).read_text(encoding='utf-8').strip()==key,'Invalid public IndexNow token')
+    names.add(key+'.txt')
     for shard in read('data/search-index.json')['shards']:
         names.add('data/search/'+shard['file'])
     # Preserve search-engine ownership tokens without indexing them as archival pages.
