@@ -11,3 +11,9 @@ Baseline: 0c03457c1037eeb3d6a2fede02db63ac4dff0116, verified live changed canoni
 
 ## Remaining audit areas
 Search main-thread work and cancellation, interactive state restoration, responsive image candidate parsing and internal link parity, evidence snapshot schema, CSS accessibility, public archive allowlist vs actual hosted paths, CI maintenance and repeatable restore procedures. Private SQLite and human/rights reviews remain separate. PR #46 directory expansion and other existing branches are outside this repair scope.
+
+## Phase 2 — search correctness and bounded work
+
+First hardening head f89145f43aaadee45e2df18312755fbf321dff6b passed all three jobs (run 47804291784); 12 handoff and 17 preservation tests passed, 301 deterministic outputs, dataset and website ZIP checksums unchanged. All 28 lab targets met; mobile search LCP 1695/1806/1804 ms and TBT zero in each run. These are observations, not proof of consistent field performance.
+
+Found that invalid compact rows could pass unpacking and remain cached when prepare() rejected their path or identity; cross-shard duplicate rows could similarly poison future retries. Validate identity/path before caching, and evict exact used chunk promises on prepare failure so corrected data can be re-fetched without deleting unrelated concurrent replacements. Filter work now parses recorded years only when date bounds are active, converts bounds once, and skips unused ascending-date preparation for descending sorts. Added recovery tests and output-equivalence matrix on the actual public index. No new historical claims or dataset changes. New browser/performance measurements required; no speedup asserted before measurement.
