@@ -24,7 +24,7 @@ jobs:
       - name: Verify deterministic static generation
         run: node tools/generate.cjs --check
       - name: Test search and benchmark synthetic fixtures
-        run: node --test tests/search.test.cjs tests/media.test.cjs tests/discovery.test.cjs tests/learning.test.cjs tests/relationships.test.cjs
+        run: node --test tests/search.test.cjs tests/media.test.cjs tests/discovery.test.cjs tests/learning.test.cjs tests/relationships.test.cjs tests/typography.test.cjs tests/record-presentation.test.cjs tests/publications.test.cjs tests/social-presentation.test.cjs
       - name: Prepare and restore-test dataset preservation candidate
         run: python3 tools/package_release.py --output "$RUNNER_TEMP/heritage-preservation"
       - name: Independently verify candidate archive
@@ -82,7 +82,7 @@ jobs:
           if-no-files-found: warn
   performance:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -102,15 +102,12 @@ jobs:
           done
           export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
           "$CHROME_PATH" --version
-          record=$(python3 -c "import json; print(next(iter(json.load(open('data/record-paths.json')).values())))")
-          for page in index.html search.html "records/$record.html"; do
-            name=$(echo "$page" | tr '/' '-')
-            for mode in mobile desktop; do
-              flags=()
-              if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
-              "$RUNNER_TEMP/heritage-lighthouse/node_modules/.bin/lighthouse" "http://127.0.0.1:8000/nz-national-heritage/$page" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/heritage-performance/$name-$mode.report.json" --quiet "${flags[@]}"
-            done
-          done
+          python3 tests/performance.py --plan > "$RUNNER_TEMP/heritage-performance/plan.tsv"
+          while IFS=$'\t' read -r page mode run name; do
+            flags=()
+            if [ "$mode" = desktop ]; then flags+=(--preset=desktop); fi
+            "$RUNNER_TEMP/heritage-lighthouse/node_modules/.bin/lighthouse" "http://127.0.0.1:8000/nz-national-heritage/$page" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/heritage-performance/$name" --quiet "${flags[@]}"
+          done < "$RUNNER_TEMP/heritage-performance/plan.tsv"
           python3 tests/performance.py "$RUNNER_TEMP/heritage-performance"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

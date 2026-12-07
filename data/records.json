@@ -1324,5 +1324,3518 @@
     "status": "Reviewed factual summary",
     "summary": "NZHistory dates the final withdrawal of Kayforce to 27 July 1957, four years after the armistice. A New Zealand military liaison presence continued until 1971 according to the same account.",
     "title": "Kayforce withdrawal from Korea — 1957"
+  },
+  {
+    "id": "GB-PUB-012",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Henry (Harry) Laurent",
+    "summary": "Henry (Harry) Laurent is named in the historical record for the Victoria Cross, dated 1918-11-15. NZHistory records both Henry and Harry as known names.",
+    "date": "1918-11-15",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S10-012",
+        "title": "London Gazette issue 31012, supplement 1918-11-15, p13472",
+        "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/harry-laurent-vc.pdf",
+        "locator": "p13472, lines 88–106"
+      },
+      {
+        "source_id": "GB-S-VC",
+        "title": "NZ Victoria Cross recipients",
+        "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-013",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "John Grant",
+    "summary": "John Grant is named in the historical record for the Victoria Cross, dated 1918-11-27. NZHistory uses the short form John Grant; the middle-name variant is not asserted here.",
+    "date": "1918-11-27",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S10-013",
+        "title": "London Gazette issue 31034, supplement 1918-11-27, p14040",
+        "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/john-grant-vc.pdf",
+        "locator": "p14040, lines 62–86"
+      },
+      {
+        "source_id": "GB-S-VC",
+        "title": "NZ Victoria Cross recipients",
+        "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-019",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Moana-nui-a-Kiwa Ngārimu",
+    "summary": "Moana-nui-a-Kiwa Ngārimu is named in the historical record for the Victoria Cross, dated 1943-06-04. The official notice records a posthumous award.",
+    "date": "1943-06-04",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S-NG",
+        "title": "London Gazette: Ngārimu VC",
+        "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/m-ngarimu-vc.pdf",
+        "locator": "lines 7–77"
+      },
+      {
+        "source_id": "GB-S-VC",
+        "title": "NZ Victoria Cross recipients",
+        "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-024",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Thomas Adamson",
+    "summary": "Thomas Adamson is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1876-05-11. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1876-05-11",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1876",
+        "title": "New Zealand Gazette No. 27, 1876-05-11",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+        "locator": "p. 336; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-025",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Samuel Austin",
+    "summary": "Samuel Austin is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1876-05-11. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1876-05-11",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1876",
+        "title": "New Zealand Gazette No. 27, 1876-05-11",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+        "locator": "p. 335–336; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-026",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Benjamin Biddle",
+    "summary": "Benjamin Biddle is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1869-03-25. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1869-03-25",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S2-G1869",
+        "title": "New Zealand Gazette No.16, 25 March 1869",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20016.pdf#page=5",
+        "locator": "No.16 p159"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-027",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Solomon Black",
+    "summary": "Solomon Black is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1869-03-25. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1869-03-25",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S2-G1869",
+        "title": "New Zealand Gazette No.16, 25 March 1869",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20016.pdf#page=5",
+        "locator": "No.16 p159"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-028",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Arthur Wakefield Carkeek",
+    "summary": "Arthur Wakefield Carkeek is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1870-07-07. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1870-07-07",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S8-CARK",
+        "title": "New Zealand Gazette No. 36, 1870-07-07",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1870/1870%20ISSUE%20036.pdf",
+        "locator": "p319"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-029",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Isaac Earl Featherston",
+    "summary": "Isaac Earl Featherston is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1875-10-28. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1875-10-28",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S8-FEATH",
+        "title": "New Zealand Gazette No. 60, 1875-10-28",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1875/1875%20ISSUE%20060.pdf",
+        "locator": "p671"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-030",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "George Rowley Hill",
+    "summary": "George Rowley Hill is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1869-06-26. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1869-06-26",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S8-HILL",
+        "title": "New Zealand Gazette No. 34, 1869-06-26",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20034.pdf",
+        "locator": "pp303–304"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-031",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "William Lingard",
+    "summary": "William Lingard is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1869-06-03. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1869-06-03",
+    "date_type": "award announcement date recorded in parliamentary return",
+    "sources": [
+      {
+        "source_id": "GB-S2-W1909",
+        "title": "AJHR 1909 II I-2b: Wrigg petition report, evidence and exhibits",
+        "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1909-II.2.5.3.5",
+        "locator": "Exhibit 29 p90, lines 1616–1622"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-032",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Francis Joseph Mace",
+    "summary": "Francis Joseph Mace is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1876-05-11. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1876-05-11",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1876",
+        "title": "New Zealand Gazette No. 27, 1876-05-11",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-033",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Gilbert Mair",
+    "summary": "Gilbert Mair is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1886-04-01. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1886-04-01",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1886",
+        "title": "New Zealand Gazette No. 20, 1886-04-01",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1886/1886%20ISSUE%2000020.pdf",
+        "locator": "p. 429; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-034",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Christopher Louis Maling",
+    "summary": "Christopher Louis Maling is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1876-05-11. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1876-05-11",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1876",
+        "title": "New Zealand Gazette No. 27, 1876-05-11",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-035",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Thomas McDonnell",
+    "summary": "Thomas McDonnell is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1886-04-01. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1886-04-01",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1886",
+        "title": "New Zealand Gazette No. 20, 1886-04-01",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1886/1886%20ISSUE%2000020.pdf",
+        "locator": "p. 429; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-036",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Henry William Northcroft",
+    "summary": "Henry William Northcroft is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1910-07-07. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1910-07-07",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1910",
+        "title": "New Zealand Gazette No. 67, 1910-07-07",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1910/1910%20ISSUE%2000067.pdf",
+        "locator": "p. 1922; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-037",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "George Augustus Preece",
+    "summary": "George Augustus Preece is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1876-05-11. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1876-05-11",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1876",
+        "title": "New Zealand Gazette No. 27, 1876-05-11",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-038",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "John Mackintosh Roberts",
+    "summary": "John Mackintosh Roberts is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1876-05-11. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1876-05-11",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1876",
+        "title": "New Zealand Gazette No. 27, 1876-05-11",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-039",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Antonio de Sardinha",
+    "summary": "Antonio de Sardinha is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1876-05-11. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1876-05-11",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1876",
+        "title": "New Zealand Gazette No. 27, 1876-05-11",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+        "locator": "p. 336; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-040",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Richard Shepherd",
+    "summary": "Richard Shepherd is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1876-05-11. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1876-05-11",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1876",
+        "title": "New Zealand Gazette No. 27, 1876-05-11",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-041",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Angus Smith",
+    "summary": "Angus Smith is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1869-11-06. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1869-11-06",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S8-SMITH",
+        "title": "New Zealand Gazette No. 63, 1869-11-06",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20063.pdf",
+        "locator": "p590"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-042",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Henare Kepa Te Ahururu",
+    "summary": "Henare Kepa Te Ahururu is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1869-03-25. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1869-03-25",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S2-G1869",
+        "title": "New Zealand Gazette No.16, 25 March 1869",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20016.pdf#page=5",
+        "locator": "No.16 p159"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-043",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Keepa Te Rangihiwinui",
+    "summary": "Keepa Te Rangihiwinui is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1876-05-11. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1876-05-11",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1876",
+        "title": "New Zealand Gazette No. 27, 1876-05-11",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-044",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Rāpata Wahawaha",
+    "summary": "Rāpata Wahawaha is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1876-05-11. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1876-05-11",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1876",
+        "title": "New Zealand Gazette No. 27, 1876-05-11",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-045",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Samuel Walker",
+    "summary": "Samuel Walker is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1876-05-11. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1876-05-11",
+    "date_type": "Gazette announcement date",
+    "sources": [
+      {
+        "source_id": "GB-S7-G1876",
+        "title": "New Zealand Gazette No. 27, 1876-05-11",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
+        "locator": "p. 335; award notice, named recipient"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-046",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Harry Charles William Wrigg",
+    "summary": "Harry Charles William Wrigg is recorded as a recipient of the original New Zealand Cross, with an award announcement dated 1898-03-18. This is the colonial decoration instituted in 1869, distinct from the modern award of the same name.",
+    "date": "1898-03-18",
+    "date_type": "award announcement date recorded in parliamentary return",
+    "sources": [
+      {
+        "source_id": "GB-S2-W1909",
+        "title": "AJHR 1909 II I-2b: Wrigg petition report, evidence and exhibits",
+        "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1909-II.2.5.3.5",
+        "locator": "Exhibit 2 p82, lines 1492–1494"
+      },
+      {
+        "source_id": "GB-PUB-REF-NZC",
+        "title": "Te Ara — 1966 New Zealand Cross roll",
+        "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
+        "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-052",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Henry Cecil Dudgeon D’Arcy",
+    "summary": "Henry Cecil Dudgeon D’Arcy is named in the historical record for the Victoria Cross, dated 1879-10-10. Frontier Light Horse; born in Whanganui. The War Office notice bears the earlier date 9 October 1879.",
+    "date": "1879-10-10",
+    "date_type": "Gazette publication date",
+    "sources": [
+      {
+        "source_id": "GB-S12-052",
+        "title": "London Gazette 1879-10-10, p5830",
+        "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/henry-darcy-citation.pdf",
+        "locator": "lines 19–32"
+      },
+      {
+        "source_id": "GB-S-WIDE",
+        "title": "NZHistory — Victoria Cross recipients with NZ connection",
+        "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-053",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Horace Robert Martineau",
+    "summary": "Horace Robert Martineau is named in the historical record for the Victoria Cross, dated 1900-07-06. Protectorate Regiment; later enlisted in the New Zealand Expeditionary Force.",
+    "date": "1900-07-06",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S12-053",
+        "title": "London Gazette issue 27208, 1900-07-06, p4197",
+        "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/horace-martineau-vc.pdf",
+        "locator": "lines 0–23"
+      },
+      {
+        "source_id": "GB-S-WIDE",
+        "title": "NZHistory — Victoria Cross recipients with NZ connection",
+        "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-054",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "William Barnard Rhodes-Moorhouse",
+    "summary": "William Barnard Rhodes-Moorhouse is named in the historical record for the Victoria Cross, dated 1915-05-22. Royal Flying Corps; included in NZHistory’s wider New Zealand-connected recipient register.",
+    "date": "1915-05-22",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S12-054",
+        "title": "London Gazette issue 29170, 1915-05-22, p4990",
+        "url": "https://www.thegazette.co.uk/London/issue/29170/supplement/4990/data.pdf#page=1",
+        "locator": "lines 40–63"
+      },
+      {
+        "source_id": "GB-S-WIDE",
+        "title": "NZHistory — Victoria Cross recipients with NZ connection",
+        "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-055",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Alfred John Shout",
+    "summary": "Alfred John Shout is named in the historical record for the Victoria Cross, dated 1915-10-15. Australian Imperial Force; born in Wellington.",
+    "date": "1915-10-15",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S12-055",
+        "title": "London Gazette issue 29328, 1915-10-15, p10153",
+        "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/alfred-shout-citation.pdf",
+        "locator": "lines 73–95"
+      },
+      {
+        "source_id": "GB-S-WIDE",
+        "title": "NZHistory — Victoria Cross recipients with NZ connection",
+        "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-056",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Thomas Cooke",
+    "summary": "Thomas Cooke is named in the historical record for the Victoria Cross, dated 1916-09-09. Australian Imperial Force; born in Kaikōura.",
+    "date": "1916-09-09",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S12-056",
+        "title": "London Gazette issue 29740, 1916-09-09, p8870",
+        "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/thomas-cooke-citation.pdf",
+        "locator": "lines 67–79"
+      },
+      {
+        "source_id": "GB-S-WIDE",
+        "title": "NZHistory — Victoria Cross recipients with NZ connection",
+        "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-057",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Bernard Cyril Freyberg",
+    "summary": "Bernard Cyril Freyberg is named in the historical record for the Victoria Cross, dated 1916-12-15. British service during the First World War; later commanded the Second New Zealand Expeditionary Force.",
+    "date": "1916-12-15",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S12-057",
+        "title": "London Gazette issue 29866, 1916-12-15, p12307",
+        "url": "https://www.thegazette.co.uk/London/issue/29866/supplement/12307/data.pdf",
+        "locator": "lines 12–49"
+      },
+      {
+        "source_id": "GB-S-WIDE",
+        "title": "NZHistory — Victoria Cross recipients with NZ connection",
+        "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-058",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "William Edward Sanders",
+    "summary": "William Edward Sanders is named in the historical record for the Victoria Cross, dated 1917-06-22. Royal Naval Reserve; from Auckland.",
+    "date": "1917-06-22",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S12-058",
+        "title": "London Gazette issue 30147, 1917-06-22, p6253",
+        "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/william-sanders-citation.pdf#page=1",
+        "locator": "lines 14–21"
+      },
+      {
+        "source_id": "GB-S-WIDE",
+        "title": "NZHistory — Victoria Cross recipients with NZ connection",
+        "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-059",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Percy Valentine Storkey",
+    "summary": "Percy Valentine Storkey is named in the historical record for the Victoria Cross, dated 1918-06-07. Australian Imperial Force; born in Napier.",
+    "date": "1918-06-07",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S12-059",
+        "title": "London Gazette issue 30733, 1918-06-07, p6775",
+        "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/percey-storkey-citation.pdf",
+        "locator": "lines 9–43"
+      },
+      {
+        "source_id": "GB-S-WIDE",
+        "title": "NZHistory — Victoria Cross recipients with NZ connection",
+        "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-060",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Lawrence Carthage Weathers",
+    "summary": "Lawrence Carthage Weathers is named in the historical record for the Victoria Cross, dated 1918-12-26. Australian Imperial Force; born at Te Kopuru.",
+    "date": "1918-12-26",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S12-060",
+        "title": "London Gazette issue 31082, 1918-12-26, p15118",
+        "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/lawrence-weathers-citation.pdf",
+        "locator": "lines 75–93"
+      },
+      {
+        "source_id": "GB-S-WIDE",
+        "title": "NZHistory — Victoria Cross recipients with NZ connection",
+        "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
+        "locator": "Named recipient entry"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-079",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Stewart Graeme Guthrie",
+    "summary": "Stewart Graeme Guthrie is named in the historical record for the George Cross, dated 1992-02-18. The effective date is recorded as 19 December 1991; this entry uses the later Gazette publication date.",
+    "date": "1992-02-18",
+    "date_type": "Gazette publication date",
+    "sources": [
+      {
+        "source_id": "GB-S-GU",
+        "title": "London Gazette: Guthrie GC",
+        "url": "https://www.thegazette.co.uk/London/issue/52837/supplement/2783/data.pdf",
+        "locator": "52837 p.2783, 18 Feb 1992; effective 19 Dec 1991"
+      },
+      {
+        "source_id": "GB-S-GC",
+        "title": "NZDF George Cross",
+        "url": "https://www.nzdf.mil.nz/heritage-and-education/medals-and-awards/explore-medals-and-awards/the-george-cross/",
+        "locator": "Named entry: Stewart Graeme Guthrie"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-080",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Murray Ken Hudson",
+    "summary": "Murray Ken Hudson is named in the historical record for the George Cross, dated 1974-10-11. The effective date is recorded as 26 September 1974; this entry uses the later Gazette publication date.",
+    "date": "1974-10-11",
+    "date_type": "Gazette publication date",
+    "sources": [
+      {
+        "source_id": "GB-S-HU",
+        "title": "London Gazette: Hudson GC",
+        "url": "https://vietnamwar.govt.nz/sites/default/files/documents/hudson-george-cross-citation.pdf",
+        "locator": "46371 p.8809, 11 Oct 1974; effective 26 Sep 1974"
+      },
+      {
+        "source_id": "GB-S-GC",
+        "title": "NZDF George Cross",
+        "url": "https://www.nzdf.mil.nz/heritage-and-education/medals-and-awards/explore-medals-and-awards/the-george-cross/",
+        "locator": "Named entry: Murray Ken Hudson"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-082",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Sidney Noel Wiltshire",
+    "summary": "Sidney Noel Wiltshire is named in the historical record for the Empire Gallantry Medal, dated 1930-01-31. The original EGM is recorded separately from any later George Cross recognition.",
+    "date": "1930-01-31",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S-WI",
+        "title": "London Gazette: Wiltshire EGM",
+        "url": "https://www.thegazette.co.uk/London/issue/33575/page/645/data.pdf",
+        "locator": "33575 p.645, 31 Jan 1930"
+      },
+      {
+        "source_id": "GB-S-GCHIST",
+        "title": "1966 George Cross article",
+        "url": "https://teara.govt.nz/en/1966/all/print?page=345",
+        "locator": "Named entry: Sidney Noel Wiltshire"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-084",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Randolph Gordon Ridling",
+    "summary": "Randolph Gordon Ridling is named in the historical record for the Albert Medal, dated 1919-12-09. The original Albert Medal is recorded separately from subsequent George Cross recognition.",
+    "date": "1919-12-09",
+    "date_type": "Gazette publication date",
+    "sources": [
+      {
+        "source_id": "GB-S-RI",
+        "title": "London Gazette: Ridling AM",
+        "url": "https://www.thegazette.co.uk/London/issue/31678/page/15189/data.pdf",
+        "locator": "31678 p.15189, 9 Dec 1919; Crown Office 5 Dec"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-085",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Cyril Louis Norton Newall",
+    "summary": "Cyril Louis Norton Newall is named in the historical record for the Albert Medal, dated 1916-05-19. The official notice identifies the first class of the Albert Medal; Newall later served as Governor-General of New Zealand.",
+    "date": "1916-05-19",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S2-NEWALL",
+        "title": "London Gazette 29588, 19 May 1916",
+        "url": "https://www.thegazette.co.uk/London/issue/29588/page/4970/data.pdf#page=1",
+        "locator": "p4970"
+      },
+      {
+        "source_id": "GB-S2-NEWALLNZ",
+        "title": "Te Ara 1966: Newall",
+        "url": "https://teara.govt.nz/en/1966/newall-first-baron-marshal-of-the-royal-air-force-sir-cyril-louis-norton-newall-gcb-om-gcmg-cbe",
+        "locator": "Biography"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-096",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Donald William Dale",
+    "summary": "Donald William Dale is named in the historical record for the Albert Medal, dated 1943-11-23. Name order follows the London Gazette award notice; the New Zealand Gazette gives a different order. No preferred civil name is asserted.",
+    "date": "1943-11-23",
+    "date_type": "award notice date",
+    "sources": [
+      {
+        "source_id": "GB-S4-DALE-LG",
+        "title": "London Gazette 36259, 23 November 1943, p.5141",
+        "url": "https://www.thegazette.co.uk/London/issue/36259/supplement/5141/data.pdf",
+        "locator": "p.5141, lines 13–64"
+      },
+      {
+        "source_id": "GB-S3-DALE-NAVY",
+        "title": "National Museum of the Royal New Zealand Navy: Leading Stoker Donald Dale",
+        "url": "https://navymuseum.co.nz/explore/by-themes/world-war-two-by-themes/people/leading-stoker-donald-dale/",
+        "locator": "Named entry"
+      },
+      {
+        "source_id": "GB-S3-DALE-NZG",
+        "title": "New Zealand Gazette No. 22, 20 March 1944",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1944/1944%20ISSUE%20022.pdf#page=2",
+        "locator": "Page 270; award entry, service number and name order"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "GB-PUB-097",
+    "collection": "gallantry",
+    "record_type": "award-profile",
+    "title": "Michael Sullivan Keogh",
+    "summary": "Michael Sullivan Keogh is named in the historical record for the Albert Medal, dated 1916-01-14. The Admiralty medal register records the second class of the Albert Medal.",
+    "date": "1916-01-14",
+    "date_type": "Gazette publication date",
+    "sources": [
+      {
+        "source_id": "GB-S5-ADM",
+        "title": "Admiralty lifesaving medal register ADM 171/65, digital copy via LSARS",
+        "url": "https://lsars.org.uk/research_resources/Lifesaving-medals-to-RN-officers-and-men-1833-1917-the-ADM-171-65-file.pdf#page=69",
+        "locator": "PDF p69, lines 3404–3431"
+      }
+    ],
+    "attribution": "Original factual summary with cited historical record and institutional references.",
+    "reuse_notice": "Factual summary and bibliographic links only; no original scans, images or source text reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "attribution": "New Zealand Herald, digitised by National Library of New Zealand / Papers Past",
+    "collection": "lost-voices",
+    "date": "1900-03-26",
+    "date_type": "newspaper publication date",
+    "id": "PR030-001",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Volume XXXVII, issue 11329, p. 5; THE KNIGHT TEMPLAR, lines 335–338",
+        "source_id": "PR030-S-HERALD",
+        "title": "FOURTH CONTINGENT. — New Zealand Herald, 26 March 1900, p. 5",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/NZH19000326.2.47"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Herald published a letter attributed to Trooper Price describing rough seas on the voyage and asking for newspapers from New Zealand.",
+    "title": "Trooper Price — letter from Albany"
+  },
+  {
+    "attribution": "New Zealand Herald, digitised by National Library of New Zealand / Papers Past",
+    "collection": "lost-voices",
+    "date": "1900-03-26",
+    "date_type": "newspaper publication date",
+    "id": "PR030-002",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Volume XXXVII, issue 11329, p. 5; THE KNIGHT TEMPLAR, line 339",
+        "source_id": "PR030-S-HERALD",
+        "title": "FOURTH CONTINGENT. — New Zealand Herald, 26 March 1900, p. 5",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/NZH19000326.2.47"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Herald reported that a Paeroa father received a letter from his son Ernest Manning, sent from Albany, describing high spirits among the contingent.",
+    "title": "Ernest Manning — letter from Albany"
+  },
+  {
+    "attribution": "New Zealand Herald, digitised by National Library of New Zealand / Papers Past",
+    "collection": "military-families",
+    "date": "1900-03-26",
+    "date_type": "newspaper publication date",
+    "id": "PR030-003",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Volume XXXVII, issue 11329, p. 5; THE LATE TROOPER CONNELL, lines 340–346",
+        "source_id": "PR030-S-HERALD",
+        "title": "FOURTH CONTINGENT. — New Zealand Herald, 26 March 1900, p. 5",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/NZH19000326.2.47"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Herald printed correspondence attributed to Major Robin and Colonel Penton concerning Trooper Connell’s death. The published account describes sympathy conveyed to his mother and the intended return of personal belongings.",
+    "title": "Connell family — published condolence correspondence"
+  },
+  {
+    "attribution": "South Canterbury Times, digitised by National Library of New Zealand / Papers Past",
+    "collection": "lost-voices",
+    "date": "1899-12-13",
+    "date_type": "letter date printed in newspaper",
+    "id": "PR030-004",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 428–430 and 437–438",
+        "source_id": "PR030-S-SCT",
+        "title": "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/SCANT19000118.2.15"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The South Canterbury Times published a letter attributed to Lieutenant Lindsay, dated 13 December 1899 at Arundel. It describes thunderstorms, flooded tents and the difficulty of obtaining rest and clean clothing.",
+    "title": "Lieutenant Lindsay — letter from Arundel"
+  },
+  {
+    "attribution": "South Canterbury Times, digitised by National Library of New Zealand / Papers Past",
+    "collection": "lost-voices",
+    "date": "1899",
+    "date_type": "letter year printed in newspaper",
+    "id": "PR030-005",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 447–457 and 468–469",
+        "source_id": "PR030-S-SCT",
+        "title": "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/SCANT19000118.2.15"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "Letters attributed to Trumpeter Bowie describe water shortages, heat, dust, fatigue and appreciation for newspapers from home. The South Canterbury Times printed them on 18 January 1900.",
+    "title": "Trumpeter Bowie — December 1899 letters"
+  },
+  {
+    "attribution": "South Canterbury Times, digitised by National Library of New Zealand / Papers Past",
+    "collection": "lost-voices",
+    "date": "1899-12-10",
+    "date_type": "letter date printed in newspaper",
+    "id": "PR030-006",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 438–446",
+        "source_id": "PR030-S-SCT",
+        "title": "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/SCANT19000118.2.15"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "An extract printed in the South Canterbury Times describes an engineer’s arrival in Cape Town to supervise steam transport. The newspaper associated the unnamed writer with earlier traction-engine work in Canterbury.",
+    "title": "Army steam transport engineer — letter from Cape Town"
+  },
+  {
+    "attribution": "South Canterbury Times, digitised by National Library of New Zealand / Papers Past",
+    "collection": "military-families",
+    "date": "1900-01-18",
+    "date_type": "newspaper publication date",
+    "id": "PR030-007",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Issue 2689, p. 2; Wellington report, lines 409–411",
+        "source_id": "PR030-S-SCT",
+        "title": "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/SCANT19000118.2.15"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The South Canterbury Times reported that correspondence from the First Contingent had been recovered among stores returned from Waiwera to Mount Cook Depot. It stated that the postal department would distribute the contents.",
+    "title": "Recovered First Contingent mail — January 1900"
+  },
+  {
+    "attribution": "South Canterbury Times, digitised by National Library of New Zealand / Papers Past",
+    "collection": "service-memory",
+    "date": "1900-01-18",
+    "date_type": "newspaper publication date",
+    "id": "PR030-008",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "sources": [
+      {
+        "locator": "Issue 2689, p. 2; Dunedin report, lines 404–406",
+        "source_id": "PR030-S-SCT",
+        "title": "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/SCANT19000118.2.15"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The South Canterbury Times reported that Sergeant Samuel Gourley had worked in newspaper reporting, insurance and the Otago Harbour Board before South African War service. It also noted his membership of the Otago Hussars.",
+    "title": "Sergeant Gourley — civilian employment reported in January 1900"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 66, 6 September 1894; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1894-09-06",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1894-1234",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.66, p.1398, case 1234; PDF page 8; digitised text lines 1052–1058",
+        "source_id": "LCC-NOTICE-SRC-7533286fe8822a29b6b7",
+        "title": "New Zealand Gazette, No. 66, 6 September 1894",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1894/1894%20ISSUE%20066.pdf#page=8"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate of merit for a Whanganui River rescue.",
+    "title": "Herbert Olds — certificate of merit"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 66, 6 September 1894; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1894-09-06",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1894-1273",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.66, p.1398, case 1273; PDF page 8; digitised text lines 1059–1066",
+        "source_id": "LCC-NOTICE-SRC-7533286fe8822a29b6b7",
+        "title": "New Zealand Gazette, No. 66, 6 September 1894",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1894/1894%20ISSUE%20066.pdf#page=8"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate of merit for an Auckland Harbour rescue.",
+    "title": "James Augustus Elliott — certificate of merit"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 66, 6 September 1894; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1894-09-06",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1894-1274",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.66, p.1398, case 1274; PDF page 8; digitised text lines 1067–1070",
+        "source_id": "LCC-NOTICE-SRC-7533286fe8822a29b6b7",
+        "title": "New Zealand Gazette, No. 66, 6 September 1894",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1894/1894%20ISSUE%20066.pdf#page=8"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate of merit for a Wainuiomata River rescue.",
+    "title": "Cecil Francis Adams — certificate of merit"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 66, 6 September 1894; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1894-09-06",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1894-1276",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.66, p.1398, case 1276; PDF page 8; digitised text lines 1071–1075",
+        "source_id": "LCC-NOTICE-SRC-7533286fe8822a29b6b7",
+        "title": "New Zealand Gazette, No. 66, 6 September 1894",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1894/1894%20ISSUE%20066.pdf#page=8"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for a Whangaroa Harbour rescue.",
+    "title": "James Alexander Booth — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 66, 6 September 1894; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1894-09-06",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1894-1309",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.66, p.1399, case 1309; PDF page 9; digitised text lines 1081–1090",
+        "source_id": "LCC-NOTICE-SRC-c034069c18905ef91a65",
+        "title": "New Zealand Gazette, No. 66, 6 September 1894",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1894/1894%20ISSUE%20066.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for a Buller River rescue.",
+    "title": "John Williams — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 66, 6 September 1894; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1894-09-06",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1894-13251326-A",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.66, p.1399, case 1325/1326; PDF page 9; digitised text lines 1111–1117",
+        "source_id": "LCC-NOTICE-SRC-c034069c18905ef91a65",
+        "title": "New Zealand Gazette, No. 66, 6 September 1894",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1894/1894%20ISSUE%20066.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for a joint Lyttelton Harbour rescue.",
+    "title": "George Powell Blanchett — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 66, 6 September 1894; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1894-09-06",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1894-13251326-B",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.66, p.1399, case 1325/1326; PDF page 9; digitised text lines 1111–1117",
+        "source_id": "LCC-NOTICE-SRC-c034069c18905ef91a65",
+        "title": "New Zealand Gazette, No. 66, 6 September 1894",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1894/1894%20ISSUE%20066.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for a joint Lyttelton Harbour rescue.",
+    "title": "John Hay — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 66, 6 September 1894; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1894-09-06",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1894-1331",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.66, p.1399, case 1331; PDF page 9; digitised text lines 1118–1123",
+        "source_id": "LCC-NOTICE-SRC-c034069c18905ef91a65",
+        "title": "New Zealand Gazette, No. 66, 6 September 1894",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1894/1894%20ISSUE%20066.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate of merit for a Wellington Railway Wharf rescue.",
+    "title": "William Francis Mulgan — certificate of merit"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 66, 6 September 1894; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1894-09-06",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1894-1343",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.66, p.1399, case 1343; PDF page 9; digitised text lines 1124–1127",
+        "source_id": "LCC-NOTICE-SRC-c034069c18905ef91a65",
+        "title": "New Zealand Gazette, No. 66, 6 September 1894",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1894/1894%20ISSUE%20066.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate of merit for a Whanganui River rescue.",
+    "title": "Willie Stevenson — certificate of merit"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 66, 6 September 1894; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1894-09-06",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1894-1345",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.66, p.1399, case 1345; PDF page 9; digitised text lines 1128–1132",
+        "source_id": "LCC-NOTICE-SRC-c034069c18905ef91a65",
+        "title": "New Zealand Gazette, No. 66, 6 September 1894",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1894/1894%20ISSUE%20066.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate of merit for a Wellington Queen’s Wharf rescue.",
+    "title": "James Dudley Tripe — certificate of merit"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 19 August 1897; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1897-08-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1897-1528",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.72, p.1511, case 1528; PDF page 3; digitised text lines 259–264",
+        "source_id": "LCC-NOTICE-SRC-21fd0d9781dce8b78cde",
+        "title": "New Zealand Gazette, No. 72, 19 August 1897",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1897/1897%20ISSUE%20072.pdf#page=3"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for a Lake Wakatipu rescue.",
+    "title": "William Mehaffey — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 19 August 1897; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1897-08-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1897-1529",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.72, p.1511, case 1529; PDF page 3; digitised text lines 265–273",
+        "source_id": "LCC-NOTICE-SRC-21fd0d9781dce8b78cde",
+        "title": "New Zealand Gazette, No. 72, 19 August 1897",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1897/1897%20ISSUE%20072.pdf#page=3"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a silver medal for a Rotorua fire rescue.",
+    "title": "Henry Giles — silver medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 19 August 1897; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1897-08-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1897-1534",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.72, p.1511, case 1534; PDF page 3; digitised text lines 274–279",
+        "source_id": "LCC-NOTICE-SRC-21fd0d9781dce8b78cde",
+        "title": "New Zealand Gazette, No. 72, 19 August 1897",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1897/1897%20ISSUE%20072.pdf#page=3"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for an attempted Wellington water rescue.",
+    "title": "John Gauntlett — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 19 August 1897; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1897-08-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1897-1536",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.72, p.1511, case 1536; PDF page 3; digitised text lines 280–289",
+        "source_id": "LCC-NOTICE-SRC-21fd0d9781dce8b78cde",
+        "title": "New Zealand Gazette, No. 72, 19 August 1897",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1897/1897%20ISSUE%20072.pdf#page=3"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for a Devonport rescue.",
+    "title": "George Hill — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 19 August 1897; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1897-08-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1897-1591",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.72, p.1511, case 1591; PDF page 3; digitised text lines 295–301",
+        "source_id": "LCC-NOTICE-SRC-21fd0d9781dce8b78cde",
+        "title": "New Zealand Gazette, No. 72, 19 August 1897",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1897/1897%20ISSUE%20072.pdf#page=3"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate of merit for a Clyde Quay rescue.",
+    "title": "John Singleton — certificate of merit"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 19 August 1897; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1897-08-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1897-1603",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.72, p.1511, case 1603; PDF page 3; digitised text lines 302–306",
+        "source_id": "LCC-NOTICE-SRC-21fd0d9781dce8b78cde",
+        "title": "New Zealand Gazette, No. 72, 19 August 1897",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1897/1897%20ISSUE%20072.pdf#page=3"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate of merit for a Worser Bay rescue.",
+    "title": "William Herbert Williams — certificate of merit"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 19 August 1897; Royal Humane Society of Australasia. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1897-08-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1897-1649",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "No.72, p.1511, case 1649; PDF page 3; digitised text lines 307–314",
+        "source_id": "LCC-NOTICE-SRC-21fd0d9781dce8b78cde",
+        "title": "New Zealand Gazette, No. 72, 19 August 1897",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1897/1897%20ISSUE%20072.pdf#page=3"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for an attempted New Brighton rescue.",
+    "title": "John Hunt — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-1",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 1/2; PDF page 9; digitised text lines 1196–1200",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a joint Governors Bay rescue.",
+    "title": "Douglas Stewart — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-10",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 10; PDF page 9; digitised text lines 1272–1280",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate on vellum for a Wellington Harbour rescue.",
+    "title": "Thomas Ryan — certificate on vellum"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-11",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 11; PDF page 9; digitised text lines 1281–1288",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a Clutha River rescue.",
+    "title": "William Orange — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-1213-A",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 12/13; PDF page 9; digitised text lines 1289–1297",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for a joint Auckland railway rescue.",
+    "title": "George William Mason — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-1213-B",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 12/13; PDF page 9; digitised text lines 1289–1297",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for a joint Auckland railway rescue.",
+    "title": "John H. Colthurst — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-2",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 1/2; PDF page 9; digitised text lines 1196–1200",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a joint Governors Bay rescue.",
+    "title": "J. Pavitt — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-4",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 4; PDF page 9; digitised text lines 1206–1216",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate on vellum for an attempted Takaka River rescue.",
+    "title": "Charles Jacobsen — certificate on vellum"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-5",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 5; PDF page 9; digitised text lines 1217–1227",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a Lyttelton Harbour rescue.",
+    "title": "William Sinclair — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-7",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 7; PDF page 9; digitised text lines 1244–1254",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for a Pahiatua well rescue.",
+    "title": "Thomas Frederick Logan — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-8",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 8; PDF page 9; digitised text lines 1255–1262",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for an Auckland Harbour rescue.",
+    "title": "Samuel Thompson — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-26",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2424, case 26 (group 26-27); PDF page 18; digitised text lines 2730–2736",
+        "source_id": "LCC-NOTICE-SRC-d119954f8d46a112e251",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=18"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a Palmerston North hotel fire.",
+    "title": "John Roper — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-27",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2424, case 27 (group 26-27); PDF page 18; digitised text lines 2730–2736",
+        "source_id": "LCC-NOTICE-SRC-d119954f8d46a112e251",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=18"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a Palmerston North hotel fire.",
+    "title": "Miss McLachlan — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-28",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2424, case 28 (group 28-30); PDF page 18; digitised text lines 2737–2746",
+        "source_id": "LCC-NOTICE-SRC-d119954f8d46a112e251",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=18"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a Tukituki River rescue.",
+    "title": "F. C. Pilcher — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-29",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2424, case 29 (group 28-30); PDF page 18; digitised text lines 2737–2746",
+        "source_id": "LCC-NOTICE-SRC-d119954f8d46a112e251",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=18"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a Tukituki River rescue.",
+    "title": "A. E. Raynor — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-30",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2424, case 30 (group 28-30); PDF page 18; digitised text lines 2737–2746",
+        "source_id": "LCC-NOTICE-SRC-d119954f8d46a112e251",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=18"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for an attempted Tukituki River rescue.",
+    "title": "W. H. Raynor — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-31",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2424, case 31 (group 31); PDF page 18; digitised text lines 2747–2754",
+        "source_id": "LCC-NOTICE-SRC-d119954f8d46a112e251",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=18"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a Milburn railway rescue.",
+    "title": "John G. McLeod — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-33",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2425, case 33; PDF page 19; digitised text lines 2769–2782",
+        "source_id": "LCC-NOTICE-SRC-e55b1a12bbe7788be701",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=19"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a Masterton river rescue.",
+    "title": "Cecil Dixon — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-40",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2425, case 40; PDF page 19; digitised text lines 2857–2880",
+        "source_id": "LCC-NOTICE-SRC-e55b1a12bbe7788be701",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=19"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a silver medal for a Bruce Bay rescue.",
+    "title": "Patrick Nolan — silver medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-41",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2425, case 41; PDF page 19; digitised text lines 2881–2889",
+        "source_id": "LCC-NOTICE-SRC-e55b1a12bbe7788be701",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=19"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a Wellington wharf rescue.",
+    "title": "A. Frederick Field — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-42",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2425, case 42; PDF page 19; digitised text lines 2890–2903",
+        "source_id": "LCC-NOTICE-SRC-e55b1a12bbe7788be701",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=19"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a silver medal for a Rangitīkei River rescue.",
+    "title": "William Hammond — silver medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-14",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 14; PDF page 9; digitised text lines 1298–1302",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a railway rescue at Wellington.",
+    "title": "Thomas E. Donne — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-15",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 15; PDF page 9; digitised text lines 1303–1312",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for a rescue from drowning at Karaka Bay.",
+    "title": "Zaidee Mabin — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-16",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 16; PDF page 9; digitised text lines 1313–1321",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a bronze medal for a rescue from fire.",
+    "title": "John Hurley — bronze medal"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-17",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 17; PDF page 9; digitised text lines 1322–1328",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate on vellum for a rescue in Lyttelton Harbour.",
+    "title": "Herbert Alexander Rhind — certificate on vellum"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-18",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 18; PDF page 9; digitised text lines 1329–1336",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a Maitai River rescue.",
+    "title": "Walter McDonald — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-19",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529, case 19; PDF page 9; digitised text lines 1337–1345",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate on vellum for a rescue in Napier Harbour.",
+    "title": "George Henry Bristow — certificate on vellum"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 72, 16 August 1900; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1900-08-16",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1900-20",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 1529–1530, case 20; PDF page 9 and following page; digitised text lines 1346–1352",
+        "source_id": "LCC-NOTICE-SRC-ec3cad470042fea9b22d",
+        "title": "New Zealand Gazette, No. 72, 16 August 1900",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1900/1900%20ISSUE%20072.pdf#page=9"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for intervening to protect a child from a runaway horse and trap.",
+    "title": "William Russell Dixon — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-36",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2425, case 36; PDF page 19; digitised text lines 2811–2832",
+        "source_id": "LCC-NOTICE-SRC-e55b1a12bbe7788be701",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=19"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a framed certificate on vellum for a joint rescue following a roadworks accident at Waiowaka.",
+    "title": "George Dunn — framed certificate on vellum"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-37",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2425, case 37; PDF page 19; digitised text lines 2811–2832",
+        "source_id": "LCC-NOTICE-SRC-e55b1a12bbe7788be701",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=19"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a framed certificate on vellum for a joint rescue following a roadworks accident at Waiowaka.",
+    "title": "Patrick McCafferty — framed certificate on vellum"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-43",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2425, case 43; PDF page 19; digitised text lines 2904–2922",
+        "source_id": "LCC-NOTICE-SRC-e55b1a12bbe7788be701",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=19"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a joint water rescue at Devonport.",
+    "title": "William Olivier — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-44",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2425, case 44; PDF page 19; digitised text lines 2904–2922",
+        "source_id": "LCC-NOTICE-SRC-e55b1a12bbe7788be701",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=19"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a joint water rescue at Devonport.",
+    "title": "John Edward Lund — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-45",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2425–2426, case 45; PDF page 19 and following page; digitised text lines 2923–2935",
+        "source_id": "LCC-NOTICE-SRC-e55b1a12bbe7788be701",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=19"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a certificate on vellum for protecting a child from a runaway horse in Christchurch.",
+    "title": "Henry George Carlyle — certificate on vellum"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-46",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2426, case 46; PDF page 20; digitised text lines 2936–2942",
+        "source_id": "LCC-NOTICE-SRC-a9d968ede7d5c33229ee",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=20"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a rescue in Lyttelton Harbour.",
+    "title": "Rupert Rich — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-47",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2426, case 47; PDF page 20; digitised text lines 2943–2957",
+        "source_id": "LCC-NOTICE-SRC-a9d968ede7d5c33229ee",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=20"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a rescue from drowning at Lyttelton.",
+    "title": "Cecil Leonard Brice — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-48",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2426, case 48; PDF page 20; digitised text lines 2958–2976",
+        "source_id": "LCC-NOTICE-SRC-a9d968ede7d5c33229ee",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=20"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for an attempted rescue at Charleston.",
+    "title": "William Harper — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-50",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2426, case 50; PDF page 20; digitised text lines 2996–3002",
+        "source_id": "LCC-NOTICE-SRC-a9d968ede7d5c33229ee",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=20"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a letter of commendation for a rescue at Port Ahuriri in April 1900.",
+    "title": "James Knowles — letter of commendation"
+  },
+  {
+    "attribution": "New Zealand Gazette, No. 106, 19 December 1901; Royal Humane Society of New Zealand. Original factual summary.",
+    "collection": "lifesaving",
+    "date": "1901-12-19",
+    "date_type": "Gazette notice publication date (not award decision date)",
+    "id": "LCC-1901-51",
+    "metadata": {},
+    "record_type": "award-profile",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "sources": [
+      {
+        "locator": "p. 2426, case 51; PDF page 20; digitised text lines 2977–3002",
+        "source_id": "LCC-NOTICE-SRC-a9d968ede7d5c33229ee",
+        "title": "New Zealand Gazette, No. 106, 19 December 1901",
+        "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1901/1901%20ISSUE%20106.pdf#page=20"
+      }
+    ],
+    "status": "Reviewed factual summary",
+    "summary": "The Gazette records a silver medal for a separate rescue at Port Ahuriri in May 1901.",
+    "title": "James Knowles — silver medal"
+  },
+  {
+    "id": "LCC-PRESS-18DDE4EB1FB7D95E7F1C",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Ethelbert W. Smith — certificate",
+    "summary": "The newspaper reports a certificate for Kaikōura water rescue.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-5C4A9D2CA24CFC7AEEE2",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Harry Haydon — letter of commendation",
+    "summary": "The newspaper reports a letter of commendation for Lyttelton water rescue.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-6BFCE98AC7062C67B9AF",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Mrs Nicoll — silver medal and framed certificate",
+    "summary": "The newspaper reports a silver medal and framed certificate for three rescues at the Devonport baths.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-747CAB8430837B5A766A",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "James K. Gunion — clasp",
+    "summary": "The newspaper reports a clasp for Napier water rescue; the report identifies the clasp as an addition to an earlier medal.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-F0495BC80595884F1E16",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Hugh Connor — letter of commendation",
+    "summary": "The newspaper reports a letter of commendation for Napier water rescue.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-9AC85A2A66D2262C1FA7",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "William Pool — framed certificate",
+    "summary": "The newspaper reports a framed certificate for Akaroa water rescue.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-B974D365534B7AE07131",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Thomas Slinn — silver medal",
+    "summary": "The newspaper reports a silver medal for Wellington water rescue.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-EE60D90C362EE804567F",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Constable Oliphant — vellum certificate",
+    "summary": "The newspaper reports a vellum certificate for attempted water rescue at Napier.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-9BB869CB7C91D552E7DA",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Constable Brookes — vellum certificate",
+    "summary": "The newspaper reports a vellum certificate for water rescue at Ross.",
+    "date": "1902-05-19",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-5712dd39-02d6-5bbb-8d4f-d1ba06a59f32",
+        "title": "Southland Times, Physical Training, Life-saving awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ST19020519.2.7",
+        "locator": "19 May 1902, Physical Training, Life-saving awards paragraph; named award entry"
+      }
+    ],
+    "attribution": "Southland Times, Physical Training, Life-saving awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-D013DF379DE1755EB6C6",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "James Knowles — gold medal",
+    "summary": "The newspaper reports that a gold medal was awarded to James Knowles junior of Napier at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-E2153AA6D953DB6E4D23",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Frederick Kregar — silver medal",
+    "summary": "The newspaper reports that a silver medal was awarded to Frederick Kregar of Waverley at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-6AE5E565D8734B624211",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Charles Hansen — silver medal",
+    "summary": "The newspaper reports that a silver medal was awarded to Charles Hansen of Gisborne at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-E4197F4A77739FAB5577",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Richard Cassidy — bronze medal",
+    "summary": "The newspaper reports that a bronze medal was awarded to Richard Cassidy of Invercargill at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-EA225EC27F4FED5486F1",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Matthew Bennie — bronze medal",
+    "summary": "The newspaper reports that a bronze medal was awarded to Matthew Bennie of Brunnerton at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-CE650B61F904FBD4BEF7",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Walter William Hurley — bronze medal",
+    "summary": "The newspaper reports that a bronze medal was awarded to Walter William Hurley of Northcote at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-A2A77DDB3EB46BAFCBFD",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Hannah M. Mosley — framed certificate",
+    "summary": "The newspaper reports that a framed certificate was awarded to Hannah M. Mosley of Stirling at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-425b68c9-c432-5127-81d1-0cb3d306f525",
+        "title": "Feilding Star, Rewards for Bravery",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/FS19030429.2.28",
+        "locator": "29 April 1903, vol. XXIV, issue 252, p. 2, Rewards for Bravery; named award entry"
+      }
+    ],
+    "attribution": "Feilding Star, Rewards for Bravery. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-2EAB874B94DDA5539CA7",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Robert Hull — certificate",
+    "summary": "The newspaper reports that a certificate was awarded to Robert Hull of Christchurch at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-510A897848E81565450E",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "W. D. Reid — special letter of commendation",
+    "summary": "The newspaper reports that a special letter of commendation was awarded to W. D. Reid of Auckland at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-3FD3B52CE4BC793D1F77",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "A. Skinner — letter of commendation",
+    "summary": "The newspaper reports that a letter of commendation was awarded to A. Skinner of Auckland at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-6D553D51987828935F0C",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "James Cahill — letter of commendation",
+    "summary": "The newspaper reports that a letter of commendation was awarded to James Cahill of Auckland at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-9D4C6698067C9BA86F0E",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "James Kane — letter of commendation",
+    "summary": "The newspaper reports that a letter of commendation was awarded to James Kane of Timaru at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-8A2CD5ADFD63D5AE2EA6",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Mary Khouri — letter of commendation",
+    "summary": "The newspaper reports that a letter of commendation was awarded to Mary Khouri of Christchurch at the 28 April 1903 meeting.",
+    "date": "1903-04-29",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-9b3d5119-8535-5e26-a844-b5432f25cca5",
+        "title": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19030429.2.45",
+        "locator": "29 April 1903, issue 12649, p. 5, Royal Humane Society Awards; named award entry"
+      }
+    ],
+    "attribution": "Otago Daily Times, 29 April 1903, p. 5, Royal Humane Society awards. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-48AA2307C720FF9F64B4",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Duncan Sinclair — gold medal",
+    "summary": "The newspaper reports a gold medal for protecting a fellow worker during a Petone earth collapse; the report distinguishes the society gold medal from the Stead medal.",
+    "date": "1904-12-03",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-556046ad-1094-51ae-9127-d32fb8fcf4d4",
+        "title": "Press, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/CHP19041203.2.11",
+        "locator": "3 December 1904, vol. LXI, issue 12056, p. 4, Conferment of Awards; named award entry"
+      }
+    ],
+    "attribution": "Press, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-5C4C34400A0F26B3C465",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "F. W. Holdsworth — silver medal",
+    "summary": "The newspaper reports a silver medal for New Plymouth water rescue.",
+    "date": "1904-12-07",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+        "title": "Evening Star, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19041207.2.82",
+        "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+      }
+    ],
+    "attribution": "Evening Star, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-A1477D18F417F3EAB0B2",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Henry Thompson — silver medal",
+    "summary": "The newspaper reports a silver medal for a rescue at Karangahake railway quarry.",
+    "date": "1904-12-07",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+        "title": "Evening Star, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19041207.2.82",
+        "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+      }
+    ],
+    "attribution": "Evening Star, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-B054160619A93B70B745",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "M. Denniston — bronze medal",
+    "summary": "The newspaper reports a bronze medal for Sumner water rescue.",
+    "date": "1904-12-07",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+        "title": "Evening Star, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19041207.2.82",
+        "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+      }
+    ],
+    "attribution": "Evening Star, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-C23E8E7C31B029019111",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Anders Lundin — bronze medal",
+    "summary": "The newspaper reports a bronze medal for helping save the crew of the Addenda at Palliser Bay.",
+    "date": "1904-12-07",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+        "title": "Evening Star, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19041207.2.82",
+        "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+      }
+    ],
+    "attribution": "Evening Star, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-387443ABE78F02A4F5E9",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Ansell Pickering — certificate",
+    "summary": "The newspaper reports a certificate for Wellington water rescue; a bronze medal was proposed but a certificate was decided.",
+    "date": "1904-12-03",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-556046ad-1094-51ae-9127-d32fb8fcf4d4",
+        "title": "Press, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/CHP19041203.2.11",
+        "locator": "3 December 1904, vol. LXI, issue 12056, p. 4, Conferment of Awards; named award entry"
+      }
+    ],
+    "attribution": "Press, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-4B0D4EB3624A8EFBF39A",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Patrick Francis Naughton — certificate",
+    "summary": "The newspaper reports a certificate for water rescue in July 1904.",
+    "date": "1904-12-03",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-556046ad-1094-51ae-9127-d32fb8fcf4d4",
+        "title": "Press, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/CHP19041203.2.11",
+        "locator": "3 December 1904, vol. LXI, issue 12056, p. 4, Conferment of Awards; named award entry"
+      }
+    ],
+    "attribution": "Press, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "LCC-PRESS-83AC5BC3B8FBFE1F3EFD",
+    "collection": "lifesaving",
+    "record_type": "award-profile",
+    "title": "Gertrude Smith — certificate",
+    "summary": "The newspaper reports a certificate for Sumner water rescue.",
+    "date": "1904-12-07",
+    "date_type": "Newspaper publication date (not award presentation date)",
+    "sources": [
+      {
+        "source_id": "SRC-6f06660d-b76a-5ce7-8fa5-5a79c9556de3",
+        "title": "Evening Star, Royal Humane Society",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/ESD19041207.2.82",
+        "locator": "7 December 1904, issue 12370, p. 8, Royal Humane Society; named award entry"
+      }
+    ],
+    "attribution": "Evening Star, Royal Humane Society. Original factual summary.",
+    "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-001",
+    "collection": "lost-voices",
+    "record_type": "document-summary",
+    "title": "Robert Hammond — letter to his father",
+    "summary": "The New Zealand Herald identified Robert Hammond as an Aucklander serving in the Cape Mounted Rifles and published a letter to his father describing anticipation of active service in South Africa.",
+    "date": "1899-10-30",
+    "date_type": "letter date reported in newspaper",
+    "sources": [
+      {
+        "source_id": "PR032-S-HERALD",
+        "title": "THE BOER WAR. — New Zealand Herald, 12 January 1900, p. 5",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/NZH19000112.2.48",
+        "locator": "Volume XXXVII, issue 11269, page 5; LETTER FROM AN AUCKLANDER IN THE CAPE MOUNTED RIFLES, lines 315–317"
+      }
+    ],
+    "attribution": "New Zealand Herald / Papers Past, National Library of New Zealand",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-002",
+    "collection": "service-memory",
+    "record_type": "document-summary",
+    "title": "Miss Clarke — nurse departing for South Africa",
+    "summary": "A January 1900 New Zealand Herald report from Waihi described Miss Clarke as an experienced nurse who had departed for the Cape on Christmas Eve with another nurse. The report attributed their outfitting and travel costs to a Sydney benefactor.",
+    "date": "1899",
+    "date_type": "reported departure year",
+    "sources": [
+      {
+        "source_id": "PR032-S-HERALD",
+        "title": "THE BOER WAR. — New Zealand Herald, 12 January 1900, p. 5",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/NZH19000112.2.48",
+        "locator": "Volume XXXVII, issue 11269, page 5; NURSES FOR SOUTH AFRICA, lines 311–312"
+      }
+    ],
+    "attribution": "New Zealand Herald / Papers Past, National Library of New Zealand",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-003",
+    "collection": "military-families",
+    "record_type": "document-summary",
+    "title": "Mrs Bodle — supplies for the South African War contingent",
+    "summary": "The New Zealand Herald reported that the Defence Department received bandages and sleeping clothes from Mrs Bodle of Ponsonby for the contingent.",
+    "date": "1900-01-12",
+    "date_type": "newspaper publication date",
+    "sources": [
+      {
+        "source_id": "PR032-S-HERALD",
+        "title": "THE BOER WAR. — New Zealand Herald, 12 January 1900, p. 5",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/NZH19000112.2.48",
+        "locator": "Volume XXXVII, issue 11269, page 5; second contingent report, line 299"
+      }
+    ],
+    "attribution": "New Zealand Herald / Papers Past, National Library of New Zealand",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-004",
+    "collection": "lost-voices",
+    "record_type": "document-summary",
+    "title": "William Alfred Prince — letter home from France",
+    "summary": "NZHistory cites a letter from William Alfred Prince dated 6 May 1916, preserved at Auckland War Memorial Museum under reference MS2011/3. In the excerpt, Prince contrasts the cultivated French landscape with Egypt.",
+    "date": "1916-05-06",
+    "date_type": "letter date in published archival citation",
+    "sources": [
+      {
+        "source_id": "PR032-S-PRINCE",
+        "title": "New Zealand Division arrives in France",
+        "url": "https://nzhistory.govt.nz/page/new-zealand-division-arrives-france",
+        "locator": "Lines 14 and 18; footnote 2 cites MS2011/3 via Glyn Harper, Johnny Enzed (2015), p. 271"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-005",
+    "collection": "lost-voices",
+    "record_type": "document-summary",
+    "title": "Charlotte Le Gallais — hospital ship diary and letters",
+    "summary": "NZHistory describes Charlotte (Lottie) Le Gallais as a nurse on the first voyage of the hospital ship Maheno in 1915. Its account draws on her diary and correspondence and notes that delayed mail meant she learned of her brother Leddra’s death only in October.",
+    "date": "1915",
+    "date_type": "reported diary and nursing service year",
+    "sources": [
+      {
+        "source_id": "PR032-S-LOTTIE",
+        "title": "Lottie Le Gallais Great War Story",
+        "url": "https://nzhistory.govt.nz/media/video/lottie-le-gallais-great-war-story",
+        "locator": "Historical narrative lines 19–27; further sources lines 30–34"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-006",
+    "collection": "lost-voices",
+    "record_type": "document-summary",
+    "title": "George Bollinger — Gallipoli diary excerpts",
+    "summary": "NZHistory publishes excerpts from George Bollinger’s Gallipoli diary. His entry for 28 April records exhaustion, lack of food and thirst, including the sharing of drinking water with wounded men.",
+    "date": "1915-04-28",
+    "date_type": "date of published diary excerpt",
+    "sources": [
+      {
+        "source_id": "PR032-S-BOLLINGER",
+        "title": "George Bollinger",
+        "url": "https://nzhistory.govt.nz/media/photo/george-bollinger",
+        "locator": "Diary entry Wednesday 28 April, line 21; biography line 7"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-007",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "George and Herman Bollinger — Ōmata memorial restoration",
+    "summary": "NZHistory’s Ōmata war memorial entry records the addition of George and Herman Bollinger to the First World War names on 15 November 2019. Its account attributes their original omission to German ancestry.",
+    "date": "2019-11-15",
+    "date_type": "reported memorial addition date",
+    "sources": [
+      {
+        "source_id": "PR032-S-OMATA",
+        "title": "Ōmata war memorial",
+        "url": "https://nzhistory.govt.nz/memorial/omata-war-memorial",
+        "locator": "Main historical account line 30; source leads lines 31–33; text credit Bruce Ringer, 2021"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; Bruce Ringer",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-001",
+    "collection": "oral-history",
+    "record_type": "document-summary",
+    "title": "Wiremu (Bill) Keiha — Korean War interview reference",
+    "summary": "NZHistory presents an interview extract in which Keiha recalls food during his Korean War service. The published credit names Pip Desmond as interviewer and the Alexander Turnbull Library as custodian.",
+    "date": "2012-05-05",
+    "date_type": "interview date as credited by NZHistory",
+    "sources": [
+      {
+        "source_id": "VOH-S003",
+        "title": "Interview reference: Keiha, Wiremu (Bill)",
+        "url": "https://nzhistory.govt.nz/media/sound/bill-keiha-describes-food-korea",
+        "locator": "Introduction and transcript, lines 24–40; interview credit, lines 48–51"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-002",
+    "collection": "oral-history",
+    "record_type": "document-summary",
+    "title": "Laurie Valentine — Kapyong interview reference",
+    "summary": "NZHistory presents an oral history extract concerning Valentine’s recollections of the Battle of Kapyong. The published credit identifies Pip Desmond as interviewer and the Alexander Turnbull Library as custodian.",
+    "date": "2012-03-01",
+    "date_type": "interview date as credited by NZHistory",
+    "sources": [
+      {
+        "source_id": "VOH-S004",
+        "title": "Interview reference: Valentine, Laurence (Laurie)",
+        "url": "https://nzhistory.govt.nz/media/sound/laurie-valentine-describes-battle-kapyong",
+        "locator": "Introduction and transcript, lines 6–18; interview credit, lines 24–27"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-003",
+    "collection": "oral-history",
+    "record_type": "document-summary",
+    "title": "Les Watson — life aboard Raranga",
+    "summary": "NZHistory identifies Watson as a steward aboard Raranga from 1942. Its published interview excerpt concerns differences in food and shipboard accommodation.",
+    "date": "1942",
+    "date_type": "reported year of joining ship",
+    "sources": [
+      {
+        "source_id": "PR019-S003",
+        "title": "Sound: life at sea in the Merchant Navy",
+        "url": "https://nzhistory.govt.nz/media/sound/life-at-sea-les-watson",
+        "locator": "Introduction and published transcript, lines 5–12"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-004",
+    "collection": "photographs",
+    "record_type": "document-summary",
+    "title": "First Contingent leaving Karori — archival photograph reference",
+    "summary": "NZHistory describes a photograph of First Contingent personnel marching along Karori Road towards Wellington Harbour on 21 October 1899. Its credit gives Alexander Turnbull Library reference MNZ-0915-1/4-F.",
+    "date": "1899-10-21",
+    "date_type": "depicted event date reported by NZHistory",
+    "sources": [
+      {
+        "source_id": "PR033-S-KARORI",
+        "title": "First Contingent leaves Karori",
+        "url": "https://nzhistory.govt.nz/media/photo/first-contingent-leaves-karori",
+        "locator": "Description line 29; credit lines 31–35"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-005",
+    "collection": "photographs",
+    "record_type": "document-summary",
+    "title": "Departure of the First Contingent — archival photograph reference",
+    "summary": "NZHistory describes the First Contingent’s departure aboard Waiwera from Wellington on 21 October 1899. The credit names Henry E. L. Brusewitz and cites Alexander Turnbull Library reference PA1-q-329-14.",
+    "date": "1899-10-21",
+    "date_type": "depicted event date reported by NZHistory",
+    "sources": [
+      {
+        "source_id": "PR033-S-WAIWERA",
+        "title": "Departure of First Contingent",
+        "url": "https://nzhistory.govt.nz/media/photo/departure-first-contingent",
+        "locator": "Description line 21; credit lines 23–27"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-006",
+    "collection": "photographs",
+    "record_type": "document-summary",
+    "title": "Fourth Contingent at Klerksdorp — archival photograph reference",
+    "summary": "NZHistory describes the Fourth Contingent on parade at Klerksdorp on 26 November 1900 and cites Alexander Turnbull Library reference 1/2-003312-F.",
+    "date": "1900-11-26",
+    "date_type": "depicted event date reported by NZHistory",
+    "sources": [
+      {
+        "source_id": "PR033-S-KLERKSDORP",
+        "title": "Fourth Contingent on parade in South Africa",
+        "url": "https://nzhistory.govt.nz/media/photo/fourth-contingent-parade-south-africa",
+        "locator": "Description line 21; credit lines 23–27"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-007",
+    "collection": "photographs",
+    "record_type": "document-summary",
+    "title": "Wellington Amazons — archival photograph reference",
+    "summary": "NZHistory describes a photograph of the Ladies Rifle Corps with Wellington Militia members, dated approximately 1899–1902. Its account connects the corps with a Government House fundraising event in March 1900 and cites Alexander Turnbull Library reference 1/2-020186-F.",
+    "date": "1900",
+    "date_type": "reported year of fundraising event, not exact photo date",
+    "sources": [
+      {
+        "source_id": "PR033-S-AMAZONS",
+        "title": "Wellington Amazons during the South African War",
+        "url": "https://nzhistory.govt.nz/media/photo/wellington-amazons-during-south-african-war",
+        "locator": "Description lines 21–23; credit lines 26–30"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR033-008",
+    "collection": "photographs",
+    "record_type": "document-summary",
+    "title": "Sixth Contingent in South Africa — Raynes collection reference",
+    "summary": "NZHistory describes a photograph of Sixth Contingent personnel in South Africa in 1901. It cites Alexander Turnbull Library reference qMS-1676-59f and treats William Raynes as a possible, not confirmed, photographer.",
+    "date": "1901",
+    "date_type": "depicted year reported by NZHistory",
+    "sources": [
+      {
+        "source_id": "PR033-S-RAYNES",
+        "title": "Sixth Contingent in South Africa",
+        "url": "https://nzhistory.govt.nz/media/photo/sixth-contingent-south-africa",
+        "locator": "Description line 29; credit lines 33–36"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual summary.",
+    "reuse_notice": "Original factual summary and source link only; no audio, transcript text, photograph or other archival asset reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR034-001",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Te Puke — expansion of the First World War roll",
+    "summary": "NZHistory records that the 1963 First World War roll contained 22 names. Following research by Ernie Dix and Christine Clement, a new district memorial bearing 70 names was unveiled in 2012. Clement’s published account describes the sources used to compile the roll.",
+    "date": "2012-04-25",
+    "date_type": "reported unveiling date",
+    "sources": [
+      {
+        "source_id": "PR034-S-TEPUKE",
+        "title": "Te Puke war memorial community centre",
+        "url": "https://nzhistory.govt.nz/memorial/te-puke-war-memorial-community-centre",
+        "locator": "1963 and 2012 memorial paragraphs, lines 5–6; Bruce Ringer credit"
+      },
+      {
+        "source_id": "PR034-S-TEPUKE-ROLL",
+        "title": "Te Puke Roll of Honour — World War One",
+        "url": "https://www.sooty.nz/TE-PUKE-ROLL-OF-HONOURFrame1Source1.html",
+        "locator": "Introduction, lines 2–5"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR034-002",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Auckland War Memorial Museum — Merchant Navy commemoration",
+    "summary": "NZHistory records that 91 Merchant Navy names were added to the museum’s Second World War roll in 1996. It distinguishes the provincial world-war rolls from the museum’s national memorials for several other conflicts.",
+    "date": "1996",
+    "date_type": "reported year of roll addition",
+    "sources": [
+      {
+        "source_id": "PR034-S-AUCKLAND",
+        "title": "Auckland War Memorial Museum",
+        "url": "https://nzhistory.govt.nz/memorial/auckland-war-memorial-museum",
+        "locator": "Memorial additions and geographic scope, lines 13–15"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR034-003",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Pātūtahi — Second World War memorial tablet",
+    "summary": "NZHistory records the addition of 16 Second World War names to the Pātūtahi memorial in 1948. A Gisborne Herald report dated 26 April 1948 describes the preceding day’s dedication and identifies Mrs A. E. Stevens as the person who unveiled the tablet.",
+    "date": "1948-04-25",
+    "date_type": "reported dedication date",
+    "sources": [
+      {
+        "source_id": "PR034-S-PATUTAHI",
+        "title": "Pātūtahi war memorial",
+        "url": "https://nzhistory.govt.nz/memorial/patutahi-war-memorial",
+        "locator": "Memorial history and sources, lines 27–36"
+      },
+      {
+        "source_id": "PR034-S-GISH",
+        "title": "Tablet dedicated — Gisborne Herald, 26 April 1948",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/GISH19480426.2.31",
+        "locator": "Volume LXXV, issue 22621, page 4; article OCR lines 124–129"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR034-004",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Waiuku — First World War memorial inscriptions",
+    "summary": "NZHistory records that Waiuku’s memorial was unveiled in 1921 and that the names of 32 local men who had died on active service were added in 1923. The account also reports a further Second World War inscription ceremony in 1947.",
+    "date": "1923",
+    "date_type": "reported year of inscription addition",
+    "sources": [
+      {
+        "source_id": "PR034-S-WAIUKU",
+        "title": "Waiuku First World War memorial",
+        "url": "https://nzhistory.govt.nz/memorial/waiuku-first-world-war-memorial",
+        "locator": "Memorial history, lines 62–69; author credits lines 72–74"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR034-005",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Wellington Cathedral — memorial to wartime chaplains",
+    "summary": "NZHistory records that eleven red poppies were added to the Chunuk Bair memorial at Wellington Cathedral in August 2015 in remembrance of chaplains who died as a result of war service. A white poppy was included to express hope.",
+    "date": "2015",
+    "date_type": "reported year of memorial addition",
+    "sources": [
+      {
+        "source_id": "PR034-S-CATHEDRAL",
+        "title": "Wellington Cathedral of St Paul memorials",
+        "url": "https://nzhistory.govt.nz/memorial/wellington-cathedral-st-paul-memorials",
+        "locator": "Chunuk Bair memorial paragraph and sources, lines 21–24"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR034-006",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "Harihari — memorial oak trees and names",
+    "summary": "NZHistory records that eleven oak trees were planted as a war memorial in 1920. Its account also describes the later placement of named white crosses beside the trees in remembrance of First World War soldiers.",
+    "date": "1920",
+    "date_type": "reported year of original memorial planting",
+    "sources": [
+      {
+        "source_id": "PR034-S-HARIHARI",
+        "title": "Harihari war memorial gate",
+        "url": "https://nzhistory.govt.nz/memorial/harihari-war-memorial",
+        "locator": "Oak tree memorial paragraph, line 44; image credits, line 47"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; additional sources credited individually. Original factual summary.",
+    "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
   }
 ]

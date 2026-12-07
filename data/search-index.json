@@ -1,25 +1,25 @@
 {
   "format": 2,
-  "total": 62,
+  "total": 217,
   "shards": [
     {
       "collection": "lost-voices",
-      "count": 3,
+      "count": 12,
       "file": "lost-voices-00000.json"
     },
     {
       "collection": "service-memory",
-      "count": 15,
+      "count": 17,
       "file": "service-memory-00000.json"
     },
     {
       "collection": "gallantry",
-      "count": 22,
+      "count": 64,
       "file": "gallantry-00000.json"
     },
     {
       "collection": "record-restoration",
-      "count": 1,
+      "count": 8,
       "file": "record-restoration-00000.json"
     },
     {
@@ -29,7 +29,7 @@
     },
     {
       "collection": "lifesaving",
-      "count": 3,
+      "count": 87,
       "file": "lifesaving-00000.json"
     },
     {
@@ -39,17 +39,17 @@
     },
     {
       "collection": "military-families",
-      "count": 1,
+      "count": 4,
       "file": "military-families-00000.json"
     },
     {
       "collection": "oral-history",
-      "count": 2,
+      "count": 5,
       "file": "oral-history-00000.json"
     },
     {
       "collection": "photographs",
-      "count": 4,
+      "count": 9,
       "file": "photographs-00000.json"
     },
     {

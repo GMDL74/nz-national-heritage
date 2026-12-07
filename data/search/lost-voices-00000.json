@@ -52,5 +52,167 @@
     "document-summary",
     "reported mail censorship extension year",
     "Policing the war effort"
+  ],
+  [
+    "PR030-001",
+    "Trooper Price — letter from Albany",
+    "The Herald published a letter attributed to Trooper Price describing rough seas on the voyage and asking for newspapers from New Zealand.",
+    "Reviewed factual summary",
+    "ec4ccdc882a1420b4047d255",
+    "",
+    "",
+    "1900-03-26",
+    "",
+    [
+      "PR030-S-HERALD",
+      "Volume XXXVII, issue 11329, p. 5; THE KNIGHT TEMPLAR, lines 335–338"
+    ],
+    "document-summary",
+    "newspaper publication date",
+    "FOURTH CONTINGENT. — New Zealand Herald, 26 March 1900, p. 5"
+  ],
+  [
+    "PR030-002",
+    "Ernest Manning — letter from Albany",
+    "The Herald reported that a Paeroa father received a letter from his son Ernest Manning, sent from Albany, describing high spirits among the contingent.",
+    "Reviewed factual summary",
+    "fa5cd58cb550664794da11f2",
+    "",
+    "",
+    "1900-03-26",
+    "",
+    [
+      "PR030-S-HERALD",
+      "Volume XXXVII, issue 11329, p. 5; THE KNIGHT TEMPLAR, line 339"
+    ],
+    "document-summary",
+    "newspaper publication date",
+    "FOURTH CONTINGENT. — New Zealand Herald, 26 March 1900, p. 5"
+  ],
+  [
+    "PR030-004",
+    "Lieutenant Lindsay — letter from Arundel",
+    "The South Canterbury Times published a letter attributed to Lieutenant Lindsay, dated 13 December 1899 at Arundel. It describes thunderstorms, flooded tents and the difficulty of obtaining rest and clean clothing.",
+    "Reviewed factual summary",
+    "266a5591bdb861bd530cf07d",
+    "",
+    "",
+    "1899-12-13",
+    "",
+    [
+      "PR030-S-SCT",
+      "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 428–430 and 437–438"
+    ],
+    "document-summary",
+    "letter date printed in newspaper",
+    "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2"
+  ],
+  [
+    "PR030-005",
+    "Trumpeter Bowie — December 1899 letters",
+    "Letters attributed to Trumpeter Bowie describe water shortages, heat, dust, fatigue and appreciation for newspapers from home. The South Canterbury Times printed them on 18 January 1900.",
+    "Reviewed factual summary",
+    "14c2128c1c93793994d595a1",
+    "",
+    "",
+    "1899",
+    "",
+    [
+      "PR030-S-SCT",
+      "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 447–457 and 468–469"
+    ],
+    "document-summary",
+    "letter year printed in newspaper",
+    "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2"
+  ],
+  [
+    "PR030-006",
+    "Army steam transport engineer — letter from Cape Town",
+    "An extract printed in the South Canterbury Times describes an engineer’s arrival in Cape Town to supervise steam transport. The newspaper associated the unnamed writer with earlier traction-engine work in Canterbury.",
+    "Reviewed factual summary",
+    "57307b4f26d930e68c7a64cb",
+    "",
+    "",
+    "1899-12-10",
+    "",
+    [
+      "PR030-S-SCT",
+      "Issue 2689, p. 2; LETTERS FROM THE FRONT, lines 438–446"
+    ],
+    "document-summary",
+    "letter date printed in newspaper",
+    "THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2"
+  ],
+  [
+    "PR032-001",
+    "Robert Hammond — letter to his father",
+    "The New Zealand Herald identified Robert Hammond as an Aucklander serving in the Cape Mounted Rifles and published a letter to his father describing anticipation of active service in South Africa.",
+    "Reviewed factual summary",
+    "55c1c420ee5b0de3b4962c88",
+    "",
+    "",
+    "1899-10-30",
+    "",
+    [
+      "PR032-S-HERALD",
+      "Volume XXXVII, issue 11269, page 5; LETTER FROM AN AUCKLANDER IN THE CAPE MOUNTED RIFLES, lines 315–317"
+    ],
+    "document-summary",
+    "letter date reported in newspaper",
+    "THE BOER WAR. — New Zealand Herald, 12 January 1900, p. 5"
+  ],
+  [
+    "PR032-004",
+    "William Alfred Prince — letter home from France",
+    "NZHistory cites a letter from William Alfred Prince dated 6 May 1916, preserved at Auckland War Memorial Museum under reference MS2011/3. In the excerpt, Prince contrasts the cultivated French landscape with Egypt.",
+    "Reviewed factual summary",
+    "08351015d23121f1fe612121",
+    "",
+    "",
+    "1916-05-06",
+    "",
+    [
+      "PR032-S-PRINCE",
+      "Lines 14 and 18; footnote 2 cites MS2011/3 via Glyn Harper, Johnny Enzed (2015), p. 271"
+    ],
+    "document-summary",
+    "letter date in published archival citation",
+    "New Zealand Division arrives in France"
+  ],
+  [
+    "PR032-005",
+    "Charlotte Le Gallais — hospital ship diary and letters",
+    "NZHistory describes Charlotte (Lottie) Le Gallais as a nurse on the first voyage of the hospital ship Maheno in 1915. Its account draws on her diary and correspondence and notes that delayed mail meant she learned of her brother Leddra’s death only in October.",
+    "Reviewed factual summary",
+    "14a36b586bf61c3e7abed64d",
+    "",
+    "",
+    "1915",
+    "",
+    [
+      "PR032-S-LOTTIE",
+      "Historical narrative lines 19–27; further sources lines 30–34"
+    ],
+    "document-summary",
+    "reported diary and nursing service year",
+    "Lottie Le Gallais Great War Story"
+  ],
+  [
+    "PR032-006",
+    "George Bollinger — Gallipoli diary excerpts",
+    "NZHistory publishes excerpts from George Bollinger’s Gallipoli diary. His entry for 28 April records exhaustion, lack of food and thirst, including the sharing of drinking water with wounded men.",
+    "Reviewed factual summary",
+    "9680b71c863b52fea1d97794",
+    "",
+    "",
+    "1915-04-28",
+    "",
+    [
+      "PR032-S-BOLLINGER",
+      "Diary entry Wednesday 28 April, line 21; biography line 7"
+    ],
+    "document-summary",
+    "date of published diary excerpt",
+    "George Bollinger"
   ]
 ]
