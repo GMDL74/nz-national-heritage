@@ -6,6 +6,16 @@ on:
       - 'sitemap.xml'
       - 'data/record-paths.json'
       - 'tools/search_discovery.py'
+      - 'tests/test_search_discovery.py'
+      - '.github/workflows/search-discovery.yml'
+  push:
+    branches: [main]
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'data/record-paths.json'
+      - 'tools/search_discovery.py'
+      - 'tests/test_search_discovery.py'
       - '.github/workflows/search-discovery.yml'
   schedule:
     - cron: '37 17 * * *'
@@ -21,6 +31,8 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - name: Test discovery logic
+        run: python3 -m unittest discover -s tests -p 'test_search_discovery.py'
       - name: Validate approved public URLs
         run: python3 tools/search_discovery.py
       - name: Restore previous notification state
