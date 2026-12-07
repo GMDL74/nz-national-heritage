@@ -38,3 +38,35 @@ test('batch 01 museum objects retain inspected hashes, exact rights and contextu
  for(const r of approved){const v=visuals.find(p=>p.id===r.id),m=variants.find(p=>p.id===r.id);assert.ok(v&&m);assert.equal(v.original_sha256,r.original_sha256);assert.equal(v.sha256,r.sha256);assert.equal(m.sha256,r.webp_sha256);assert.equal(v.caption,r.caption);assert.equal(v.alt,r.alt);assert.equal(v.credit,r.credit);assert.equal(v.rights_url,'https://creativecommons.org/licenses/by/4.0/');assert.deepEqual(v.records,[]);assert.ok(gallery.includes('id="visual-'+r.id+'"'));}
  assert.ok(!visuals.some(v=>v.id==='upham-war-art'));assert.ok(!variants.some(v=>v.id==='upham-war-art'));assert.ok(!gallery.includes('id="visual-upham-war-art"'));
 });
+
+test('explicit portable discovery links are local fragments, bounded and allowlisted',()=>{
+ const {filterState,filterLink,discoveryNormalise,discoveryMatches}=require('../assets/discovery-filter.js');
+ const url='https://example.invalid/nz-national-heritage/people.html?unrelated=private#old',allowed=['','gallantry'];
+ const link=filterLink(url,'  Māori & Aotearoa #1  ','gallantry',allowed),parsed=new URL(link);
+ assert.equal(parsed.search,'');assert.equal(parsed.pathname,'/nz-national-heritage/people.html');
+ assert.deepEqual(filterState(parsed.hash,allowed),{q:'Māori & Aotearoa #1',kind:'gallantry'});
+ assert.deepEqual(filterState('#filters?q=%3Cscript%3E&kind=unreviewed',allowed),{q:'<script>',kind:''});
+ assert.deepEqual(filterState('#filters?q=one&q=two&kind=gallantry&kind=other',allowed),{q:'',kind:''});
+ assert.equal(filterState('#place-scott-base',allowed),null);
+ assert.equal(filterState('#filters?q='+'x'.repeat(400),allowed).q.length,250);
+ assert.equal(filterLink(url,'','unknown',allowed),'https://example.invalid/nz-national-heritage/people.html');
+ assert.ok(discoveryMatches(discoveryNormalise('Māori Aotearoa'),'gallantry','aotearoa maori','gallantry'));
+ assert.equal(discoveryMatches(discoveryNormalise('Māori Aotearoa'),'gallantry','maori','other'),false);
+});
+test('directory share control is explicit and restores filters without writing location',()=>{
+ const {initialiseDiscovery}=require('../assets/discovery-filter.js');
+ function el(){return {children:[],events:{},hidden:false,value:'',append(...x){this.children.push(...x)},addEventListener(n,f){this.events[n]=f},focus(){this.focused=true},select(){this.selected=true}}}
+ const q=Object.assign(el(),{id:'people-query'}),kind=Object.assign(el(),{options:[{value:''},{value:'gallantry'}]}),count=el(),panel=el(),win=el();
+ const records=[{textContent:'Māori record',dataset:{evidenceGroup:'gallantry'}},{textContent:'Other record',dataset:{evidenceGroup:'other'}}];
+ const list={querySelectorAll:()=>records,classList:{contains:()=>false}};
+ panel.parentElement={querySelector:()=>list};panel.querySelector=s=>({'[data-filter-query]':q,'[data-filter-kind]':kind,'[data-filter-count]':count}[s]);
+ const doc={querySelectorAll:()=>[panel],createElement:el};
+ win.location={href:'https://example.invalid/people.html#filters?q=Maori&kind=gallantry',hash:'#filters?q=Maori&kind=gallantry'};
+ initialiseDiscovery(doc,win);assert.equal(q.value,'Maori');assert.equal(records[1].hidden,true);assert.equal(count.textContent,'1 of 2 entries');
+ const [button,output]=panel.children[0].children,field=output.children[1];
+ assert.equal(output.hidden,true);q.value='other';kind.value='';q.events.input();assert.equal(records[0].hidden,true);assert.equal(output.hidden,true);
+ assert.equal(win.location.hash,'#filters?q=Maori&kind=gallantry');
+ button.events.click();assert.equal(output.hidden,false);assert.ok(field.selected);assert.equal(field.value,'https://example.invalid/people.html#filters?q=other');
+ q.value='';q.events.input();assert.equal(output.hidden,true);assert.equal(field.value,'');
+ win.location.hash='';win.events.hashchange();assert.equal(records.every(r=>!r.hidden),true);
+});

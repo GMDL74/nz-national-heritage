@@ -13,12 +13,13 @@ function browsePresentation(p,h){
  if(!home)h=h.replace('</body>',()=>'<script src="assets/browse.js" defer></script></body>');
  if(home){
   const marker='</section><section class="wrap content">';
-  const section='<section class="archive-pathways" aria-labelledby="pathways-title"><div class="wrap"><div class="pathways-intro"><p class="eyebrow">Discover your history</p><h2 id="pathways-title">Explore the archive your way</h2></div><div class="pathway-grid">'+[
+  const section='<section class="archive-pathways" aria-labelledby="pathways-title"><div class="wrap"><div class="pathways-intro"><p class="eyebrow">Discover your history</p><h2 id="pathways-title">Explore the archive your way</h2><p>Choose a research pathway, then follow the original references and recorded limitations.</p></div><div class="pathway-grid">'+[
    ['people.html','People','Names, lives and service','person'],
    ['maps.html','Places','Geographical evidence','place'],
    ['timelines.html','Chronology','Explore by date','time'],
    ['visual-archive.html','Visual archive','Photographs and artwork','image'],
-   ['exhibitions.html','Stories','Thematic reading rooms','book']
+   ['exhibitions.html','Stories','Thematic reading rooms','book'],
+   ['relationships.html','Evidence connections','Shared sources and place mentions','evidence']
   ].map(([url,title,desc,icon])=>'<a class="pathway" href="'+url+'"><span class="pathway-icon pathway-'+icon+'" aria-hidden="true"></span><span class="pathway-text"><strong>'+title+'</strong><span>'+desc+'</span></span><span class="pathway-arrow" aria-hidden="true">↗</span></a>').join('')+'</div></div></section>';
   h=h.replace(/<section class="archive-pathways"[\s\S]*?<\/section>/g,'');
   const anchor=/<section class="archive-metrics"[\s\S]*?<\/section>/;

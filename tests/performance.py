@@ -44,6 +44,7 @@ for p in reports:
     row['target_failures']=[k for k,t in [('performance',95),('seo',95),('accessibility',100),('best-practices',100)] if scores[k]<t]
     if lcp>2500: row['target_failures'].append('LCP')
     if cls>0.1: row['target_failures'].append('CLS')
+    if row['TBT_ms']>200: row['target_failures'].append('TBT')
     if row['console_errors']: row['target_failures'].append('console_errors')
     results.append(row)
     print(json.dumps(row))
