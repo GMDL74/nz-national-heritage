@@ -1,5 +1,5 @@
 {
-  "dataset_version": "1.11.0",
+  "dataset_version": "1.12.0",
   "meaning": "Shared source identifier or explicit place mention only. No inferred personal relationship, co-presence, causation or event sequence.",
   "groups": [
     {
@@ -1026,6 +1026,28 @@
           "record_id": "PR027-008",
           "source_id": "SM-S001",
           "locator": "Named roll entry for Frederick John Martin James, line 89; inclusion scope, lines 3–8"
+        },
+        {
+          "record_id": "SM021-002",
+          "source_id": "SM-S001",
+          "locator": "Moloney, John Michael, named row"
+        }
+      ]
+    },
+    {
+      "id": "source:SM-S073",
+      "kind": "shared-source",
+      "label": "Turakina sunk by German raider in Tasman",
+      "members": [
+        {
+          "record_id": "SM021-001",
+          "source_id": "SM-S073",
+          "locator": "Dated heading, 20 August 1940"
+        },
+        {
+          "record_id": "SM021-002",
+          "source_id": "SM-S073",
+          "locator": "Paragraph identifying John Moloney’s birthplace"
         }
       ]
     },
