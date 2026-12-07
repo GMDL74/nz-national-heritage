@@ -15,3 +15,13 @@ test('every public record keeps evidence, summary, exact dates and verification 
  assert.ok(h.includes('href="../timelines.html#timeline-'+id+'"'),r.id);assert.ok(timeline.includes('id="timeline-'+id+'"'),r.id);
  }
 });
+
+test('public research snapshots preserve all reviewed source references and limits',()=>{
+ const {evidenceSnapshot}=require('../assets/citation.js'),rows=j('data/records.json'),paths=j('data/record-paths.json'),scopes=j('data/verification-scope.json'),release=j('data/release.json');
+ for(const r of rows){
+  const data={title:r.title,id:r.id,version:release.dataset_version,url:release.site_url+'records/'+paths[r.id]+'.html',scope:scopes[r.id],summary:r.summary,attribution:r.attribution,reuse_notice:r.reuse_notice,citation:'New Zealand National Heritage. '+r.title+'; '+r.id};
+  const snap=evidenceSnapshot(data,r.sources);assert.deepEqual(snap.sources,r.sources);assert.equal(snap.verification_scope,scopes[r.id]);assert.equal(snap.summary,r.summary);assert.equal(snap.attribution,r.attribution);assert.equal(snap.reuse_notice,r.reuse_notice);assert.equal(snap.dataset_version,release.dataset_version);assert.deepEqual(JSON.parse(JSON.stringify(snap)),snap);
+  assert.throws(()=>evidenceSnapshot(data,[]));assert.throws(()=>evidenceSnapshot({...data,scope:''},r.sources));assert.throws(()=>evidenceSnapshot(data,[{...r.sources[0],url:'javascript:alert(1)'}]));assert.throws(()=>evidenceSnapshot(data,[{...r.sources[0],locator:''}]));
+  const filtered=evidenceSnapshot(data,[{...r.sources[0],private_note:'synthetic withheld'}]);assert.equal(Object.hasOwn(filtered.sources[0],'private_note'),false);
+ }
+});

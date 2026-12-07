@@ -12,7 +12,7 @@ function siteShell(p,h){
  h=h.replace(/<link rel="stylesheet" href="assets\/typography.css"(?: media="\(min-width: 761px\)")?>/g,'').replace(/ font-src 'self';/g,'');
  if(typographyPages.has(p)){
   if(!h.includes("img-src 'self';"))throw Error('Unexpected font CSP: '+p);
-  h=h.replace("img-src 'self';","img-src 'self'; font-src 'self';").replace('</head>',()=>'<link rel="stylesheet" href="assets/typography.css"'+(['index.html','exhibitions.html'].includes(p)?' media="(min-width: 761px)"':'')+'></head>');
+  h=h.replace("img-src 'self';","img-src 'self'; font-src 'self';").replace('</head>',()=>'<link rel="stylesheet" href="assets/typography.css"'+(['index.html','exhibitions.html','timelines.html'].includes(p)?' media="(min-width: 761px)"':'')+'></head>');
  }
  h=h.replace(/<link rel="stylesheet" href="assets\/learning.css">/g,'');
  if(['learning.html','teaching.html','teaching-antarctic.html','teaching-gallantry.html'].includes(p))h=h.replace('</head>','<link rel="stylesheet" href="assets/learning.css"></head>');

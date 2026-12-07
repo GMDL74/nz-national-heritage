@@ -20,3 +20,10 @@ test('font allowance is restricted to the selected editorial pages',()=>{const s
 test('homepage font stylesheet applies only above mobile breakpoint',()=>{assert.ok(read('index.html').toString('utf8').includes('<link rel="stylesheet" href="assets/typography.css" media="(min-width: 761px)">'));});
 
 test('exhibitions font stylesheet applies only above mobile breakpoint',()=>{assert.ok(read('exhibitions.html').toString('utf8').includes('<link rel="stylesheet" href="assets/typography.css" media="(min-width: 761px)">'));});
+
+test('chronology retains desktop typography but avoids the optional font on mobile',()=>{assert.ok(read('timelines.html').toString('utf8').includes('<link rel="stylesheet" href="assets/typography.css" media="(min-width: 761px)">'));});
+
+
+test('Living Archive homepage presents six evidence-led research pathways without invented links',()=>{const h=read('index.html').toString('utf8');const section=h.match(/<section class="archive-pathways"[\s\S]*?<\/section>/)[0];const targets=[...section.matchAll(/<a class="pathway" href="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(targets,['people.html','maps.html','timelines.html','visual-archive.html','exhibitions.html','relationships.html']);assert.ok(section.includes('Shared sources and place mentions'));assert.ok(section.includes('recorded limitations'));const {browsePresentation}=require('../tools/browse.cjs');assert.equal(browsePresentation('index.html',h).match(/<section class="archive-pathways"[\s\S]*?<\/section>/)[0],section);});
+
+test('every populated exhibition links to its exact recorded-date collection view',()=>{const rows=JSON.parse(read('data/records.json')),cols=JSON.parse(read('data/collections.json')),h=read('exhibitions.html').toString('utf8');const links=[...h.matchAll(/<a href="timelines\.html#chronology\?collection=([a-z-]+)">Explore recorded chronology<\/a>/g)].map(m=>m[1]);assert.deepEqual(links,cols.filter(c=>rows.some(r=>r.collection===c.id)).map(c=>c.id));assert.equal(new Set(links).size,links.length);});

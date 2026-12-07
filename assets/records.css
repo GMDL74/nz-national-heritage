@@ -20,7 +20,7 @@
 .record-facts{box-shadow:0 4px 15px #142b3a0a}
 @media(max-width:760px){.record-overview{grid-template-columns:1fr;gap:1rem}.record-overview>div:not(:last-child){border-bottom:1px solid #ffffff36;padding-bottom:.8rem}.record-jump ul{display:grid;grid-template-columns:1fr 1fr}.record-jump{padding:.9rem}}
 @media(max-width:400px){.record-jump ul{grid-template-columns:1fr}}
-@media print{.record-jump{display:none}.record-overview{background:white!important;color:black!important;border:1px solid #aaa;display:block}.record-overview strong,.record-overview a{color:black!important}.record-overview>div{margin-bottom:.6rem}.record-panel{break-inside:avoid}.record-facts{box-shadow:none}}
+@media print{.record-jump{display:none}.record-overview{background:white!important;color:black!important;border:1px solid #aaa;display:block}.record-overview strong,.record-overview a{color:black!important}.record-overview>div{margin-bottom:.6rem}.record-panel h2{break-after:avoid}.record-facts{box-shadow:none}}
 
 /* Quiet reading-room refinements: no changes to generated archival content. */
 .record-body>section{margin-bottom:2.25rem}.record-body .record-panel h2{margin-top:.35rem}

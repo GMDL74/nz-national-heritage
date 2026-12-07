@@ -34,6 +34,20 @@ class Handoff(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'increased version'): compare(self.base,changed,receipt(changed))
         rel=json.loads(changed['release.json']);rel['dataset_version']='9999.0.0';changed['release.json']=enc(rel)
         self.assertEqual(compare(self.base,changed,receipt(changed))['changed_ids'],[rows[0]['id']])
+    def test_unchanged_projection_cannot_roll_back_version(self):
+        old=dict(self.base);incoming=dict(self.base)
+        rel=json.loads(old['release.json']);rel['dataset_version']='1.10.0';old['release.json']=enc(rel)
+        rel['dataset_version']='1.9.9';incoming['release.json']=enc(rel)
+        with self.assertRaisesRegex(ValueError,'version rollback'):
+            compare(old,incoming,receipt(incoming))
+    def test_unchanged_projection_can_keep_or_advance_version(self):
+        old=dict(self.base);incoming=dict(self.base)
+        rel=json.loads(old['release.json']);rel['dataset_version']='1.9.9';old['release.json']=enc(rel)
+        self.assertEqual(compare(old,old,receipt(old))['dataset_version'],'1.9.9')
+        rel['dataset_version']='1.10.0';incoming['release.json']=enc(rel)
+        report=compare(old,incoming,receipt(incoming))
+        self.assertEqual(report['dataset_version'],'1.10.0')
+        self.assertEqual(report['unchanged_count'],report['record_count'])
     def test_stable_path(self):
         changed=dict(self.base);paths=json.loads(changed['record-paths.json']);paths[next(iter(paths))]='a'*24;changed['record-paths.json']=enc(paths)
         with self.assertRaisesRegex(ValueError,'public URL changed'): compare(self.base,changed,receipt(changed))
