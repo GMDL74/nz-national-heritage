@@ -1542,6 +1542,10 @@
       {
         "record_id": "PR027-008",
         "locator": "Named roll entry for Frederick John Martin James, line 89; inclusion scope, lines 3–8"
+      },
+      {
+        "record_id": "SM021-002",
+        "locator": "Moloney, John Michael, named row"
       }
     ]
   },
@@ -1553,6 +1557,43 @@
       {
         "record_id": "PR015-006",
         "locator": "Danielle Carter, 31 August 2021; lines 38–53, 124"
+      }
+    ]
+  },
+  {
+    "source_id": "SM-S073",
+    "title": "Turakina sunk by German raider in Tasman",
+    "url": "https://nzhistory.govt.nz/turakina-sunk-german-raider-tasman",
+    "records": [
+      {
+        "record_id": "SM021-001",
+        "locator": "Dated heading, 20 August 1940"
+      },
+      {
+        "record_id": "SM021-002",
+        "locator": "Paragraph identifying John Moloney’s birthplace"
+      }
+    ]
+  },
+  {
+    "source_id": "SM-S085",
+    "title": "James Boyd Laird",
+    "url": "https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/C33959",
+    "records": [
+      {
+        "record_id": "SM021-001",
+        "locator": "C33959, indexed heading and ship association"
+      }
+    ]
+  },
+  {
+    "source_id": "SM-S145",
+    "title": "Baghdad bell",
+    "url": "https://nzhistory.govt.nz/war/bells-of-remembrance/baghdad",
+    "records": [
+      {
+        "record_id": "SM021-001",
+        "locator": "Donating the bell, paragraph describing James Laird"
       }
     ]
   },

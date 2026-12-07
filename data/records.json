@@ -4837,5 +4837,65 @@
     "reuse_notice": "Original factual summary and source links only; no source text, scans, photographs or original media reproduced. Third-party rights retained.",
     "status": "Reviewed factual summary",
     "metadata": {}
+  },
+  {
+    "id": "SM021-001",
+    "title": "James Boyd Laird",
+    "summary": "NZHistory describes James Laird as a Merchant Navy master mariner aboard Turakina who died when the ship was lost in August 1940. Auckland Museum’s indexed Online Cenotaph entry identifies him as James Boyd Laird.",
+    "date": "1940-08-20",
+    "date_type": "date of loss recorded by NZHistory",
+    "attribution": "Manatū Taonga, NZHistory; Auckland War Memorial Museum, Online Cenotaph",
+    "sources": [
+      {
+        "source_id": "SM-S145",
+        "title": "Baghdad bell",
+        "url": "https://nzhistory.govt.nz/war/bells-of-remembrance/baghdad",
+        "locator": "Donating the bell, paragraph describing James Laird"
+      },
+      {
+        "source_id": "SM-S085",
+        "title": "James Boyd Laird",
+        "url": "https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/C33959",
+        "locator": "C33959, indexed heading and ship association"
+      },
+      {
+        "source_id": "SM-S073",
+        "title": "Turakina sunk by German raider in Tasman",
+        "url": "https://nzhistory.govt.nz/turakina-sunk-german-raider-tasman",
+        "locator": "Dated heading, 20 August 1940"
+      }
+    ],
+    "collection": "service-memory",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source links only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary"
+  },
+  {
+    "id": "SM021-002",
+    "title": "John Michael Moloney",
+    "summary": "NZHistory lists John Michael Moloney as a greaser aboard Turakina, with his loss dated 20 August 1940. Its account of the ship’s loss identifies him as having been born in Invercargill.",
+    "date": "1940-08-20",
+    "date_type": "death or loss date reported in roll",
+    "attribution": "Manatū Taonga, NZHistory",
+    "sources": [
+      {
+        "source_id": "SM-S001",
+        "title": "Roll of Honour, 1939–45",
+        "url": "https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour",
+        "locator": "Moloney, John Michael, named row"
+      },
+      {
+        "source_id": "SM-S073",
+        "title": "Turakina sunk by German raider in Tasman",
+        "url": "https://nzhistory.govt.nz/turakina-sunk-german-raider-tasman",
+        "locator": "Paragraph identifying John Moloney’s birthplace"
+      }
+    ],
+    "collection": "service-memory",
+    "metadata": {},
+    "record_type": "document-summary",
+    "reuse_notice": "Original factual summary and source links only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary"
   }
 ]

@@ -1,6 +1,6 @@
 {
   "format": 2,
-  "total": 217,
+  "total": 219,
   "shards": [
     {
       "collection": "lost-voices",
@@ -9,7 +9,7 @@
     },
     {
       "collection": "service-memory",
-      "count": 17,
+      "count": 19,
       "file": "service-memory-00000.json"
     },
     {
