@@ -75,6 +75,21 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.locator('#shortlist-clear').click();
   assert.equal(await page.locator('#shortlist-count').innerText(),'0');
   assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.shortlist.v1')),null);
+  await page.evaluate(()=>localStorage.setItem('nz-national-heritage.shortlist.v1',JSON.stringify(['TEST-NOT-IN-PUBLIC-INDEX'])));
+  await page.reload();await page.locator('#research-shortlist summary').click();
+  await page.waitForFunction(()=>document.querySelector('#shortlist-items').textContent.includes('no longer in the current public index'));
+  assert.equal(await page.locator('#shortlist-items a').count(),0);
+  await page.locator('#shortlist-items button').click();assert.equal(await page.locator('#shortlist-count').innerText(),'0');
+  const blocked=await browser.newContext({viewport:{width:320,height:800}});try{
+   await blocked.addInitScript(()=>{Object.defineProperty(Storage.prototype,'setItem',{value(){throw new Error('blocked for synthetic test')}});});
+   const bp=await blocked.newPage();await bp.goto(base+'search.html?q='+encodeURIComponent(first.id));
+   await bp.waitForFunction(()=>document.querySelector('#results article [data-save-record]')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
+   await bp.locator('#results article [data-save-record]').click();
+   assert.ok((await bp.locator('#shortlist-status').innerText()).includes('Browser storage unavailable'));
+   assert.ok(await bp.locator('#shortlist-status').isVisible());
+   assert.equal(await bp.locator('#shortlist-count').innerText(),'1');
+  }finally{await blocked.close();}
+
   await page.goto(base+'search.html?collection=gallantry&type=award-profile');
   await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('#collection').inputValue(),'gallantry');

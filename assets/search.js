@@ -102,7 +102,7 @@ if (typeof document !== 'undefined') {
    const token=++shortlistGeneration;updateCount();
    if(!shortlist.open)return;
    shortlistItems.replaceChildren();
-   if(!saved.length){shortlistItems.append(make('li','No saved records yet.'));if(focusAfter)shortlist.querySelector('summary').focus();return;}
+   if(!saved.length){shortlistItems.removeAttribute('aria-busy');shortlistItems.append(make('li','No saved records yet.'));if(focusAfter)shortlist.querySelector('summary').focus();return;}
    shortlistItems.setAttribute('aria-busy','true');
    try{
     const all=await loader.load();if(token!==shortlistGeneration)return;
