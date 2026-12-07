@@ -29,17 +29,32 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
     const candidate=document.querySelector('link[href="assets/'+stylesheet+'"]');
     if(!candidate||!candidate.sheet)throw Error('Missing page-specific stylesheet');
     // Load with a matching media query and await actual CSSOM readiness.
-    // Original is inserted while candidate remains enabled, so no unstyled interval.
+    // Original is inserted at the candidate's cascade position while it remains enabled.
     const original=document.createElement('link');original.rel='stylesheet';original.href='assets/site.css';
     const ready=()=>new Promise((resolve,reject)=>{let frames=0;const tick=()=>{try{if(original.sheet&&original.sheet.cssRules.length>0){resolve();return;}}catch{}if(++frames>120){reject(Error('Comparison stylesheet CSSOM not ready'));return;}requestAnimationFrame(tick);};tick();});
     const settle=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
     const signature=()=>getComputedStyle(document.documentElement).getPropertyValue('--navy').trim();
+    // The homepage uses responsive images and a conditional desktop font.
+    // Resolve those resources before taking either snapshot, not between them.
+    // Eager loading here is test-only; production retains lazy loading.
+    if(stylesheet==='home.css'){
+     await settle();
+     const images=[...document.images];
+     for(const image of images)image.loading='eager';
+     await Promise.all(images.map(image=>image.decode()));
+     await document.fonts.ready;
+     await settle();
+    }
     const expectedSignature=signature();
     if(!expectedSignature)throw Error('Candidate stylesheet inactive');
     const properties=['display','visibility','position','grid-template-columns','grid-template-rows','flex-direction','flex-wrap','align-items','justify-content','gap','font-family','font-size','font-weight','line-height','letter-spacing','color','background-color','border-top-width','border-top-color','border-left-width','border-left-color','border-radius','padding-top','padding-right','padding-bottom','padding-left','margin-top','margin-right','margin-bottom','margin-left','text-decoration-line','outline-width','outline-color','overflow-x','overflow-y','white-space','box-shadow','min-height','max-width'];
     const elements=[...document.querySelectorAll('body,body *')].filter(el=>el.getClientRects().length);
     const capture=()=>elements.map(el=>{const s=getComputedStyle(el),rect=el.getBoundingClientRect();return [...properties.map(k=>s.getPropertyValue(k)),...['::before','::after'].map(p=>getComputedStyle(el,p).content),...[rect.width,rect.height].map(n=>Math.round(n*100)/100)];});
-    try{const reduced=capture();document.head.append(original);await ready();await settle();candidate.disabled=true;await settle();
+    try{const reduced=capture();
+     // Preserve the candidate's cascade position relative to later overrides.
+     // Appending the reference after typography.css changes desktop font rules.
+     candidate.before(original);await ready();await settle();candidate.disabled=true;
+     await document.fonts.ready;await settle();
     if(!original.sheet||original.sheet.disabled||!original.sheet.cssRules.length||signature()!==expectedSignature)throw Error('Reference stylesheet not active');
     const full=capture(),diff=[];for(let i=0;i<elements.length;i++){for(let j=0;j<reduced[i].length;j++)if(reduced[i][j]!==full[i][j]){diff.push({tag:elements[i].tagName,id:elements[i].id,classes:elements[i].className,property:[...properties,'before content','after content','width','height'][j],reduced:reduced[i][j],full:full[i][j]});if(diff.length>=10)return diff;}}return diff;}
     finally{candidate.disabled=false;original.remove();await settle();if(signature()!==expectedSignature)throw Error('Candidate stylesheet not restored');}
