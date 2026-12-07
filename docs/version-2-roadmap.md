@@ -36,3 +36,7 @@ Reconciled with dataset 1.11.0 on main. All 211 prior record objects were checke
 - Do not merge over the existing chronology, founder governance or Lost Voices branches without reviewing overlaps. No production deployment is authorised by this candidate.
 
 AI-assisted implementation; owner review and independent validation outstanding.
+
+## Validation follow-up
+
+Phase one workflow 47751275129 completed successfully. In combined workflow 47752087768, data/generation/package validation passed; the browser suite reached the second suggestion assertion after exercising citation downloads, record correction links and the surname typo result. It timed out because the test supplied a middle initial not present in the actual published title (William Hardham). Corrected the browser fixture and added a regression test against the real public index. The revised workflow must pass; no accessibility or release certification is inferred.

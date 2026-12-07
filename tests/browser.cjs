@@ -49,7 +49,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false'&&document.querySelector('.search-suggestions'));
   assert.equal(await page.locator('#results article').count(),0);
   assert.ok((await page.locator('.search-suggestions').innerText()).includes('Hardham'));
-  await page.locator('#q').fill('W J Hardhm');
+  await page.locator('#q').fill('W Hardhm');
   assert.ok((await page.locator('.search-suggestions').innerText()).includes('Hardham'));
   await page.goto(base+'index.html');await page.locator('.v2-discovery a[href="corrections.html#contribute"]').click();
   assert.equal(await page.evaluate(()=>location.hash),'#contribute');

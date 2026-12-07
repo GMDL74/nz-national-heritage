@@ -61,3 +61,9 @@ test('record correction draft includes public identity but no personal informati
  assert.ok(citationFormats(data).bib.includes('\\textasciitilde{}'));
  assert.throws(()=>correctionMail({...data,url:'https://example.com/'}));
 });
+
+test('real published title supports initials plus typo suggestions without adding an alias',async()=>{
+ const idx=await core.loadIndex(get);
+ assert.equal(core.find(idx,'W Hardhm','gallantry').length,0);
+ assert.ok(core.suggest(idx,'W Hardhm','gallantry').some(r=>r.title==='William Hardham'));
+});
