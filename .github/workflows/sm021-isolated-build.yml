@@ -1,0 +1,32 @@
+name: SM021 isolated generation
+on:
+  push:
+    branches: ['release-input/sm021-20261207']
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+      - name: Generate and validate public-only site
+        run: |
+          node tools/generate.cjs
+          python3 tools/validate.py
+          node tools/generate.cjs --check
+          python3 -m unittest discover -s tests -p test_handoff.py
+          python3 -m unittest discover -s tests -p test_deposit.py
+          node --test tests/*.test.cjs
+      - name: Preserve verified candidate on isolated branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/sm021-isolated-build.yml
+          git reset --soft 0deacdeeb296351c4e9b8dedeb20569f9e17f593
+          git add -A
+          git diff --cached --stat
+          git commit -m "Dataset v1.12.0: two source-attributed Turakina service records"
+          git push origin HEAD:refs/heads/heritage/sm021-generated-20261207
