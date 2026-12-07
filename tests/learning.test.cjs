@@ -16,3 +16,8 @@ test('learning library preserves teaching tasks, evidence and review limits',()=
  for(const p of data.packs){const html=read('teaching-'+p.id+'.html');assert.ok(html.includes('Teaching resource candidate'));assert.ok(html.includes(escape(p.sensitivity)));for(const v of [...p.objectives,...p.tasks.flat(),...p.teacher_notes])assert.ok(html.includes(escape(v)),v);for(const id of p.record_ids){assert.ok(html.includes('href="records/'+args[2][id]+'.html"'));assert.ok(html.includes(escape(args[1][id])));}for(const id of ['objectives','evidence','worksheet','teacher-notes','attribution']){assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('href="#'+id+'"'));}}
  assert.ok(!read('institutions.html').includes('learning.css'));
 });
+
+test('learning links to the current separate guide and preserves previous editions on dataset page',()=>{
+ const h=read('learning.html'),d=read('datasets.html');
+ for(const ext of ['json','csv']){assert.ok(h.includes('data/lv01-source-guide-v1.2.0.'+ext));for(const version of ['v1','v1.1.0','v1.2.0']){const p='data/lv01-source-guide-'+version+'.'+ext;assert.ok(d.includes(p));assert.ok(fs.existsSync(path.join(root,p)));}}
+});
