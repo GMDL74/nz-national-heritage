@@ -88,16 +88,40 @@ function readShortlist(storage){
 function writeShortlist(storage,ids){
  try{const clean=normaliseShortlist(ids);if(clean.length)storage.setItem(shortlistKey,JSON.stringify(clean));else storage.removeItem(shortlistKey);return true;}catch{return false;}
 }
-if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey};
+
+// Research-folder exports use only the current public projection, not cached shortlist titles.
+const archiveRoot='https://gmdl74.github.io/nz-national-heritage/';
+function researchFolder(ids,records,scopes,paths,release,index){
+ if(!release||release.site_url!==archiveRoot||!(/^\d+\.\d+\.\d+$/.test(release.dataset_version))||!Array.isArray(records)||!scopes||!paths||!index||!Array.isArray(index.title))throw Error('Invalid public release');
+ const byId=new Map(records.map(r=>[r.id,r])), indexed=new Map(index.title.map(r=>[r.id,r]));
+ if(byId.size!==records.length||indexed.size!==index.title.length||byId.size!==indexed.size||Object.keys(scopes).length!==byId.size||Object.keys(paths).length!==byId.size)throw Error('Public exports disagree');
+ const selected=[],unavailable=[];
+ const nonempty=v=>typeof v==='string'&&v.trim().length>0;
+ for(const id of normaliseShortlist(ids)){
+  const r=byId.get(id),i=indexed.get(id);
+  if(!r&&!i){unavailable.push(id);continue;}
+  if(!r||!i||!(/^[a-f0-9]{24}$/.test(paths[id]))||i.path!=='records/'+paths[id]+'.html'||r.title!==i.title||r.summary!==i.summary||r.collection!==i.collection||r.date!==i.metadata.record_date||r.date_type!==i.metadata.date_type||r.record_type!==i.metadata.record_type||r.status!==i.status||!nonempty(scopes[id])||!nonempty(r.attribution)||!nonempty(r.reuse_notice)||!Array.isArray(r.sources)||!r.sources.length||JSON.stringify(r.sources.map(s=>[s.source_id,s.locator]))!==JSON.stringify(i.sources.map(s=>[s.source_id,s.locator])))throw Error('Public record versions disagree');
+  const sources=r.sources.map(s=>{const u=new URL(s.url);if(u.protocol!=='https:'||u.username||u.password||![s.source_id,s.title,s.locator].every(nonempty))throw Error('Invalid public source');return {source_id:s.source_id,title:s.title,url:s.url,locator:s.locator};});
+  const url=archiveRoot+i.path,version=release.dataset_version;
+  selected.push({id,title:r.title,collection:r.collection,date:r.date,date_type:r.date_type,record_type:r.record_type,status:r.status,summary:r.summary,verification_scope:scopes[id],attribution:r.attribution,reuse_notice:r.reuse_notice,url,citation:'New Zealand National Heritage. '+r.title+'. Record '+id+', dataset v'+version+'. '+url,sources});
+ }
+ return {format:'nznh-research-folder-v1',dataset_version:release.dataset_version,site_url:archiveRoot,notice:'Personal selection of reviewed public summaries, not original archival items. Retain verification limits and item-specific reuse notices. Recheck the live archive before citing or sharing; records may be corrected or withdrawn.',records:selected,unavailable_count:unavailable.length};
+}
+function folderText(folder){
+ const out=['NEW ZEALAND NATIONAL HERITAGE — PERSONAL RESEARCH FOLDER','Dataset version: '+folder.dataset_version,'Selected available records: '+folder.records.length,'Unavailable saved IDs omitted: '+folder.unavailable_count,folder.notice,''];
+ for(const r of folder.records){out.push('='.repeat(56),r.title,'Record ID: '+r.id,'Collection: '+r.collection,'Recorded date: '+r.date+' ('+r.date_type+')','Type: '+r.record_type,'Status: '+r.status,r.url,'','Reviewed summary',r.summary,'','Verification scope',r.verification_scope,'','Attribution: '+r.attribution,'Reuse: '+r.reuse_notice,'','Citation: '+r.citation,'','Original source references');for(const s of r.sources)out.push(s.title+' ['+s.source_id+']',s.url,'Locator: '+s.locator,'');}
+ return out.join('\n')+'\n';
+}
+if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey,researchFolder,folderText};
 if (typeof document !== 'undefined') {
   const $=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
   const limit=25; let index, visible=limit, ready=false, generation=0;
   const loader=createLoader(async path=>{const res=await fetch(path);if(!res.ok)throw Error('load');return res.json();});
   const shortlist=$('research-shortlist'), shortlistItems=$('shortlist-items'), shortlistStatus=$('shortlist-status');
   let storage;try{storage=window.localStorage;}catch{}
-  let saved=readShortlist(storage), shortlistGeneration=0;
+  let saved=readShortlist(storage), shortlistGeneration=0, exporting=false;
   const buttons=()=>{for(const b of document.querySelectorAll('button[data-save-record]')){const on=saved.includes(b.dataset.saveRecord);b.setAttribute('aria-pressed',String(on));}};
-  function updateCount(){$('shortlist-count').textContent=String(saved.length);$('shortlist-clear').hidden=!saved.length;buttons();}
+  function updateCount(){$('shortlist-count').textContent=String(saved.length);$('shortlist-clear').hidden=!saved.length;$('folder-actions').hidden=!saved.length;buttons();}
   async function showShortlist(focusAfter=false){
    const token=++shortlistGeneration;updateCount();
    if(!shortlist.open)return;
@@ -117,7 +141,28 @@ if (typeof document !== 'undefined') {
   }
   function persist(message,focusAfter=false){const ok=writeShortlist(storage,saved);shortlistStatus.textContent=message+(ok?'':' Browser storage unavailable; changes last only on this page.');showShortlist(focusAfter);}
   function saveButton(r){const b=make('button','Save record');b.type='button';b.dataset.saveRecord=r.id;b.setAttribute('aria-label','Save record: '+r.title);b.setAttribute('aria-pressed',String(saved.includes(r.id)));b.addEventListener('click',()=>{if(saved.includes(r.id)){saved=saved.filter(x=>x!==r.id);persist('Record removed.');}else if(saved.length>=shortlistLimit){shortlist.open=true;shortlistStatus.textContent='Shortlist limit reached. Remove a record before saving another.';}else{saved=[...saved,r.id];persist('Record saved.');}});return b;}
-  if(shortlist){shortlist.hidden=false;updateCount();shortlist.addEventListener('toggle',()=>{if(shortlist.open)showShortlist();else{shortlistGeneration++;shortlistItems.removeAttribute('aria-busy');}});$('shortlist-clear').addEventListener('click',()=>{saved=[];persist('Shortlist cleared.',true);});window.addEventListener('storage',e=>{if(e.key===shortlistKey||e.key===null){saved=readShortlist(storage);showShortlist();}});}
+  async function downloadFolder(format){
+   if(exporting||!saved.length)return;
+   exporting=true;const selected=saved.slice();const controls=[$('folder-text'),$('folder-json')];controls.forEach(b=>b.disabled=true);
+   shortlistStatus.textContent='Preparing research folder from public records…';
+   try{
+    const get=async p=>{const response=await fetch(p,{cache:'no-store'});if(!response.ok)throw Error('Public data unavailable');return response.json();};
+    const before=await get('data/release.json');
+    // Use a fresh index for the export. Do not reuse possibly stale in-session shards.
+    const [records,scopes,paths,all]=await Promise.all([get('data/records.json'),get('data/verification-scope.json'),get('data/record-paths.json'),createLoader(get).load()]);
+    const after=await get('data/release.json');
+    if(JSON.stringify(before)!==JSON.stringify(after))throw Error('Release changed');
+    if(JSON.stringify(selected)!==JSON.stringify(saved))throw Error('Shortlist changed');
+    const folder=researchFolder(selected,records,scopes,paths,after,all);
+    if(!folder.records.length){shortlistStatus.textContent='No saved records remain in the current public archive. No file downloaded.';return;}
+    const json=format==='json',content=json?JSON.stringify(folder,null,2)+'\n':folderText(folder);
+    const blobUrl=URL.createObjectURL(new Blob([content],{type:(json?'application/json':'text/plain')+';charset=utf-8'})),a=make('a','');
+    a.href=blobUrl;a.download='NZNH-research-folder-v'+folder.dataset_version+(json?'.json':'.txt');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blobUrl),1000);
+    shortlistStatus.textContent='Research folder prepared: '+folder.records.length+' available record(s). '+folder.unavailable_count+' unavailable saved record(s) omitted.';
+   }catch{shortlistStatus.textContent='Research folder unavailable. The public data or shortlist may have changed; retry. No incomplete folder downloaded.';}
+   finally{exporting=false;controls.forEach(b=>b.disabled=false);}
+  }
+  if(shortlist){$('folder-text').addEventListener('click',()=>downloadFolder('text'));$('folder-json').addEventListener('click',()=>downloadFolder('json'));shortlist.hidden=false;updateCount();shortlist.addEventListener('toggle',()=>{if(shortlist.open)showShortlist();else{shortlistGeneration++;shortlistItems.removeAttribute('aria-busy');}});$('shortlist-clear').addEventListener('click',()=>{saved=[];persist('Shortlist cleared.',true);});window.addEventListener('storage',e=>{if(e.key===shortlistKey||e.key===null){saved=readShortlist(storage);showShortlist();}});}
   function render(append=false){if(!ready)return;
     const found=find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value,$('from').value,$('to').value,$('type').value);
  const url=new URL(location.href);for(const id of ['q','collection','conflict','sort','from','to','type']){const v=$(id).value;if(v)url.searchParams.set(id,v);else url.searchParams.delete(id);}if(url.href!==location.href)history.replaceState(null,'',url);

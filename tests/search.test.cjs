@@ -69,3 +69,17 @@ test('real published title supports initials plus typo suggestions without addin
 });
 
 test('shortlist stores only unique bounded public IDs and handles blocked storage',()=>{const store=new Map(),storage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)};assert.deepEqual(core.normaliseShortlist(['PR001-ANT-001','PR001-ANT-001','<bad>',42]),['PR001-ANT-001']);assert.equal(core.normaliseShortlist(Array.from({length:101},(_,i)=>'TEST-'+i)).length,100);assert.ok(core.writeShortlist(storage,['PR001-ANT-001','<bad>']));assert.deepEqual(core.readShortlist(storage),['PR001-ANT-001']);assert.ok(core.writeShortlist(storage,[]));assert.equal(store.size,0);assert.deepEqual(core.readShortlist({getItem(){throw Error('blocked')}}),[]);assert.equal(core.writeShortlist({setItem(){throw Error('blocked')}},['TEST-1']),false);});
+
+test('research folder resolves current public evidence and excludes unavailable IDs',async()=>{
+ const [rows,scope,paths,release,idx]=await Promise.all([get('data/records.json'),get('data/verification-scope.json'),get('data/record-paths.json'),get('data/release.json'),core.loadIndex(get)]);
+ const a=rows[0],b=rows[1],folder=core.researchFolder([b.id,a.id,b.id,'TEST-NOT-PUBLIC'],rows,scope,paths,release,idx);
+ assert.equal(folder.dataset_version,release.dataset_version);assert.equal(folder.unavailable_count,1);
+ assert.deepEqual(folder.records.map(r=>r.id),[b.id,a.id]);assert.deepEqual(folder.records[1].sources,a.sources);
+ assert.equal(folder.records[1].verification_scope,scope[a.id]);assert.equal(folder.records[1].reuse_notice,a.reuse_notice);assert.equal(folder.records[1].attribution,a.attribution);
+ assert.ok(folder.records[1].citation.includes(paths[a.id]));assert.ok(core.folderText(folder).includes(scope[a.id]));assert.ok(!JSON.stringify(folder).includes('TEST-NOT-PUBLIC'));
+ assert.throws(()=>core.researchFolder([a.id],rows,{...scope,[a.id]:''},paths,release,idx));
+ assert.throws(()=>core.researchFolder([a.id],rows,scope,{...paths,[a.id]:'0'.repeat(24)},release,idx));
+ assert.throws(()=>core.researchFolder([a.id],[{...a,summary:'Synthetic mismatch'},...rows.slice(1)],scope,paths,release,idx));
+ assert.throws(()=>core.researchFolder([a.id],rows,scope,paths,{...release,site_url:'https://example.invalid/'},idx));
+ assert.throws(()=>core.researchFolder([a.id],[{...a,sources:[{...a.sources[0],url:'https://user:secret@example.invalid/'}]},...rows.slice(1)],scope,paths,release,idx));
+});

@@ -72,6 +72,13 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.waitForFunction(()=>document.querySelector('#shortlist-items a'));
   assert.equal(await page.locator('#shortlist-items a').innerText(),first.title);
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('nz-national-heritage.shortlist.v1'))),[first.id]);
+  for(const [button,ext] of [['#folder-text','txt'],['#folder-json','json']]){
+   const [download]=await Promise.all([page.waitForEvent('download'),page.locator(button).click()]);
+   assert.equal(download.suggestedFilename(),'NZNH-research-folder-v'+json('data/release.json').dataset_version+'.'+ext);
+   const contents=fs.readFileSync(await download.path(),'utf8');
+   if(ext==='json'){const f=JSON.parse(contents);assert.equal(f.records.length,1);assert.equal(f.records[0].id,first.id);assert.deepEqual(f.records[0].sources,first.sources);assert.equal(f.records[0].verification_scope,json('data/verification-scope.json')[first.id]);}
+   else{assert.ok(contents.includes(first.id));assert.ok(contents.includes(first.sources[0].url));assert.ok(contents.includes(first.reuse_notice));}
+  }
   await page.locator('#shortlist-clear').click();
   assert.equal(await page.locator('#shortlist-count').innerText(),'0');
   assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.shortlist.v1')),null);

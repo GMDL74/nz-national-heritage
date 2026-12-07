@@ -350,3 +350,5 @@ body>header nav a[aria-current]{border-bottom-color:var(--gold)}
 /* Private browser-local research shortlist. */
 .research-shortlist{margin:1rem 0;padding:1rem;border:1px solid var(--line);border-top:3px solid #987d4b;background:var(--white)}.research-shortlist summary{font-weight:650;cursor:pointer;min-height:44px;display:list-item;padding:.5rem 0}.research-shortlist p{max-width:75ch}.research-shortlist ul{padding-left:1.3rem}.research-shortlist li{margin:.5rem 0}.research-shortlist button,.search-suggestions button{margin:.35rem .5rem;min-height:44px}.results button[data-save-record][aria-pressed=true]{border:2px solid var(--link);font-weight:700}.results button[data-save-record][aria-pressed=true]::after{content:' ✓'}.research-shortlist button:focus-visible,.research-shortlist summary:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 .shortlist-status:empty{margin:0}.shortlist-status:not(:empty){margin:.5rem 0 1rem}
+
+#folder-actions{border-top:1px solid var(--line);padding-top:.8rem;margin-top:.7rem}#folder-actions p{font-size:.9rem}#folder-actions button{margin:.3rem .5rem .3rem 0;text-align:left;overflow-wrap:anywhere}
