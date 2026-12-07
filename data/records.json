@@ -4384,5 +4384,152 @@
     "reuse_notice": "Original factual summary and source link only. No archival text, scans, images or third-party assets reproduced.",
     "status": "Reviewed factual summary",
     "metadata": {}
+  },
+  {
+    "id": "PR032-001",
+    "collection": "lost-voices",
+    "record_type": "document-summary",
+    "title": "Robert Hammond — letter to his father",
+    "summary": "The New Zealand Herald identified Robert Hammond as an Aucklander serving in the Cape Mounted Rifles and published a letter to his father describing anticipation of active service in South Africa.",
+    "date": "1899-10-30",
+    "date_type": "letter date reported in newspaper",
+    "sources": [
+      {
+        "source_id": "PR032-S-HERALD",
+        "title": "THE BOER WAR. — New Zealand Herald, 12 January 1900, p. 5",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/NZH19000112.2.48",
+        "locator": "Volume XXXVII, issue 11269, page 5; LETTER FROM AN AUCKLANDER IN THE CAPE MOUNTED RIFLES, lines 315–317"
+      }
+    ],
+    "attribution": "New Zealand Herald / Papers Past, National Library of New Zealand",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-002",
+    "collection": "service-memory",
+    "record_type": "document-summary",
+    "title": "Miss Clarke — nurse departing for South Africa",
+    "summary": "A January 1900 New Zealand Herald report from Waihi described Miss Clarke as an experienced nurse who had departed for the Cape on Christmas Eve with another nurse. The report attributed their outfitting and travel costs to a Sydney benefactor.",
+    "date": "1899",
+    "date_type": "reported departure year",
+    "sources": [
+      {
+        "source_id": "PR032-S-HERALD",
+        "title": "THE BOER WAR. — New Zealand Herald, 12 January 1900, p. 5",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/NZH19000112.2.48",
+        "locator": "Volume XXXVII, issue 11269, page 5; NURSES FOR SOUTH AFRICA, lines 311–312"
+      }
+    ],
+    "attribution": "New Zealand Herald / Papers Past, National Library of New Zealand",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-003",
+    "collection": "military-families",
+    "record_type": "document-summary",
+    "title": "Mrs Bodle — supplies for the South African War contingent",
+    "summary": "The New Zealand Herald reported that the Defence Department received bandages and sleeping clothes from Mrs Bodle of Ponsonby for the contingent.",
+    "date": "1900-01-12",
+    "date_type": "newspaper publication date",
+    "sources": [
+      {
+        "source_id": "PR032-S-HERALD",
+        "title": "THE BOER WAR. — New Zealand Herald, 12 January 1900, p. 5",
+        "url": "https://paperspast.natlib.govt.nz/newspapers/NZH19000112.2.48",
+        "locator": "Volume XXXVII, issue 11269, page 5; second contingent report, line 299"
+      }
+    ],
+    "attribution": "New Zealand Herald / Papers Past, National Library of New Zealand",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-004",
+    "collection": "lost-voices",
+    "record_type": "document-summary",
+    "title": "William Alfred Prince — letter home from France",
+    "summary": "NZHistory cites a letter from William Alfred Prince dated 6 May 1916, preserved at Auckland War Memorial Museum under reference MS2011/3. In the excerpt, Prince contrasts the cultivated French landscape with Egypt.",
+    "date": "1916-05-06",
+    "date_type": "letter date in published archival citation",
+    "sources": [
+      {
+        "source_id": "PR032-S-PRINCE",
+        "title": "New Zealand Division arrives in France",
+        "url": "https://nzhistory.govt.nz/page/new-zealand-division-arrives-france",
+        "locator": "Lines 14 and 18; footnote 2 cites MS2011/3 via Glyn Harper, Johnny Enzed (2015), p. 271"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-005",
+    "collection": "lost-voices",
+    "record_type": "document-summary",
+    "title": "Charlotte Le Gallais — hospital ship diary and letters",
+    "summary": "NZHistory describes Charlotte (Lottie) Le Gallais as a nurse on the first voyage of the hospital ship Maheno in 1915. Its account draws on her diary and correspondence and notes that delayed mail meant she learned of her brother Leddra’s death only in October.",
+    "date": "1915",
+    "date_type": "reported diary and nursing service year",
+    "sources": [
+      {
+        "source_id": "PR032-S-LOTTIE",
+        "title": "Lottie Le Gallais Great War Story",
+        "url": "https://nzhistory.govt.nz/media/video/lottie-le-gallais-great-war-story",
+        "locator": "Historical narrative lines 19–27; further sources lines 30–34"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-006",
+    "collection": "lost-voices",
+    "record_type": "document-summary",
+    "title": "George Bollinger — Gallipoli diary excerpts",
+    "summary": "NZHistory publishes excerpts from George Bollinger’s Gallipoli diary. His entry for 28 April records exhaustion, lack of food and thirst, including the sharing of drinking water with wounded men.",
+    "date": "1915-04-28",
+    "date_type": "date of published diary excerpt",
+    "sources": [
+      {
+        "source_id": "PR032-S-BOLLINGER",
+        "title": "George Bollinger",
+        "url": "https://nzhistory.govt.nz/media/photo/george-bollinger",
+        "locator": "Diary entry Wednesday 28 April, line 21; biography line 7"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
+  },
+  {
+    "id": "PR032-007",
+    "collection": "record-restoration",
+    "record_type": "document-summary",
+    "title": "George and Herman Bollinger — Ōmata memorial restoration",
+    "summary": "NZHistory’s Ōmata war memorial entry records the addition of George and Herman Bollinger to the First World War names on 15 November 2019. Its account attributes their original omission to German ancestry.",
+    "date": "2019-11-15",
+    "date_type": "reported memorial addition date",
+    "sources": [
+      {
+        "source_id": "PR032-S-OMATA",
+        "title": "Ōmata war memorial",
+        "url": "https://nzhistory.govt.nz/memorial/omata-war-memorial",
+        "locator": "Main historical account line 30; source leads lines 31–33; text credit Bruce Ringer, 2021"
+      }
+    ],
+    "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; Bruce Ringer",
+    "reuse_notice": "Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.",
+    "status": "Reviewed factual summary",
+    "metadata": {}
   }
 ]
