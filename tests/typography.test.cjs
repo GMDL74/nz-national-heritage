@@ -22,3 +22,6 @@ test('homepage font stylesheet applies only above mobile breakpoint',()=>{assert
 test('exhibitions font stylesheet applies only above mobile breakpoint',()=>{assert.ok(read('exhibitions.html').toString('utf8').includes('<link rel="stylesheet" href="assets/typography.css" media="(min-width: 761px)">'));});
 
 test('chronology retains desktop typography but avoids the optional font on mobile',()=>{assert.ok(read('timelines.html').toString('utf8').includes('<link rel="stylesheet" href="assets/typography.css" media="(min-width: 761px)">'));});
+
+
+test('Living Archive homepage presents six evidence-led research pathways without invented links',()=>{const h=read('index.html').toString('utf8');const section=h.match(/<section class="archive-pathways"[\s\S]*?<\/section>/)[0];const targets=[...section.matchAll(/<a class="pathway" href="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(targets,['people.html','maps.html','timelines.html','visual-archive.html','exhibitions.html','relationships.html']);assert.ok(section.includes('Shared sources and place mentions'));assert.ok(section.includes('recorded limitations'));const {browsePresentation}=require('../tools/browse.cjs');assert.equal(browsePresentation('index.html',h).match(/<section class="archive-pathways"[\s\S]*?<\/section>/)[0],section);});

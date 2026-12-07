@@ -12,3 +12,7 @@ All component blobs retained except shared tests/browser.cjs, whose four additiv
 ## Website usability reconciliation
 
 Added PR #37 exact head a94ff15ac1cafd3a40223edad43cee8fed3c6686, originally based on bf1830474e0df18ebabc3bb7ad1433b2b35870d1 (225 records). Five overlapping generated pages reconciled by applying uniquely matching, context-bounded presentation patches to current 230-record pages. Fourteen other nonoverlapping files copied by exact blob hash. Shared browser tests combined by inserting all four existing Infinity additive blocks (94 lines) into PR #37's test suite at unique original anchors. No data/records blobs changed. PR #37 remains unchanged. Fresh exact-head CI mandatory; earlier results not certification. Other concurrent branches excluded. No production merge, release approval or performance improvement asserted.
+
+## Living Archive discovery design increment
+
+Six balanced research entry points replace the prior five-card layout, adding the existing evidence connections directory as a first-class route. Responsive 3/2/1-column design uses existing palette, CSS and typography; no new font, image, third-party code or evidence claims. Generator and generated homepage changed in lockstep. Added exact route, idempotency, responsive layout and navigation assertions. No manual rendered visual acceptance claimed; fresh integrated CI required. Other concurrent branches remain excluded; production unchanged.

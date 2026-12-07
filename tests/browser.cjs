@@ -24,7 +24,12 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.goto(base+'index.html');await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(()=>document.activeElement.getAttribute('href')),'#main','skip link first focus');
   await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'main','skip link moves focus');
-  await page.locator('.menu-toggle').click();assert.equal(await page.locator('.mobile-menu').evaluate(el=>el.open),true);assert.ok(await page.locator('#primary-navigation').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('.mobile-menu').evaluate(el=>el.open),false);assert.equal(await page.locator('#primary-navigation').isVisible(),false);assert.equal(await page.locator('.pathway').count(),5);
+  await page.locator('.menu-toggle').click();assert.equal(await page.locator('.mobile-menu').evaluate(el=>el.open),true);assert.ok(await page.locator('#primary-navigation').isVisible());await page.keyboard.press('Escape');assert.equal(await page.locator('.mobile-menu').evaluate(el=>el.open),false);assert.equal(await page.locator('#primary-navigation').isVisible(),false);assert.equal(await page.locator('.pathway').count(),6);
+  const pathwayLinks=['people.html','maps.html','timelines.html','visual-archive.html','exhibitions.html','relationships.html'];
+  assert.deepEqual(await page.locator('.pathway').evaluateAll(es=>es.map(e=>e.getAttribute('href'))),pathwayLinks);
+  for(const [width,cols] of [[320,1],[560,2],[768,3],[1440,3]]){await page.setViewportSize({width,height:900});assert.equal(await page.locator('.pathway-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),cols);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);}
+  await page.setViewportSize({width:320,height:900});await page.getByRole('link',{name:'Evidence connections Shared sources and place mentions'}).click();assert.equal(page.url(),base+'relationships.html');assert.ok(await page.locator('[data-filter-panel]').isVisible());await page.goto(base+'index.html');
+  console.log('PASS: six homepage research pathways, responsive grid and evidence discovery navigation.');
   await page.locator('input[name=q]').fill(first.title);await page.locator('form[role=search] button').click();
   await page.waitForURL(/search\.html\?q=/);
   await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
