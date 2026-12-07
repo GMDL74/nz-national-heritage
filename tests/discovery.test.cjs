@@ -70,3 +70,22 @@ test('directory share control is explicit and restores filters without writing l
  q.value='';q.events.input();assert.equal(output.hidden,true);assert.equal(field.value,'');
  win.location.hash='';win.events.hashchange();assert.equal(records.every(r=>!r.hidden),true);
 });
+
+test('native discovery navigation scrolls to a previously hidden target after restoring shared filters',()=>{
+ const {initialiseDiscovery}=require('../assets/discovery-filter.js');
+ function el(){return {children:[],events:{},hidden:false,value:'',append(...x){this.children.push(...x)},addEventListener(n,f){this.events[n]=f},focus(){},select(){}}}
+ const q=Object.assign(el(),{id:'place-query'}),count=el(),panel=el(),win=el();
+ const target={id:'place-example',textContent:'Example place',dataset:{},scrollIntoView(){this.scrolled=true}};
+ const other={id:'place-other',textContent:'Other place',dataset:{}};
+ const list={querySelectorAll:()=>[target,other]};
+ panel.parentElement={querySelector:()=>list};panel.querySelector=s=>({'[data-filter-query]':q,'[data-filter-count]':count}[s]);
+ const doc={querySelectorAll:()=>[panel],createElement:el,addEventListener(n,f){this.listener=f;}};
+ win.location={href:'https://example.invalid/maps.html#filters?q=Other',hash:'#filters?q=Other'};
+ initialiseDiscovery(doc,win);assert.equal(target.hidden,true);
+ win.location.hash='#place-example';win.events.hashchange();
+ assert.equal(target.hidden,false);assert.equal(target.scrolled,true);assert.equal(q.value,'');
+ q.value='Other';q.events.input();assert.equal(target.hidden,true);
+ const a={getAttribute:()=> '#place-example',hasAttribute:()=>false,target:''},event={button:0,target:{closest:()=>a}};
+ doc.listener({...event,ctrlKey:true});assert.equal(target.hidden,true);
+ doc.listener(event);assert.equal(target.hidden,false);assert.equal(q.value,'');
+});

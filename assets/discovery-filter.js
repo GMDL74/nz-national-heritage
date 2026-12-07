@@ -35,16 +35,24 @@ function initialiseDiscovery(doc,win){
    entries.forEach((el,i)=>{el.hidden=!(terms.every(t=>texts[i].includes(t))&&(!group||el.dataset.evidenceGroup===group));if(!el.hidden)n++;});
    count.textContent=n+' of '+entries.length+' entries';hideLink();
   };
+  const clear=()=>{q.value='';if(kind)kind.value='';apply();};
+  const nativeTarget=hash=>/^#(?:place|connection)-[A-Za-z0-9-]+$/.test(hash)?entries.find(el=>el.id===hash.slice(1)):undefined;
   let hadFilter=false;
-  const restore=()=>{const state=filterState(win.location.hash,allowed);
-   if(state||hadFilter){q.value=state?state.q:'';if(kind)kind.value=state?state.kind:'';apply();}
+  const restore=()=>{const state=filterState(win.location.hash,allowed),target=nativeTarget(win.location.hash),wasHidden=!!target?.hidden;
+   if(state){q.value=state.q;if(kind)kind.value=state.kind;apply();}
+   else if(hadFilter)clear();
    hadFilter=!!state;
-   // A direct group link takes precedence over a filter that hides that group.
-   if(!state&&win.location.hash.startsWith('#connection-')){const target=entries.find(el=>el.id===win.location.hash.slice(1));if(target&&target.hidden){q.value='';if(kind)kind.value='';apply();target.scrollIntoView();}}
+   // Record hidden state before clearing filters so native scrolling is recovered.
+   if(!state&&wasHidden){if(target.hidden)clear();target.scrollIntoView();}
   };
   button.addEventListener('click',()=>{field.value=filterLink(win.location.href,q.value,kind?kind.value:'',allowed);output.hidden=false;field.focus();field.select();});
-  // Native place links must still work when a filter has hidden their target.
-  if(list.classList.contains('geo-cards'))doc.addEventListener('click',event=>{const a=event.target.closest('a[href^="#place-"]');if(!a)return;const target=doc.getElementById(a.getAttribute('href').slice(1));if(target&&target.hidden){q.value='';if(kind)kind.value='';apply();}});
+  // Repeated native anchor clicks may not dispatch hashchange. Reveal before
+  // default navigation, but leave modified/new-tab clicks untouched.
+  if(entries.some(el=>el.id&&/^(?:place|connection)-/.test(el.id)))doc.addEventListener('click',event=>{
+   if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+   const a=event.target.closest?.('a[href^="#place-"],a[href^="#connection-"]');if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;
+   const target=nativeTarget(a.getAttribute('href'));if(target?.hidden){clear();target.scrollIntoView();}
+  });
   q.maxLength=queryLimit;q.addEventListener('input',apply);if(kind)kind.addEventListener('change',apply);
   win.addEventListener('hashchange',restore);restore();panel.hidden=false;apply();
  });
