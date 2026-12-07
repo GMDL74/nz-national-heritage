@@ -1,0 +1,10 @@
+# OMEGA INFINITY integrated engineering candidate
+
+7 December 2026 NZDT. Public baseline 78a92b19ac5aa151f9748c24132dbdbe1501e34a, dataset v1.14.0. Exact component heads:
+
+- PR #41: d81b399c8d13a8d358058e90369b73ef05c29f09
+- PR #42: 3c46cfb3e2643b5399064c7ee1a53a1784c0c677
+- PR #43: b8abf4a91222fff7cf6ee138d1aab7b20900be04
+- PR #44: ee66c9e22f907c2bf1c6bfbf028e77f5d1bcbd4b
+
+All component blobs retained except shared tests/browser.cjs, whose four additive blocks (94 total lines) were reconciled against the common base without removing original test lines. No historical data, generated HTML, images or release metadata changed. Independent branches retained. Other concurrent work excluded; must reconcile before production release. Fresh exact-head integrated CI, manual review, performance exception review and applicable release approval required. No publication implied.

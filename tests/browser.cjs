@@ -51,6 +51,11 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
    const exported=fs.readFileSync(await download.path(),'utf8');
    assert.ok(exported.includes(first.id));assert.ok(exported.includes(json('data/release.json').dataset_version));assert.ok(exported.includes('Verification scope:'));
   }
+  const [evidenceDownload]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download evidence snapshot (JSON)',exact:true}).click()]);
+  const evidence=JSON.parse(fs.readFileSync(await evidenceDownload.path(),'utf8'));
+  assert.equal(evidenceDownload.suggestedFilename(),'NZNH-'+first.id+'-v'+json('data/release.json').dataset_version+'-evidence.json');
+  assert.equal(evidence.record_id,first.id);assert.equal(evidence.summary,first.summary);assert.equal(evidence.verification_scope,json('data/verification-scope.json')[first.id]);assert.deepEqual(evidence.sources,first.sources);assert.equal(evidence.attribution,first.attribution);assert.equal(evidence.reuse_notice,first.reuse_notice);
+  console.log('PASS: downloadable record evidence snapshot preserves reviewed public sources and limits.');
   const correction=page.getByRole('link',{name:'Prepare a record-specific correction email'});
   assert.ok(decodeURIComponent(await correction.getAttribute('href')).includes('Record: '+first.id));
   await page.goto(base+'search.html?q=Hardhm&collection=gallantry');
@@ -170,6 +175,40 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   assert.equal(await page.locator('#results article').count(),Math.min(25,rows.length));
   await page.setViewportSize({width:320,height:800});await page.goto(base+'visual-archive.html');assert.equal(await page.locator('.editorial-gallery img').count(),json('data/responsive-visuals.json').length);for(const im of await page.locator('.editorial-gallery img').all()){await im.scrollIntoViewIfNeeded();await im.evaluate(el=>el.decode());assert.ok(await im.evaluate(el=>el.naturalWidth>0&&el.naturalHeight>0&&el.currentSrc.endsWith('.webp')));}await page.setViewportSize({width:1440,height:900});await page.reload();for(const im of await page.locator('.editorial-gallery img').all()){await im.scrollIntoViewIfNeeded();await im.evaluate(el=>el.decode());assert.ok(await im.evaluate(el=>el.currentSrc.endsWith('.jpg')&&el.naturalWidth===Number(el.getAttribute('width'))&&el.naturalHeight===Number(el.getAttribute('height'))));}await page.setViewportSize({width:320,height:800});await page.goto(base+'index.html');assert.equal(await page.locator('.editorial-hero img').count(),1);assert.equal(await page.locator('.editorial-card img').count(),4);assert.equal(await page.locator('.archive-metrics .metric').count(),2);assert.equal(await page.locator('.home-footer .footer-group').count(),3);assert.equal(await page.locator('.editorial-hero img').getAttribute('src')===await page.locator('.editorial-card img').nth(2).getAttribute('src'),false,'distinct hero and Lost Voices images');await page.goto(base+'collections/lifesaving.html');assert.equal(await page.locator('.editorial-banner img').count(),1);await page.goto(base+'collections/oral-history.html');assert.equal(await page.locator('.source-feature').count(),2);await page.goto(base+'collections/record-restoration.html');assert.equal(await page.locator('.source-feature').count(),1);await page.goto(base+'visual-archive.html');assert.equal(await page.locator('.visual-index li').count(),json('data/responsive-visuals.json').length);assert.equal(await page.locator('.inspect-image').count(),json('data/responsive-visuals.json').length);await page.locator('.inspect-image').first().click();assert.ok(await page.locator('#archive-viewer').isVisible());await page.locator('.viewer-image').evaluate(el=>el.decode());assert.ok(await page.locator('.viewer-caption a').count()>0);await page.locator('.viewer-tools button').nth(2).click();assert.equal(await page.locator('.viewer-tools button').nth(2).getAttribute('aria-pressed'),'true');await page.locator('.viewer-tools button').nth(1).click();assert.equal(await page.locator('.viewer-status').innerText(),'Image 2 of '+json('data/responsive-visuals.json').length);assert.equal(await page.locator('.viewer-tools button').nth(2).getAttribute('aria-pressed'),'false');await page.keyboard.press('Escape');assert.equal(await page.locator('#archive-viewer').isVisible(),false);assert.ok(await page.locator('.inspect-image').first().evaluate(el=>document.activeElement===el));await page.locator('.visual-index a[href="#visual-mount-lifesaving-2008"]').click();assert.equal(await page.evaluate(()=>location.hash),'#visual-mount-lifesaving-2008');assert.ok(await page.locator('#visual-mount-lifesaving-2008').isVisible());await page.goto(base+'maps.html');assert.equal(await page.locator('.photo-grid img').count(),2);for(const im of await page.locator('.photo-grid img').all()){await im.scrollIntoViewIfNeeded();await im.evaluate(el=>el.decode());assert.ok(await im.evaluate(el=>el.naturalWidth===Number(el.getAttribute('width'))&&el.naturalHeight===Number(el.getAttribute('height'))));}assert.equal(await page.locator('.polar-grid a').count(),2);await page.locator('.polar-grid a').first().click();assert.equal(await page.evaluate(()=>location.hash),'#place-scott-base');assert.ok(await page.locator('#place-scott-base').isVisible());await page.locator('#place-query').fill('Campbell Island');assert.equal(await page.locator('[data-filter-list] article:visible').count(),1);await page.locator('#place-query').fill('Scott Base');assert.ok(await page.locator('#place-scott-base').isVisible());assert.ok(await page.locator('#place-ross-ice-shelf').isVisible());
   await page.goto(base+'relationships.html');await page.locator('#connection-kind').selectOption('shared-source');assert.ok(await page.locator('[data-evidence-group="shared-source"]:visible').count()>0);assert.equal(await page.locator('[data-evidence-group="shared-place-mention"]:visible').count(),0);
+
+  // Infinity: actual visitor interactions, fragment restoration and native fallback.
+  for(const spec of [
+   {file:'people.html',query:'#people-query',value:'Hardham',kind:'#people-kind',group:'gallantry'},
+   {file:'maps.html',query:'#place-query',value:'Campbell Island'},
+   {file:'relationships.html',query:'#connection-query',value:'Scott Base',kind:'#connection-kind',group:'shared-place-mention'}
+  ]){
+   await page.goto(base+spec.file);
+   const q=page.locator(spec.query),button=page.getByRole('button',{name:'Create shareable filter link'}),field=page.getByLabel('Shareable link');
+   await q.fill(spec.value);if(spec.kind)await page.locator(spec.kind).selectOption(spec.group);
+   assert.equal(page.url(),base+spec.file,'ordinary typing does not mutate location');
+   assert.equal(await field.isVisible(),false);
+   const visible=await page.locator('[data-filter-list] article:visible').count();assert.ok(visible>0,spec.file);
+   await button.focus();await page.keyboard.press('Enter');assert.ok(await field.isVisible());
+   assert.equal(await field.evaluate(el=>document.activeElement===el&&el.readOnly),true);
+   const link=await field.inputValue(),u=new URL(link);assert.equal(u.search,'');assert.ok(u.hash.startsWith('#filters?'));
+   assert.equal(new URLSearchParams(u.hash.slice(9)).get('q'),spec.value);
+   assert.equal(page.url(),base+spec.file,'creating link does not navigate');
+   await q.fill('SYNTHETIC-NO-MATCH');assert.equal(await field.isVisible(),false);
+   assert.equal(await page.locator('[data-filter-list] article:visible').count(),0);
+   await page.goto(link);assert.equal(await q.inputValue(),spec.value);
+   if(spec.kind)assert.equal(await page.locator(spec.kind).inputValue(),spec.group);
+   assert.equal(await page.locator('[data-filter-list] article:visible').count(),visible);
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,spec.file+' filtered view width');
+   await page.goto(base+spec.file);assert.equal(await q.inputValue(),'');
+  }
+  await page.goto(base+'maps.html#filters?q=Campbell+Island');
+  assert.equal(await page.locator('#place-scott-base').isVisible(),false);
+  await page.locator('.polar-grid a[href="#place-scott-base"]').click();
+  assert.equal(await page.evaluate(()=>location.hash),'#place-scott-base');
+  assert.ok(await page.locator('#place-scott-base').isVisible());
+  assert.equal(await page.locator('#place-query').inputValue(),'');
+  console.log('PASS: actual browser shareable discovery links, keyboard activation, explicit privacy boundary and native anchors.');
+
   await page.goto(base+'exhibitions.html');const roomCount=json('data/collections.json').filter(c=>rows.some(r=>r.collection===c.id)).length;assert.equal(await page.locator('.room-index a').count(),roomCount);assert.equal(await page.locator('.reading-room').count(),roomCount);assert.equal(await page.locator('.reading-room article.feature-record').count(),rows.length);assert.ok(await page.locator('.room-photo img').count()>0);await page.locator('.room-index a').first().click();assert.equal(await page.evaluate(()=>location.hash),'#exhibit-lost-voices');const firstMore=page.locator('.room-more').first();assert.equal(await firstMore.evaluate(el=>el.open),false);await firstMore.locator('summary').click();assert.equal(await firstMore.evaluate(el=>el.open),true);assert.ok(await firstMore.locator('article').first().isVisible());await firstMore.locator('summary').click();
   await page.goto(base+'people.html');const profiles=rows.filter(r=>r.record_type==='award-profile');assert.equal(await page.locator('.people-grid article').count(),profiles.length);await page.locator('#people-query').fill('Hardham');assert.equal(await page.locator('.people-grid article:visible').count(),1);await page.locator('#people-query').fill('');await page.locator('#people-kind').selectOption('gallantry');assert.equal(await page.locator('.people-grid article:visible').count(),profiles.filter(r=>r.collection==='gallantry').length);await page.locator('#people-kind').selectOption('');assert.equal(await page.locator('.people-grid article:visible').count(),profiles.length);assert.equal(await page.locator('.people-portrait img').count(),1);await page.locator('.people-portrait img').evaluate(el=>el.decode());
   await page.goto(base+'timelines.html');assert.equal(await page.locator('.timeline-list li').count(),rows.length);await page.locator('.decade-grid a').first().click();assert.ok((await page.evaluate(()=>location.hash)).startsWith('#timeline-'));await page.locator('#timeline-collection').selectOption('gallantry');assert.equal(await page.locator('.timeline-list li:visible').count(),rows.filter(r=>r.collection==='gallantry').length);await page.locator('#timeline-reset').click();await page.locator('#timeline-query').fill('Hardham');assert.ok(await page.locator('.timeline-list li:visible').count()>0);await page.locator('#timeline-reset').click();const sample=rows.find(r=>/^\d{4}–\d{4}$/.test(r.date));if(sample){const endYear=sample.date.slice(-4);await page.locator('#timeline-from').fill(endYear);await page.locator('#timeline-to').fill(endYear);assert.ok(await page.locator('#timeline-'+json('data/record-paths.json')[sample.id]).isVisible());}await page.locator('#timeline-reset').click();const dateType=rows[0].date_type;await page.locator('#timeline-type').selectOption(dateType);assert.equal(await page.locator('.timeline-list li:visible').count(),rows.filter(r=>r.date_type===dateType).length);await page.locator('#timeline-reset').click();assert.equal(await page.locator('.timeline-list li:visible').count(),rows.length);
@@ -190,10 +229,65 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
     if(reportDir){fs.mkdirSync(reportDir,{recursive:true});await page.screenshot({path:path.join(reportDir,p.replaceAll('/','-')+'-'+width+'.png'),fullPage:true});}
    }
   }
+
+  // Evidence Lens: inspect the actual reviewed gallery, and isolate deliberate decode failure.
+  await page.setViewportSize({width:320,height:800});
+  await page.goto(base+'visual-archive.html');
+  const firstFigure=page.locator('div.editorial-gallery figure.editorial-gallery').first();
+  const firstAnchor=await firstFigure.getAttribute('id');
+  const firstCaption=await firstFigure.locator('figcaption').innerText();
+  await firstFigure.locator('.inspect-image').click();
+  const viewer=page.locator('#archive-viewer'),reference=viewer.getByLabel('Shareable image and provenance link');
+  await viewer.locator('.viewer-image').evaluate(el=>el.decode());
+  await viewer.getByRole('button',{name:'Create image reference link'}).focus();
+  await page.keyboard.press('Enter');
+  assert.ok(await reference.isVisible());assert.equal(await reference.inputValue(),base+'visual-archive.html#'+firstAnchor);
+  assert.ok(await reference.evaluate(el=>el.readOnly&&el===document.activeElement));
+  assert.equal(page.url(),base+'visual-archive.html');
+  assert.equal(await viewer.locator('.viewer-caption').innerText(),firstCaption);
+  await viewer.getByRole('button',{name:'Next',exact:true}).click();
+  assert.equal(await reference.isVisible(),false);assert.equal(await reference.inputValue(),'');
+  await viewer.getByRole('button',{name:'Close',exact:true}).click();
+  await page.goto(base+'visual-archive.html#'+firstAnchor);
+  assert.ok(await page.locator('#'+firstAnchor).isVisible());
+  assert.ok(await page.locator('#'+firstAnchor+' figcaption a').count()>0);
+  // Do not contaminate the primary browser's unexpected-error accounting.
+  const failureContext=await browser.newContext({viewport:{width:320,height:800}});
+  try{
+   const failurePage=await failureContext.newPage();
+   // Corrupt just the first full-resolution JPEG response, not the local WebP thumbnail.
+   const failPath=await firstFigure.locator(':scope > a').evaluate(el=>el.href);
+   await failurePage.route(failPath,route=>route.fulfill({status:200,contentType:'image/jpeg',body:'synthetic invalid JPEG bytes'}));
+   await failurePage.goto(base+'visual-archive.html');
+   await failurePage.locator('.inspect-image').first().click();
+   const failed=failurePage.locator('#archive-viewer');
+   await failed.locator('.viewer-load-status').filter({hasText:'could not load'}).waitFor({state:'visible'});
+   assert.equal(await failed.getByRole('button',{name:'Zoom in'}).isDisabled(),true);
+   assert.equal(await failed.locator('.viewer-caption').innerText(),firstCaption);
+   assert.equal(await failed.locator('.viewer-original').getAttribute('href'),failPath);
+   await failed.getByRole('button',{name:'Create image reference link'}).click();
+   assert.equal(await failed.getByLabel('Shareable image and provenance link').inputValue(),base+'visual-archive.html#'+firstAnchor);
+   await failed.getByRole('button',{name:'Next',exact:true}).click();
+   await failed.locator('.viewer-image').evaluate(el=>el.decode());
+   await failurePage.waitForFunction(()=>document.querySelector('.viewer-load-status').textContent==='');
+   assert.equal(await failed.getByRole('button',{name:'Zoom in'}).isDisabled(),false);
+   await failurePage.keyboard.press('Escape');
+   assert.equal(await failed.isVisible(),false);
+  }finally{await failureContext.close();}
+  console.log('PASS: Evidence Lens provenance links, keyboard creation, actual decode failure and recovery.');
+
   assert.deepEqual([...externalRequests],[],'unsolicited third-party network requests');
   console.log('PASS: no third-party HTTP(S) requests in automated public browsing and responsive checks.');
   await ctx.close();
   const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:900}}),np=await nojs.newPage();
+
+  for(const spec of ['people.html','maps.html','relationships.html']){
+   await np.goto(base+spec+'#filters?q=SYNTHETIC-NO-MATCH');
+   assert.equal(await np.getByRole('button',{name:'Create shareable filter link'}).count(),0);
+   assert.equal(await np.locator('[data-filter-list] article:visible').count(),await np.locator('[data-filter-list] article').count());
+   assert.ok(await np.locator('[data-filter-list] article').count()>0);
+  }
+
   await np.goto(base+'search.html');await np.locator('.search-fallback summary').click();
   assert.equal(await np.locator('.search-fallback a:visible').count(),rows.length);
   await np.goto(base+record);assert.ok((await np.locator('main').innerText()).includes(first.id));

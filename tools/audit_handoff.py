@@ -103,8 +103,12 @@ def compare(baseline,incoming,receipt):
     require(isinstance(receipt['withdrawal_ids'],list) and all(isinstance(x,str) for x in receipt['withdrawal_ids']) and sorted(receipt['withdrawal_ids'])==removed,'Removal requires exact canonical withdrawal review')
     require(all(old_paths[i]==paths[i] for i in set(old)&set(new)),'Existing public URL changed')
     require(not (set(old_paths.values())&{paths[i] for i in added}),'Retired or existing URL reused')
+    old_version=tuple(map(int,old_rel['dataset_version'].split('.')))
+    new_version=tuple(map(int,rel['dataset_version'].split('.')))
+    # Even a metadata-only handoff must not move the public dataset version backwards.
+    require(new_version>=old_version,'Dataset version rollback is not a normal handoff')
     if added or removed or changed or baseline['collections.json']!=incoming['collections.json']:
-        require(tuple(map(int,rel['dataset_version'].split('.')))>tuple(map(int,old_rel['dataset_version'].split('.'))),'Changed dataset needs increased version')
+        require(new_version>old_version,'Changed dataset needs increased version')
     return {'status':'STRUCTURAL PASS — NOT PUBLICATION APPROVAL','dataset_version':rel['dataset_version'],'record_count':len(new),'added_ids':added,'changed_ids':changed,'withdrawn_ids':removed,'unchanged_count':len(new)-len(added)-len(changed),'approved_file_sha256':hashes,'withdrawal_redirect_review_required':bool(removed),'limitations':['Receipt digests check exact bytes only; canonical review validity and current evidence fingerprint must be verified privately.','No rights, historical truth, personal privacy, cultural authority or publication approval is independently established.','Do not upload the receipt or audit report to public Git.']}
 def main():
     p=argparse.ArgumentParser(description=__doc__)
