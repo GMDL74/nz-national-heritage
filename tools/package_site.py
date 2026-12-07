@@ -37,6 +37,7 @@ def files():
     for p in ROOT.glob('google*.html'):
         if re.fullmatch(r'google[a-f0-9]+\.html',p.name) and p.read_text(encoding='utf-8').strip()=='google-site-verification: '+p.name: names.add(p.name)
     for item in read('data/media.json')+read('data/photograph-gallery.json')+read('data/editorial-visuals.json')+read('data/responsive-visuals.json'): names.add(item['file'])
+    names.update(['assets/research-gateway.js','assets/research-gateway.css'])
     payload={}
     for p in sorted(names):
         target=ROOT/p

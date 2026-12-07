@@ -190,6 +190,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
     if(reportDir){fs.mkdirSync(reportDir,{recursive:true});await page.screenshot({path:path.join(reportDir,p.replaceAll('/','-')+'-'+width+'.png'),fullPage:true});}
    }
   }
+  await page.goto(base+'research-directory.html');await page.locator('#gateway-query').fill('genealogy');assert.ok(await page.locator('.resource-list li:visible').count()>0);assert.ok(await page.locator('.resource-list li:visible').count()<127);await page.locator('#gateway-clear').click();assert.equal(await page.locator('.resource-list li:visible').count(),127);await page.locator('#gateway-category').selectOption('family-migration');assert.equal(await page.locator('.resource-list li:visible').count(),13);await page.locator('#gateway-external-query').fill('Māori & Wellington');assert.equal(await page.locator('#gateway-papers').evaluate(a=>new URL(a.href).searchParams.get('query')),'Māori & Wellington');await page.locator('#gateway-clear').click();const gatewayDownload=page.waitForEvent('download');await page.locator('#gateway-export').click();assert.equal((await gatewayDownload).suggestedFilename(),'nz-national-heritage-research-resources.csv');
   assert.deepEqual([...externalRequests],[],'unsolicited third-party network requests');
   console.log('PASS: no third-party HTTP(S) requests in automated public browsing and responsive checks.');
   await ctx.close();
