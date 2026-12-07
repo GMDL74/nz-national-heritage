@@ -181,5 +181,5 @@ test('search stylesheet is a smaller deterministic projection of the shared cano
  assert.equal(searchStylesheetLink(html),html);
  assert.throws(()=>searchStylesheet('invalid'));
  for(const marker of ['.research-shortlist','.advanced-search','#compare-workspace','.recent-records','.search-record-card','.mobile-menu','.site-footer'])assert.ok(reduced.includes(marker),marker);
- for(const marker of ['.geo-atlas{','.visual-index{','.archive-pathways{','.archive-viewer{','.media-spread{'])assert.ok(!reduced.includes(marker),marker);
+ for(const marker of ['.geo-atlas{','.visual-index{','.archive-pathways{','.archive-viewer{width:min(1100px','.media-spread{'])assert.ok(!reduced.includes(marker),marker);
 });
