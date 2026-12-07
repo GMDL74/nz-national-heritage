@@ -1,0 +1,38 @@
+name: Heritage gateway link health
+on:
+  pull_request:
+    paths:
+      - research-directory.html
+      - tools/audit_gateway_links.py
+      - tools/gateway-audit-hosts.json
+      - tests/test_gateway_links.py
+      - .github/workflows/gateway-link-health.yml
+  schedule:
+    - cron: '19 17 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gateway-health-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test audit rules
+        run: python3 -m unittest discover -s tests -p test_gateway_links.py
+      - name: Validate directory offline
+        run: python3 tools/audit_gateway_links.py --offline --output "$RUNNER_TEMP/gateway-offline.json"
+      - name: Check live links on main
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python3 tools/audit_gateway_links.py --output "$RUNNER_TEMP/gateway-live.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: gateway-link-health
+          path: ${{ runner.temp }}/gateway-*.json
+          retention-days: 30

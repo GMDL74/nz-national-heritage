@@ -50,7 +50,7 @@ function initialiseDiscovery(doc,win){
   // default navigation, but leave modified/new-tab clicks untouched.
   if(entries.some(el=>el.id&&/^(?:place|connection)-/.test(el.id)))doc.addEventListener('click',event=>{
    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-   const a=event.target.closest?.('a[href^="#place-"],a[href^="#connection-"]');if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;
+   const a=event.target.closest?.('a[href^="#place-"],a[href^="#connection-"]');if(!a||a.hasAttribute('download')||(a.getAttribute('target')&&!/^_self$/i.test(a.getAttribute('target'))))return;
    const target=nativeTarget(a.getAttribute('href'));if(target?.hidden){clear();target.scrollIntoView();}
   });
   q.maxLength=queryLimit;q.addEventListener('input',apply);if(kind)kind.addEventListener('change',apply);

@@ -85,7 +85,7 @@ test('native discovery navigation scrolls to a previously hidden target after re
  win.location.hash='#place-example';win.events.hashchange();
  assert.equal(target.hidden,false);assert.equal(target.scrolled,true);assert.equal(q.value,'');
  q.value='Other';q.events.input();assert.equal(target.hidden,true);
- const a={getAttribute:()=> '#place-example',hasAttribute:()=>false,target:''},event={button:0,target:{closest:()=>a}};
+ const a={getAttribute:name=>name==='href'?'#place-example':null,hasAttribute:()=>false,target:{baseVal:''}},event={button:0,target:{closest:()=>a}};
  doc.listener({...event,ctrlKey:true});assert.equal(target.hidden,true);
  doc.listener(event);assert.equal(target.hidden,false);assert.equal(q.value,'');
 });

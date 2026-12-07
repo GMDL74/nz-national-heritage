@@ -259,7 +259,9 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   }
   await page.goto(base+'maps.html#filters?q=Campbell+Island');
   assert.equal(await page.locator('#place-scott-base').isVisible(),false);
+  await page.evaluate(()=>{window.__heritageMapHashReady=false;window.addEventListener('hashchange',()=>{window.__heritageMapHashReady=true;},{once:true});});
   await page.locator('.polar-grid a[href="#place-scott-base"]').click();
+  await page.waitForFunction(()=>window.__heritageMapHashReady===true);
   assert.equal(await page.evaluate(()=>location.hash),'#place-scott-base');
   assert.ok(await page.locator('#place-scott-base').isVisible());
   assert.equal(await page.locator('#place-query').inputValue(),'');
@@ -391,6 +393,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   }finally{await failureContext.close();}
   console.log('PASS: Evidence Lens provenance links, keyboard creation, actual decode failure and recovery.');
 
+  await page.goto(base+'research-directory.html');await page.locator('#gateway-query').fill('genealogy');assert.ok(await page.locator('.resource-list li:visible').count()>0);assert.ok(await page.locator('.resource-list li:visible').count()<127);await page.locator('#gateway-clear').click();assert.equal(await page.locator('.resource-list li:visible').count(),127);await page.locator('#gateway-category').selectOption('family-migration');assert.equal(await page.locator('.resource-list li:visible').count(),13);await page.locator('#gateway-external-query').fill('Māori & Wellington');assert.equal(await page.locator('#gateway-papers').evaluate(a=>new URL(a.href).searchParams.get('query')),'Māori & Wellington');await page.locator('#gateway-clear').click();const gatewayDownload=page.waitForEvent('download');await page.locator('#gateway-export').click();assert.equal((await gatewayDownload).suggestedFilename(),'nz-national-heritage-research-resources.csv');
   assert.deepEqual([...externalRequests],[],'unsolicited third-party network requests');
   console.log('PASS: no third-party HTTP(S) requests in automated public browsing and responsive checks.');
   await ctx.close();

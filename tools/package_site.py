@@ -65,6 +65,7 @@ def files():
             name=item['file']
             require(isinstance(name,str) and re.fullmatch(r'assets/'+folder+r'/[a-z0-9][a-z0-9-]*\.(?:jpg|jpeg|png|webp)',name),'Unexpected registered media path')
             names.add(name)
+    names.update(['assets/research-gateway.js','assets/research-gateway.css'])
     payload={}
     for p in sorted(names):
         payload[p]=checked_public_path(ROOT,p).read_bytes()

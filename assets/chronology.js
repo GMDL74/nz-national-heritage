@@ -53,7 +53,7 @@ if(typeof document!=='undefined')(()=>{
  }
  document.addEventListener('click',event=>{
   if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-  const a=event.target.closest?.('a[href^="#timeline-"]');if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self'))return;
+  const a=event.target.closest?.('a[href^="#timeline-"]');if(!a||a.hasAttribute('download')||(a.getAttribute('target')&&!/^_self$/i.test(a.getAttribute('target'))))return;
   const target=nativeTarget(a.getAttribute('href'));if(target?.hidden){clear();target.scrollIntoView();}
  });
  button.addEventListener('click',()=>{if(button.disabled)return;field.value=chronologyLink(location.href,state(),collections,types,min,max);output.hidden=false;field.focus();field.select();});
