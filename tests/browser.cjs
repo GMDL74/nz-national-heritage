@@ -29,6 +29,14 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.waitForURL(/search\.html\?q=/);
   await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.ok((await page.locator('#results').innerText()).includes(first.title),'homepage search result');
+  assert.ok(await page.locator('#research-tools').isVisible());
+  const searchLayout=await page.evaluate(()=>{const q=document.querySelector('.controls'),tools=document.querySelector('#research-tools'),result=document.querySelector('#results');return !!(q.compareDocumentPosition(tools)&Node.DOCUMENT_POSITION_FOLLOWING)&&!!(tools.compareDocumentPosition(result)&Node.DOCUMENT_POSITION_FOLLOWING);});
+  assert.ok(searchLayout,'search controls precede research tools and results');
+  const firstCard=page.locator('#results .search-record-card').first();
+  assert.equal(await firstCard.locator('h3 a').innerText(),first.title);
+  assert.ok((await firstCard.locator('.search-record-status').innerText()).includes(first.id));
+  assert.ok((await firstCard.locator('.search-record-date').innerText()).includes(first.date_type));
+
   await page.locator('#q').fill(first.id);
   await page.waitForFunction(()=>document.querySelector('#count').textContent.includes('1 of'));
   await page.locator('#results article a').first().click();await page.waitForURL('**/'+record);
