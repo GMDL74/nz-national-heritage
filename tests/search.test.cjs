@@ -125,3 +125,16 @@ test('recent record history is opt-in, deduplicated, bounded and separate from s
  assert.equal(core.recentState({getItem(){throw Error('blocked')}}).available,false);
  assert.equal(rememberRecord({getItem(){throw Error('blocked')}},'TEST-1'),false);
 });
+
+test('prepared search scopes reuse index work, preserve ranking and recover after failed fetches',async()=>{
+ let yields=0,reads=0;
+ const loader=core.createLoader(async p=>{reads++;return get(p);},async()=>{yields++;});
+ const all=await loader.load();const n=reads, y=yields;
+ assert.ok(y>0);assert.strictEqual(await loader.load(),all);assert.equal(reads,n);assert.equal(yields,y);
+ const scoped=await loader.load('gallantry');assert.strictEqual(await loader.load('gallantry'),scoped);
+ assert.equal(reads,n);
+ const terms=['william'],expected=core.find(all,'william','','','title').map(r=>({r,score:terms.reduce((n,t)=>n+(core.norm(r.title).includes(t)?4:0)+(core.norm(r.id).includes(t)?2:0),0)})).sort((a,b)=>b.score-a.score||new Intl.Collator('en-NZ').compare(a.r.title,b.r.title)).map(x=>x.r.id);
+ assert.deepEqual(core.find(all,'william','','','relevance').map(r=>r.id),expected);
+ let fail=true;const retry=core.createLoader(async p=>{if(fail&&p.includes('gallantry-'))throw Error('synthetic fetch failure');return get(p);});
+ await assert.rejects(retry.load('gallantry'));fail=false;assert.equal((await retry.load('gallantry')).title.length,scoped.title.length);
+});

@@ -19,15 +19,20 @@ function unpack(rows,shard,format=1){
 }
 // A loader instance shares successful/in-flight shards across collection changes.
 // Failures are evicted so the visitor can retry; no partial result is returned.
-function createLoader(get){
-  let manifestPromise; const cache=new Map();
+function createLoader(get,yieldTask=async()=>{}){
+  let manifestPromise; const cache=new Map(),prepared=new Map();
   const manifest=()=>manifestPromise||(manifestPromise=Promise.resolve().then(()=>get('data/search-index.json')).then(validateManifest).catch(e=>{manifestPromise=undefined;throw e;}));
   function chunk(s,format){if(!cache.has(s.file)){cache.set(s.file,Promise.resolve().then(()=>get('data/search/'+s.file)).then(rows=>unpack(rows,s,format)).catch(e=>{cache.delete(s.file);throw e;}));}return cache.get(s.file);}
   async function load(collection=''){
     if(collection&&!collectionIds.has(collection))throw Error('Unknown collection');
-    const m=await manifest(), shards=m.shards.filter(s=>!collection||s.collection===collection), rows=[];
-    for(let i=0;i<shards.length;i+=4){for(const batch of await Promise.all(shards.slice(i,i+4).map(s=>chunk(s,m.format))))rows.push(...batch);}
-    return {...prepare(rows),total:m.total};
+    if(prepared.has(collection))return prepared.get(collection);
+    const task=(async()=>{
+      const m=await manifest(), shards=m.shards.filter(s=>!collection||s.collection===collection), rows=[];
+      for(let i=0;i<shards.length;i+=4){for(const batch of await Promise.all(shards.slice(i,i+4).map(s=>chunk(s,m.format))))rows.push(...batch);if(i+4<shards.length)await yieldTask();}
+      await yieldTask();
+      return {...prepare(rows),total:m.total};
+    })().catch(e=>{prepared.delete(collection);throw e;});
+    prepared.set(collection,task);return task;
   }
   return {load};
 }
@@ -65,7 +70,11 @@ function find(index,q='',collection='',conflict='',sort='title',from='',to='',ty
  if(!validYears(from,to))return [];
  const terms=norm(q).trim().split(/\s+/).filter(Boolean);
  const found=(sort==='date'?index.date:index.title).filter(r=>{const [year,end]=recordedYears(r);return (!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&(!type||r.metadata.record_type===type)&&(!dateMeaning||r.metadata.date_type===dateMeaning)&&(!sourceId||r.sources.some(s=>s.source_id===sourceId))&&(!from||(year>0&&end>=Number(from)))&&(!to||(year>0&&year<=Number(to)))&&terms.every(t=>r.search.includes(t));});
- if(sort==='relevance'&&terms.length){const score=r=>terms.reduce((n,t)=>n+(norm(r.title).includes(t)?4:0)+(norm(r.id).includes(t)?2:0),0);found.sort((a,b)=>score(b)-score(a)||collator.compare(a.title,b.title));}return found;
+ if(sort==='relevance'&&terms.length){
+  // Compute relevance once per matching record rather than repeatedly inside the sort comparator.
+  const scores=new Map(found.map(r=>{const title=norm(r.title),id=norm(r.id);return [r.id,terms.reduce((n,t)=>n+(title.includes(t)?4:0)+(id.includes(t)?2:0),0)];}));
+  found.sort((a,b)=>scores.get(b.id)-scores.get(a.id)||collator.compare(a.title,b.title));
+ }return found;
 }
 
 // Suggestions are deliberately separate from exact results; they never assert identity or aliases.
@@ -164,7 +173,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports={prepare,fin
 if (typeof document !== 'undefined') {
   const $=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
   const limit=25; let index, visible=limit, ready=false, generation=0;
-  const loader=createLoader(async path=>{const res=await fetch(path);if(!res.ok)throw Error('load');return res.json();});
+  const yieldTask=()=>new Promise(resolve=>setTimeout(resolve,0));
+  const loader=createLoader(async path=>{const res=await fetch(path);if(!res.ok)throw Error('load');return res.json();},yieldTask);
+  const collectionLabels=new Map([...$('collection').options].map(o=>[o.value,o.textContent]));
   const shortlist=$('research-shortlist'), shortlistItems=$('shortlist-items'), shortlistStatus=$('shortlist-status');
   let storage;try{storage=window.localStorage;}catch{}
   let saved=readShortlist(storage), shortlistGeneration=0, exporting=false;
@@ -285,7 +296,8 @@ if (typeof document !== 'undefined') {
    facetIndex=index;syncDecade();
   }
   function render(append=false){if(!ready)return;
-    const found=find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value,$('from').value,$('to').value,$('type').value,dateMeaning.value,sourceId.value);
+    const yearsValid=validYears($('from').value,$('to').value)&&$('from').validity.valid&&$('to').validity.valid;
+    const found=yearsValid?find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value,$('from').value,$('to').value,$('type').value,dateMeaning.value,sourceId.value):[];
  const url=new URL(location.href);for(const id of ['q','collection','conflict','sort','from','to','type','date-meaning','source-id']){const v=$(id).value;if(v)url.searchParams.set(id,v);else url.searchParams.delete(id);}if(url.href!==location.href)history.replaceState(null,'',url);
     $('count').textContent=`${found.length} of ${index.title.length} reviewed records in scope · showing ${Math.min(visible,found.length)}`;
     if(!append)$('results').replaceChildren();
@@ -300,7 +312,7 @@ if (typeof document !== 'undefined') {
     const start=append?Math.max(0,visible-limit):0;let firstNew=null;const fragment=document.createDocumentFragment();
     for(const r of found.slice(start,visible)){
       const a=make('article',''),h=make('h3',''),link=make('a',r.title);a.className='search-record-card';link.href=r.path;h.append(link);
-      const collectionLabel=[...$('collection').options].find(o=>o.value===r.collection)?.textContent||r.collection;
+      const collectionLabel=collectionLabels.get(r.collection)||r.collection;
       const category=make('p',collectionLabel);category.className='eyebrow search-record-collection';
       const details=make('p',[r.metadata.record_date,r.metadata.date_type,r.metadata.record_type].filter(Boolean).join(' · '));details.className='search-record-date';
       const context=make('p',[r.metadata.author_display,r.metadata.conflict,r.metadata.locality].filter(Boolean).join(' · '));context.className='search-record-context';
