@@ -1,0 +1,31 @@
+name: PR034 isolated static generation
+on:
+  push:
+    branches:
+      - 'release-prep/pr034-217'
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Generate and validate current website
+        run: |
+          node tools/generate.cjs
+          python3 tools/validate.py
+          node tools/generate.cjs --check
+          python3 tools/package_release.py --output "$RUNNER_TEMP/heritage-preservation"
+          python3 tools/verify_deposit.py "$RUNNER_TEMP/heritage-preservation/"*.zip --report "$RUNNER_TEMP/heritage-preservation/verification.json"
+          python3 tools/package_site.py --output "$RUNNER_TEMP/heritage-static"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pr034-generated-public-site
+          path: |
+            ${{ runner.temp }}/heritage-static/*.zip
+            ${{ runner.temp }}/heritage-preservation/
+          retention-days: 14
+          if-no-files-found: error
