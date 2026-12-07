@@ -17,3 +17,14 @@ test('map shows only supplied approved features; synthetic projection uses no re
 });
 
 test('stable evidence group links preserve exact group identifiers and all existing members',()=>{const {connectionAnchor}=require('../tools/relationships.cjs'),groups=j('data/relationships.json').groups,h=read('relationships.html'),ids=groups.map(g=>connectionAnchor(g.id));assert.equal(new Set(ids).size,groups.length);for(const id of ids){assert.equal(h.split('id="'+id+'"').length,2);assert.equal(h.split('href="#'+id+'"').length,2);}assert.equal(connectionAnchor('source:SRC-abc123'),'connection-source-SRC-abc123');assert.throws(()=>connectionAnchor('source:<invalid>'));});
+
+test('chronology links round-trip only bounded reviewed recorded-date filters',()=>{
+ const {chronologyState,chronologyLink,chronologyYears}=require('../assets/chronology.js'),collections=['','gallantry'],types=['','Catalogued diary period'],min=1800,max=2026,base='https://example.invalid/timelines.html?private=old#timeline-old';
+ const state={q:'Māori & letters',collection:'gallantry',type:types[1],from:'1900',to:'1918'},link=new URL(chronologyLink(base,state,collections,types,min,max));
+ assert.equal(link.search,'');assert.deepEqual(chronologyState(link.hash,collections,types,min,max),state);
+ assert.equal(chronologyState('#timeline-old',collections,types,min,max),null);
+ assert.deepEqual(chronologyState('#chronology?q=a&q=b&collection=invalid&type=unknown&from=2025&to=1900',collections,types,min,max),{q:'',collection:'',type:'',from:'',to:''});
+ assert.equal(chronologyState('#chronology?q='+'x'.repeat(400),collections,types,min,max).q.length,250);
+ assert.equal(chronologyYears('1900','1918',min,max),true);assert.equal(chronologyYears('1918','1900',min,max),false);assert.equal(chronologyYears('1e3','',min,max),false);
+ assert.throws(()=>chronologyLink(base,{...state,from:'1700'},collections,types,min,max));
+});
