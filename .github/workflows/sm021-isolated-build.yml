@@ -8,6 +8,8 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -35,6 +37,9 @@ jobs:
           python3 -m unittest discover -s tests -p test_handoff.py
           python3 -m unittest discover -s tests -p test_deposit.py
           node --test tests/*.test.cjs
+          python3 tools/package_release.py --output "$RUNNER_TEMP/sm021-preservation"
+          python3 tools/verify_deposit.py "$RUNNER_TEMP/sm021-preservation/"*.zip --report "$RUNNER_TEMP/sm021-preservation/verification.json"
+          python3 tools/package_site.py --output "$RUNNER_TEMP/sm021-static"
       - name: Preserve verified candidate on isolated branch
         run: |
           git config user.name "github-actions[bot]"
@@ -42,6 +47,11 @@ jobs:
           git rm .github/workflows/sm021-isolated-build.yml
           git reset --soft 0deacdeeb296351c4e9b8dedeb20569f9e17f593
           git add -A
+          python3 - <<'PY'
+          import re,subprocess
+          files=subprocess.check_output(['git','diff','--cached','--name-only'],text=True).splitlines()
+          assert files and all(re.fullmatch(r'(?:data/[^\n]+\.(?:json|csv)|records/[a-f0-9]{24}\.html|collections/[a-z-]+\.html|[a-z-]+\.html|sitemap\.xml)', p) for p in files), 'Unexpected staged path'
+          PY
           git diff --cached --stat
           git commit -m "Dataset v1.12.0: two source-attributed Turakina service records"
-          git push origin HEAD:refs/heads/heritage/sm021-generated-20261207
+          git push origin HEAD:refs/heads/heritage/sm021-clean-20261207
