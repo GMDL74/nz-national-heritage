@@ -352,3 +352,6 @@ body>header nav a[aria-current]{border-bottom-color:var(--gold)}
 .shortlist-status:empty{margin:0}.shortlist-status:not(:empty){margin:.5rem 0 1rem}
 
 #folder-actions{border-top:1px solid var(--line);padding-top:.8rem;margin-top:.7rem}#folder-actions p{font-size:.9rem}#folder-actions button{margin:.3rem .5rem .3rem 0;text-align:left;overflow-wrap:anywhere}
+
+/* Evidence comparison: two columns on wide screens, complete stacked records on narrow screens. */
+#compare-workspace{border-top:1px solid var(--line);padding-top:1.2rem;margin-top:1rem}.compare-selectors,.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.compare-selectors label{font-weight:650;min-width:0}.compare-selectors select{width:100%;max-width:100%;text-overflow:ellipsis}.compare-record{min-width:0;border:1px solid var(--line);border-top:3px solid #987d4b;padding:1rem;background:var(--paper);overflow-wrap:anywhere}.compare-record h3{font-size:1.15rem}.compare-record h4{margin:.9rem 0 .5rem}.compare-record dt{font-weight:650;margin-top:.8rem}.compare-record dd{margin:0 0 .8rem}.compare-record ul{padding-left:1.15rem}.compare-record li p{font-size:.88rem;margin:.3rem 0}.compare-record a{overflow-wrap:anywhere}#compare-status:empty{margin:0}#compare-run{margin-left:0}@media(max-width:700px){.compare-selectors,.compare-grid{grid-template-columns:minmax(0,1fr)}}

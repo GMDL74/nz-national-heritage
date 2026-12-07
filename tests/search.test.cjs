@@ -83,3 +83,14 @@ test('research folder resolves current public evidence and excludes unavailable 
  assert.throws(()=>core.researchFolder([a.id],rows,scope,paths,{...release,site_url:'https://example.invalid/'},idx));
  assert.throws(()=>core.researchFolder([a.id],[{...a,sources:[{...a.sources[0],url:'https://user:secret@example.invalid/'}]},...rows.slice(1)],scope,paths,release,idx));
 });
+
+test('comparison requires distinct explicitly saved IDs and resolves current evidence',async()=>{
+ const rows=await get('data/records.json'),a=rows[0],b=rows[1],ids=[a.id,b.id];
+ assert.deepEqual(core.comparisonPair(a.id,b.id,ids),ids);
+ assert.deepEqual(core.comparisonPair(a.id,a.id,ids),[]);
+ assert.deepEqual(core.comparisonPair(a.id,'TEST-UNSAVED',ids),[]);
+ const pair=await core.loadPublicFolder(ids,get);
+ assert.deepEqual(pair.records.map(r=>r.id),ids);
+ assert.deepEqual(pair.records[0].sources,a.sources);
+ let count=0;await assert.rejects(core.loadPublicFolder(ids,async p=>{const v=await get(p);if(p==='data/release.json'&&++count===2)return {...v,dataset_version:'99.0.0'};return v;}),/Release changed/);
+});

@@ -112,7 +112,20 @@ function folderText(folder){
  for(const r of folder.records){out.push('='.repeat(56),r.title,'Record ID: '+r.id,'Collection: '+r.collection,'Recorded date: '+r.date+' ('+r.date_type+')','Type: '+r.record_type,'Status: '+r.status,r.url,'','Reviewed summary',r.summary,'','Verification scope',r.verification_scope,'','Attribution: '+r.attribution,'Reuse: '+r.reuse_notice,'','Citation: '+r.citation,'','Original source references');for(const s of r.sources)out.push(s.title+' ['+s.source_id+']',s.url,'Locator: '+s.locator,'');}
  return out.join('\n')+'\n';
 }
-if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey,researchFolder,folderText};
+
+// A single evidence-resolution path for exports and explicit comparisons.
+async function loadPublicFolder(ids,get){
+ const before=await get('data/release.json');
+ const [records,scopes,paths,all]=await Promise.all([get('data/records.json'),get('data/verification-scope.json'),get('data/record-paths.json'),createLoader(get).load()]);
+ const after=await get('data/release.json');
+ if(JSON.stringify(before)!==JSON.stringify(after))throw Error('Release changed');
+ return researchFolder(ids,records,scopes,paths,after,all);
+}
+function comparisonPair(first,second,saved){
+ const ids=normaliseShortlist(saved);
+ return first!==second&&ids.includes(first)&&ids.includes(second)?[first,second]:[];
+}
+if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey,researchFolder,folderText,loadPublicFolder,comparisonPair};
 if (typeof document !== 'undefined') {
   const $=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
   const limit=25; let index, visible=limit, ready=false, generation=0;
@@ -120,17 +133,56 @@ if (typeof document !== 'undefined') {
   const shortlist=$('research-shortlist'), shortlistItems=$('shortlist-items'), shortlistStatus=$('shortlist-status');
   let storage;try{storage=window.localStorage;}catch{}
   let saved=readShortlist(storage), shortlistGeneration=0, exporting=false;
+  const freshGet=async p=>{const response=await fetch(p,{cache:'no-store'});if(!response.ok)throw Error('Public data unavailable');return response.json();};
+  const comparePanel=$('compare-workspace'), compareFirst=$('compare-first'), compareSecond=$('compare-second'), compareRun=$('compare-run'), compareStatus=$('compare-status'), compareResults=$('compare-results');
+  let comparisonGeneration=0;
+  const currentPair=()=>comparisonPair(compareFirst.value,compareSecond.value,saved);
+  function invalidateComparison(){
+   comparisonGeneration++;compareResults.replaceChildren();compareResults.removeAttribute('aria-busy');compareStatus.textContent='';compareRun.disabled=currentPair().length!==2;
+  }
+  function refreshCompareOptions(byId){
+   const oldA=compareFirst.value,oldB=compareSecond.value,available=saved.filter(id=>byId.has(id));
+   for(const field of [compareFirst,compareSecond]){
+    field.replaceChildren();for(const id of available){const o=make('option',byId.get(id).title+' — '+id);o.value=id;field.append(o);}
+   }
+   compareFirst.value=available.includes(oldA)?oldA:available[0]||'';
+   compareSecond.value=available.includes(oldB)?oldB:available.find(id=>id!==compareFirst.value)||'';
+   comparePanel.hidden=available.length<2;invalidateComparison();
+  }
+  function compareCard(r,version){
+   const card=make('article','');card.className='compare-record';
+   const h=make('h3',''),link=make('a',r.title);link.href=r.url;h.append(link);card.append(h,make('p',r.id+' · Dataset v'+version));
+   const dl=make('dl','');
+   for(const [label,value] of [['Collection',r.collection],['Recorded date',r.date+' ('+r.date_type+')'],['Record type',r.record_type],['Review status',r.status],['Reviewed summary',r.summary],['Verification scope',r.verification_scope]]){
+    dl.append(make('dt',label),make('dd',value));
+   }
+   card.append(dl,make('h4','Original source references'));const sources=make('ul','');
+   for(const s of r.sources){const li=make('li',''),a=make('a',s.title);a.href=s.url;li.append(a,make('p',s.source_id+' · '+s.locator));sources.append(li);}
+   card.append(sources,make('h4','Attribution and reuse'),make('p',r.attribution),make('p',r.reuse_notice),make('h4','Archive citation'),make('p',r.citation));return card;
+  }
+  async function runComparison(){
+   const selected=currentPair();if(selected.length!==2)return;
+   const token=++comparisonGeneration;compareRun.disabled=true;compareResults.replaceChildren();compareResults.setAttribute('aria-busy','true');compareStatus.textContent='Loading current public evidence…';
+   try{
+    const folder=await loadPublicFolder(selected,freshGet);
+    if(token!==comparisonGeneration)return;
+    if(JSON.stringify(selected)!==JSON.stringify(currentPair())||folder.records.length!==2)throw Error('Comparison unavailable');
+    const fragment=document.createDocumentFragment();for(const r of folder.records)fragment.append(compareCard(r,folder.dataset_version));compareResults.append(fragment);
+    compareStatus.textContent='Two records compared from dataset v'+folder.dataset_version+'. No relationship or identity inferred.';
+   }catch{if(token===comparisonGeneration)compareStatus.textContent='Comparison unavailable. Records or public data may have changed. Retry or reopen your shortlist.';}
+   finally{if(token===comparisonGeneration){compareResults.removeAttribute('aria-busy');compareRun.disabled=currentPair().length!==2;}}
+  }
   const buttons=()=>{for(const b of document.querySelectorAll('button[data-save-record]')){const on=saved.includes(b.dataset.saveRecord);b.setAttribute('aria-pressed',String(on));}};
   function updateCount(){$('shortlist-count').textContent=String(saved.length);$('shortlist-clear').hidden=!saved.length;$('folder-actions').hidden=!saved.length;buttons();}
   async function showShortlist(focusAfter=false){
-   const token=++shortlistGeneration;updateCount();
+   const token=++shortlistGeneration;updateCount();invalidateComparison();comparePanel.hidden=true;
    if(!shortlist.open)return;
    shortlistItems.replaceChildren();
    if(!saved.length){shortlistItems.removeAttribute('aria-busy');shortlistItems.append(make('li','No saved records yet.'));if(focusAfter)shortlist.querySelector('summary').focus();return;}
    shortlistItems.setAttribute('aria-busy','true');
    try{
     const all=await loader.load();if(token!==shortlistGeneration)return;
-    const byId=new Map(all.title.map(r=>[r.id,r]));
+    const byId=new Map(all.title.map(r=>[r.id,r]));refreshCompareOptions(byId);
     for(const id of saved){const li=make('li',''),r=byId.get(id);
      if(r){const a=make('a',r.title);a.href=r.path;li.append(a,make('span',' · '+id));}
      else li.append(make('span',id+' — no longer in the current public index.'));
@@ -146,14 +198,8 @@ if (typeof document !== 'undefined') {
    exporting=true;const selected=saved.slice();const controls=[$('folder-text'),$('folder-json')];controls.forEach(b=>b.disabled=true);
    shortlistStatus.textContent='Preparing research folder from public records…';
    try{
-    const get=async p=>{const response=await fetch(p,{cache:'no-store'});if(!response.ok)throw Error('Public data unavailable');return response.json();};
-    const before=await get('data/release.json');
-    // Use a fresh index for the export. Do not reuse possibly stale in-session shards.
-    const [records,scopes,paths,all]=await Promise.all([get('data/records.json'),get('data/verification-scope.json'),get('data/record-paths.json'),createLoader(get).load()]);
-    const after=await get('data/release.json');
-    if(JSON.stringify(before)!==JSON.stringify(after))throw Error('Release changed');
+    const folder=await loadPublicFolder(selected,freshGet);
     if(JSON.stringify(selected)!==JSON.stringify(saved))throw Error('Shortlist changed');
-    const folder=researchFolder(selected,records,scopes,paths,after,all);
     if(!folder.records.length){shortlistStatus.textContent='No saved records remain in the current public archive. No file downloaded.';return;}
     const json=format==='json',content=json?JSON.stringify(folder,null,2)+'\n':folderText(folder);
     const blobUrl=URL.createObjectURL(new Blob([content],{type:(json?'application/json':'text/plain')+';charset=utf-8'})),a=make('a','');
@@ -162,7 +208,7 @@ if (typeof document !== 'undefined') {
    }catch{shortlistStatus.textContent='Research folder unavailable. The public data or shortlist may have changed; retry. No incomplete folder downloaded.';}
    finally{exporting=false;controls.forEach(b=>b.disabled=false);}
   }
-  if(shortlist){$('folder-text').addEventListener('click',()=>downloadFolder('text'));$('folder-json').addEventListener('click',()=>downloadFolder('json'));shortlist.hidden=false;updateCount();shortlist.addEventListener('toggle',()=>{if(shortlist.open)showShortlist();else{shortlistGeneration++;shortlistItems.removeAttribute('aria-busy');}});$('shortlist-clear').addEventListener('click',()=>{saved=[];persist('Shortlist cleared.',true);});window.addEventListener('storage',e=>{if(e.key===shortlistKey||e.key===null){saved=readShortlist(storage);showShortlist();}});}
+  if(shortlist){compareFirst.addEventListener('change',invalidateComparison);compareSecond.addEventListener('change',invalidateComparison);compareRun.addEventListener('click',runComparison);$('folder-text').addEventListener('click',()=>downloadFolder('text'));$('folder-json').addEventListener('click',()=>downloadFolder('json'));shortlist.hidden=false;updateCount();shortlist.addEventListener('toggle',()=>{if(shortlist.open)showShortlist();else{shortlistGeneration++;shortlistItems.removeAttribute('aria-busy');invalidateComparison();}});$('shortlist-clear').addEventListener('click',()=>{saved=[];persist('Shortlist cleared.',true);});window.addEventListener('storage',e=>{if(e.key===shortlistKey||e.key===null){saved=readShortlist(storage);showShortlist();}});}
   function render(append=false){if(!ready)return;
     const found=find(index,$('q').value,$('collection').value,$('conflict').value,$('sort').value,$('from').value,$('to').value,$('type').value);
  const url=new URL(location.href);for(const id of ['q','collection','conflict','sort','from','to','type']){const v=$(id).value;if(v)url.searchParams.set(id,v);else url.searchParams.delete(id);}if(url.href!==location.href)history.replaceState(null,'',url);

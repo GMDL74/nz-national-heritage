@@ -79,6 +79,19 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
    if(ext==='json'){const f=JSON.parse(contents);assert.equal(f.records.length,1);assert.equal(f.records[0].id,first.id);assert.deepEqual(f.records[0].sources,first.sources);assert.equal(f.records[0].verification_scope,json('data/verification-scope.json')[first.id]);}
    else{assert.ok(contents.includes(first.id));assert.ok(contents.includes(first.sources[0].url));assert.ok(contents.includes(first.reuse_notice));}
   }
+  await page.goto(base+'search.html?q='+encodeURIComponent(rows[1].id));
+  await page.waitForFunction(()=>document.querySelector('#results article [data-save-record]')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
+  await page.locator('#results article [data-save-record]').click();
+  await page.locator('#research-shortlist summary').click();
+  await page.waitForFunction(()=>!document.querySelector('#compare-workspace').hidden);
+  await page.locator('#compare-first').selectOption(first.id);await page.locator('#compare-second').selectOption(rows[1].id);
+  await page.locator('#compare-run').click();
+  await page.waitForFunction(()=>document.querySelectorAll('#compare-results article').length===2);
+  const cards=page.locator('#compare-results article');
+  for(const [i,r] of [first,rows[1]].entries()){const txt=await cards.nth(i).innerText();assert.ok(txt.includes(r.title));assert.ok(txt.includes(r.date_type));assert.ok(txt.includes(json('data/verification-scope.json')[r.id]));assert.ok(txt.includes(r.reuse_notice));assert.ok(await cards.nth(i).locator('a').evaluateAll((links,u)=>links.some(a=>a.href===u),r.sources[0].url));}
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,'comparison mobile overflow');
+  await page.setViewportSize({width:1440,height:900});const bounds=await cards.evaluateAll(es=>es.map(e=>({x:e.getBoundingClientRect().x,y:e.getBoundingClientRect().y})));assert.ok(bounds[1].x>bounds[0].x&&Math.abs(bounds[1].y-bounds[0].y)<2,'desktop comparison columns');
+  await page.setViewportSize({width:320,height:900});await page.locator('#compare-second').selectOption(first.id);assert.equal(await page.locator('#compare-run').isDisabled(),true);assert.equal(await cards.count(),0);
   await page.locator('#shortlist-clear').click();
   assert.equal(await page.locator('#shortlist-count').innerText(),'0');
   assert.equal(await page.evaluate(()=>localStorage.getItem('nz-national-heritage.shortlist.v1')),null);
