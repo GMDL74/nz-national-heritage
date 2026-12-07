@@ -65,7 +65,11 @@ function suggest(index,q,collection='',conflict='',from='',to='',type=''){
  const candidates=find(index,'',collection,conflict,'title',from,to,type);
  return candidates.map(r=>{
    const words=nameWords(r.title);
-   if(!terms.every(t=>words.some(w=>w===t||(t.length===1&&w.startsWith(t))||(t.length>=4&&w.length>=4&&oneEdit(t,w)))))return null;
+   // Assign query terms to distinct title words; repeated initials cannot match one word twice.
+   const match=(t,w)=>w===t||(t.length===1&&w.startsWith(t))||(t.length>=4&&w.length>=4&&oneEdit(t,w));
+   const assigned=new Map();
+   function assign(i,seen){for(let j=0;j<words.length;j++){if(seen.has(j)||!match(terms[i],words[j]))continue;seen.add(j);if(!assigned.has(j)||assign(assigned.get(j),seen)){assigned.set(j,i);return true;}}return false;}
+   if(!terms.every((_,i)=>assign(i,new Set())))return null;
    if(!terms.some(t=>t.length>=3))return null;
    const score=terms.reduce((n,t)=>n+(words.includes(t)?3:0),0);
    return {r,score};

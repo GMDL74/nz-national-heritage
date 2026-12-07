@@ -12,6 +12,14 @@ Website feature upgrade only; dataset 1.10.0 remains unchanged. No additional ev
 - Public-benefit measurement plan and annual reporting guidance; no tracking.
 - Existing responsive design, stable URLs, archival provenance and educational content retained. Added regression tests.
 
+## Phase two additions
+
+- Separate spelling/initial suggestions now require distinct title words.
+- Record-specific email drafts prefill only public identifiers, canonical URL and dataset version, with privacy guidance; sending remains a visitor action.
+- Citation export character escaping improved. Added real browser download, suggestion, contribution and learning exercise tests.
+- New catalogue-versus-original learning exercise based on the existing Hugh Ross summary and explicitly limited verification scope. Not a new teaching-pack dataset or historical record.
+- Published corrections section explains the register procedure without asserting a zero-correction count.
+
 ## Remaining release gates and dependencies
 
 - All GitHub Actions data, deterministic generation, browser/axe, performance and packaging checks must pass; manual keyboard and screen-reader testing remains required.

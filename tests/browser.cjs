@@ -37,6 +37,30 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.locator('#copy-citation').click();
   await page.waitForFunction(()=>document.querySelector('#copy-status').textContent==='Citation copied.');
   assert.ok((await page.evaluate(()=>navigator.clipboard.readText())).includes(first.id));
+  for(const [label,extension] of [['Download RIS','ris'],['Download BibTeX','bib']]){
+   const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:label,exact:true}).click()]);
+   assert.equal(download.suggestedFilename(),'NZNH-'+first.id+'.'+extension);
+   const exported=fs.readFileSync(await download.path(),'utf8');
+   assert.ok(exported.includes(first.id));assert.ok(exported.includes(json('data/release.json').dataset_version));assert.ok(exported.includes('Verification scope:'));
+  }
+  const correction=page.getByRole('link',{name:'Prepare a record-specific correction email'});
+  assert.ok(decodeURIComponent(await correction.getAttribute('href')).includes('Record: '+first.id));
+  await page.goto(base+'search.html?q=Hardhm&collection=gallantry');
+  await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false'&&document.querySelector('.search-suggestions'));
+  assert.equal(await page.locator('#results article').count(),0);
+  assert.ok((await page.locator('.search-suggestions').innerText()).includes('Hardham'));
+  await page.locator('#q').fill('W J Hardham');
+  assert.ok((await page.locator('.search-suggestions').innerText()).includes('Hardham'));
+  await page.goto(base+'index.html');await page.locator('.v2-discovery a[href="corrections.html#contribute"]').click();
+  assert.equal(await page.evaluate(()=>location.hash),'#contribute');
+  assert.equal(await page.locator('#contribute .v2-grid article').count(),4);
+  assert.equal(await page.locator('#contribute form').count(),0);
+  await page.goto(base+'learning.html');await page.locator('.learning-jump a[href="#catalogue-exercise"]').click();
+  assert.ok(await page.locator('#catalogue-exercise').isVisible());
+  assert.equal(await page.locator('#catalogue-exercise ol li').count(),4);
+  await page.locator('#catalogue-exercise a[href^="records/"]').click();
+  assert.ok((await page.locator('#record-verification').innerText()).includes('not the underlying item'));
+
   await page.goto(base+'search.html?collection=gallantry&type=award-profile');
   await page.waitForFunction(()=>document.querySelector('#results article')&&document.querySelector('#results').getAttribute('aria-busy')==='false');
   assert.equal(await page.locator('#collection').inputValue(),'gallantry');

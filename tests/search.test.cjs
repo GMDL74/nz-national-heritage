@@ -28,6 +28,7 @@ test('optional spelling and initial suggestions remain separate from exact resul
  assert.equal(core.find(idx,'Hardhm').length,0);
  assert.deepEqual(core.suggest(idx,'Hardhm').map(r=>r.id),['1']);
  assert.deepEqual(core.suggest(idx,'W J Hardham').map(r=>r.id),['1']);
+ assert.deepEqual(core.suggest(idx,'W W Hardham'),[]);
  assert.deepEqual(core.suggest(idx,'Ngarimu','gallantry'),[]);
  assert.deepEqual(core.suggest(idx,'Hardhm','','','1902','1905'),[]);
  assert.deepEqual(core.suggest(idx,'1901'),[]);
@@ -45,4 +46,18 @@ test('citation exports preserve version and scope and reject unsafe identifiers'
  assert.ok(result.bib.includes('NZNH-TEST-1'));
  assert.ok(result.bib.includes('dataset v1.10.0'));
  assert.throws(()=>citationFormats({...input,id:'../bad'}));
+});
+
+test('record correction draft includes public identity but no personal information',()=>{
+ const {correctionMail,citationFormats}=require('../assets/citation.js');
+ const data={title:'A \\ B ~ C ^ D',id:'TEST-1',version:'1.10.0',url:'https://gmdl74.github.io/nz-national-heritage/records/0123456789abcdef01234567.html',scope:'Catalogue only'};
+ const draft=correctionMail(data),body=decodeURIComponent(draft);
+ assert.ok(body.startsWith('mailto:nznationalheritage@gmail.com?subject='));
+ assert.ok(body.includes('Record: TEST-1'));
+ assert.ok(body.includes('Dataset version: 1.10.0'));
+ assert.ok(body.includes(data.url));
+ assert.ok(body.includes('Do not include restricted evidence'));
+ assert.ok(citationFormats(data).bib.includes('\\textbackslash{}'));
+ assert.ok(citationFormats(data).bib.includes('\\textasciitilde{}'));
+ assert.throws(()=>correctionMail({...data,url:'https://example.com/'}));
 });
