@@ -22,6 +22,7 @@ FILES.extend(['data/german-pow-name-index-v1.json','data/german-pow-name-index-v
 FILES.extend(['assets/unified-discovery.js','assets/source-evidence-explorer.js','assets/nominal-personnel-search.js'])
 nominal=json.loads((ROOT/'data/nominal-personnel-v1/manifest.json').read_text())
 FILES.extend(['data/nominal-personnel-v1/'+f for f in ['manifest.json',nominal['army_number_index']['file'],*(s['file'] for s in nominal['shards'])]])
+FILES.append('data/nominal-personnel-v1/unit-directory.json')
 failed=[]
 for p in FILES:
     try:
