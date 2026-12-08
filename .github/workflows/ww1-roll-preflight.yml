@@ -5,6 +5,7 @@ on:
       - heritage/ww1-roll-public-index
     paths:
       - tools/build_ww1_roll_index.py
+      - tools/profile_ww1_names.py
       - tests/test_ww1_roll_index.py
       - .github/workflows/ww1-roll-preflight.yml
   workflow_dispatch:
