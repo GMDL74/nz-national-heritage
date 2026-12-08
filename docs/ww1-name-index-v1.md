@@ -1,0 +1,2 @@
+# WWI Roll of Honour name finding aid
+Source run 48030318078. 7,196 name rows, 7,178 distinct archival identifiers. All pairs match the prior reference index. Of 7,289 source rows, 70 withheld during reference projection and 23 additional given-name format exclusions. Names and original source pointers only, CC BY 4.0 attribution; no independently verified identities. Duplicate source rows preserved. Projection SHA-256 aa503b37cbda17688e029028042f87ba754ed7e72124fbd0a37aa525edc98488. No individual external link verification claim.
