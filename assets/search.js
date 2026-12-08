@@ -14,6 +14,7 @@ function validateManifest(m) {
 function unpack(rows,shard,format=1){
   if(!Array.isArray(rows)||rows.length!==shard.count)throw Error('Shard count mismatch');
   return rows.map(r=>{if(!Array.isArray(r)||r.length!==(format===2?13:10)||!r.slice(10).every(validText)||!r.slice(0,9).every(validText)||!Array.isArray(r[9])||!r[9].length||r[9].length%2||!r[9].every(v=>validText(v)&&v.trim()))throw Error('Invalid compact row');
+    if(!/^[A-Z0-9-]+$/.test(r[0])||!r[1].trim()||!r[2].trim()||!r[3].trim()||!/^[a-f0-9]{24}$/.test(r[4]))throw Error('Invalid compact record identity or path');
     const sources=[];for(let i=0;i<r[9].length;i+=2)sources.push({source_id:r[9][i],locator:r[9][i+1]});
     return {id:r[0],title:r[1],summary:r[2],status:r[3],collection:shard.collection,path:'records/'+r[4]+'.html',metadata:{author_display:r[5],conflict:r[6],record_date:r[7],locality:r[8],record_type:r[10]||'',date_type:r[11]||'',source_titles:r[12]||''},sources};});
 }
@@ -27,7 +28,7 @@ function createLoader(get,yieldTask=async()=>{}){
     if(collection&&!collectionIds.has(collection))throw Error('Unknown collection');
     if(prepared.has(collection))return prepared.get(collection);
     const task=(async()=>{
-      const m=await manifest(), shards=m.shards.filter(s=>!collection||s.collection===collection), rows=[];
+      const m=await manifest(), shards=m.shards.filter(s=>!collection||s.collection===collection), rows=[],used=new Map();
       // A small archive can fetch its compact shards in one bounded wave. Larger
       // scopes retain batches of four to avoid unbounded requests and parsing.
       const small=shards.length<=12&&shards.reduce((n,s)=>n+s.count,0)<=1000;
@@ -35,13 +36,23 @@ function createLoader(get,yieldTask=async()=>{}){
       for(let i=0;i<shards.length;i+=batchSize){
         // Drain this wave before reporting failure, so an immediate retry does
         // not overlap unfinished requests from the failed wave.
-        const settled=await Promise.allSettled(shards.slice(i,i+batchSize).map(s=>chunk(s,m.format)));
+        const requests=shards.slice(i,i+batchSize).map(s=>{const promise=chunk(s,m.format);used.set(s.file,promise);return promise;});
+        const settled=await Promise.allSettled(requests);
         const failed=settled.find(x=>x.status==='rejected');if(failed)throw failed.reason;
         for(const batch of settled)rows.push(...batch.value);
         if(i+batchSize<shards.length)await yieldTask();
       }
       await yieldTask();
-      const index=prepare(rows);index.total=m.total;return index;
+      let index;
+      try{index=prepare(rows);}
+      catch(e){
+        // A cross-shard inconsistency can survive individual chunk validation.
+        // Evict only the exact promises used by this failed scope, not replacements
+        // started concurrently. A visitor can retry against corrected public files.
+        for(const [file,promise] of used)if(cache.get(file)===promise)cache.delete(file);
+        throw e;
+      }
+      index.total=m.total;return index;
     })().catch(e=>{prepared.delete(collection);throw e;});
     prepared.set(collection,task);return task;
   }
@@ -82,7 +93,12 @@ function browsingFacets(index){
 function find(index,q='',collection='',conflict='',sort='title',from='',to='',type='',dateMeaning='',sourceId='',locality='') {
  if(!validYears(from,to))return [];
  const terms=norm(q).trim().split(/\s+/).filter(Boolean);
- const found=(sort==='date'||sort==='date-desc'?index.date:index.title).filter(r=>{const [year,end]=recordedYears(r);return (!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&(!type||r.metadata.record_type===type)&&(!dateMeaning||r.metadata.date_type===dateMeaning)&&(!locality||r.metadata.locality===locality)&&(!sourceId||r.sources.some(s=>s.source_id===sourceId))&&(!from||(year>0&&end>=Number(from)))&&(!to||(year>0&&year<=Number(to)))&&terms.every(t=>r.search.includes(t));});
+ const lo=from?Number(from):null,hi=to?Number(to):null;
+ const found=(sort==='date'?index.date:index.title).filter(r=>{
+  if((collection&&r.collection!==collection)||(conflict&&r.metadata.conflict!==conflict)||(type&&r.metadata.record_type!==type)||(dateMeaning&&r.metadata.date_type!==dateMeaning)||(locality&&r.metadata.locality!==locality)||(sourceId&&!r.sources.some(s=>s.source_id===sourceId)))return false;
+  if(lo!==null||hi!==null){const [year,end]=recordedYears(r);if(!(year>0)||(lo!==null&&!(end>=lo))||(hi!==null&&!(year<=hi)))return false;}
+  return terms.every(t=>r.search.includes(t));
+ });
  if(sort==='date-desc')found.sort((a,b)=>{const x=a.metadata.record_date||'',y=b.metadata.record_date||'';return (!x)-(!y)||y.localeCompare(x)||collator.compare(a.title,b.title)||collator.compare(a.id,b.id);});
  else if(sort==='title-desc')found.reverse();
  if(sort==='relevance'&&terms.length){

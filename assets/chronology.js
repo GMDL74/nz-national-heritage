@@ -36,7 +36,7 @@ if(typeof document!=='undefined')(()=>{
  function apply(){clearLink();const terms=norm(q.value).split(/\s+/).filter(Boolean),lo=from.value?Number(from.value):-Infinity,hi=to.value?Number(to.value):Infinity;
   const invalid=!from.validity.valid||!to.validity.valid||!chronologyYears(from.value,to.value,min,max);
   button.disabled=invalid;
-  if(invalid){status.textContent='Enter valid years in ascending order within the recorded date span.';return;}
+  if(invalid){for(const r of entries)r.el.hidden=true;periods.hidden=true;status.textContent='Enter valid years in ascending order within the recorded date span. No records displayed until corrected.';return;}
   let count=0;
   for(const r of entries){const visible=terms.every(t=>r.text.includes(t))&&(!col.value||r.el.dataset.collection===col.value)&&(!type.value||r.el.dataset.type===type.value)&&r.b>=lo&&r.a<=hi;r.el.hidden=!visible;if(visible)count++;}
   periods.hidden=!!(q.value.trim()||col.value||type.value||from.value||to.value);
@@ -44,12 +44,18 @@ if(typeof document!=='undefined')(()=>{
  }
  function clear(){for(const el of fields)el.value='';apply();}
  let hadFilters=false;
- function restore(){const saved=chronologyState(location.hash,collections,types,min,max);
+ const nativeTarget=hash=>/^#timeline-[a-f0-9]{24}$/.test(hash)?document.getElementById(hash.slice(1)):null;
+ function restore(){const saved=chronologyState(location.hash,collections,types,min,max),target=nativeTarget(location.hash),wasHidden=!!target?.hidden;
   if(saved){[q.value,col.value,type.value,from.value,to.value]=[saved.q,saved.collection,saved.type,saved.from,saved.to];apply();}
   else if(hadFilters)clear();
   hadFilters=!!saved;
-  if(!saved&&/^#timeline-[a-f0-9]{24}$/.test(location.hash)){const target=document.getElementById(location.hash.slice(1));if(target&&target.hidden){clear();target.scrollIntoView();}}
+  if(!saved&&wasHidden){if(target.hidden)clear();target.scrollIntoView();}
  }
+ document.addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  const a=event.target.closest?.('a[href^="#timeline-"]');if(!a||a.hasAttribute('download')||(a.getAttribute('target')&&!/^_self$/i.test(a.getAttribute('target'))))return;
+  const target=nativeTarget(a.getAttribute('href'));if(target?.hidden){clear();target.scrollIntoView();}
+ });
  button.addEventListener('click',()=>{if(button.disabled)return;field.value=chronologyLink(location.href,state(),collections,types,min,max);output.hidden=false;field.focus();field.select();});
  for(const el of fields)el.addEventListener(el===q||el===from||el===to?'input':'change',apply);
  reset.addEventListener('click',()=>{clear();q.focus();});

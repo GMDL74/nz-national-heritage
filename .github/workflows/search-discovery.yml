@@ -4,7 +4,8 @@ on:
     paths:
       - '**.html'
       - 'sitemap.xml'
-      - 'data/record-paths.json'
+      - 'assets/**'
+      - 'data/**'
       - 'tools/search_discovery.py'
       - 'tests/test_search_discovery.py'
       - '.github/workflows/search-discovery.yml'
@@ -13,7 +14,8 @@ on:
     paths:
       - '**.html'
       - 'sitemap.xml'
-      - 'data/record-paths.json'
+      - 'assets/**'
+      - 'data/**'
       - 'tools/search_discovery.py'
       - 'tests/test_search_discovery.py'
       - '.github/workflows/search-discovery.yml'
@@ -30,7 +32,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Test discovery logic
         run: python3 -m unittest discover -s tests -p 'test_search_discovery.py'
       - name: Validate approved public URLs
@@ -42,7 +46,7 @@ jobs:
           path: .seo-state/submitted.json
           key: indexnow-v1-${{ github.run_id }}
           restore-keys: indexnow-v1-
-      - name: Notify IndexNow after matching public deployment
+      - name: Verify live pages and critical runtime files before optional IndexNow notification
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: python3 tools/search_discovery.py --submit
       - name: Save successful notification state

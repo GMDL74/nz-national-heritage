@@ -1,36 +1,20 @@
 """Validate the public export, not the private evidence library."""
-import csv, json, re, sys
+import json, re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
+from html_references import html_references
 ROOT=Path(__file__).resolve().parents[1]
 def read(p): return json.loads((ROOT/p).read_text(encoding='utf-8'))
 def require(condition, message):
     if not condition: raise ValueError(message)
-rows=read('data/records.json')
+# Reuse the same strict structural gate as handoff and independent deposit verification.
+from audit_handoff import load_directory, validate as validate_projection
+by_id,scope,read_paths,release=validate_projection(load_directory(ROOT/'data'))
+rows=list(by_id.values())
 cols=read('data/collections.json')
-scope=read('data/verification-scope.json')
-by_id={r['id']:r for r in rows}
 ids=set(by_id)
-require(len(ids)==len(rows), 'duplicate record ID')
-require(set(scope)==ids and all(scope.values()), 'verification scope mismatch')
-allowed={'attribution','collection','date','date_type','id','metadata','record_type','reuse_notice','sources','status','summary','title'}
-for r in rows:
-    require(set(r)==allowed, 'unexpected record field: '+r['id'])
-    require(r['collection'] in {c['id'] for c in cols}, 'unknown collection')
-    require(r['status']=='Reviewed factual summary', 'unapproved record status')
-    require(bool(r['sources']) and all(s.get('locator') and s.get('url','').startswith('https://') for s in r['sources']), 'missing source locator')
-with (ROOT/'data/records.csv').open(encoding='utf-8',newline='') as f:
-    csvrows=list(csv.DictReader(f))
-require(len(csvrows)==len(rows) and {r['id'] for r in csvrows}==ids, 'CSV IDs differ')
-for r in csvrows:
-    original=by_id[r['id']]
-    for key in allowed-{'metadata','sources'}:
-        require(r[key]==original[key], 'CSV content mismatch '+r['id']+' '+key)
-    require(json.loads(r['metadata'])==original['metadata'] and json.loads(r['sources'])==original['sources'], 'CSV nested content mismatch')
-    require(r['verification_scope']==scope[r['id']], 'CSV scope mismatch')
-read_paths=read('data/record-paths.json')
 manifest=read('data/search-index.json')
 seen=set()
 for shard in manifest['shards']:
@@ -49,7 +33,7 @@ for shard in manifest['shards']:
             require(a[10:]==[original['record_type'],original['date_type'],' · '.join(s['title'] for s in original['sources'])], 'index extended metadata mismatch')
         require(re.fullmatch('[a-f0-9]{24}',a[4]) and (ROOT/'records'/ (a[4]+'.html')).is_file(), 'missing stable record page')
 require(seen==ids and manifest['total']==len(rows), 'search coverage mismatch')
-paths=read('data/record-paths.json')
+paths=read_paths
 require(set(paths)==ids and len(set(paths.values()))==len(ids), 'stable record path mismatch')
 require(all(re.fullmatch('[a-f0-9]{24}',s) for s in paths.values()), 'invalid stable path')
 class Links(HTMLParser):
@@ -63,8 +47,8 @@ class Links(HTMLParser):
         if re.fullmatch(r'h[1-6]',tag): self.headings.append(int(tag[1]))
         if tag=='main': self.main.append(a.get('id'))
         if tag=='img': self.images.append(a)
+        self.links.extend(html_references(attrs))
         for k,v in attrs:
-            if k in ('href','src','action') and v: self.links.append(v)
             if k=='id' and v:
                 require(v not in self.ids, 'duplicate HTML ID: '+v)
                 self.ids.add(v)

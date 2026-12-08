@@ -27,3 +27,14 @@ test('chronology retains desktop typography but avoids the optional font on mobi
 test('Living Archive homepage presents six evidence-led research pathways without invented links',()=>{const h=read('index.html').toString('utf8');const section=h.match(/<section class="archive-pathways"[\s\S]*?<\/section>/)[0];const targets=[...section.matchAll(/<a class="pathway" href="([^"]+)"/g)].map(m=>m[1]);assert.deepEqual(targets,['people.html','maps.html','timelines.html','visual-archive.html','exhibitions.html','relationships.html']);assert.ok(section.includes('Shared sources and place mentions'));assert.ok(section.includes('recorded limitations'));const {browsePresentation}=require('../tools/browse.cjs');assert.equal(browsePresentation('index.html',h).match(/<section class="archive-pathways"[\s\S]*?<\/section>/)[0],section);});
 
 test('every populated exhibition links to its exact recorded-date collection view',()=>{const rows=JSON.parse(read('data/records.json')),cols=JSON.parse(read('data/collections.json')),h=read('exhibitions.html').toString('utf8');const links=[...h.matchAll(/<a href="timelines\.html#chronology\?collection=([a-z-]+)">Explore recorded chronology<\/a>/g)].map(m=>m[1]);assert.deepEqual(links,cols.filter(c=>rows.some(r=>r.collection===c.id)).map(c=>c.id));assert.equal(new Set(links).size,links.length);});
+
+
+test('homepage stylesheet is a bounded deterministic projection preserving shared design',()=>{
+ const {homeStylesheet,homeStylesheetLink}=require('../tools/home-style.cjs');
+ const full=read('assets/site.css').toString('utf8'),reduced=read('assets/home.css').toString('utf8'),html=read('index.html').toString('utf8');
+ assert.equal(homeStylesheet(full),reduced);assert.equal(homeStylesheetLink(html),html);
+ assert.ok(Buffer.byteLength(reduced)<Buffer.byteLength(full)*.8);
+ for(const marker of ['.heritage-hero','.editorial-card','.archive-pathways','.v2-grid','.mobile-menu','.site-footer','.discovery-links','.hero-search'])assert.ok(reduced.includes(marker),marker);
+ for(const marker of ['.geo-atlas{','.research-shortlist{','#compare-workspace{','.advanced-search{','.archive-viewer{width:min(1100px'])assert.ok(!reduced.includes(marker),marker);
+ assert.throws(()=>homeStylesheet('invalid'));
+});

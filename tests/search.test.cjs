@@ -183,3 +183,33 @@ test('search stylesheet is a smaller deterministic projection of the shared cano
  for(const marker of ['.research-shortlist','.advanced-search','#compare-workspace','.recent-records','.search-record-card','.mobile-menu','.site-footer'])assert.ok(reduced.includes(marker),marker);
  for(const marker of ['.geo-atlas{','.visual-index{','.archive-pathways{','.archive-viewer{width:min(1100px','.media-spread{'])assert.ok(!reduced.includes(marker),marker);
 });
+
+test('invalid cached compact record is fetched again on retry',async()=>{
+ const shard={collection:'gallantry',count:1,file:'gallantry-00000.json'},manifest={format:2,total:1,shards:[shard]};
+ let bad=true,reads=0;
+ const loader=core.createLoader(async p=>{if(p==='data/search-index.json')return manifest;reads++;return [['TEST-1','Synthetic','Test only','test',bad?'../invalid':'1'.padStart(24,'0'),'','','1960','',['TEST','fixture'],'','','']];});
+ await assert.rejects(loader.load(),/Invalid compact record identity or path/);
+ bad=false;assert.equal((await loader.load()).title.length,1);assert.equal(reads,2);
+});
+test('cross-shard duplicate rejection does not permanently poison retry cache',async()=>{
+ const shards=[0,1].map(i=>({collection:'gallantry',count:1,file:'gallantry-'+String(i).padStart(5,'0')+'.json'}));
+ let bad=true,reads=0;
+ const loader=core.createLoader(async p=>{if(p==='data/search-index.json')return {format:2,total:2,shards};reads++;const i=bad?0:Number(p.slice(-10,-5));return [['TEST-'+i,'Synthetic '+i,'Test only','test',String(i).padStart(24,'0'),'','','1960','',['TEST','fixture'],'','','']];});
+ await assert.rejects(loader.load(),/Duplicate record/);
+ bad=false;assert.deepEqual((await loader.load()).title.map(r=>r.id),['TEST-0','TEST-1']);assert.equal(reads,4);
+});
+test('filter optimisation preserves results and avoids unnecessary ascending date index',async()=>{
+ const idx=await core.loadIndex(get);
+ const oldFind=(q,collection,conflict,sort,from,to,type,dateMeaning,sourceId,locality)=>{
+  const terms=core.norm(q).trim().split(/\s+/).filter(Boolean);
+  const selected=(sort==='date'||sort==='date-desc'?idx.date:idx.title).filter(r=>{const d=r.metadata.record_date||'',year=Number(d.slice(0,4)),end=/^\d{4}–\d{4}$/.test(d)?Number(d.slice(-4)):year;return (!collection||r.collection===collection)&&(!conflict||r.metadata.conflict===conflict)&&(!type||r.metadata.record_type===type)&&(!dateMeaning||r.metadata.date_type===dateMeaning)&&(!locality||r.metadata.locality===locality)&&(!sourceId||r.sources.some(s=>s.source_id===sourceId))&&(!from||(year>0&&end>=Number(from)))&&(!to||(year>0&&year<=Number(to)))&&terms.every(t=>r.search.includes(t));});
+  if(sort==='date-desc'){const c=new Intl.Collator('en-NZ');selected.sort((a,b)=>{const x=a.metadata.record_date||'',y=b.metadata.record_date||'';return (!x)-(!y)||y.localeCompare(x)||c.compare(a.title,b.title)||c.compare(a.id,b.id);});}
+  else if(sort==='title-desc')selected.reverse();
+  return selected.map(r=>r.id);
+ };
+ for(const sort of ['title','title-desc','date','date-desc'])for(const q of ['','Hardham','Māori'])for(const bounds of [['',''],['1900','1960'],['','1918'],['1960','']]){
+  const args=[q,'','',sort,...bounds,'','','',''];assert.deepEqual(core.find(idx,...args).map(r=>r.id),oldFind(...args));
+ }
+ const noDate={title:idx.title,get date(){throw Error('Unnecessary date index');}};
+ assert.deepEqual(core.find(noDate,'','','','date-desc').map(r=>r.id),oldFind('','','','date-desc','','','','','',''));
+});
