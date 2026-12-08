@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - tools/audit_public_name_overlap.py
+      - tests/test_pow_initials.py
       - tools/research_staging.py
       - data/*-name-index-v1.json
       - .github/workflows/public-name-overlap.yml
@@ -10,6 +11,7 @@ on:
     branches: [main, heritage/v3-research-engine-foundation]
     paths:
       - tools/audit_public_name_overlap.py
+      - tests/test_pow_initials.py
       - tools/research_staging.py
       - data/*-name-index-v1.json
       - .github/workflows/public-name-overlap.yml
@@ -23,4 +25,5 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_pow_initials.py
       - run: python3 tools/audit_public_name_overlap.py
