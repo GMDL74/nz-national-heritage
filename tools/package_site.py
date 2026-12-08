@@ -113,6 +113,19 @@ def files():
         reader=csv.reader(f)
         require(next(reader)==['volume','page','source_entries'] and list(reader)==[[str(n) for n in t] for t in triples],'Nominal finding aid CSV mismatch')
     names.update([stem+'.json',stem+'.csv','assets/nominal-finding-aid.js'])
+    # RNZAF archival locators only; no biography data.
+    stem='data/rnzaf-reference-locators-v1'
+    refs=read(stem+'.json')
+    require(set(refs)=={'classification','version','source','counts','pairs_sha256','pairs'} and refs['classification']=='Public institutional archival reference locators only; not project historical records' and refs['version']=='1.0.0','Invalid RNZAF metadata')
+    require(refs['source']=={"doi":"10.5281/zenodo.8180504","url":"https://zenodo.org/records/8180504","credit":"Royal New Zealand Air Force; Archives New Zealand and Auckland War Memorial Museum (transcription collaboration)","licence":"CC BY 2.0","licence_url":"https://creativecommons.org/licenses/by/2.0/","source_sha256":"0d566905db83d3ea580ca4a7de0a3d506686c9e7ba7bc1d5ce3f4b8f928bf30b","changes":"Only Online Cenotaph identifier and primary worksheet row; biography fields omitted."} and refs['counts']=={"source_rows":3967,"included":3966,"distinct_identifiers":3966,"excluded":1},'Unapproved RNZAF provenance')
+    pairs=refs['pairs']
+    require(isinstance(pairs,list) and len(pairs)==3966 and all(isinstance(p,list) and len(p)==2 and isinstance(p[0],str) and re.fullmatch(r'C?[1-9][0-9]{0,9}',p[0]) and type(p[1]) is int and 2<=p[1]<=10000 for p in pairs),'Invalid RNZAF locator shape')
+    require(len({p[0] for p in pairs})==3966 and len({p[1] for p in pairs})==3966,'RNZAF counts changed')
+    require(refs['pairs_sha256']=='722b3ce8fd9731df5c1b28edd6e3370a7ad7eb62e31c39ae80bbf2a1033369b2' and hashlib.sha256(json.dumps(pairs,separators=(',',':')).encode()).hexdigest()==refs['pairs_sha256'],'RNZAF digest mismatch')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['cenotaph_id','source_row'] and list(reader)==[[i,str(r)] for i,r in pairs],'RNZAF CSV mismatch')
+    names.update([stem+'.json',stem+'.csv','assets/rnzaf-reference-finder.js'])
     payload={}
     for p in sorted(names):
         target=ROOT/p
