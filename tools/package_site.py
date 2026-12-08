@@ -87,6 +87,19 @@ def files():
         reader=csv.DictReader(f)
         require(reader.fieldnames==military_fields and list(reader)==military_entries,'Military catalogue CSV/JSON mismatch')
     names.update([military_stem+'.json',military_stem+'.csv','assets/military-source-viewer.js'])
+    # Separate public archival locators; no personal-field candidate or source workbook.
+    stem='data/ww1-reference-locators-v1'
+    refs=read(stem+'.json')
+    require(set(refs)=={'classification','version','source','counts','pairs_sha256','pairs'} and refs['classification']=='Public institutional archival reference locators only; not project historical records' and refs['version']=='1.0.0','Invalid archival locator metadata')
+    require(refs['source']=={"doi":"10.5281/zenodo.4456159","url":"https://zenodo.org/records/4456159","credit":"Victoria Passau; Auckland War Memorial Museum","licence":"CC BY 4.0","licence_url":"https://creativecommons.org/licenses/by/4.0/","source_sha256":"965d6896fb78410429e6ca636051fd6c66192ba20fa6a00bb366c263994173e6","changes":"Only Cenotaph identifier and primary worksheet row from eligible candidate; no personal fields reproduced."} and refs['counts']=={"source_rows":7289,"included":7219,"distinct_identifiers":7201,"excluded":70},'Unapproved reference provenance')
+    pairs=refs['pairs']
+    require(isinstance(pairs,list) and len(pairs)==7219 and all(isinstance(p,list) and len(p)==2 and isinstance(p[0],str) and re.fullmatch(r'C?[1-9][0-9]{0,9}',p[0]) and type(p[1]) is int and 2<=p[1]<=10000 for p in pairs),'Unexpected reference shape')
+    require(len({p[0] for p in pairs})==7201 and len({p[1] for p in pairs})==7219,'Reference counts changed')
+    require(refs['pairs_sha256']=='ca49a21becc0627b6467d1c46b220460329c05d718c5f10b69ef005f70624d0c' and hashlib.sha256(json.dumps(pairs,separators=(',',':')).encode()).hexdigest()==refs['pairs_sha256'],'Reference digest mismatch')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['cenotaph_id','source_row'] and list(reader)==[[i,str(r)] for i,r in pairs],'Reference CSV mismatch')
+    names.update([stem+'.json',stem+'.csv','assets/ww1-reference-finder.js'])
     payload={}
     for p in sorted(names):
         target=ROOT/p
