@@ -182,6 +182,21 @@ def files():
         reader=csv.reader(f)
         require(next(reader)==['cenotaph_id','source_row','surname','firstnames'] and list(reader)==[[i,str(r),s,g] for i,r,s,g in rr],'RNZAF name CSV mismatch')
     names.update([stem+'.json',stem+'.csv','assets/rnzaf-name-search.js'])
+    # Licensed WWI name finding aid; preserve duplicate source rows.
+    stem='data/ww1-name-index-v1'
+    idx=read(stem+'.json')
+    require(set(idx)=={'classification','version','source','counts','rows_sha256','rows'} and idx['classification']=="Institutional historical Roll of Honour name finding aid; not verified project biographies" and idx['version']=='1.0.0','Invalid WWI name metadata')
+    require(idx['source']=={"doi":"10.5281/zenodo.4456159","url":"https://zenodo.org/records/4456159","credit":"Victoria Passau; Auckland War Memorial Museum","licence":"CC BY 4.0","licence_url":"https://creativecommons.org/licenses/by/4.0/","source_sha256":"965d6896fb78410429e6ca636051fd6c66192ba20fa6a00bb366c263994173e6","changes":"Only source-listed surname, given name, Online Cenotaph identifier and original worksheet row; all other fields omitted."} and idx['counts']=={"source_rows":7289,"included":7196,"excluded":93,"distinct_identifiers":7178},'Unapproved WWI name provenance')
+    rr=idx['rows']
+    require(isinstance(rr,list) and len(rr)==7196 and all(isinstance(r,list) and len(r)==4 and isinstance(r[0],str) and re.fullmatch(r'C?[1-9][0-9]{0,9}',r[0]) and type(r[1]) is int and 2<=r[1]<=10000 and all(name_ok(n) for n in r[2:]) for r in rr),'Invalid WWI name rows')
+    require(len({r[0] for r in rr})==7178 and len({r[1] for r in rr})==7196,'WWI name locator counts changed')
+    original={tuple(p) for p in read('data/ww1-reference-locators-v1.json')['pairs']}
+    require(all(tuple(r[:2]) in original for r in rr),'WWI name source locator mismatch')
+    require(idx['rows_sha256']=='aa503b37cbda17688e029028042f87ba754ed7e72124fbd0a37aa525edc98488' and hashlib.sha256(json.dumps(rr,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()==idx['rows_sha256'],'WWI name digest mismatch')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['cenotaph_id','source_row','surname','firstnames'] and list(reader)==[[i,str(r),s,g] for i,r,s,g in rr],'WWI name CSV mismatch')
+    names.update([stem+'.json',stem+'.csv','assets/ww1-name-search.js'])
     payload={}
     for p in sorted(names):
         target=ROOT/p
