@@ -37,7 +37,12 @@ def sheet_rows(data):
             if any(cells):yield int(row.get('r','0')),cells,formulas
 def project(rows):
     rows=iter(rows); row,header,formulas=next(rows)
-    if row!=1 or formulas or [norm(v) for v in header]!=[norm(v) for v in HEADERS]:raise ValueError('header mapping requires review')
+    if row!=1 or formulas or [norm(v) for v in header]!=[norm(v) for v in HEADERS]:
+        # The pinned workbook's first row is a documented header, not a personnel row.
+        # Emit only header labels after checking the five already observed anchors.
+        if row==1 and not formulas and len(header)==10 and all(norm(header[i])==v for i,v in {3:'service no.',5:'last name',6:'first name',8:'unit',9:'next of kin'}.items()):
+            print(json.dumps({'header_labels':[v if re.fullmatch(r"[A-Za-z0-9 ._()/&-]{1,80}",v) else '[review required]' for v in header]},sort_keys=True))
+        raise ValueError('header mapping requires review')
     entries=[]; skipped=Counter(); seen=set(); count=0
     for row,c,formulas in rows:
         count+=1
