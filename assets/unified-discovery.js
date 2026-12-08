@@ -7,8 +7,8 @@ const catalog=[
 {id:'reviewed',label:'Reviewed historical records',kind:'reviewed',file:'data/records.json'},
 {id:'ww1',label:'WWI Roll of Honour',kind:'name',file:'data/ww1-name-index-v1.json',categories:militaryCategories},
 {id:'rnzaf',label:'RNZAF deceased personnel',kind:'name',file:'data/rnzaf-name-index-v1.json',categories:militaryCategories},
-{id:'pow',label:'WWII prisoner-of-war register',kind:'reference',file:'data/pow-reference-locators-v1.json',categories:['service-memory','military-families']},
-{id:'german-pow',label:'German captivity register',kind:'reference',file:'data/german-pow-reference-locators-v1.json',categories:['service-memory','military-families']}
+{id:'pow',label:'WWII prisoner-of-war register (surname and initials)',kind:'name',file:'data/pow-name-index-v1.json',categories:['service-memory','military-families']},
+{id:'german-pow',label:'German captivity register',kind:'name',file:'data/german-pow-name-index-v1.json',categories:['service-memory','military-families']}
 ];
 function matches(text,tokens){return tokens.every(t=>text.includes(t));}
 function searchRows(source,data,query,collection,paths={}){
