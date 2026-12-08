@@ -126,6 +126,32 @@ def files():
         reader=csv.reader(f)
         require(next(reader)==['cenotaph_id','source_row'] and list(reader)==[[i,str(r)] for i,r in pairs],'RNZAF CSV mismatch')
     names.update([stem+'.json',stem+'.csv','assets/rnzaf-reference-finder.js'])
+    # pow-roll public reference-only data.
+    stem='data/pow-reference-locators-v1'
+    refs=read(stem+'.json')
+    require(set(refs)=={'classification','version','source','counts','pairs_sha256','pairs'} and refs['classification']=='Public institutional archival reference locators only; not project historical records' and refs['version']=='1.0.0','Invalid pow-roll metadata')
+    require(refs['source']=={"doi":"10.5281/zenodo.3860962","url":"https://zenodo.org/records/3860962","credit":"Victoria Passau; Auckland War Memorial Museum","licence":"CC BY 4.0","licence_url":"https://creativecommons.org/licenses/by/4.0/","source_sha256":"005404b5762adc1e9d72fd9dd6c92af1317d207af4f23e88587544bb72aa3f37","changes":"Only provider Cenotaph identifier and original worksheet row; all other source fields omitted."} and refs['counts']=={"source_rows":6587,"included":6580,"distinct_identifiers":6576,"excluded":7},'Unapproved pow-roll provenance')
+    pairs=refs['pairs']
+    require(isinstance(pairs,list) and len(pairs)==6580 and all(isinstance(p,list) and len(p)==2 and isinstance(p[0],str) and re.fullmatch(r'C?[1-9][0-9]{0,9}',p[0]) and type(p[1]) is int and 2<=p[1]<=10000 for p in pairs),'Invalid pow-roll locator shape')
+    require(len({p[0] for p in pairs})==6576 and len({p[1] for p in pairs})==6580,'pow-roll counts changed')
+    require(refs['pairs_sha256']=='11f91c1cf0029b6ad2ee7b25b9e71574afe6ac4ba218bfb23278423407f2b675' and hashlib.sha256(json.dumps(pairs,separators=(',',':')).encode()).hexdigest()==refs['pairs_sha256'],'pow-roll digest mismatch')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['cenotaph_id','source_row'] and list(reader)==[[i,str(r)] for i,r in pairs],'pow-roll CSV mismatch')
+    names.update([stem+'.json',stem+'.csv','assets/pow-reference-finder.js'])
+    # german-pow public reference-only data.
+    stem='data/german-pow-reference-locators-v1'
+    refs=read(stem+'.json')
+    require(set(refs)=={'classification','version','source','counts','pairs_sha256','pairs'} and refs['classification']=='Public institutional archival reference locators only; not project historical records' and refs['version']=='1.0.0','Invalid german-pow metadata')
+    require(refs['source']=={"doi":"10.5281/zenodo.3955186","url":"https://zenodo.org/records/3955186","credit":"Great Britain Army; Auckland War Memorial Museum (hosting institution)","licence":"CC BY 4.0","licence_url":"https://creativecommons.org/licenses/by/4.0/","source_sha256":"a390fe4000de93873c6f119865ddbb9f3faa28dad44323fd68d5e33e066719c4","changes":"Only provider Cenotaph identifier and logical CSV record ordinal (header = 1); all other source fields omitted."} and refs['counts']=={"source_rows":6370,"included":6368,"distinct_identifiers":6365,"excluded":2},'Unapproved german-pow provenance')
+    pairs=refs['pairs']
+    require(isinstance(pairs,list) and len(pairs)==6368 and all(isinstance(p,list) and len(p)==2 and isinstance(p[0],str) and re.fullmatch(r'C?[1-9][0-9]{0,9}',p[0]) and type(p[1]) is int and 2<=p[1]<=10000 for p in pairs),'Invalid german-pow locator shape')
+    require(len({p[0] for p in pairs})==6365 and len({p[1] for p in pairs})==6368,'german-pow counts changed')
+    require(refs['pairs_sha256']=='8823d625c3380ba9a282bd08c13272843589f9bf6403f98a134262366ad9050d' and hashlib.sha256(json.dumps(pairs,separators=(',',':')).encode()).hexdigest()==refs['pairs_sha256'],'german-pow digest mismatch')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['cenotaph_id','source_row'] and list(reader)==[[i,str(r)] for i,r in pairs],'german-pow CSV mismatch')
+    names.update([stem+'.json',stem+'.csv','assets/german-pow-reference-finder.js'])
     payload={}
     for p in sorted(names):
         target=ROOT/p

@@ -1,0 +1,2 @@
+# POW reference finders
+Export run 48025323372. 6,580 POW worksheet locators (6,576 distinct IDs) and 6,368 German captivity CSV logical record locators (6,365 distinct IDs). Nine exclusions. Source digests and projection digests pinned in the public data and package guards. Two CC BY 4.0 source attributions from the institutional source catalogue. No other fields reproduced; duplicate and overlapping records retained. Not new independently verified historical records; individual museum links not individually verified. Exact-head validation before deployment.
