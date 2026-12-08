@@ -43,3 +43,6 @@ Run 48024892004 confirmed the POW workbook's column 12 is 'Confirmed Cenotaph ID
 
 
 Run 48025139222 verified eligible source locators: POW register 6,580 rows, 6,576 distinct identifiers, 7 excluded; German captivity 6,368 rows, 6,365 distinct identifiers, 2 excluded. Pin each expected count and SHA-256 in the export. Output only institutional Cenotaph identifier and original worksheet row or logical CSV record ordinal, never prisoner numbers, names, aliases, camp assignments or notes. Distinct identifiers are within each collection; cross-collection overlap is not deduplicated. Website publication requires exact data and site validation.
+
+
+Next stage: minimal individual name discovery for licensed RNZAF deceased-personnel source. Profile only dedicated surname and given-name fields, anchored to the verified workbook and Cenotaph IDs. Restrict candidate values to letters, combining marks and ordinary name punctuation; withhold ambiguous or malformed fields. Emit only header labels, aggregate counts and projection digest, not actual names or other personal information. Inspect source name-column semantics and review exceptions before publication. No full biography, address, family, health or other sensitive fields included. Source-listed names are not independently verified identities.

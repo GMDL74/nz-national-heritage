@@ -200,6 +200,21 @@ def historical_reference_profile(data,source_id):
         print('PUBLIC_POW_LOCATOR_DIGEST '+json.dumps({'source_id':source_id,'digest':digest},separators=(',',':')))
         result['confirmed_locator_profile']={'column':col+1,'formats':dict(Counter(fmt(r[col].strip()) for r in rows)),'included':len(pairs),'excluded':len(rows)-len(pairs),'distinct_ids':len({p[0] for p in pairs}),'digest':digest}
     if source_id=='rnzaf-biographies':
+        # Profile only dedicated name fields in the licensed deceased-personnel source.
+        # Headers are bounded; never output the source name values during this review.
+        import unicodedata
+        print(json.dumps({'source_id':source_id,'header_labels':{str(i+1):v if re.fullmatch(r'[A-Za-z0-9 ._()/&:#,–\u2019\-\n\r]{1,120}',v) else '[unrecognised header label]' for i,v in enumerate(header)}},sort_keys=True))
+        given=[i for i,v in enumerate(header) if norm(v) in ('first name','first names','given name','given names','forename','forenames','christian names','christian name')]
+        def safe_name(v):
+            return bool(v and len(v)<=100 and any(c.isalpha() for c in v) and all(unicodedata.category(c).startswith(('L','M')) or c in " -'’." for c in v))
+        eligible=[];excluded=Counter()
+        for i,r in indexed_rows:
+            if fmt(r[1]) not in ('C-prefixed','numeric'):excluded['identifier']+=1;continue
+            if not safe_name(r[10]):excluded['surname_format']+=1;continue
+            if len(given)!=1:excluded['given_header_unresolved']+=1;continue
+            if not safe_name(r[given[0]]):excluded['given_format']+=1;continue
+            eligible.append([r[1],i,r[10],r[given[0]]])
+        result['name_projection_profile']={'surname_column':11,'given_name_columns':[i+1 for i in given],'eligible':len(eligible),'excluded':dict(excluded),'digest':hashlib.sha256(json.dumps(eligible,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()}
         if header_row!=1 or norm(header[1])!='online cenotaph id':raise ValueError('locator schema changed')
         pairs=[[r[1],i] for i,r in indexed_rows if fmt(r[1]) in ('C-prefixed','numeric')]
         if len(pairs)!=3966 or len({p[1] for p in pairs})!=3966 or any(not 2<=p[1]<=10000 for p in pairs):raise ValueError('locator count changed')
