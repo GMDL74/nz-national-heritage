@@ -1,0 +1,34 @@
+name: Private service-number queue validation
+on:
+  pull_request:
+    paths: ['tools/build_service_number_review_queue.py','tests/test_service_number_review_queue.py','.github/workflows/service-number-review.yml']
+  push:
+    branches: [heritage/v3-service-number-review-queue]
+    paths: ['tools/build_service_number_review_queue.py','tests/test_service_number_review_queue.py','.github/workflows/service-number-review.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: PYTHONPATH=tools python3 -m unittest discover -s tests -p test_service_number_review_queue.py
+      - name: Validate real source evidence in ephemeral private directory
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          curl --fail --silent --show-error --proto '=https' --max-filesize 2000000 --connect-timeout 15 --max-time 90 'https://zenodo.org/records/3955186/files/Germany_and_German_Occupied_Territories_Imperial_Prisoners_of%20War_Section_4_New_Zealand_2NZEF%20Version%202.csv?download=1' -o "$tmp/german.csv"
+          curl --fail --silent --show-error --proto '=https' --max-filesize 2000000 --connect-timeout 15 --max-time 90 'https://zenodo.org/records/3860962/files/POW_WWII_MS_2009_8_Zenodo.xlsx?download=1' -o "$tmp/pow.xlsx"
+          python3 tools/build_service_number_review_queue.py --german "$tmp/german.csv" --pow "$tmp/pow.xlsx" --private-output "$tmp/review.json"
+          test "$(stat -c '%a' "$tmp/review.json")" = 600
+          python3 tools/build_service_number_review_queue.py --german "$tmp/german.csv" --pow "$tmp/pow.xlsx" --private-output "$tmp/repeat.json"
+          cmp "$tmp/review.json" "$tmp/repeat.json"
+          if python3 tools/build_service_number_review_queue.py --german "$tmp/german.csv" --pow "$tmp/pow.xlsx" --private-output "$tmp/review.json" >/dev/null 2>&1; then exit 1; fi
+          if python3 tools/build_service_number_review_queue.py --german "$tmp/german.csv" --pow "$tmp/pow.xlsx" --private-output "$PWD/private-review.json" >/dev/null 2>&1; then exit 1; fi
+          test ! -e "$PWD/private-review.json"
+          echo "PASS: private queue reproduced, restricted permissions, overwrite and public path rejected; no artifacts uploaded."
