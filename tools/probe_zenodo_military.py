@@ -218,7 +218,15 @@ def historical_reference_profile(data,source_id):
             eligible.append([identifier,i,surname,given])
         if len(eligible)+sum(excluded.values())!=len(rows) or len({r[1] for r in eligible})!=len(eligible):
             raise ValueError('name projection accounting failed')
-        result['name_eligibility_preflight']={'source_rows':len(rows),'reference_rows':len(pairs),'eligible':len(eligible),'distinct_identifiers':len({r[0] for r in eligible}),'excluded':dict(excluded),'surname_column':surname_col+1,'given_or_initials_column':given_col+1,'given_field_type':'initials' if source_id=='pow-roll' else 'given names','projection_digest':hashlib.sha256(json.dumps(eligible,ensure_ascii=True,separators=(',',':')).encode()).hexdigest(),'names_exported':False}
+        # Owner-authorised licensed projection; transport only the exact reviewed name fields and locators.
+        name_digest=hashlib.sha256(json.dumps(eligible,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()
+        pins={'pow-roll':(6580,6576,'0bdd9b501bf5e29b52ab2c513f2fc26c8abb3ce0ac408b23520d88f7caa9a803',{'identifier':7}),'german-pow':(6366,6363,'7faa45ad6d3f42fb8624560baa04d02f2a90a1df695a180965fd73f0f7618a7e',{'identifier':2,'surname_format':2})}
+        if (len(eligible),len({r[0] for r in eligible}),name_digest,dict(excluded))!=pins[source_id]:
+            raise ValueError('name projection differs from reviewed preflight')
+        for offset in range(0,len(eligible),100):
+            print('PUBLIC_POW_NAME_CHUNK '+json.dumps({'source_id':source_id,'offset':offset,'rows':eligible[offset:offset+100]},ensure_ascii=True,separators=(',',':')))
+        print('PUBLIC_POW_NAME_DIGEST '+json.dumps({'source_id':source_id,'digest':name_digest}))
+        result['name_eligibility_preflight']={'source_rows':len(rows),'reference_rows':len(pairs),'eligible':len(eligible),'distinct_identifiers':len({r[0] for r in eligible}),'excluded':dict(excluded),'surname_column':surname_col+1,'given_or_initials_column':given_col+1,'given_field_type':'initials' if source_id=='pow-roll' else 'given names','projection_digest':hashlib.sha256(json.dumps(eligible,ensure_ascii=True,separators=(',',':')).encode()).hexdigest(),'names_exported':True}
     if source_id=='rnzaf-biographies':
         # Profile only dedicated name fields in the licensed deceased-personnel source.
         # Headers are bounded; never output the source name values during this review.
