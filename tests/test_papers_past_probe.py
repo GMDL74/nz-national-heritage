@@ -19,3 +19,8 @@ class Probe(unittest.TestCase):
         with self.assertRaises(ValueError):inspect(b'x'*65537)
     def test_untrusted_level(self):
         self.assertEqual(inspect(fixture(rows=[{'LE':'DO NOT LOG ME'}]))['level_counts'],{'unknown':1})
+
+    def test_dot_prefix(self):
+        self.assertEqual(inspect(fixture('./VT/1841/18410915.json.gz'))['issues'],1)
+    def test_title_relative(self):
+        self.assertEqual(inspect(fixture('1841/18410915.json.gz'))['issues'],1)
