@@ -24,3 +24,6 @@ Inspect the five confirmed CC BY releases using fixed header-label vocabulary, r
 
 ## 2NZEF nominal-roll finding aid
 The source has 124,630 CSV rows and 19 columns; actual schema profile confirmed Volume and Page at columns 2 and 3. New diagnostic pins the full source SHA-256, validates row widths and total, and aggregates strictly numeric volume (1–16) and page (1–10,000) locators only. Logs aggregate counts, format categories and digest, no source row values or personnel information. Do not assume the volume/page formats until this diagnostic succeeds. Future public finding aid requires review and exact digest validation; not a person index.
+
+
+Run 48023057134: all 124,630 rows mapped to 3,210 distinct volume/page pairs across all 16 volumes; no exclusions, no ragged rows. Locator digest ee384efc81d6ad31bafd69ed433b3ff8a012c40c59a3fd48319ce78ef78c559a. Pin exact counts and digest; transport only volume, page and number of source entries for a public finding aid. No personnel records, private fields or original CSV are emitted. Separate from the historical record dataset. Website publication requires validation.

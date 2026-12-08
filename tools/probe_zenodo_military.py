@@ -114,6 +114,14 @@ def nominal_locator_profile(data):
             formats[('empty' if not v else 'numeric' if v.isascii() and v.isdigit() else 'other')+'/'+('empty' if not p else 'numeric' if p.isascii() and p.isdigit() else 'other')]+=1
     if total!=124630:raise ValueError('nominal row count changed')
     refs=[[v,p,n] for (v,p),n in sorted(counts.items())]
+    digest=hashlib.sha256(json.dumps(refs,separators=(',',':')).encode()).hexdigest()
+    if len(refs)!=3210 or sum(counts.values())!=124630 or formats or digest!='ee384efc81d6ad31bafd69ed433b3ff8a012c40c59a3fd48319ce78ef78c559a':
+        raise ValueError('locator candidate changed')
+    # Public, nonpersonal volume/page/count transport; no source rows or names.
+    for offset in range(0,len(refs),200):
+        print('PUBLIC_NOMINAL_LOCATOR_CHUNK '+json.dumps({'offset':offset,'triples':refs[offset:offset+200]},separators=(',',':')))
+    print('PUBLIC_NOMINAL_LOCATOR_DIGEST '+digest)
+
     return {'source_rows':total,'included_rows':sum(counts.values()),'excluded_rows':sum(formats.values()),'excluded_format_counts':dict(formats),'distinct_volume_pages':len(refs),'volume_counts':{str(v):sum(n for a,p,n in refs if a==v) for v in sorted({a for a,p,n in refs})},'reference_digest':hashlib.sha256(json.dumps(refs,separators=(',',':')).encode()).hexdigest()}
 
 def main():
