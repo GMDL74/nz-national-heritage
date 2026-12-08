@@ -1,0 +1,38 @@
+name: Nominal personnel projection validation
+on:
+  pull_request:
+    paths:
+      - tools/build_nominal_personnel.py
+      - tests/test_nominal_personnel.py
+      - .github/workflows/nominal-personnel.yml
+  push:
+    branches: [heritage/v3-nominal-personnel-projection]
+    paths:
+      - .github/workflows/nominal-personnel.yml
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_nominal_personnel.py
+      - name: Build exact pinned candidate in temporary storage
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          curl --fail --silent --show-error --proto '=https' --max-filesize 45000000 --connect-timeout 15 --max-time 90 'https://zenodo.org/records/3530901/files/2NZEF%20-%20ALL%20Records%2C%20ALL%20Data%2C%20ALL%20embarkations%202018%20no%20formatting.csv?download=1' -o "$tmp/source.csv"
+          python3 tools/build_nominal_personnel.py --source "$tmp/source.csv" --output "$tmp/candidate"
+          rm -f "$tmp/source.csv"
+          mv "$tmp/candidate" "$RUNNER_TEMP/nominal-personnel-candidate"
+      - name: Retain allowlisted candidate only
+        uses: actions/upload-artifact@v4
+        with:
+          name: nominal-personnel-reviewed-field-candidate
+          path: ${{ runner.temp }}/nominal-personnel-candidate/
+          retention-days: 3
+          if-no-files-found: error
