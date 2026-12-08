@@ -152,6 +152,8 @@ for(const id of ['service-memory','war-dead','military-families']){
  if(!outputs[p].includes(marker))throw Error('Missing collection marker '+id);
  outputs[p]=outputs[p].replace(marker,militaryEvidenceNav(id)+marker);
 }
+const {personnelResearchLinks}=require('./personnel-research-links.cjs');
+for(const p of ["people.html","datasets.html","exhibitions.html","collections/service-memory.html","collections/military-families.html","research-directory.html"]) outputs[p]=personnelResearchLinks(p,outputs[p]);
 const check=process.argv.includes('--check');const expected=new Set(Object.keys(outputs));
 for(const dir of ['records','data/search']) for(const file of fs.readdirSync(path.join(root,dir))) if((dir==='records'?file.endsWith('.html'):file.endsWith('.json'))&&!expected.has(dir+'/'+file)) throw Error('Stale generated file; review withdrawal/redirect before removing: '+dir+'/'+file);
 for(const [p,v] of Object.entries(outputs)){const target=path.join(root,p);if(check){if(!fs.existsSync(target)||read(p)!==v)throw Error('Generated output differs: '+p);}else {fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,v);}}

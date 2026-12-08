@@ -253,7 +253,10 @@ def files():
     info=nominal['army_number_index'];p=stem+'army-number-shards.json'
     require(set(info)=={'file','sha256','distinct_numbers'} and info['file']=='army-number-shards.json' and info['distinct_numbers']==103395 and hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==info['sha256'],'Invalid nominal number index')
     require(read(p)=={k:sorted(v) for k,v in number_shards.items()} and len(number_shards)==103395,'Nominal army number lookup mismatch')
-    names.update([p,stem+'manifest.json','assets/nominal-personnel-search.js'])
+    names.update([p,stem+'manifest.json','assets/nominal-personnel-search.js','assets/nominal-personnel-evidence.js'])
+    from build_nominal_unit_directory import encoded as nominal_unit_directory_bytes
+    require((ROOT/(stem+'unit-directory.json')).read_bytes()==nominal_unit_directory_bytes(),'Nominal unit directory differs from pinned personnel projection')
+    names.add(stem+'unit-directory.json')
     payload={}
     for p in sorted(names):
         target=ROOT/p
