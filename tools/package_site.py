@@ -164,6 +164,24 @@ def files():
         for category in m['categories']:
             require(('research-directory.html#'+m['anchor']) in (ROOT/('collections/'+category+'.html')).read_text(encoding='utf-8'),'Missing collection cross-reference')
     names.update(['data/archival-discovery-v1.json','assets/institutional-discovery.js'])
+    # Minimal, licensed RNZAF name finding aid, separate from verified records.
+    import unicodedata
+    stem='data/rnzaf-name-index-v1'
+    idx=read(stem+'.json')
+    require(set(idx)=={'classification','version','source','counts','rows_sha256','rows'} and idx['classification']=="Institutional deceased-personnel name finding aid; not verified project biographies" and idx['version']=='1.0.0','Invalid RNZAF name metadata')
+    require(idx['source']=={"doi":"10.5281/zenodo.8180504","url":"https://zenodo.org/records/8180504","credit":"Royal New Zealand Air Force; Archives New Zealand and Auckland War Memorial Museum (transcription collaboration)","licence":"CC BY 2.0","licence_url":"https://creativecommons.org/licenses/by/2.0/","source_sha256":"0d566905db83d3ea580ca4a7de0a3d506686c9e7ba7bc1d5ce3f4b8f928bf30b","changes":"Only source-listed surname, firstnames, Online Cenotaph identifier and original worksheet row; all other biography fields omitted."} and idx['counts']=={"source_rows":3967,"included":3965,"excluded":2,"distinct_identifiers":3965},'Unapproved RNZAF name provenance')
+    def name_ok(v):
+        return isinstance(v,str) and 0<len(v)<=100 and any(c.isalpha() for c in v) and all(unicodedata.category(c).startswith(('L','M')) or c in " -'’." for c in v)
+    rr=idx['rows']
+    require(isinstance(rr,list) and len(rr)==3965 and all(isinstance(r,list) and len(r)==4 and isinstance(r[0],str) and re.fullmatch(r'C?[1-9][0-9]{0,9}',r[0]) and type(r[1]) is int and 2<=r[1]<=10000 and all(name_ok(n) for n in r[2:]) for r in rr),'Invalid RNZAF name rows')
+    require(len({r[0] for r in rr})==3965 and len({r[1] for r in rr})==3965,'RNZAF name duplicate locators')
+    original=dict(read('data/rnzaf-reference-locators-v1.json')['pairs'])
+    require(all(original.get(r[0])==r[1] for r in rr),'RNZAF name source locator mismatch')
+    require(idx['rows_sha256']=='885aee6023f659c3e6ea5a972c585af70ba5400e8cd4fc69b67d03895148ab03' and hashlib.sha256(json.dumps(rr,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()==idx['rows_sha256'],'RNZAF name digest mismatch')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['cenotaph_id','source_row','surname','firstnames'] and list(reader)==[[i,str(r),s,g] for i,r,s,g in rr],'RNZAF name CSV mismatch')
+    names.update([stem+'.json',stem+'.csv','assets/rnzaf-name-search.js'])
     payload={}
     for p in sorted(names):
         target=ROOT/p

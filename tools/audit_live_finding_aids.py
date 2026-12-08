@@ -15,6 +15,7 @@ def get(path):
     with urlopen(req,timeout=20) as r:
         if r.status!=200 or not r.url.startswith(BASE):raise ValueError('Unexpected response')
         return r.read(5000000)
+FILES.extend(['data/rnzaf-name-index-v1.json','data/rnzaf-name-index-v1.csv','assets/rnzaf-name-search.js'])
 failed=[]
 for p in FILES:
     try:
