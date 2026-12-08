@@ -59,6 +59,20 @@ def files():
         if re.fullmatch(r'google[a-f0-9]+\.html',p.name) and p.read_text(encoding='utf-8').strip()=='google-site-verification: '+p.name: names.add(p.name)
     for item in read('data/media.json')+read('data/photograph-gallery.json')+read('data/editorial-visuals.json')+read('data/responsive-visuals.json'): names.add(item['file'])
     names.update(['assets/research-gateway.js','assets/research-gateway.css'])
+    # Separate bibliographic source pilot; no native OCR, personal data or private staging.
+    pilot_stem='data/papers-past-source-pilot-v1'
+    pilot=read(pilot_stem+'.json')
+    pilot_fields=["id","publication","date","title","page","url","attribution","review_scope","review_date"]
+    require(set(pilot)=={'classification','version','entries'} and pilot['classification']=='Bibliographic references only; not reviewed historical records' and pilot['version']=='1.0.0','Invalid source pilot header')
+    entries=pilot['entries']
+    require(isinstance(entries,list) and len(entries)==2,'Review source pilot changes before packaging')
+    require(all(set(e)==set(pilot_fields) and all(isinstance(v,str) for v in e.values()) for e in entries),'Unexpected source pilot fields')
+    require({(e['id'],e['page']) for e in entries}=={('VT18410915.2.5','2'),('VT18410915.2.6','3')},'Unapproved source references')
+    require(all(e['publication']=='Victoria Times' and e['date']=='1841-09-15' and e['title']=='Untitled' and e['url']=='https://paperspast.natlib.govt.nz/newspapers/'+e['id'] and e['attribution']=='National Library of New Zealand — Papers Past' and e['review_scope']=='Bibliographic metadata from provider-indexed catalogue entry; no transcription or historical claim verified' and e['review_date']=='2026-12-08' for e in entries),'Unapproved source pilot values')
+    with (ROOT/(pilot_stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.DictReader(f)
+        require(reader.fieldnames==pilot_fields and list(reader)==entries,'Source pilot CSV/JSON mismatch')
+    names.update([pilot_stem+'.json',pilot_stem+'.csv'])
     payload={}
     for p in sorted(names):
         target=ROOT/p

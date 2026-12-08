@@ -1,0 +1,37 @@
+name: Papers Past bounded acquisition diagnostic
+on:
+  push:
+    branches:
+      - heritage/papers-past-source-pilot
+      - main
+    paths:
+      - tools/probe_papers_past.py
+      - tests/test_papers_past_probe.py
+      - .github/workflows/papers-past-pilot.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate bounded parser with synthetic fixtures
+        run: python3 -m unittest discover -s tests -p test_papers_past_probe.py
+      - name: Attempt official small archive download
+        shell: bash
+        run: |
+          set -eu
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          # No credentials, redirects, retries, raw artifact upload or repository writes.
+          if ! code=$(curl --silent --show-error --proto '=https' --max-filesize 65536 --connect-timeout 10 --max-time 30 --output "$tmp/VT.tar" --write-out '%{http_code}' 'https://paperspast.natlib.govt.nz/opendata/json/VT.tar'); then
+            echo 'Official download unavailable; no data acquired'
+            exit 1
+          fi
+          test "$code" = 200 || { echo "Provider HTTP status $code; no data acquired"; exit 1; }
+          python3 tools/probe_papers_past.py "$tmp/VT.tar"
