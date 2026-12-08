@@ -46,3 +46,6 @@ Run 48025139222 verified eligible source locators: POW register 6,580 rows, 6,57
 
 
 Next stage: minimal individual name discovery for licensed RNZAF deceased-personnel source. Profile only dedicated surname and given-name fields, anchored to the verified workbook and Cenotaph IDs. Restrict candidate values to letters, combining marks and ordinary name punctuation; withhold ambiguous or malformed fields. Emit only header labels, aggregate counts and projection digest, not actual names or other personal information. Inspect source name-column semantics and review exceptions before publication. No full biography, address, family, health or other sensitive fields included. Source-listed names are not independently verified identities.
+
+
+Run 48028629717 confirmed the exact dedicated name headers: column 11 'Surname' and column 12 'Firstnames'. The initial strict vocabulary did not recognise the unspaced label, so its zero eligible result is a mapping failure, not missing names. Pin both exact headers and rerun the aggregate-only profile. All 3,966 identifier-eligible rows passed the surname format check. No given-name values or additional fields have been released.

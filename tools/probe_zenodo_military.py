@@ -204,7 +204,8 @@ def historical_reference_profile(data,source_id):
         # Headers are bounded; never output the source name values during this review.
         import unicodedata
         print(json.dumps({'source_id':source_id,'header_labels':{str(i+1):v if re.fullmatch(r'[A-Za-z0-9 ._()/&:#,–\u2019\-\n\r]{1,120}',v) else '[unrecognised header label]' for i,v in enumerate(header)}},sort_keys=True))
-        given=[i for i,v in enumerate(header) if norm(v) in ('first name','first names','given name','given names','forename','forenames','christian names','christian name')]
+        if norm(header[10])!='surname' or norm(header[11])!='firstnames':raise ValueError('name schema changed')
+        given=[11]
         def safe_name(v):
             return bool(v and len(v)<=100 and any(c.isalpha() for c in v) and all(unicodedata.category(c).startswith(('L','M')) or c in " -'’." for c in v))
         eligible=[];excluded=Counter()
