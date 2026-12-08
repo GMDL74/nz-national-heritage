@@ -259,6 +259,17 @@ def historical_reference_profile(data,source_id):
                 d=base+datetime.timedelta(days=i if is1904 or i<60 else i-1)
                 return (d,sk) if 1800<=d.year<=2026 else (None,'outside_range')
             except (ValueError,InvalidOperation,OverflowError):return None,'invalid_serial'
+        # Column X is unformatted in this pinned workbook; Y supplies the date style.
+        # Equal underlying numeric cells support faithful transcription, not
+        # independent historical confirmation. No birth year is inferred from styles.
+        def numeric_match(row,a,b):
+            ca=cells_by_address.get('X'+str(row));cb=cells_by_address.get('Y'+str(row))
+            if ca is None or cb is None or any(c.get('t','n') not in ('n','') or c.find(NS+'f') is not None for c in (ca,cb)):return False
+            try:
+                x,y=Decimal(a),Decimal(b)
+                return x.is_finite() and y.is_finite() and x==y and x==x.to_integral_value()
+            except InvalidOperation:return False
+        matched_events=[];raw_agreement=Counter();years=Counter()
         counts={k:Counter() for k in ('birth','death_1','death_2')};agreement=Counter();events=[]
         for ordinal,r in indexed_rows:
             birth,bc=parse_cell(ordinal,'V',r[21]);a,ac=parse_cell(ordinal,'X',r[23]);b,dc=parse_cell(ordinal,'Y',r[24])
@@ -268,6 +279,18 @@ def historical_reference_profile(data,source_id):
                 if a==b and fmt(r[1]) in ('C-prefixed','numeric'):events.append([r[1],ordinal,a.isoformat()])
             elif a or b:agreement['one_resolved_day']+=1
             else:agreement['neither_resolved_day']+=1
+            if b:
+                if not numeric_match(ordinal,r[23],r[24]):raw_agreement['formatted_day_without_equal_numeric_duplicate']+=1
+                elif not 1900<=b.year<=2026:raw_agreement['outside_historical_day_range']+=1
+                elif fmt(r[1]) not in ('C-prefixed','numeric'):raw_agreement['no_eligible_cenotaph_locator']+=1
+                else:
+                    raw_agreement['eligible_consistent_source_day']+=1
+                    matched_events.append([r[1],ordinal,b.isoformat()])
+                    years[str(b.year)]+=1
+            else:raw_agreement['no_complete_formatted_day']+=1
+        if sum(raw_agreement.values())!=3967 or len({r[1] for r in matched_events})!=len(matched_events):raise ValueError('date projection accounting')
+        print(json.dumps({'rnzaf_source_day_preflight':{'source_rows':3967,'counts':dict(raw_agreement),'eligible':len(matched_events),'year_counts':dict(sorted(years.items())),'digest':hashlib.sha256(json.dumps(matched_events,ensure_ascii=True,separators=(',',':')).encode()).hexdigest(),'rows_exported':False,'scope':'Column Y complete date style and matching integral underlying numeric value in X; source consistency only, not independent verification.'}},sort_keys=True))
+
         style_profile={'date_system':'1904' if is1904 else '1900','cell_format_counts':{k:dict(v) for k,v in counts.items()},'duplicate_death_date_agreement':dict(agreement),'eligible_equal_death_date_reference_rows':len(events),'candidate_digest':hashlib.sha256(json.dumps(events,ensure_ascii=True,separators=(',',':')).encode()).hexdigest(),'person_level_rows_exported':False}
     # Date/location enrichment preflight only. No cell values or names are logged.
     import datetime
