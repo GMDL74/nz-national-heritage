@@ -215,6 +215,12 @@ def historical_reference_profile(data,source_id):
             if len(given)!=1:excluded['given_header_unresolved']+=1;continue
             if not safe_name(r[given[0]]):excluded['given_format']+=1;continue
             eligible.append([r[1],i,r[10],r[given[0]]])
+        name_digest=hashlib.sha256(json.dumps(eligible,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()
+        if len(eligible)!=3965 or len({p[0] for p in eligible})!=3965 or len({p[1] for p in eligible})!=3965 or name_digest!='885aee6023f659c3e6ea5a972c585af70ba5400e8cd4fc69b67d03895148ab03' or dict(excluded)!={'identifier':1,'given_format':1}:raise ValueError('name projection changed')
+        # CC BY 2.0 institutional deceased-personnel source: names and archival locators only.
+        for offset in range(0,len(eligible),100):
+            print('PUBLIC_RNZAF_NAME_CHUNK '+json.dumps({'offset':offset,'rows':eligible[offset:offset+100]},ensure_ascii=True,separators=(',',':')))
+        print('PUBLIC_RNZAF_NAME_DIGEST '+name_digest)
         result['name_projection_profile']={'surname_column':11,'given_name_columns':[i+1 for i in given],'eligible':len(eligible),'excluded':dict(excluded),'digest':hashlib.sha256(json.dumps(eligible,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()}
         if header_row!=1 or norm(header[1])!='online cenotaph id':raise ValueError('locator schema changed')
         pairs=[[r[1],i] for i,r in indexed_rows if fmt(r[1]) in ('C-prefixed','numeric')]

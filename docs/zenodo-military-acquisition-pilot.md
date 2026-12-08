@@ -49,3 +49,6 @@ Next stage: minimal individual name discovery for licensed RNZAF deceased-person
 
 
 Run 48028629717 confirmed the exact dedicated name headers: column 11 'Surname' and column 12 'Firstnames'. The initial strict vocabulary did not recognise the unspaced label, so its zero eligible result is a mapping failure, not missing names. Pin both exact headers and rerun the aggregate-only profile. All 3,966 identifier-eligible rows passed the surname format check. No given-name values or additional fields have been released.
+
+
+Run 48028838655 confirmed 3,965 eligible named source rows, one excluded identifier and one excluded given-name format. Pin exact count, unique IDs and rows, and projection SHA-256 885aee6023f659c3e6ea5a972c585af70ba5400e8cd4fc69b67d03895148ab03. Release only four columns: institutional archival identifier, original worksheet row, surname and firstnames. This is a CC BY 2.0 deceased-personnel source transcription, not independently verified identities or full biographies. No address, next-of-kin, alias, service number or other biography fields in export. Source attribution, field restrictions, CSV safety and exact-head checks required for website publication.
