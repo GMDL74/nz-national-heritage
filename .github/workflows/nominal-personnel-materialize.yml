@@ -1,0 +1,44 @@
+name: Stage reviewed nominal personnel files
+on:
+  push:
+    branches: [heritage/v3-nominal-personnel-projection]
+    paths:
+      - .github/workflows/nominal-personnel-materialize.yml
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.ref == 'refs/heads/heritage/v3-nominal-personnel-projection' && github.repository == 'GMDL74/nz-national-heritage'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - name: Build and stage only exact allowlisted personnel projection
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          curl --fail --silent --show-error --proto '=https' --max-filesize 45000000 --connect-timeout 15 --max-time 90 'https://zenodo.org/records/3530901/files/2NZEF%20-%20ALL%20Records%2C%20ALL%20Data%2C%20ALL%20embarkations%202018%20no%20formatting.csv?download=1' -o "$tmp/source.csv"
+          python3 tools/build_nominal_personnel.py --source "$tmp/source.csv" --output "$tmp/candidate"
+          rm -f "$tmp/source.csv"
+          test ! -e data/nominal-personnel-v1
+          mkdir data/nominal-personnel-v1
+          cp "$tmp/candidate/"*.json data/nominal-personnel-v1/
+          python3 - <<'PY'
+          import pathlib,json,hashlib
+          p=pathlib.Path('data/nominal-personnel-v1')
+          m=json.loads((p/'manifest.json').read_bytes())
+          assert m['included']==104461 and m['excluded']==20169
+          assert m['projection_sha256']=='c34ed776e9b8b681c3b53a34ee05e91352636b40f0185daba0677b05dae4da93'
+          assert set(f.name for f in p.iterdir())=={'manifest.json',m['army_number_index']['file'],*(s['file'] for s in m['shards'])}
+          for f in [*m['shards'],m['army_number_index']]:
+              assert hashlib.sha256((p/f['file']).read_bytes()).hexdigest()==f['sha256']
+          PY
+          git add -- data/nominal-personnel-v1/
+          git diff --cached --stat
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage source-pinned nominal personnel data for review"
+          git push origin HEAD:refs/heads/heritage/v3-nominal-personnel-projection
