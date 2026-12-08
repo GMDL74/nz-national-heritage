@@ -198,6 +198,34 @@ def files():
         reader=csv.reader(f)
         require(next(reader)==['cenotaph_id','source_row','surname','firstnames'] and list(reader)==[[i,str(r),s,g] for i,r,s,g in rr],'WWI name CSV mismatch')
     names.update([stem+'.json',stem+'.csv','assets/ww1-name-search.js'])
+    # Pinned WWII prisoner-of-war register name projection.
+    stem='data/pow-name-index-v1'
+    idx=read(stem+'.json')
+    require(set(idx)=={'classification','version','source','counts','rows_sha256','rows'} and {k:v for k,v in idx.items() if k!='rows'}==json.loads("{\"classification\":\"Institutional prisoner-of-war name finding aid; not verified project biographies\",\"version\":\"1.0.0\",\"source\":{\"doi\":\"10.5281/zenodo.3860962\",\"url\":\"https://zenodo.org/records/3860962\",\"credit\":\"Victoria Passau; Auckland War Memorial Museum\",\"licence\":\"CC BY 4.0\",\"licence_url\":\"https://creativecommons.org/licenses/by/4.0/\",\"source_sha256\":\"005404b5762adc1e9d72fd9dd6c92af1317d207af4f23e88587544bb72aa3f37\",\"changes\":\"Only source-listed matched surname, initials, Online Cenotaph identifier and original worksheet row; other fields omitted.\"},\"counts\":{\"source_rows\":6587,\"included\":6580,\"excluded\":7,\"distinct_identifiers\":6576},\"rows_sha256\":\"0bdd9b501bf5e29b52ab2c513f2fc26c8abb3ce0ac408b23520d88f7caa9a803\"}"),'Invalid pow name provenance')
+    rr=idx['rows']
+    require(isinstance(rr,list) and len(rr)==6580 and all(isinstance(r,list) and len(r)==4 and isinstance(r[0],str) and re.fullmatch(r'C?[1-9][0-9]{0,9}',r[0]) and type(r[1]) is int and 2<=r[1]<=10000 and all(name_ok(n) for n in r[2:]) for r in rr),'Invalid pow name rows')
+    require(len({r[0] for r in rr})==6576 and len({r[1] for r in rr})==6580,'pow name locator counts changed')
+    original={tuple(p) for p in read('data/pow-reference-locators-v1.json')['pairs']}
+    require(all(tuple(r[:2]) in original for r in rr),'pow source locator mismatch')
+    require(hashlib.sha256(json.dumps(rr,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()==idx['rows_sha256'],'pow name digest mismatch')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['cenotaph_id','source_row','surname','initials'] and list(reader)==[[i,str(r),s,g] for i,r,s,g in rr],'pow CSV mismatch')
+    names.update([stem+'.json',stem+'.csv','assets/pow-name-search.js'])
+    # Pinned German captivity register name projection.
+    stem='data/german-pow-name-index-v1'
+    idx=read(stem+'.json')
+    require(set(idx)=={'classification','version','source','counts','rows_sha256','rows'} and {k:v for k,v in idx.items() if k!='rows'}==json.loads("{\"classification\":\"Institutional prisoner-of-war name finding aid; not verified project biographies\",\"version\":\"1.0.0\",\"source\":{\"doi\":\"10.5281/zenodo.3955186\",\"url\":\"https://zenodo.org/records/3955186\",\"credit\":\"Great Britain Army; Auckland War Memorial Museum (hosting institution)\",\"licence\":\"CC BY 4.0\",\"licence_url\":\"https://creativecommons.org/licenses/by/4.0/\",\"source_sha256\":\"a390fe4000de93873c6f119865ddbb9f3faa28dad44323fd68d5e33e066719c4\",\"changes\":\"Only source-listed matched surname, given names, Online Cenotaph identifier and original logical CSV record ordinal; other fields omitted.\"},\"counts\":{\"source_rows\":6370,\"included\":6366,\"excluded\":4,\"distinct_identifiers\":6363},\"rows_sha256\":\"7faa45ad6d3f42fb8624560baa04d02f2a90a1df695a180965fd73f0f7618a7e\"}"),'Invalid german-pow name provenance')
+    rr=idx['rows']
+    require(isinstance(rr,list) and len(rr)==6366 and all(isinstance(r,list) and len(r)==4 and isinstance(r[0],str) and re.fullmatch(r'C?[1-9][0-9]{0,9}',r[0]) and type(r[1]) is int and 2<=r[1]<=10000 and all(name_ok(n) for n in r[2:]) for r in rr),'Invalid german-pow name rows')
+    require(len({r[0] for r in rr})==6363 and len({r[1] for r in rr})==6366,'german-pow name locator counts changed')
+    original={tuple(p) for p in read('data/german-pow-reference-locators-v1.json')['pairs']}
+    require(all(tuple(r[:2]) in original for r in rr),'german-pow source locator mismatch')
+    require(hashlib.sha256(json.dumps(rr,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()==idx['rows_sha256'],'german-pow name digest mismatch')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['cenotaph_id','source_row','surname','firstnames'] and list(reader)==[[i,str(r),s,g] for i,r,s,g in rr],'german-pow CSV mismatch')
+    names.update([stem+'.json',stem+'.csv','assets/german-pow-name-search.js'])
     payload={}
     for p in sorted(names):
         target=ROOT/p
