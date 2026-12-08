@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),{key,numberKey,selectKeys,searchRows}=require('../assets/nominal-personnel-search.js');
+const m={shards:[{key:'m'},{key:'o'}]};
+const rows=[[1,2,3,'Māori','Example','12/34','Pte','Infantry'],[2,3,4,'Maori','Another','12/35','Sgt','Artillery']];
+assert.equal(key('Māori'),'m');assert.equal(numberKey('12/ 34'),'12/34');
+assert.deepEqual(selectKeys(m,'surname','ma'),['m']);assert.deepEqual(selectKeys(m,'number','12/34',{'12/34':['m','../bad']}),['m']);
+assert.deepEqual(selectKeys(m,'number','constructor',{}),[]);
+assert.equal(searchRows(rows,'surname','ma').length,2);assert.equal(searchRows(rows,'surname','ma','example','','infantry').length,1);
+assert.equal(searchRows(rows,'number','12/34').length,1);assert.equal(searchRows(rows,'surname','aori').length,0);
+console.log('PASS: sharded nominal-roll search, exact service number and combined field filters.');
