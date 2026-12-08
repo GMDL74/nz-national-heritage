@@ -1,0 +1,31 @@
+name: WWI Roll of Honour projection preflight
+on:
+  push:
+    branches:
+      - heritage/ww1-roll-public-index
+    paths:
+      - tools/build_ww1_roll_index.py
+      - tests/test_ww1_roll_index.py
+      - .github/workflows/ww1-roll-preflight.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test projection with synthetic fixtures
+        run: python3 -m unittest discover -s tests -p test_ww1_roll_index.py
+      - name: Build and inspect temporary source projection
+        shell: bash
+        run: |
+          set -eu
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          python3 tools/build_ww1_roll_index.py --output "$tmp"
+          # No raw or candidate artifact uploaded; counts and digest only.
