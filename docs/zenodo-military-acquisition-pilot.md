@@ -37,3 +37,6 @@ Run 48024006110 verified all three source files. RNZAF column 2 is Online Cenota
 
 
 POW header mapping: the prior strict vocabulary found no standard archival locator labels. Inspect only the known pinned primary header row (POW rank/initials/unit anchors and German POW number anchor already verified). Bounded header-only diagnostic logs no row values. Use the actual column names to select nonpersonal archival reference fields or aggregate dimensions; no inference of identity, no prisoner number export or personal fields at this stage.
+
+
+Run 48024892004 confirmed the POW workbook's column 12 is 'Confirmed Cenotaph ID' and the German POW CSV column 9 is 'Online Cenotaph number'. Both are explicit provider archival identifiers. Add exact-label and pinned-source checks and aggregate ID-format profiling for these columns; count and hash the eligible pointer pairs without emitting their values. Exclude names, aliases, military/prisoner numbers, capture data, camp assignments, notes and all other personnel information. Subsequent reference-only publication requires confirmed counts and exact digest; no individual identity verification implied.

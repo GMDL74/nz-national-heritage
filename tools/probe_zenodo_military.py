@@ -141,7 +141,7 @@ def historical_reference_profile(data,source_id):
         return 'other'
     if source_id=='german-pow':
         reader=csv.reader(io.StringIO(data.decode('utf-8-sig'),newline=''))
-        header=next(reader);rows=list(reader)
+        header=next(reader);indexed_rows=[(i,r) for i,r in enumerate(reader,2) if any(r)];rows=[r for i,r in indexed_rows]
         if len(header)!=12 or norm(header[3])!='prisoner of war number' or len([r for r in rows if any(r)])!=6370:raise ValueError('source header changed')
     else:
         with zipfile.ZipFile(io.BytesIO(data)) as z:
@@ -184,6 +184,16 @@ def historical_reference_profile(data,source_id):
     result={'source_rows':len([r for r in rows if any(r)]),'locator_header_labels':labels,'identifier_formats':{}}
     for k,v in labels.items():
         if 'cenotaph' in v:result['identifier_formats'][k]=dict(Counter(fmt(r[int(k)-1].strip()) for r in rows if any(r)))
+    if source_id in ('pow-roll','german-pow'):
+        # Exact labels established in run 48024892004. Only archive IDs and row locators.
+        col,label=(11,'confirmed cenotaph id') if source_id=='pow-roll' else (8,'online cenotaph number')
+        if norm(header[col])!=label:raise ValueError('locator schema changed')
+        if source_id=='german-pow' and any(len(r)!=12 for i,r in indexed_rows):raise ValueError('source row width changed')
+        pairs=[[r[col].strip(),i] for i,r in indexed_rows if fmt(r[col].strip()) in ('C-prefixed','numeric')]
+        if len({p[1] for p in pairs})!=len(pairs) or any(not 2<=p[1]<=10000 for p in pairs):raise ValueError('locator rows invalid')
+        digest=hashlib.sha256(json.dumps(pairs,separators=(',',':')).encode()).hexdigest()
+        # Profile only at this stage; no captive personnel fields or unreviewed identifiers emitted.
+        result['confirmed_locator_profile']={'column':col+1,'formats':dict(Counter(fmt(r[col].strip()) for r in rows)),'included':len(pairs),'excluded':len(rows)-len(pairs),'distinct_ids':len({p[0] for p in pairs}),'digest':digest}
     if source_id=='rnzaf-biographies':
         if header_row!=1 or norm(header[1])!='online cenotaph id':raise ValueError('locator schema changed')
         pairs=[[r[1],i] for i,r in indexed_rows if fmt(r[1]) in ('C-prefixed','numeric')]
