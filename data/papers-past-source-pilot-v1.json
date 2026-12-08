@@ -1,0 +1,28 @@
+{
+  "classification": "Bibliographic references only; not reviewed historical records",
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "VT18410915.2.5",
+      "publication": "Victoria Times",
+      "date": "1841-09-15",
+      "title": "Untitled",
+      "page": "2",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/VT18410915.2.5",
+      "attribution": "National Library of New Zealand — Papers Past",
+      "review_scope": "Bibliographic metadata from provider-indexed catalogue entry; no transcription or historical claim verified",
+      "review_date": "2026-12-08"
+    },
+    {
+      "id": "VT18410915.2.6",
+      "publication": "Victoria Times",
+      "date": "1841-09-15",
+      "title": "Untitled",
+      "page": "3",
+      "url": "https://paperspast.natlib.govt.nz/newspapers/VT18410915.2.6",
+      "attribution": "National Library of New Zealand — Papers Past",
+      "review_scope": "Bibliographic metadata from provider-indexed catalogue entry; no transcription or historical claim verified",
+      "review_date": "2026-12-08"
+    }
+  ]
+}
