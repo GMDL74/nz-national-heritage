@@ -31,7 +31,7 @@ function searchRows(source,data,query,collection,paths={}){
    if(typeof id!=='string'||!/^C?[1-9][0-9]{0,9}$/.test(id)||!Number.isInteger(row))throw Error('Invalid reference');
    if(source.kind==='name'&&(typeof surname!=='string'||typeof given!=='string'))throw Error('Invalid name');
    if(id!==exact&&(source.kind!=='name'||!matches(normalize(surname+' '+given),tokens)))continue;
-   out.push({title:source.kind==='name'?given+' '+surname:'Cenotaph '+id,label:source.label,detail:'Cenotaph '+id+' · source '+(source.id==='german-pow'?'CSV ordinal ':'worksheet row ')+row,url:'https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/'+encodeURIComponent(id),kind:'Institutional finding aid'});
+   out.push({title:source.kind==='name'?given+' '+surname:'Cenotaph '+id,label:source.label,detail:'Cenotaph '+id+' · source '+(source.id==='german-pow'?'CSV ordinal ':'worksheet row ')+row,url:'https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/'+encodeURIComponent(id),kind:'Institutional finding aid',identifier:id});
   }
  }return out;
 }
@@ -44,7 +44,7 @@ function draw(){
  list.replaceChildren();
  const offset=page*30;
  for(const r of current.slice(offset,offset+30)){
-  const li=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href=r.url;a.textContent=r.title;p.textContent=r.kind+' · '+r.label+(r.detail?' · '+r.detail:'');li.append(a,p);list.append(li);
+  const li=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href=r.url;a.textContent=r.title;p.textContent=r.kind+' · '+r.label+(r.detail?' · '+r.detail:'');li.append(a,p);if(r.identifier){const evidence=document.createElement('a');evidence.href='search.html?evidence='+encodeURIComponent(r.identifier)+'#evidence-explorer';evidence.textContent='Compare evidence on this website';li.append(evidence);}list.append(li);
  }
  const reviewed=current.filter(r=>r.kind==='Reviewed record').length;
  status.textContent=(current.length?'Showing '+(offset+1)+'–'+Math.min(offset+30,current.length)+' of '+current.length.toLocaleString()+' entries ('+reviewed.toLocaleString()+' reviewed; '+(current.length-reviewed).toLocaleString()+' finding-aid entries).':'No matches in successfully searched sources.')+' Searched: '+(searched.join('; ')||'none')+'.'+(failures.length?' Unavailable: '+failures.join('; ')+'. Results incomplete.':'');
