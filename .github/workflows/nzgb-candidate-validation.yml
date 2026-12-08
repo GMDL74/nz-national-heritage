@@ -1,0 +1,39 @@
+name: Public NZGB gazetteer private candidate validation
+on:
+  pull_request:
+    paths: ['tools/match_nzgb_candidates.py','.github/workflows/nzgb-candidate-validation.yml']
+  push:
+    branches: [heritage/v3-gazetteer-candidates]
+    paths: ['tools/match_nzgb_candidates.py','.github/workflows/nzgb-candidate-validation.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test Unicode comparison
+        run: |
+          PYTHONPATH=tools python3 - <<'PY'
+          from match_nzgb_candidates import key,folded
+          assert key('Māori') != key('Maori')
+          assert folded('Māori') == folded('Maori')
+          assert key('Wellington, England') != key('Wellington')
+          PY
+      - name: Compare private labels against public geographic snapshot
+        run: |
+          set -euo pipefail
+          umask 077
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          curl --fail --silent --show-error --proto '=https' --max-filesize 2000000 --connect-timeout 15 --max-time 90 'https://zenodo.org/records/8180504/files/RNZAF%20Biographies%20Deceased%20Personnel%20-%20CLEAN.xlsx?download=1' -o "$tmp/rnzaf.xlsx"
+          curl --fail --silent --show-error --proto '=https' --max-filesize 2000000 --connect-timeout 15 --max-time 90 'https://zenodo.org/records/3955186/files/Germany_and_German_Occupied_Territories_Imperial_Prisoners_of%20War_Section_4_New_Zealand_2NZEF%20Version%202.csv?download=1' -o "$tmp/german.csv"
+          python3 tools/build_geography_review_queue.py --rnzaf "$tmp/rnzaf.xlsx" --german "$tmp/german.csv" --private-output "$tmp/queue.json"
+          python3 tools/match_nzgb_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/candidates.json" --snapshot "$tmp/gazetteer.json" --download-public-gazetteer
+          python3 tools/match_nzgb_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/repeat.json" --snapshot "$tmp/gazetteer.json"
+          cmp "$tmp/candidates.json" "$tmp/repeat.json"
+          test "$(stat -c '%a' "$tmp/candidates.json")" = 600
+          echo "PASS: local reproducible candidate comparison; no private artifacts uploaded."
