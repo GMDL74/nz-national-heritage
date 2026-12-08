@@ -25,7 +25,7 @@ function render(){
  for(const [v,p,ordinal,surname,given,number,rank,unit] of rows.slice(page*30,page*30+30)){
   const li=document.createElement('li'),h=document.createElement('strong'),details=document.createElement('p'),ref=document.createElement('p'),a=document.createElement('a');
   h.textContent=given+' '+surname;details.textContent='Army number: '+(number||'Not reproduced')+' · Rank: '+(rank||'Not reproduced')+' · Unit: '+(unit||'Not reproduced');
-  ref.textContent='Original volume '+v+', page '+p+' · logical CSV record '+ordinal+'. ';a.href='https://zenodo.org/records/3530901';a.textContent='Original nominal rolls and licence';ref.append(a);li.append(h,details,ref);list.append(li);
+  ref.textContent='Original volume '+v+', page '+p+' · logical CSV record '+ordinal+'. ';a.href='https://zenodo.org/records/3530901';a.textContent='Original nominal rolls and licence';ref.append(a);const local=document.createElement('a');local.href='search.html?personnel-shard='+encodeURIComponent(key(surname))+'&personnel-row='+ordinal+'#personnel-evidence';local.textContent='View source entry and related army-number evidence';li.append(h,details,ref,local);list.append(li);
  }
  status.textContent=rows.length?'Showing '+(page*30+1)+'–'+Math.min(rows.length,(page+1)*30)+' of '+rows.length.toLocaleString()+' source entries. Repeated entries do not establish distinct people.':'No matching entries in the eligible projection. Other source rows remain available in the original rolls.';
  prev.disabled=page===0;next.disabled=(page+1)*30>=rows.length;
