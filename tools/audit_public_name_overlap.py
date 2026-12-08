@@ -5,7 +5,7 @@ import itertools,json,pathlib,sys
 from collections import defaultdict
 from research_staging import norm
 ROOT=pathlib.Path(__file__).resolve().parents[1]
-SOURCES={"ww1":"data/ww1-name-index-v1.json","rnzaf":"data/rnzaf-name-index-v1.json"}
+SOURCES={"ww1":"data/ww1-name-index-v1.json","rnzaf":"data/rnzaf-name-index-v1.json","pow":"data/pow-name-index-v1.json","german-pow":"data/german-pow-name-index-v1.json"}
 def groups(rows,field):
     out=defaultdict(set)
     for identifier,ordinal,surname,given in rows:
@@ -19,7 +19,7 @@ def compare(a,b):
     agreed=sum(bool(x[k]&y[k]) for k in shared)
     nx,ny=groups(a,"name"),groups(b,"name")
     names=nx.keys()&ny.keys()
-    return {"rows_a":len(a),"rows_b":len(b),"shared_exact_identifiers":len(shared),"shared_identifiers_with_at_least_one_normalized_name_match":agreed,"shared_identifiers_without_normalized_name_match":len(shared)-agreed,"shared_normalized_names":len(names),"shared_names_without_common_identifier":sum(not bool(nx[k]&ny[k]) for k in names),"classification":"Unreviewed aggregate candidate diagnostics; no identity or date decisions"}
+    return {"rows_a":len(a),"rows_b":len(b),"shared_exact_identifiers":len(shared),"shared_identifiers_with_at_least_one_normalized_name_match":agreed,"shared_identifiers_without_normalized_name_match":len(shared)-agreed,"shared_normalized_names":len(names),"shared_names_without_common_identifier":sum(not bool(nx[k]&ny[k]) for k in names),"classification":"Unreviewed aggregate candidate diagnostics; no identity or date decisions; POW initials are not full given names"}
 def load(path):
     d=json.loads(path.read_text(encoding="utf-8"))
     rows=d["rows"]
