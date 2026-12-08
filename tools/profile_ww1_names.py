@@ -12,4 +12,10 @@ for e in d['entries']:
     rows.append([e['cenotaph_id'],e['source_row'],e['last_name'],e['first_name']])
 assert len(rows)+sum(excluded.values())==7219
 assert len({r[1] for r in rows})==len(rows)
+digest=hashlib.sha256(json.dumps(rows,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()
+if len(rows)!=7196 or len({r[0] for r in rows})!=7178 or dict(excluded)!={'given_format':23} or digest!='aa503b37cbda17688e029028042f87ba754ed7e72124fbd0a37aa525edc98488':raise ValueError('WWI name projection changed')
+# Licensed historical Roll of Honour; only dedicated name fields and source locators.
+for offset in range(0,len(rows),100):
+    print('PUBLIC_WW1_NAME_CHUNK '+json.dumps({'offset':offset,'rows':rows[offset:offset+100]},ensure_ascii=True,separators=(',',':')))
+print('PUBLIC_WW1_NAME_DIGEST '+digest)
 print(json.dumps({'ww1_name_profile':{'source_rows':7289,'reference_eligible':7219,'named_eligible':len(rows),'distinct_identifiers':len({r[0] for r in rows}),'excluded_from_reference_index':dict(excluded),'name_digest':hashlib.sha256(json.dumps(rows,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()}},sort_keys=True))
