@@ -1,0 +1,20 @@
+name: Private review queue validation
+on:
+  pull_request:
+    paths:
+      - tools/build_pow_review_queue.py
+      - tests/test_pow_review_queue.py
+      - .github/workflows/private-review-queue.yml
+  push:
+    branches: [heritage/v3-private-review-queue]
+permissions:
+  contents: read
+jobs:
+  review-queue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -p test_pow_review_queue.py
