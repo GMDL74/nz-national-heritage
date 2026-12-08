@@ -129,6 +129,8 @@ def project(data):
     if not (dict(raw_agreement)==COUNTS and dict(years)==YEARS and len(matched_events)==3433 and hashlib.sha256(canonical(matched_events)).hexdigest()==DIGEST):
         raise ValueError('source-day projection changed')
     reference=json.loads((ROOT/'data/rnzaf-reference-locators-v1.json').read_bytes())
+    locators={tuple(r) for r in reference['pairs']}
+    if any((r[0],r[1]) not in locators for r in matched_events):raise ValueError('archival locator join changed')
     # Validate against existing reviewed name index, allowing the single excluded name.
     names=json.loads((ROOT/'data/rnzaf-name-index-v1.json').read_bytes())
     pairs={(r[0],r[1]) for r in names['rows']}
