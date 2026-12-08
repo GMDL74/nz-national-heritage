@@ -1,0 +1,2 @@
+# Institutional archival discovery
+Five source finding aids: 148,763 covered source rows, not unique people. Four ID collections searchable together; nominal roll by volume/page. Collection cross-links are research associations only. War Dead references restricted to WWI roll and deceased RNZAF source, without asserting omission or individual death verification. No change to reviewed historical record dataset. Name search remains via source provider or local file viewer. Release stacked on PR #61; reconcile and validate exact head before merge.
