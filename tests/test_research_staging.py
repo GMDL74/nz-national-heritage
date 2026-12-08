@@ -22,3 +22,16 @@ class ResearchTests(unittest.TestCase):
     def test_private_path(self):self.assertRaises(ValueError,private_path,ROOT/"staging.db")
     def test_oversize_group(self):
         c,l=analyse([record(str(i),"1900") for i in range(51)]);self.assertEqual(c["oversize_groups"],2)
+    def test_refuse_unrecognised_database(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path=pathlib.Path(directory)/"master.sqlite"
+            db=sqlite3.connect(path);db.execute("create table original(x)");db.commit();db.close()
+            self.assertRaises(ValueError,open_staging,path)
+            with sqlite3.connect(path) as db:self.assertEqual(db.execute("PRAGMA application_id").fetchone()[0],0)
+    def test_staging_reopen(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path=pathlib.Path(directory)/"staging.sqlite"
+            db=open_staging(path);ingest(db,[record("a","1900")]);db.close()
+            db=open_staging(path);self.assertEqual(db.execute("select count(*) from staging_evidence").fetchone()[0],1);db.close()
