@@ -3,6 +3,9 @@ on:
   pull_request:
     paths:
       - assets/unified-discovery.js
+      - assets/rnzaf-source-days.js
+      - data/rnzaf-source-days-v1.*
+      - tests/test_rnzaf_source_days.cjs
       - assets/source-evidence-explorer.js
       - assets/nominal-personnel-search.js
       - assets/nominal-personnel-evidence.js
@@ -26,5 +29,6 @@ jobs:
           persist-credentials: false
       - run: node tests/test_unified_discovery.cjs
       - run: node tests/test_source_evidence.cjs
+      - run: node tests/test_rnzaf_source_days.cjs
       - run: node tests/test_nominal_personnel_search.cjs
       - run: node tests/test_nominal_personnel_evidence.cjs

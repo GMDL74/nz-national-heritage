@@ -1,0 +1,32 @@
+name: Materialize RNZAF source-date candidate
+on:
+  push:
+    branches: [heritage/v3-rnzaf-timeline-publication]
+    paths: ['.github/workflows/rnzaf-source-days-stage.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    if: github.repository == 'GMDL74/nz-national-heritage' && github.ref == 'refs/heads/heritage/v3-rnzaf-timeline-publication'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          curl --fail --silent --show-error --proto '=https' --max-filesize 2000000 --connect-timeout 15 --max-time 90 'https://zenodo.org/records/8180504/files/RNZAF%20Biographies%20Deceased%20Personnel%20-%20CLEAN.xlsx?download=1' -o "$tmp/source.xlsx"
+          python3 tools/build_rnzaf_source_days.py --source "$tmp/source.xlsx" --output "$tmp/candidate"
+          python3 tools/build_rnzaf_source_days.py --source "$tmp/source.xlsx" --output "$tmp/repeat"
+          diff -r "$tmp/candidate" "$tmp/repeat"
+          test ! -e data/rnzaf-source-days-v1.json
+          test ! -e data/rnzaf-source-days-v1.csv
+          cp "$tmp/candidate/"rnzaf-source-days-v1.{json,csv} data/
+          git add -- data/rnzaf-source-days-v1.json data/rnzaf-source-days-v1.csv
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage exact source-consistent RNZAF date projection for review"
+          git push origin HEAD:refs/heads/heritage/v3-rnzaf-timeline-publication

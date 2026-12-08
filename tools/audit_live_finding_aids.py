@@ -23,6 +23,7 @@ FILES.extend(['assets/unified-discovery.js','assets/source-evidence-explorer.js'
 nominal=json.loads((ROOT/'data/nominal-personnel-v1/manifest.json').read_text())
 FILES.extend(['data/nominal-personnel-v1/'+f for f in ['manifest.json',nominal['army_number_index']['file'],*(s['file'] for s in nominal['shards'])]])
 FILES.append('data/nominal-personnel-v1/unit-directory.json')
+FILES.extend(['timelines.html','assets/rnzaf-source-days.js','data/rnzaf-source-days-v1.json','data/rnzaf-source-days-v1.csv'])
 failed=[]
 for p in FILES:
     try:

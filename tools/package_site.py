@@ -257,6 +257,19 @@ def files():
     from build_nominal_unit_directory import encoded as nominal_unit_directory_bytes
     require((ROOT/(stem+'unit-directory.json')).read_bytes()==nominal_unit_directory_bytes(),'Nominal unit directory differs from pinned personnel projection')
     names.add(stem+'unit-directory.json')
+    # RNZAF death-day finding aid, deliberately separate from reviewed chronology.
+    import datetime,collections
+    day=read('data/rnzaf-source-days-v1.json')
+    require(set(day)=={'classification','version','source','counts','fields','year_counts','rows_sha256','rows'} and day['classification']=='Institutional source-listed death-date finding aid; not independently verified events or casualty totals' and day['version']=='1.0.0','Invalid RNZAF date metadata')
+    require(day['source']['source_sha256']=='0d566905db83d3ea580ca4a7de0a3d506686c9e7ba7bc1d5ce3f4b8f928bf30b' and day['source']['doi']=='10.5281/zenodo.8180504' and day['source']['licence']=='CC BY 2.0' and day['source']['licence_url']=='https://creativecommons.org/licenses/by/2.0/','RNZAF date provenance changed')
+    require(day['counts']=={'source_rows':3967,'included':3433,'excluded':534} and day['fields']==['cenotaph_id','worksheet_row','source_listed_death_date'],'RNZAF date coverage changed')
+    rr=day['rows'];ref={tuple(r) for r in read('data/rnzaf-reference-locators-v1.json')['pairs']}
+    require(len(rr)==3433 and len({r[0] for r in rr})==3433 and all(isinstance(r,list) and len(r)==3 and (r[0],r[1]) in ref and isinstance(r[2],str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',r[2]) and datetime.date.fromisoformat(r[2]).isoformat()==r[2] for r in rr),'Invalid RNZAF date row')
+    require(day['rows_sha256']=='0fdbd08f927f554a2e66052a7d057a166e4eb7ffeb7e2a79799881003e54898e' and hashlib.sha256(json.dumps(rr,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()==day['rows_sha256'],'RNZAF date projection digest mismatch')
+    require(dict(collections.Counter(r[2][:4] for r in rr))==day['year_counts'],'RNZAF date year count mismatch')
+    with (ROOT/'data/rnzaf-source-days-v1.csv').open(encoding='utf-8',newline='') as f:
+        require(list(csv.reader(f))==[day['fields']]+[[str(x) for x in r] for r in rr],'RNZAF date CSV differs from JSON')
+    names.update(['data/rnzaf-source-days-v1.json','data/rnzaf-source-days-v1.csv','assets/rnzaf-source-days.js'])
     payload={}
     for p in sorted(names):
         target=ROOT/p
