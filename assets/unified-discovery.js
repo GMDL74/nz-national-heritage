@@ -66,5 +66,6 @@ async function run(){
  jobs.forEach((r,i)=>{if(r.status==='fulfilled'){current.push(...r.value);searched.push(active[i].label);}else failures.push(active[i].label);});
  draw();
 }
+const requestedCollection=new URLSearchParams(location.search).get('research-collection');if(requestedCollection&&Array.from(collection.options).some(o=>o.value===requestedCollection))collection.value=requestedCollection;
 root.hidden=false;$('unified-discovery-button').addEventListener('click',run);query.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run();}});prev.addEventListener('click',()=>{if(page>0){page--;draw();}});next.addEventListener('click',()=>{if((page+1)*30<current.length){page++;draw();}});
 })();
