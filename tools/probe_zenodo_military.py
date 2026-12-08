@@ -199,6 +199,26 @@ def historical_reference_profile(data,source_id):
             print('PUBLIC_POW_LOCATOR_CHUNK '+json.dumps({'source_id':source_id,'offset':offset,'pairs':pairs[offset:offset+200]},separators=(',',':')))
         print('PUBLIC_POW_LOCATOR_DIGEST '+json.dumps({'source_id':source_id,'digest':digest},separators=(',',':')))
         result['confirmed_locator_profile']={'column':col+1,'formats':dict(Counter(fmt(r[col].strip()) for r in rows)),'included':len(pairs),'excluded':len(rows)-len(pairs),'distinct_ids':len({p[0] for p in pairs}),'digest':digest}
+    if source_id in ('pow-roll','german-pow'):
+        # Aggregate-only preflight. Dedicated matched name columns, no aliases,
+        # next-of-kin, service numbers, notes or other free text exported.
+        import unicodedata
+        surname_col,given_col,expected_headers=(12,13,('confirmed last name','confirmed initials')) if source_id=='pow-roll' else (9,10,('online cenotaph last name','online cenotaph first names'))
+        if (norm(header[surname_col]),norm(header[given_col]))!=expected_headers:
+            raise ValueError('name field schema changed')
+        def safe_name(v):
+            return bool(v and len(v)<=100 and any(c.isalpha() for c in v) and all(unicodedata.category(c).startswith(('L','M')) or c in " -'’." for c in v))
+        eligible=[];excluded=Counter();reference_pairs=set(tuple(p) for p in pairs)
+        for i,r in indexed_rows:
+            identifier=r[col].strip()
+            if (identifier,i) not in reference_pairs:excluded['identifier']+=1;continue
+            surname,given=(r[surname_col].strip(),r[given_col].strip())
+            if not safe_name(surname):excluded['surname_format']+=1;continue
+            if not safe_name(given):excluded['given_or_initials_format']+=1;continue
+            eligible.append([identifier,i,surname,given])
+        if len(eligible)+sum(excluded.values())!=len(rows) or len({r[1] for r in eligible})!=len(eligible):
+            raise ValueError('name projection accounting failed')
+        result['name_eligibility_preflight']={'source_rows':len(rows),'reference_rows':len(pairs),'eligible':len(eligible),'distinct_identifiers':len({r[0] for r in eligible}),'excluded':dict(excluded),'surname_column':surname_col+1,'given_or_initials_column':given_col+1,'given_field_type':'initials' if source_id=='pow-roll' else 'given names','projection_digest':hashlib.sha256(json.dumps(eligible,ensure_ascii=True,separators=(',',':')).encode()).hexdigest(),'names_exported':False}
     if source_id=='rnzaf-biographies':
         # Profile only dedicated name fields in the licensed deceased-personnel source.
         # Headers are bounded; never output the source name values during this review.
