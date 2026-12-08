@@ -34,3 +34,6 @@ Three source SHA-256 values and known schema anchors pinned. Inspect 6,587 POW w
 
 
 Run 48024006110 verified all three source files. RNZAF column 2 is Online Cenotaph ID: 3,946 C-prefixed, 20 numeric, one other. Export only the 3,966 syntactically eligible archival IDs and exact primary worksheet row numbers after source digest/header validation. No biography fields, dates, names or source files emitted. Distinct ID count and export digest to be established from this run. POW sources have no recognised locator header under current fixed vocabulary; additional header mapping needed. This is a reference-only export, not publication of the underlying biographies.
+
+
+POW header mapping: the prior strict vocabulary found no standard archival locator labels. Inspect only the known pinned primary header row (POW rank/initials/unit anchors and German POW number anchor already verified). Bounded header-only diagnostic logs no row values. Use the actual column names to select nonpersonal archival reference fields or aggregate dimensions; no inference of identity, no prisoner number export or personal fields at this stage.

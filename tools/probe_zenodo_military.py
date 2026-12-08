@@ -174,6 +174,11 @@ def historical_reference_profile(data,source_id):
             anchors={4:'rank',6:'initials',7:'unit'} if source_id=='pow-roll' else {10:'surname',23:'death date',24:'death date'}
             if any(norm(header[i])!=v for i,v in anchors.items()):raise ValueError('source header changed')
             if len(rows)!=(6587 if source_id=='pow-roll' else 3967):raise ValueError('source count changed')
+    if source_id in ('pow-roll','german-pow'):
+        # Pinned workbook/CSV and independently confirmed header anchors above.
+        # Emit header labels only, never personnel rows or free text from data cells.
+        if source_id=='pow-roll' and header_row!=1:raise ValueError('header row changed')
+        print(json.dumps({'source_id':source_id,'header_labels':{str(i+1):v if re.fullmatch(r'[A-Za-z0-9 ._()/&:#,–\u2019\-\n\r]{1,120}',v) else '[unrecognised header label]' for i,v in enumerate(header)}},sort_keys=True))
     allowed={'online cenotaph id','online cenotaph','online cenotaph identifier','cenotaph id','cenotaph','cenotaph url','online cenotaph url','cenotaph link','online cenotaph link','volume','page','volume no','page no','volume number','page number','camp','camp no','camp number','pow camp','pow camp number','prisoner of war camp','camp name','camp location','camp type'}
     labels={str(i+1):norm(v) for i,v in enumerate(header) if norm(v) in allowed}
     result={'source_rows':len([r for r in rows if any(r)]),'locator_header_labels':labels,'identifier_formats':{}}
