@@ -35,6 +35,17 @@ def sheet_rows(data):
                 elif c.get('t')=='inlineStr':value=''.join(t.text or '' for t in c.iter(NS+'t'))
                 cells[idx]=value.strip()
             if any(cells):yield int(row.get('r','0')),cells,formulas
+def id_shape(s):
+    if not s:return 'empty'
+    if re.fullmatch(r'[1-9][0-9]{0,9}',s):return 'numeric'
+    if re.fullmatch(r'P[0-9]{1,10}',s,re.I):return 'P-prefixed'
+    if re.fullmatch(r'[A-Za-z]{1,8}[0-9]{1,10}',s):return 'other-alpha-prefix'
+    if re.fullmatch(r'[0-9]+\.0+',s):return 'numeric-decimal'
+    if re.fullmatch(r'https?://(?:www\.)?aucklandmuseum\.com/war-memorial/online-cenotaph/record/[^/?#]+/?',s,re.I):return 'museum-record-url'
+    if s.casefold() in ('unmatched','no match','not found','n/a','unknown','none','-'):return 'explicit-unmatched'
+    if re.fullmatch(r'[A-Za-z0-9 ,;/-]+',s):return 'other-text'
+    return 'other-format'
+
 def project(rows):
     rows=iter(rows); row,header,formulas=next(rows)
     # Verify exact observed labels for selected fields and the neighbouring anchors.
@@ -42,9 +53,10 @@ def project(rows):
     anchors={0:'sequence',1:'filename',2:'online cenotaph id',3:'service no.',5:'last name',6:'first name',7:'honours (if applicable)',8:'unit',9:'next of kin'}
     if row!=1 or formulas or len(header)!=10 or any(norm(header[i])!=v for i,v in anchors.items()):
         raise ValueError('header mapping requires review')
-    entries=[]; skipped=Counter(); seen=set(); count=0
+    entries=[]; skipped=Counter(); seen=set(); count=0; shapes=Counter()
     for row,c,formulas in rows:
         count+=1
+        shapes[id_shape(c[2])]+=1
         if row<=1 or row in seen:raise ValueError('invalid row numbering')
         seen.add(row)
         if formulas.intersection({2,3,5,6,8}):skipped['formula_in_selected_field']+=1;continue
@@ -53,6 +65,7 @@ def project(rows):
         if not c[5] or not all(safe_text(c[i],limit) for i,limit in [(3,48),(5,100),(6,120),(8,180)]):
             skipped['field_requires_review']+=1;continue
         entries.append(dict(zip(FIELDS,[row,c[2],c[3],c[5],c[6],c[8]])))
+    print(json.dumps({'identifier_shapes':dict(shapes)},sort_keys=True))
     if count!=7289:raise ValueError('unexpected primary worksheet row count')
     if not entries:raise ValueError('no eligible matched entries')
     return {'classification':'Institutional historical source references; not independently verified project records','version':'1.0.0','source':{'doi':'10.5281/zenodo.4456159','url':'https://zenodo.org/records/4456159','credit':'Victoria Passau; Auckland War Memorial Museum','licence':'CC BY 4.0','licence_url':'https://creativecommons.org/licenses/by/4.0/','source_sha256':SHA,'changes':'Selected fields from primary worksheet; omitted rank pending header review, next of kin, honours, filenames and supplementary sheet; excluded unmatched and flagged rows; preserved duplicate source rows.'},'counts':{'source_rows':count,'included':len(entries),'excluded':dict(skipped),'distinct_cenotaph_ids':len({e['cenotaph_id'] for e in entries})},'entries':entries}

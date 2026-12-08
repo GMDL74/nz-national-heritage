@@ -7,3 +7,6 @@ Preflight run 48020789352: 4 synthetic tests passed; exact workbook header diffe
 
 
 Observed header labels in run 48021057089: Sequence, Filename, Online Cenotaph ID, Service No., [unrecognised rank label], Last Name, First Name, Honours (if applicable), Unit, Next of Kin. The selected columns and neighbouring anchors are now pinned to the actual observed schema. Rank deliberately excluded pending confirmation; next of kin and all other non-selected columns remain excluded. No personnel values emitted. Revised projection remains temporary and review-only.
+
+
+Run 48021191713 succeeded: 7,289 rows processed, 101 numeric Cenotaph identifiers retained, 7,188 excluded by overly narrow identifier predicate. This is not a count of unmatched individuals. Added aggregate-only identifier format profiling; no record values logged. No expansion of acceptance rules until source formats are established.

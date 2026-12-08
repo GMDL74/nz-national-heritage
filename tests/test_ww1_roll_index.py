@@ -24,3 +24,10 @@ class Projection(unittest.TestCase):
         r=project(changed());self.assertEqual(r['counts']['included'],7286);self.assertEqual(sum(r['counts']['excluded'].values()),3)
     def test_truncated(self):
         with self.assertRaises(ValueError):project(iter(list(rows())[:10]))
+
+    def test_identifier_shapes(self):
+        from build_ww1_roll_index import id_shape
+        self.assertEqual(id_shape('P1234'),'P-prefixed')
+        self.assertEqual(id_shape('1234.0'),'numeric-decimal')
+        self.assertEqual(id_shape(''),'empty')
+        self.assertEqual(id_shape('https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/1234'),'museum-record-url')
