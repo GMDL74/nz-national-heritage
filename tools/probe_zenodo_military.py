@@ -102,6 +102,9 @@ def nominal_locator_profile(data):
     header=next(rows)
     if len(header)!=19 or header[1].strip().casefold()!='volume' or header[2].strip().casefold()!='page':
         raise ValueError('nominal locator schema changed')
+    # Header schema diagnostic only. No individual name, service number, address,
+    # next-of-kin, or other personnel field is emitted by this preflight.
+    print(json.dumps({'nominal_header_labels':{str(i+1):v.strip() if re.fullmatch(r"[A-Za-z0-9 ._()/&:#,–'’-]{1,120}",v.strip()) else '[unrecognised header label]' for i,v in enumerate(header)}},sort_keys=True))
     counts=Counter(); formats=Counter(); total=0
     for row in rows:
         if not any(row):continue
