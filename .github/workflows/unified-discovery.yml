@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - assets/unified-discovery.js
+      - assets/source-evidence-explorer.js
+      - tests/test_source_evidence.cjs
       - tests/test_unified_discovery.cjs
       - .github/workflows/unified-discovery.yml
   push:
@@ -18,3 +20,4 @@ jobs:
         with:
           persist-credentials: false
       - run: node tests/test_unified_discovery.cjs
+      - run: node tests/test_source_evidence.cjs
