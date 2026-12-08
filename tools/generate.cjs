@@ -41,7 +41,11 @@ function generate(rows,cols,scope,paths,release,pages){
  h=pages["collections.html"];h=rep(h,/<div class="grid">[\s\S]*?<\/div>/,`<div class="grid">${cols.map(c=>`<article class="collection"><p class="eyebrow">${counts.get(c.id)?counts.get(c.id)+" reviewed records":"Research in development"}</p><h2><a href="collections/${c.id}.html">${e(c.title)}</a></h2><p>${e(c.scope)}</p><span class="status">In development</span></article>`).join("")}</div>`);out["collections.html"]=h;
  out["data/public-coverage.json"]=j({dataset_version:version,total,collections:cols.map(c=>({id:c.id,count:counts.get(c.id)}))});return out;
 }
+function militaryEvidenceNav(id){
+ return ['service-memory','war-dead','military-families'].includes(id)?`<section class="notice"><h2>Search and compare archival evidence</h2><p><a href="../search.html?research-collection=${id}#unified-discovery">Search relevant historical names and reviewed records</a> · <a href="../search.html#evidence-explorer">Compare related source references</a>. Institutional finding aids are research pathways, not verified biographies or independent proof of identity.</p></section>`:'';
+}
 function collectionPage(html,id,rows,paths){
+ const nav=militaryEvidenceNav(id);if(nav)html=html.replace(nav,'');
  const e=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
  const records=rows.filter(r=>r.collection===id),n=records.length;
  const region=`<!-- BEGIN GENERATED COLLECTION RECORDS --><section class="collection-records" aria-labelledby="collection-records-heading"><div class="section-heading"><div><p class="eyebrow">Published evidence</p><h2 id="collection-records-heading">Reviewed records (${n})</h2></div><a class="editorial-link" href="../search.html?collection=${id}">Search this collection</a></div>${n?`<p>These reviewed summaries link to their source references, verification limits and item-specific rights. The collection is not a complete historical register.</p><div class="feature-grid">${records.map(r=>`<article class="feature-record"><p class="eyebrow">${e(r.record_type.replaceAll("-"," "))}</p><h3><a href="../records/${paths[r.id]}.html">${e(r.title)}</a></h3><p class="record-date">${e(r.date_type)} · ${e(r.date)}</p><p>${e(r.summary)}</p><p class="status">${e(r.status)}</p></article>`).join("")}</div>`:`<div class="notice"><strong>Research in development</strong><p>No reviewed public records have been released for this collection yet. This does not mean that relevant historical evidence is absent. Use the external research guidance below to begin exploring.</p></div>`}</section><!-- END GENERATED COLLECTION RECORDS -->`;
@@ -142,6 +146,11 @@ for (const [id,block] of [["service-memory","<div class=\"notice\"><p>Search by 
  const html=outputs['exhibitions.html'];const start=html.indexOf('id="exhibit-'+id+'"');const at=html.indexOf('<h3 class="room-subhead">Selected records</h3>',start);
  if(start<0||at<0)throw Error('Missing military reading room '+id);
  outputs['exhibitions.html']=html.slice(0,at)+block+html.slice(at);
+}
+for(const id of ['service-memory','war-dead','military-families']){
+ const p='collections/'+id+'.html',marker='<!-- BEGIN GENERATED COLLECTION RECORDS -->';
+ if(!outputs[p].includes(marker))throw Error('Missing collection marker '+id);
+ outputs[p]=outputs[p].replace(marker,militaryEvidenceNav(id)+marker);
 }
 const check=process.argv.includes('--check');const expected=new Set(Object.keys(outputs));
 for(const dir of ['records','data/search']) for(const file of fs.readdirSync(path.join(root,dir))) if((dir==='records'?file.endsWith('.html'):file.endsWith('.json'))&&!expected.has(dir+'/'+file)) throw Error('Stale generated file; review withdrawal/redirect before removing: '+dir+'/'+file);
