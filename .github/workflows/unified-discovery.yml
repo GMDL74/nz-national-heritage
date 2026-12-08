@@ -1,0 +1,20 @@
+name: Unified discovery synthetic tests
+on:
+  pull_request:
+    paths:
+      - assets/unified-discovery.js
+      - tests/test_unified_discovery.cjs
+      - .github/workflows/unified-discovery.yml
+  push:
+    branches: [heritage/v3-unified-discovery]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node tests/test_unified_discovery.cjs
