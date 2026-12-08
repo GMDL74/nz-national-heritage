@@ -1,0 +1,12 @@
+(() => {
+'use strict';
+const root=document.getElementById('nominal-finder');if(!root)return;
+const $=id=>document.getElementById(id);
+const volume=$('nominal-volume'),pageInput=$('nominal-page'),status=$('nominal-status'),list=$('nominal-results'),prev=$('nominal-prev'),next=$('nominal-next'),search=$('nominal-search'),reset=$('nominal-reset');
+let rows=[],filtered=[],page=0;const size=50;
+function draw(){list.replaceChildren();const first=page*size;for(const [v,p,n] of filtered.slice(first,first+size)){const li=document.createElement('li');li.textContent='Volume '+v+', page '+p+' — '+n.toLocaleString()+' source entries';list.append(li);}const count=filtered.reduce((s,t)=>s+t[2],0);status.textContent=filtered.length?'Showing '+(first+1)+'–'+Math.min(first+size,filtered.length)+' of '+filtered.length.toLocaleString()+' pages; '+count.toLocaleString()+' source entries across matching pages.':'No matching archival pages.';prev.disabled=page===0;next.disabled=(page+1)*size>=filtered.length;}
+function find(){const v=volume.value?Number(volume.value):null,p=pageInput.value?Number(pageInput.value):null;if(pageInput.validity.badInput||(p!==null&&(!Number.isInteger(p)||p<1||p>10000))){status.textContent='Enter an original page number from 1 to 10,000.';list.replaceChildren();prev.disabled=next.disabled=true;return;}filtered=rows.filter(t=>(v===null||t[0]===v)&&(p===null||t[1]===p));page=0;draw();}
+root.hidden=false;search.disabled=reset.disabled=prev.disabled=next.disabled=true;
+fetch('data/nominal-roll-finding-aid-v1.json',{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json();}).then(d=>{if(!Array.isArray(d.triples)||d.triples.length!==3210||d.triples.some(t=>!Array.isArray(t)||t.length!==3||!t.every(Number.isInteger)||t[0]<1||t[0]>16||t[1]<1||t[1]>10000||t[2]<1)||d.triples.reduce((s,t)=>s+t[2],0)!==124630)throw Error('Invalid data');rows=d.triples;search.disabled=reset.disabled=false;find();}).catch(()=>{status.textContent='Finding aid unavailable. Use the original dataset or download the CSV.';});
+search.addEventListener('click',find);reset.addEventListener('click',()=>{volume.value='';pageInput.value='';find();});pageInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();find();}});prev.addEventListener('click',()=>{if(page>0){page--;draw();}});next.addEventListener('click',()=>{if((page+1)*size<filtered.length){page++;draw();}});
+})();
