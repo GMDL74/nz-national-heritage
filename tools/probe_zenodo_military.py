@@ -202,6 +202,73 @@ def historical_reference_profile(data,source_id):
             anchors={4:'rank',6:'initials',7:'unit'} if source_id=='pow-roll' else {10:'surname',23:'death date',24:'death date'}
             if any(norm(header[i])!=v for i,v in anchors.items()):raise ValueError('source header changed')
             if len(rows)!=(6587 if source_id=='pow-roll' else 3967):raise ValueError('source count changed')
+    # Workbook date styles are authoritative evidence of the intended cell format.
+    # Numeric values without an explicit complete date style are NOT converted.
+    style_profile=None
+    if source_id=='rnzaf-biographies':
+        import datetime
+        from decimal import Decimal,InvalidOperation
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            def safe_xml(name):
+                raw=z.read(name)
+                if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():raise ValueError('unsupported XML')
+                return ET.fromstring(raw)
+            wb=safe_xml('xl/workbook.xml');pr=wb.find(NS+'workbookPr')
+            flag=pr.get('date1904','0') if pr is not None else '0'
+            if flag not in ('0','1','true','false'):raise ValueError('unknown date system')
+            is1904=flag in ('1','true')
+            st=safe_xml('xl/styles.xml')
+            custom={int(x.get('numFmtId')):x.get('formatCode','') for x in st.iter(NS+'numFmt')}
+            xfs=st.find(NS+'cellXfs')
+            formats=[int(x.get('numFmtId','0')) for x in xfs.findall(NS+'xf')]
+            cells_by_address={c.get('r'):c for c in safe_xml('xl/worksheets/sheet1.xml').iter(NS+'c') if c.get('r')}
+        def style_kind(n):
+            if n in (14,15,22):return 'complete_builtin_day'
+            if n in (16,17,18,19,20,21,45,46,47):return 'partial_or_time_builtin'
+            if n not in custom:return 'other_builtin_or_unknown'
+            fmt=custom[n].lower()
+            # Remove quoted/escaped literals. Reject conditional, multi-section,
+            # elapsed-time and locale-dependent formats rather than guess.
+            if '[' in fmt or ']' in fmt or ';' in fmt:return 'qualified_custom'
+            fmt=re.sub(r'"[^"]*"|\\.', '',fmt)
+            if re.search(r'y{2,4}',fmt) and re.search(r'd{1,2}',fmt) and re.search(r'm{1,4}',fmt):return 'complete_custom_day'
+            return 'other_custom'
+        def parse_cell(row,col,value):
+            if not value:return None,'empty'
+            c=cells_by_address.get(col+str(row))
+            if c is None:return None,'missing_cell'
+            if c.find(NS+'f') is not None:return None,'formula_withheld'
+            kind=c.get('t','n')
+            if kind=='d':
+                try:
+                    d=datetime.date.fromisoformat(value[:10])
+                    if value!=d.isoformat() and value not in (d.isoformat()+'T00:00:00',d.isoformat()+'T00:00:00Z'):return None,'qualified_iso'
+                    return (d,'typed_iso_day') if 1800<=d.year<=2026 else (None,'outside_range')
+                except ValueError:return None,'invalid_iso'
+            if kind not in ('n',''):return None,'text_or_other_type'
+            idx=int(c.get('s','0'))
+            if not 0<=idx<len(formats):return None,'unknown_style'
+            sk=style_kind(formats[idx])
+            if sk not in ('complete_builtin_day','complete_custom_day'):return None,sk
+            try:
+                n=Decimal(value)
+                if not n.is_finite() or n!=n.to_integral_value() or not 0<=n<=50000:return None,'fractional_or_out_of_range_serial'
+                i=int(n)
+                if not is1904 and i==60:return None,'fictitious_excel_leap_day'
+                base=datetime.date(1904,1,1) if is1904 else datetime.date(1899,12,31)
+                d=base+datetime.timedelta(days=i if is1904 or i<60 else i-1)
+                return (d,sk) if 1800<=d.year<=2026 else (None,'outside_range')
+            except (ValueError,InvalidOperation,OverflowError):return None,'invalid_serial'
+        counts={k:Counter() for k in ('birth','death_1','death_2')};agreement=Counter();events=[]
+        for ordinal,r in indexed_rows:
+            birth,bc=parse_cell(ordinal,'V',r[21]);a,ac=parse_cell(ordinal,'X',r[23]);b,dc=parse_cell(ordinal,'Y',r[24])
+            for k,c in (('birth',bc),('death_1',ac),('death_2',dc)):counts[k][c]+=1
+            if a and b:
+                agreement['equal_day' if a==b else 'different_day']+=1
+                if a==b and fmt(r[1]) in ('C-prefixed','numeric'):events.append([r[1],ordinal,a.isoformat()])
+            elif a or b:agreement['one_resolved_day']+=1
+            else:agreement['neither_resolved_day']+=1
+        style_profile={'date_system':'1904' if is1904 else '1900','cell_format_counts':{k:dict(v) for k,v in counts.items()},'duplicate_death_date_agreement':dict(agreement),'eligible_equal_death_date_reference_rows':len(events),'candidate_digest':hashlib.sha256(json.dumps(events,ensure_ascii=True,separators=(',',':')).encode()).hexdigest(),'person_level_rows_exported':False}
     # Date/location enrichment preflight only. No cell values or names are logged.
     import datetime
     def date_shape(value):
@@ -245,7 +312,7 @@ def historical_reference_profile(data,source_id):
                 pair['equal_iso_day' if a[:10]==b[:10] else 'different_iso_day']+=1
             else:pair['not_both_exact_iso_days']+=1
         agreement=dict(pair)
-    return {'source_rows':len(rows),'date_field_profile':dates,'place_field_profile':places,'service_field_profile':service,'duplicate_death_date_profile':agreement,'cell_values_exported':False,'interpretation':'Format assessment only. No dates or locations verified or approved for publication.'}
+    enrichment={'source_rows':len(rows),'workbook_date_style_profile':style_profile,'date_field_profile':dates,'place_field_profile':places,'service_field_profile':service,'duplicate_death_date_profile':agreement,'cell_values_exported':False,'interpretation':'Format assessment only. No dates or locations verified or approved for publication.'}
     if source_id in ('pow-roll','german-pow'):
         # Pinned workbook/CSV and independently confirmed header anchors above.
         # Emit header labels only, never personnel rows or free text from data cells.
@@ -330,6 +397,7 @@ def historical_reference_profile(data,source_id):
             print('PUBLIC_RNZAF_LOCATOR_CHUNK '+json.dumps({'offset':offset,'pairs':pairs[offset:offset+200]},separators=(',',':')))
         print('PUBLIC_RNZAF_LOCATOR_DIGEST '+digest)
         result['reference_export']={'included':len(pairs),'excluded':len(rows)-len(pairs),'distinct_ids':len({p[0] for p in pairs}),'digest':digest}
+    result['enrichment_preflight']=enrichment
     return result
 
 def main():
