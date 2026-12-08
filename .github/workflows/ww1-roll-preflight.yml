@@ -28,7 +28,8 @@ jobs:
           tmp="$(mktemp -d)"
           trap 'rm -rf "$tmp"' EXIT
           python3 tools/build_ww1_roll_index.py --output "$tmp"
-          # No raw or candidate artifact uploaded; counts and digest only.
+          # Explicitly limited public archival reference transport; no raw candidate output.
+          python3 tools/export_ww1_reference_locators.py "$tmp/ww1-roll-index-candidate.json"
       - name: Check direct browser access to licensed source
         shell: bash
         run: |

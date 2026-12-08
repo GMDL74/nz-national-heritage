@@ -16,3 +16,6 @@ Run 48021489569: 101 numeric identifiers, 7,123 other alpha-prefix identifiers, 
 
 
 Run 48021895229 passed 6 synthetic tests and native conversion: 7,219 eligible source rows, 7,201 distinct identifiers, 65 nonconforming identifiers and 5 field exclusions. Candidate SHA-256 bbb7c762a4b74512b979d852f20c60c779dd0acfbad0f4074e7a0bdbebeab0fd. Pin counts and candidate digest before any future review; deterministic preflight only. Added fixed-origin CORS check against the original licensed file, no raw or candidate artifact upload. Browser runtime testing still needed before direct-source search can be enabled. No public person index authorised by these checks alone.
+
+
+Direct-origin test run 48022189937 confirmed HTTP 200 and pinned source hash, but no allowed CORS origin. Do not bypass the provider's cross-origin policy. As an interim public resource, generate a separate reference-only transport containing strictly validated public Online Cenotaph identifiers and original worksheet row numbers, derived from the exact pinned candidate. No names, service numbers, units, ranks, free text, kin, raw workbook or unreviewed candidate data are emitted. These are archival pointers, not verified biographies. The website index will require exact count, digest, schema and release checks. The full personal-field candidate remains subject to controlled review.
