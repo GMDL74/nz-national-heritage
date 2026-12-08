@@ -17,6 +17,8 @@ def get(path):
         return r.read(5000000)
 FILES.extend(['data/rnzaf-name-index-v1.json','data/rnzaf-name-index-v1.csv','assets/rnzaf-name-search.js'])
 FILES.extend(['data/ww1-name-index-v1.json','data/ww1-name-index-v1.csv','assets/ww1-name-search.js'])
+FILES.extend(['data/pow-name-index-v1.json','data/pow-name-index-v1.csv','assets/pow-name-search.js'])
+FILES.extend(['data/german-pow-name-index-v1.json','data/german-pow-name-index-v1.csv','assets/german-pow-name-search.js'])
 failed=[]
 for p in FILES:
     try:
