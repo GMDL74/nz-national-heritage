@@ -167,9 +167,10 @@ def historical_reference_profile(data,source_id):
                     elif c.get('t')=='inlineStr':value=''.join(t.text or '' for t in c.iter(NS+'t'))
                     values[i-1]=value.strip()
                 return values
-            allrows=[cells(row) for row in xml('xl/worksheets/sheet1.xml').iter(NS+'row')]
-            allrows=[r for r in allrows if any(r)]
-            header,*rows=allrows
+            indexed=[(int(row.get('r','0')),cells(row)) for row in xml('xl/worksheets/sheet1.xml').iter(NS+'row')]
+            indexed=[(i,r) for i,r in indexed if any(r)]
+            (header_row,header),*indexed_rows=indexed
+            rows=[r for i,r in indexed_rows]
             anchors={4:'rank',6:'initials',7:'unit'} if source_id=='pow-roll' else {10:'surname',23:'death date',24:'death date'}
             if any(norm(header[i])!=v for i,v in anchors.items()):raise ValueError('source header changed')
             if len(rows)!=(6587 if source_id=='pow-roll' else 3967):raise ValueError('source count changed')
@@ -178,6 +179,15 @@ def historical_reference_profile(data,source_id):
     result={'source_rows':len([r for r in rows if any(r)]),'locator_header_labels':labels,'identifier_formats':{}}
     for k,v in labels.items():
         if 'cenotaph' in v:result['identifier_formats'][k]=dict(Counter(fmt(r[int(k)-1].strip()) for r in rows if any(r)))
+    if source_id=='rnzaf-biographies':
+        if header_row!=1 or norm(header[1])!='online cenotaph id':raise ValueError('locator schema changed')
+        pairs=[[r[1],i] for i,r in indexed_rows if fmt(r[1]) in ('C-prefixed','numeric')]
+        if len(pairs)!=3966 or len({p[1] for p in pairs})!=3966 or any(not 2<=p[1]<=10000 for p in pairs):raise ValueError('locator count changed')
+        digest=hashlib.sha256(json.dumps(pairs,separators=(',',':')).encode()).hexdigest()
+        for offset in range(0,len(pairs),200):
+            print('PUBLIC_RNZAF_LOCATOR_CHUNK '+json.dumps({'offset':offset,'pairs':pairs[offset:offset+200]},separators=(',',':')))
+        print('PUBLIC_RNZAF_LOCATOR_DIGEST '+digest)
+        result['reference_export']={'included':len(pairs),'excluded':len(rows)-len(pairs),'distinct_ids':len({p[0] for p in pairs}),'digest':digest}
     return result
 
 def main():

@@ -31,3 +31,6 @@ Run 48023057134: all 124,630 rows mapped to 3,210 distinct volume/page pairs acr
 
 ## Next collections: POW and RNZAF locator profiling
 Three source SHA-256 values and known schema anchors pinned. Inspect 6,587 POW worksheet rows, 6,370 German captivity CSV rows and 3,967 populated RNZAF rows after first header. Only fixed archival-locator header vocabulary and identifier format counts may be logged. No names, raw rows, prisoner identifiers, sensitive biography details or inferred identities released. If usable archival locator columns are present, prepare a separate minimal or aggregate finding aid with source credit and verification gates.
+
+
+Run 48024006110 verified all three source files. RNZAF column 2 is Online Cenotaph ID: 3,946 C-prefixed, 20 numeric, one other. Export only the 3,966 syntactically eligible archival IDs and exact primary worksheet row numbers after source digest/header validation. No biography fields, dates, names or source files emitted. Distinct ID count and export digest to be established from this run. POW sources have no recognised locator header under current fixed vocabulary; additional header mapping needed. This is a reference-only export, not publication of the underlying biographies.
