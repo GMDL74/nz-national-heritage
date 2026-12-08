@@ -20,3 +20,7 @@ The first four original files passed provider MD5 and structure checks in run 48
 
 ## Projection schema discovery
 Inspect the five confirmed CC BY releases using fixed header-label vocabulary, recording recognised columns and unmapped counts only. Do not print record values, addresses, names, or free text. First priority for a future reviewed public projection is the WWI Roll of Honour, with source citations and minimal necessary fields; do not assume a header mapping or that every row represents a verified deceased individual. Unresolved WWII roll remains link-only. No auto-publication or master writes.
+
+
+## 2NZEF nominal-roll finding aid
+The source has 124,630 CSV rows and 19 columns; actual schema profile confirmed Volume and Page at columns 2 and 3. New diagnostic pins the full source SHA-256, validates row widths and total, and aggregates strictly numeric volume (1–16) and page (1–10,000) locators only. Logs aggregate counts, format categories and digest, no source row values or personnel information. Do not assume the volume/page formats until this diagnostic succeeds. Future public finding aid requires review and exact digest validation; not a person index.

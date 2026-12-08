@@ -92,6 +92,30 @@ def header_profile(data,filename):
                 best={'candidate_header_row':int(row.get('r','0')),'populated_header_cells':populated,'recognised_labels':known,'unmapped_columns':populated-len(known)}
         return best or {'recognised_labels':{},'manual_mapping_required':True}
 
+def nominal_locator_profile(data):
+    """Aggregate only volume/page references; never emit personnel fields."""
+    import re
+    from collections import Counter
+    if hashlib.sha256(data).hexdigest()!='bf1b17b0569af2c3290cbe4916cb4b3bfa5e1ebbfda549a03b38013df94646a8':
+        raise ValueError('nominal source digest changed')
+    rows=csv.reader(io.StringIO(data.decode('utf-8-sig'),newline=''))
+    header=next(rows)
+    if len(header)!=19 or header[1].strip().casefold()!='volume' or header[2].strip().casefold()!='page':
+        raise ValueError('nominal locator schema changed')
+    counts=Counter(); formats=Counter(); total=0
+    for row in rows:
+        if not any(row):continue
+        total+=1
+        if len(row)!=19:raise ValueError('nominal row width changed')
+        v,p=(row[i].strip() for i in (1,2))
+        if re.fullmatch(r'[0-9]{1,3}',v) and re.fullmatch(r'[0-9]{1,5}',p) and 1<=int(v)<=16 and 1<=int(p)<=10000:
+            counts[(int(v),int(p))]+=1
+        else:
+            formats[('empty' if not v else 'numeric' if v.isascii() and v.isdigit() else 'other')+'/'+('empty' if not p else 'numeric' if p.isascii() and p.isdigit() else 'other')]+=1
+    if total!=124630:raise ValueError('nominal row count changed')
+    refs=[[v,p,n] for (v,p),n in sorted(counts.items())]
+    return {'source_rows':total,'included_rows':sum(counts.values()),'excluded_rows':sum(formats.values()),'excluded_format_counts':dict(formats),'distinct_volume_pages':len(refs),'volume_counts':{str(v):sum(n for a,p,n in refs if a==v) for v in sorted({a for a,p,n in refs})},'reference_digest':hashlib.sha256(json.dumps(refs,separators=(',',':')).encode()).hexdigest()}
+
 def main():
     selected=set(sys.argv[1:])
     if selected and not selected.issubset({s['id'] for s in SOURCES}): raise SystemExit('Unknown source ID')
@@ -115,6 +139,7 @@ def main():
                 if not report['md5_matches']: raise ValueError('provider digest mismatch')
                 report.update(shape(data,s['file']))
                 report['schema_profile']=header_profile(data,s['file'])
+                if s['id']=='2nzef-nominal-rolls':report['locator_profile']=nominal_locator_profile(data)
                 report['status']='integrity_and_structure_passed'
             except Exception as e:
                 report['status']='needs_review'
