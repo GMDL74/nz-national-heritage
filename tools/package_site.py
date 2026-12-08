@@ -226,6 +226,34 @@ def files():
         reader=csv.reader(f)
         require(next(reader)==['cenotaph_id','source_row','surname','firstnames'] and list(reader)==[[i,str(r),s,g] for i,r,s,g in rr],'german-pow CSV mismatch')
     names.update([stem+'.json',stem+'.csv','assets/german-pow-name-search.js'])
+    # Exact, reviewed-field nominal-roll projection; no raw source or private data.
+    stem='data/nominal-personnel-v1/'
+    nominal=read(stem+'manifest.json')
+    require(set(nominal)=={'classification','version','source','fields','source_rows','included','excluded','projection_sha256','shards','army_number_index'},'Unexpected nominal manifest fields')
+    require(nominal['source']==json.loads("{\"doi\":\"10.5281/zenodo.3530901\",\"url\":\"https://zenodo.org/records/3530901\",\"credit\":\"New Zealand Army, 2nd Expeditionary Force; Government Printer; Auckland War Memorial Museum (hosting institution)\",\"licence\":\"CC BY 4.0\",\"licence_url\":\"https://creativecommons.org/licenses/by/4.0/\",\"source_sha256\":\"bf1b17b0569af2c3290cbe4916cb4b3bfa5e1ebbfda549a03b38013df94646a8\",\"changes\":\"Selected original surname, forename, army number, rank, unit and archival locators only. Other fields withheld.\"}") and nominal['classification']=="Institutional nominal-roll finding aid; source-listed fields, not verified biographies" and nominal['version']=='1.0.0','Nominal source provenance changed')
+    require(nominal['included']==104461 and nominal['excluded']==20169 and nominal['source_rows']==124630 and nominal['fields']==['volume','page','logical_csv_ordinal','surname','forename','army_number','rank','unit'],'Unexpected nominal fields or counts')
+    all_rows=[]; number_shards={}; keys=set()
+    for shard in nominal['shards']:
+        k=shard['key']; p=stem+shard['file']
+        require(set(shard)=={'key','file','rows','sha256'} and re.fullmatch('[a-z]',k) and k not in keys and shard['file']=='surname-'+k+'.json','Invalid nominal shard')
+        keys.add(k)
+        require(hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==shard['sha256'],'Nominal shard digest mismatch')
+        rr=read(p)
+        require(isinstance(rr,list) and len(rr)==shard['rows'],'Nominal shard row count changed')
+        for r in rr:
+            require(isinstance(r,list) and len(r)==8 and all(type(x) is int for x in r[:3]) and 1<=r[0]<=16 and 1<=r[1]<=10000 and 2<=r[2]<=124631 and name_ok(r[3]) and name_ok(r[4]),'Invalid nominal personnel row')
+            require(all(isinstance(v,str) and len(v)<=limit and (not v or re.fullmatch(pattern,v)) for v,limit,pattern in zip(r[5:],[32,40,120],[r"[A-Za-z0-9 /.-]+",r"[A-Za-z0-9 /.'’-]+",r"[A-Za-z0-9 /.,&()'’-]+"])),'Unexpected nominal personnel field')
+            value=''.join(c for c in unicodedata.normalize('NFKD',r[3].casefold()) if not unicodedata.combining(c)).lstrip(" -'.’")
+            require(value and value[0]==k,'Incorrect surname partition')
+            if r[5]:number_shards.setdefault(r[5].casefold().replace(' ',''),set()).add(k)
+        all_rows.extend(rr);names.add(p)
+    require(keys==set('abcdefghijklmnopqrstuvwxyz') and len(all_rows)==104461 and len({r[2] for r in all_rows})==104461,'Nominal coverage or ordinal uniqueness changed')
+    all_rows.sort(key=lambda r:r[2])
+    require(nominal['projection_sha256']=='c34ed776e9b8b681c3b53a34ee05e91352636b40f0185daba0677b05dae4da93' and hashlib.sha256(json.dumps(all_rows,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()==nominal['projection_sha256'],'Nominal full projection digest mismatch')
+    info=nominal['army_number_index'];p=stem+'army-number-shards.json'
+    require(set(info)=={'file','sha256','distinct_numbers'} and info['file']=='army-number-shards.json' and info['distinct_numbers']==103395 and hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==info['sha256'],'Invalid nominal number index')
+    require(read(p)=={k:sorted(v) for k,v in number_shards.items()} and len(number_shards)==103395,'Nominal army number lookup mismatch')
+    names.update([p,stem+'manifest.json','assets/nominal-personnel-search.js'])
     payload={}
     for p in sorted(names):
         target=ROOT/p

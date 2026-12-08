@@ -4,6 +4,9 @@ on:
     paths:
       - assets/unified-discovery.js
       - assets/source-evidence-explorer.js
+      - assets/nominal-personnel-search.js
+      - tests/test_nominal_personnel_search.cjs
+      - data/nominal-personnel-v1/**
       - tests/test_source_evidence.cjs
       - tests/test_unified_discovery.cjs
       - .github/workflows/unified-discovery.yml
@@ -21,3 +24,4 @@ jobs:
           persist-credentials: false
       - run: node tests/test_unified_discovery.cjs
       - run: node tests/test_source_evidence.cjs
+      - run: node tests/test_nominal_personnel_search.cjs
