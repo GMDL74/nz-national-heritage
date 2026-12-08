@@ -292,6 +292,31 @@ def historical_reference_profile(data,source_id):
         print(json.dumps({'rnzaf_source_day_preflight':{'source_rows':3967,'counts':dict(raw_agreement),'eligible':len(matched_events),'year_counts':dict(sorted(years.items())),'digest':hashlib.sha256(json.dumps(matched_events,ensure_ascii=True,separators=(',',':')).encode()).hexdigest(),'rows_exported':False,'scope':'Column Y complete date style and matching integral underlying numeric value in X; source consistency only, not independent verification.'}},sort_keys=True))
 
         style_profile={'date_system':'1904' if is1904 else '1900','cell_format_counts':{k:dict(v) for k,v in counts.items()},'duplicate_death_date_agreement':dict(agreement),'eligible_equal_death_date_reference_rows':len(events),'candidate_digest':hashlib.sha256(json.dumps(events,ensure_ascii=True,separators=(',',':')).encode()).hexdigest(),'person_level_rows_exported':False}
+    # Birthplace fields may contain spreadsheet transcription markup. Evaluate
+    # format only; never expose personal addresses, place strings or source rows.
+    if source_id=='rnzaf-biographies':
+        import html,unicodedata
+        counts=Counter();unique=set();lengths=Counter();tags=Counter()
+        for ordinal,r in indexed_rows:
+            original=r[22].strip()
+            if not original:counts['empty']+=1;continue
+            decoded=html.unescape(original).strip()
+            if decoded!=original:tags['entity_decoded']+=1
+            # Do not strip arbitrary markup: markup can carry meaning or qualifiers.
+            # Control characters, addresses, identifiers and free text are withheld.
+            if any(c in decoded for c in '<>@') or any(unicodedata.category(c).startswith('C') for c in decoded):
+                counts['markup_or_control_review']+=1;continue
+            if len(decoded)>100:counts['long_text_review']+=1;continue
+            if any(c.isdigit() for c in decoded):counts['number_or_address_review']+=1;continue
+            if not all(unicodedata.category(c).startswith(('L','M')) or c in " ,.-'’()" for c in decoded) or not any(c.isalpha() for c in decoded):
+                counts['non_place_format_review']+=1;continue
+            if re.search(r'\b(?:street|road|avenue|lane|drive|terrace|apartment|house|unknown|possibly|probably|circa)\b',decoded,re.I) or '(' in decoded or ')' in decoded:
+                counts['address_or_qualified_review']+=1;continue
+            counts['bounded_place_label_candidate']+=1
+            unique.add(unicodedata.normalize('NFC',decoded).casefold())
+            lengths['one_component' if ',' not in decoded else 'multiple_components']+=1
+        assert sum(counts.values())==3967
+        print(json.dumps({'rnzaf_birthplace_preflight':{'counts':dict(counts),'distinct_candidate_labels':len(unique),'component_counts':dict(lengths),'entity_format_counts':dict(tags),'cell_values_exported':False,'classification':'Unreviewed label candidates only; no geographical coordinates, address export, identity or historical location established'}},sort_keys=True))
     # Date/location enrichment preflight only. No cell values or names are logged.
     import datetime
     def date_shape(value):
