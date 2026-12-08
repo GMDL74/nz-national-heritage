@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ww1-roll",
+    "record": "4456159",
+    "file": "Roll of Honour, Auckland Province 1914-1918-MS-2016-2.xlsx",
+    "md5": "6630b62cf45f77bce90d61356fc26c94",
+    "limit": 2000000,
+    "license": "CC BY 4.0",
+    "expected": 7289
+  },
+  {
+    "id": "pow-roll",
+    "record": "3860962",
+    "file": "POW_WWII_MS_2009_8_Zenodo.xlsx",
+    "md5": "dfde020b39444244d07b811851b51c8b",
+    "limit": 2000000,
+    "license": "CC BY 4.0",
+    "expected": 6587
+  },
+  {
+    "id": "rnzaf-biographies",
+    "record": "8180504",
+    "file": "RNZAF Biographies Deceased Personnel - CLEAN.xlsx",
+    "md5": "cff297a04f48b59c41d54442eac8dd01",
+    "limit": 2000000,
+    "license": "CC BY 2.0",
+    "expected": null
+  },
+  {
+    "id": "2nzef-nominal-rolls",
+    "record": "3530901",
+    "file": "2NZEF - ALL Records, ALL Data, ALL embarkations 2018 no formatting.csv",
+    "md5": "22fb326623d98371c9dc2b8f2c11e62c",
+    "limit": 45000000,
+    "license": "CC BY 4.0",
+    "expected": null
+  }
+]

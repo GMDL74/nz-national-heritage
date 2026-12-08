@@ -1,0 +1,15 @@
+# Licensed military source acquisition pilot
+
+Four individually licensed Zenodo releases identified 8 December 2026. These are independent provider transcriptions, not verified project historical claims. Original data is not committed, logged, uploaded as an artifact or exported automatically. Downloads are bounded, checked against repository-published MD5 (integrity only), SHA-256 computed for provenance, then temporary bytes deleted. Spreadsheet counts include headers and may include notes or duplicates. Private master unavailable. No cross-source identity merging.
+
+- https://zenodo.org/records/4456159 — Roll of Honour, Auckland Province 1914-1918-MS-2016-2.xlsx; CC BY 4.0; MD5 6630b62cf45f77bce90d61356fc26c94; provider count 7289.
+- https://zenodo.org/records/3860962 — POW_WWII_MS_2009_8_Zenodo.xlsx; CC BY 4.0; MD5 dfde020b39444244d07b811851b51c8b; provider count 6587.
+- https://zenodo.org/records/8180504 — RNZAF Biographies Deceased Personnel - CLEAN.xlsx; CC BY 2.0; MD5 cff297a04f48b59c41d54442eac8dd01; provider count not stated.
+- https://zenodo.org/records/3530901 — 2NZEF - ALL Records, ALL Data, ALL embarkations 2018 no formatting.csv; CC BY 4.0; MD5 22fb326623d98371c9dc2b8f2c11e62c; provider count not stated.
+
+Other useful provider datasets, link-only until rights confirmed:
+- https://zenodo.org/records/3975227 — Auckland WWII Roll of Honour, 4,668 reported entries.
+- https://zenodo.org/records/3955186 — German captivity POW register v2, 6,370 reported entries.
+- https://github.com/AucklandMuseum/Collection-Data — older exports under non-commercial API terms; do not assume commercial reuse.
+
+Use direct official dataset downloads for research. No auto publication. Confirm attribution, living-person/sensitive material review and schema before any later reviewed public projection.
