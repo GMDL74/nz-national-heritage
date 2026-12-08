@@ -202,6 +202,50 @@ def historical_reference_profile(data,source_id):
             anchors={4:'rank',6:'initials',7:'unit'} if source_id=='pow-roll' else {10:'surname',23:'death date',24:'death date'}
             if any(norm(header[i])!=v for i,v in anchors.items()):raise ValueError('source header changed')
             if len(rows)!=(6587 if source_id=='pow-roll' else 3967):raise ValueError('source count changed')
+    # Date/location enrichment preflight only. No cell values or names are logged.
+    import datetime
+    def date_shape(value):
+        v=value.strip()
+        if not v:return 'empty'
+        if re.fullmatch(r'\d{4}-\d{2}-\d{2}(?:T00:00:00(?:Z)?)?',v):
+            try:
+                d=datetime.date.fromisoformat(v[:10])
+                return 'iso_day_in_historical_range' if 1800<=d.year<=2026 else 'iso_day_outside_range'
+            except ValueError:return 'invalid_iso_day'
+        if re.fullmatch(r'\d{4}',v):return 'four_digit_value_not_interpreted'
+        if re.fullmatch(r'\d+(?:\.\d+)?',v):return 'numeric_possible_spreadsheet_serial'
+        if re.fullmatch(r'\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}',v):return 'numeric_date_order_unconfirmed'
+        if re.fullmatch(r'\d{1,2}[ -][A-Za-z]{3,9}[ -]\d{4}',v):return 'named_month_unparsed'
+        return 'other_or_qualified'
+    def place_shape(v):
+        v=v.strip()
+        if not v:return 'empty'
+        if len(v)>120:return 'long_or_narrative'
+        if any(c.isdigit() for c in v):return 'contains_number_review'
+        if any(c in v for c in '\\n\\r@<>'):return 'contains_control_or_markup'
+        return 'bounded_text_review'
+    # Match explicit source headers only; do not treat generic addresses, notes or
+    # next-of-kin fields as event locations. Report shape counts, never cell contents.
+    dates={};places={};service={}
+    for j,label in enumerate(header):
+        h=norm(label)
+        if re.search(r'\b(?:date|year)\b',h) and not any(w in h for w in ('next of kin','address','entry','update','access')):
+            dates[str(j+1)]={'label':h,'formats':dict(Counter(date_shape(r[j]) for r in rows))}
+        if re.search(r'\b(?:place|location|cemetery|camp|burial|enlistment)\b',h) and not any(w in h for w in ('address','next of kin','residence','home','nok')):
+            places[str(j+1)]={'label':h,'formats':dict(Counter(place_shape(r[j]) for r in rows))}
+        if h in ('service number','army no.','army number','regimental number','service no.','rank','unit'):
+            service[str(j+1)]={'label':h,'populated':sum(bool(r[j].strip()) for r in rows)}
+    # Duplicate death-date fields can be compared only where both are exact ISO days.
+    agreement=None
+    if source_id=='rnzaf-biographies':
+        pair=Counter()
+        for r in rows:
+            a,b=r[23],r[24]
+            if date_shape(a)==date_shape(b)=='iso_day_in_historical_range':
+                pair['equal_iso_day' if a[:10]==b[:10] else 'different_iso_day']+=1
+            else:pair['not_both_exact_iso_days']+=1
+        agreement=dict(pair)
+    return {'source_rows':len(rows),'date_field_profile':dates,'place_field_profile':places,'service_field_profile':service,'duplicate_death_date_profile':agreement,'cell_values_exported':False,'interpretation':'Format assessment only. No dates or locations verified or approved for publication.'}
     if source_id in ('pow-roll','german-pow'):
         # Pinned workbook/CSV and independently confirmed header anchors above.
         # Emit header labels only, never personnel rows or free text from data cells.
