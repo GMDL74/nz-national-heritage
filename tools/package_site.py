@@ -164,6 +164,7 @@ def files():
         for category in m['categories']:
             require(('research-directory.html#'+m['anchor']) in (ROOT/('collections/'+category+'.html')).read_text(encoding='utf-8'),'Missing collection cross-reference')
     names.update(['data/archival-discovery-v1.json','assets/institutional-discovery.js'])
+    names.add('assets/unified-discovery.js')
     # Minimal, licensed RNZAF name finding aid, separate from verified records.
     import unicodedata
     stem='data/rnzaf-name-index-v1'

@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict'),{searchRows,catalog,normalize}=require('../assets/unified-discovery.js');
+const ww1=catalog.find(s=>s.id==='ww1'),pow=catalog.find(s=>s.id==='pow'),reviewed=catalog[0];
+const data={rows:[['C123',2,'Māori','Example'],['C124',3,'Maori','Example']]};
+assert.equal(searchRows(ww1,data,'example maori','').length,2);
+assert.equal(searchRows(ww1,data,'C123','').length,1);
+assert.equal(searchRows(ww1,data,'maori','antarctic').length,0);
+assert.equal(searchRows(pow,{pairs:[['C123',2]]},'example','').length,0);
+assert.equal(searchRows(pow,{pairs:[['C123',2]]},'C123','').length,1);
+assert.equal(searchRows(pow,{pairs:[['C123',2]]},'C123','war-dead').length,0);
+const r={id:'R1',title:'Example Māori',summary:'Synthetic',collection:'lost-voices',date:'1900',date_type:'publication date',sources:[]};
+assert.equal(searchRows(reviewed,[r],'maori','lost-voices',{R1:'a'.repeat(24)}).length,1);
+assert.equal(searchRows(reviewed,[r],'maori','service-memory',{R1:'a'.repeat(24)}).length,0);
+const large={rows:Array.from({length:150000},(_,i)=>['C'+(i+1),i+2,'Example','Person'])};
+assert.equal(searchRows(ww1,large,'C150000','').length,1);
+assert.equal(searchRows(ww1,large,'Example','').length,150000);
+console.log('PASS: unified search, source categories, exact IDs and 150,000 synthetic entries.');
