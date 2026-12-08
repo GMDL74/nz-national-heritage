@@ -1,0 +1,20 @@
+name: Public website live integrity audit
+on:
+  push:
+    branches: [heritage/v3-live-integrity-audit]
+    paths:
+      - .github/workflows/live-integrity-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify deployed files against current main
+        run: python3 tools/audit_live_finding_aids.py
