@@ -19,4 +19,4 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify source hashes and count structured rows
-        run: python3 tools/probe_zenodo_military.py 2nzef-nominal-rolls
+        run: python3 tools/probe_zenodo_military.py rnzaf-biographies pow-roll german-pow
