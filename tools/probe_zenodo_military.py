@@ -1,7 +1,7 @@
-"""Retrieve four explicitly licensed historical datasets; report integrity and shape only.
+"""Retrieve selected institutional historical datasets for integrity checks; report integrity and shape only.
 No raw artifacts, record text, master writes, or public export.
 """
-import csv, hashlib, io, json, pathlib, subprocess, tempfile, zipfile
+import csv, hashlib, io, json, pathlib, subprocess, tempfile, zipfile, sys
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
 
@@ -37,9 +37,12 @@ def shape(data, filename):
         return {'worksheet_count':len(sheets),'populated_rows_by_sheet_including_headers':sheets}
 
 def main():
+    selected=set(sys.argv[1:])
+    if selected and not selected.issubset({s['id'] for s in SOURCES}): raise SystemExit('Unknown source ID')
     results=[]
     with tempfile.TemporaryDirectory() as d:
         for s in SOURCES:
+            if selected and s['id'] not in selected: continue
             report={'id':s['id'],'doi':'10.5281/zenodo.'+s['record'],'licence':s['license'],'reported_entries':s['expected'],'public_export':False}
             path=pathlib.Path(d)/'source'
             path.unlink(missing_ok=True)

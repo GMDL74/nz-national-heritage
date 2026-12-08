@@ -34,5 +34,23 @@
     "limit": 45000000,
     "license": "CC BY 4.0",
     "expected": null
+  },
+  {
+    "id": "ww2-roll",
+    "record": "3975227",
+    "file": "Roll-of-Honour-Auckland-Province-1939-1945-MS-1993-139.xlsx",
+    "md5": "dfb8ab4733f26f5d49f317e0ea3951f3",
+    "limit": 2000000,
+    "license": "Reuse licence not confirmed; diagnostic only",
+    "expected": 4668
+  },
+  {
+    "id": "german-pow",
+    "record": "3955186",
+    "file": "Germany_and_German_Occupied_Territories_Imperial_Prisoners_of War_Section_4_New_Zealand_2NZEF Version 2.csv",
+    "md5": "ee214903988733b8d0e42f9d7842b625",
+    "limit": 2000000,
+    "license": "CC BY 4.0",
+    "expected": 6370
   }
 ]

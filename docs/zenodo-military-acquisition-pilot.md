@@ -13,3 +13,6 @@ Other useful provider datasets, link-only until rights confirmed:
 - https://github.com/AucklandMuseum/Collection-Data — older exports under non-commercial API terms; do not assume commercial reuse.
 
 Use direct official dataset downloads for research. No auto publication. Confirm attribution, living-person/sensitive material review and schema before any later reviewed public projection.
+
+## Follow-up diagnostic
+The first four original files passed provider MD5 and structure checks in run 48018659126. The next run checks only the two remaining files, using the exact filenames and checksums published by Zenodo. German POW v2 is CC BY 4.0. WWII Roll of Honour has an open download but no explicit reuse licence visible; integrity checking only, no republication. Both sources remain link-only in the public library. Temporary files are deleted and no individual record values are emitted. No claim of acquisition success until the run completes.
