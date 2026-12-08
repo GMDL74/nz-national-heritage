@@ -1,0 +1,26 @@
+name: Public name-index cross-examination
+on:
+  pull_request:
+    paths:
+      - tools/audit_public_name_overlap.py
+      - tools/research_staging.py
+      - data/*-name-index-v1.json
+      - .github/workflows/public-name-overlap.yml
+  push:
+    branches: [main, heritage/v3-research-engine-foundation]
+    paths:
+      - tools/audit_public_name_overlap.py
+      - tools/research_staging.py
+      - data/*-name-index-v1.json
+      - .github/workflows/public-name-overlap.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/audit_public_name_overlap.py
