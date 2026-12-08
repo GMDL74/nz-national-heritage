@@ -192,7 +192,12 @@ def historical_reference_profile(data,source_id):
         pairs=[[r[col].strip(),i] for i,r in indexed_rows if fmt(r[col].strip()) in ('C-prefixed','numeric')]
         if len({p[1] for p in pairs})!=len(pairs) or any(not 2<=p[1]<=10000 for p in pairs):raise ValueError('locator rows invalid')
         digest=hashlib.sha256(json.dumps(pairs,separators=(',',':')).encode()).hexdigest()
-        # Profile only at this stage; no captive personnel fields or unreviewed identifiers emitted.
+        # Pinned minimal reference-only export, confirmed by run 48025139222.
+        expected={'pow-roll':(6580,6576,'11f91c1cf0029b6ad2ee7b25b9e71574afe6ac4ba218bfb23278423407f2b675'),'german-pow':(6368,6365,'8823d625c3380ba9a282bd08c13272843589f9bf6403f98a134262366ad9050d')}
+        if (len(pairs),len({p[0] for p in pairs}),digest)!=expected[source_id]:raise ValueError('reference projection changed')
+        for offset in range(0,len(pairs),200):
+            print('PUBLIC_POW_LOCATOR_CHUNK '+json.dumps({'source_id':source_id,'offset':offset,'pairs':pairs[offset:offset+200]},separators=(',',':')))
+        print('PUBLIC_POW_LOCATOR_DIGEST '+json.dumps({'source_id':source_id,'digest':digest},separators=(',',':')))
         result['confirmed_locator_profile']={'column':col+1,'formats':dict(Counter(fmt(r[col].strip()) for r in rows)),'included':len(pairs),'excluded':len(rows)-len(pairs),'distinct_ids':len({p[0] for p in pairs}),'digest':digest}
     if source_id=='rnzaf-biographies':
         if header_row!=1 or norm(header[1])!='online cenotaph id':raise ValueError('locator schema changed')

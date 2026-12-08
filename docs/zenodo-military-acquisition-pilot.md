@@ -40,3 +40,6 @@ POW header mapping: the prior strict vocabulary found no standard archival locat
 
 
 Run 48024892004 confirmed the POW workbook's column 12 is 'Confirmed Cenotaph ID' and the German POW CSV column 9 is 'Online Cenotaph number'. Both are explicit provider archival identifiers. Add exact-label and pinned-source checks and aggregate ID-format profiling for these columns; count and hash the eligible pointer pairs without emitting their values. Exclude names, aliases, military/prisoner numbers, capture data, camp assignments, notes and all other personnel information. Subsequent reference-only publication requires confirmed counts and exact digest; no individual identity verification implied.
+
+
+Run 48025139222 verified eligible source locators: POW register 6,580 rows, 6,576 distinct identifiers, 7 excluded; German captivity 6,368 rows, 6,365 distinct identifiers, 2 excluded. Pin each expected count and SHA-256 in the export. Output only institutional Cenotaph identifier and original worksheet row or logical CSV record ordinal, never prisoner numbers, names, aliases, camp assignments or notes. Distinct identifiers are within each collection; cross-collection overlap is not deduplicated. Website publication requires exact data and site validation.
