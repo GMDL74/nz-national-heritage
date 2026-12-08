@@ -73,6 +73,20 @@ def files():
         reader=csv.DictReader(f)
         require(reader.fieldnames==pilot_fields and list(reader)==entries,'Source pilot CSV/JSON mismatch')
     names.update([pilot_stem+'.json',pilot_stem+'.csv'])
+    # External source catalogue only; never package native source files.
+    military_stem='data/military-source-library-v1'
+    military=read(military_stem+'.json')
+    military_fields=["id","title","doi","source_url","download_url","file","credit","license","rows","note","sha256"]
+    require(set(military)=={'classification','version','entries'} and military['classification']=='External institutional source catalogue; not project historical records' and military['version']=='1.0.0','Invalid military source catalogue')
+    military_entries=military['entries']
+    require(isinstance(military_entries,list) and len(military_entries)==6,'Review military source catalogue changes')
+    require(all(isinstance(e,dict) and set(e)==set(military_fields) and all(isinstance(v,str) for v in e.values()) for e in military_entries),'Unexpected source catalogue fields')
+    require({e['doi'] for e in military_entries}=={"10.5281/zenodo.4456159","10.5281/zenodo.3975227","10.5281/zenodo.3860962","10.5281/zenodo.3955186","10.5281/zenodo.3530901","10.5281/zenodo.8180504"},'Unapproved source DOI')
+    require(len({e['id'] for e in military_entries})==6 and all(e['source_url']=='https://zenodo.org/records/'+e['doi'].split('.')[-1] and e['download_url'].startswith(e['source_url']+'/files/') and e['rows'].isdigit() and (e['sha256']=='' or re.fullmatch(r'[0-9a-f]{64}',e['sha256'])) for e in military_entries),'Invalid source catalogue values')
+    with (ROOT/(military_stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.DictReader(f)
+        require(reader.fieldnames==military_fields and list(reader)==military_entries,'Military catalogue CSV/JSON mismatch')
+    names.update([military_stem+'.json',military_stem+'.csv','assets/military-source-viewer.js'])
     payload={}
     for p in sorted(names):
         target=ROOT/p

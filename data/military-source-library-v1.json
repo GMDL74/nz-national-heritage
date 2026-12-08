@@ -1,0 +1,84 @@
+{
+  "classification": "External institutional source catalogue; not project historical records",
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "ww1-roll",
+      "title": "Auckland Province Roll of Honour, 1914–1918",
+      "doi": "10.5281/zenodo.4456159",
+      "source_url": "https://zenodo.org/records/4456159",
+      "download_url": "https://zenodo.org/records/4456159/files/Roll%20of%20Honour%2C%20Auckland%20Province%201914-1918-MS-2016-2.xlsx?download=1",
+      "file": "Roll of Honour, Auckland Province 1914-1918-MS-2016-2.xlsx",
+      "credit": "Victoria Passau; Auckland War Memorial Museum",
+      "license": "CC BY 4.0",
+      "rows": "7289",
+      "note": "7,289 provider entries; primary worksheet count confirmed. Includes duplicate and unmatched names.",
+      "sha256": "965d6896fb78410429e6ca636051fd6c66192ba20fa6a00bb366c263994173e6"
+    },
+    {
+      "id": "ww2-roll",
+      "title": "Auckland Province Roll of Honour, 1939–1945",
+      "doi": "10.5281/zenodo.3975227",
+      "source_url": "https://zenodo.org/records/3975227",
+      "download_url": "https://zenodo.org/records/3975227/files/Roll-of-Honour-Auckland-Province-1939-1945-MS-1993-139.xlsx?download=1",
+      "file": "Roll-of-Honour-Auckland-Province-1939-1945-MS-1993-139.xlsx",
+      "credit": "Auckland War Memorial Museum",
+      "license": "Reuse licence not confirmed",
+      "rows": "4668",
+      "note": "4,668 provider-reported entries. Direct provider access only; local file viewing does not establish republication rights.",
+      "sha256": ""
+    },
+    {
+      "id": "pow-roll",
+      "title": "Second New Zealand Expeditionary Force prisoners of war",
+      "doi": "10.5281/zenodo.3860962",
+      "source_url": "https://zenodo.org/records/3860962",
+      "download_url": "https://zenodo.org/records/3860962/files/POW_WWII_MS_2009_8_Zenodo.xlsx?download=1",
+      "file": "POW_WWII_MS_2009_8_Zenodo.xlsx",
+      "credit": "Victoria Passau; Auckland War Memorial Museum",
+      "license": "CC BY 4.0",
+      "rows": "6587",
+      "note": "6,587 provider entries; primary worksheet count confirmed. Includes supplementary and incomplete source material.",
+      "sha256": "005404b5762adc1e9d72fd9dd6c92af1317d207af4f23e88587544bb72aa3f37"
+    },
+    {
+      "id": "german-pow",
+      "title": "New Zealand prisoners in Germany and German-occupied territories",
+      "doi": "10.5281/zenodo.3955186",
+      "source_url": "https://zenodo.org/records/3955186",
+      "download_url": "https://zenodo.org/records/3955186/files/Germany_and_German_Occupied_Territories_Imperial_Prisoners_of%20War_Section_4_New_Zealand_2NZEF%20Version%202.csv?download=1",
+      "file": "Germany_and_German_Occupied_Territories_Imperial_Prisoners_of War_Section_4_New_Zealand_2NZEF Version 2.csv",
+      "credit": "Great Britain Army; Auckland War Memorial Museum (hosting institution)",
+      "license": "CC BY 4.0",
+      "rows": "6370",
+      "note": "6,370 provider-reported entries from a historical list; overlaps other POW datasets.",
+      "sha256": ""
+    },
+    {
+      "id": "nominal-rolls",
+      "title": "Second New Zealand Expeditionary Force nominal rolls",
+      "doi": "10.5281/zenodo.3530901",
+      "source_url": "https://zenodo.org/records/3530901",
+      "download_url": "https://zenodo.org/records/3530901/files/2NZEF%20-%20ALL%20Records%2C%20ALL%20Data%2C%20ALL%20embarkations%202018%20no%20formatting.csv?download=1",
+      "file": "2NZEF - ALL Records, ALL Data, ALL embarkations 2018 no formatting.csv",
+      "credit": "New Zealand Army, 2nd Expeditionary Force; Government Printer; Auckland War Memorial Museum (hosting institution)",
+      "license": "CC BY 4.0",
+      "rows": "124630",
+      "note": "124,630 non-empty CSV rows counted, 19 columns. Sixteen volumes; repeated embarkations are not unique people.",
+      "sha256": "bf1b17b0569af2c3290cbe4916cb4b3bfa5e1ebbfda549a03b38013df94646a8"
+    },
+    {
+      "id": "rnzaf-biographies",
+      "title": "RNZAF biographies of deceased personnel, 1939–1945",
+      "doi": "10.5281/zenodo.8180504",
+      "source_url": "https://zenodo.org/records/8180504",
+      "download_url": "https://zenodo.org/records/8180504/files/RNZAF%20Biographies%20Deceased%20Personnel%20-%20CLEAN.xlsx?download=1",
+      "file": "RNZAF Biographies Deceased Personnel - CLEAN.xlsx",
+      "credit": "Royal New Zealand Air Force; Archives New Zealand and Auckland War Memorial Museum (transcription collaboration)",
+      "license": "CC BY 2.0",
+      "rows": "3967",
+      "note": "3,968 populated worksheet rows including an assumed single header; exact biography count not established.",
+      "sha256": "0d566905db83d3ea580ca4a7de0a3d506686c9e7ba7bc1d5ce3f4b8f928bf30b"
+    }
+  ]
+}
