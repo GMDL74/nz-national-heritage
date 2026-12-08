@@ -124,6 +124,62 @@ def nominal_locator_profile(data):
 
     return {'source_rows':total,'included_rows':sum(counts.values()),'excluded_rows':sum(formats.values()),'excluded_format_counts':dict(formats),'distinct_volume_pages':len(refs),'volume_counts':{str(v):sum(n for a,p,n in refs if a==v) for v in sorted({a for a,p,n in refs})},'reference_digest':hashlib.sha256(json.dumps(refs,separators=(',',':')).encode()).hexdigest()}
 
+def historical_reference_profile(data,source_id):
+    """Inspect known archival locator headers and identifier formats without exposing personnel data."""
+    import re
+    from collections import Counter
+    from urllib.parse import urlsplit
+    pins={'pow-roll':'005404b5762adc1e9d72fd9dd6c92af1317d207af4f23e88587544bb72aa3f37','rnzaf-biographies':'0d566905db83d3ea580ca4a7de0a3d506686c9e7ba7bc1d5ce3f4b8f928bf30b','german-pow':'a390fe4000de93873c6f119865ddbb9f3faa28dad44323fd68d5e33e066719c4'}
+    if hashlib.sha256(data).hexdigest()!=pins[source_id]:raise ValueError('source digest changed')
+    def norm(v):return ' '.join(v.casefold().split())
+    def fmt(v):
+        if not v:return 'empty'
+        if re.fullmatch(r'C[1-9][0-9]{0,9}',v):return 'C-prefixed'
+        if re.fullmatch(r'[1-9][0-9]{0,9}',v):return 'numeric'
+        if re.fullmatch(r'https://(?:www\.)?aucklandmuseum\.com/war-memorial/online-cenotaph/record/C?[1-9][0-9]{0,9}/?',v):return 'museum-record-url'
+        if re.fullmatch(r'[A-Za-z]{1,8}[0-9]{1,10}',v):return 'other-prefix'
+        return 'other'
+    if source_id=='german-pow':
+        reader=csv.reader(io.StringIO(data.decode('utf-8-sig'),newline=''))
+        header=next(reader);rows=list(reader)
+        if len(header)!=12 or norm(header[3])!='prisoner of war number' or len([r for r in rows if any(r)])!=6370:raise ValueError('source header changed')
+    else:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            if len(z.infolist())>1000 or sum(m.file_size for m in z.infolist())>100000000:raise ValueError('workbook limits')
+            def xml(name):
+                raw=z.read(name)
+                if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper():raise ValueError('unsupported XML')
+                return ET.fromstring(raw)
+            shared=[]
+            if 'xl/sharedStrings.xml' in z.namelist():
+                shared=[''.join(t.text or '' for t in si.iter(NS+'t')) for si in xml('xl/sharedStrings.xml').iter(NS+'si')]
+            width=14 if source_id=='pow-roll' else 47
+            def cells(row):
+                values=['']*width
+                for c in row.findall(NS+'c'):
+                    m=re.fullmatch(r'([A-Z]{1,3})[0-9]+',c.get('r',''))
+                    if not m:continue
+                    i=0
+                    for a in m[1]:i=i*26+ord(a)-64
+                    if not 1<=i<=width:continue
+                    value=c.findtext(NS+'v','')
+                    if c.get('t')=='s':value=shared[int(value)]
+                    elif c.get('t')=='inlineStr':value=''.join(t.text or '' for t in c.iter(NS+'t'))
+                    values[i-1]=value.strip()
+                return values
+            allrows=[cells(row) for row in xml('xl/worksheets/sheet1.xml').iter(NS+'row')]
+            allrows=[r for r in allrows if any(r)]
+            header,*rows=allrows
+            anchors={4:'rank',6:'initials',7:'unit'} if source_id=='pow-roll' else {10:'surname',23:'death date',24:'death date'}
+            if any(norm(header[i])!=v for i,v in anchors.items()):raise ValueError('source header changed')
+            if len(rows)!=(6587 if source_id=='pow-roll' else 3967):raise ValueError('source count changed')
+    allowed={'online cenotaph id','online cenotaph','online cenotaph identifier','cenotaph id','cenotaph','cenotaph url','online cenotaph url','cenotaph link','online cenotaph link','volume','page','volume no','page no','volume number','page number','camp','camp no','camp number','pow camp','pow camp number','prisoner of war camp','camp name','camp location','camp type'}
+    labels={str(i+1):norm(v) for i,v in enumerate(header) if norm(v) in allowed}
+    result={'source_rows':len([r for r in rows if any(r)]),'locator_header_labels':labels,'identifier_formats':{}}
+    for k,v in labels.items():
+        if 'cenotaph' in v:result['identifier_formats'][k]=dict(Counter(fmt(r[int(k)-1].strip()) for r in rows if any(r)))
+    return result
+
 def main():
     selected=set(sys.argv[1:])
     if selected and not selected.issubset({s['id'] for s in SOURCES}): raise SystemExit('Unknown source ID')
@@ -148,6 +204,7 @@ def main():
                 report.update(shape(data,s['file']))
                 report['schema_profile']=header_profile(data,s['file'])
                 if s['id']=='2nzef-nominal-rolls':report['locator_profile']=nominal_locator_profile(data)
+                if s['id'] in ('pow-roll','rnzaf-biographies','german-pow'):report['historical_reference_profile']=historical_reference_profile(data,s['id'])
                 report['status']='integrity_and_structure_passed'
             except Exception as e:
                 report['status']='needs_review'

@@ -27,3 +27,7 @@ The source has 124,630 CSV rows and 19 columns; actual schema profile confirmed 
 
 
 Run 48023057134: all 124,630 rows mapped to 3,210 distinct volume/page pairs across all 16 volumes; no exclusions, no ragged rows. Locator digest ee384efc81d6ad31bafd69ed433b3ff8a012c40c59a3fd48319ce78ef78c559a. Pin exact counts and digest; transport only volume, page and number of source entries for a public finding aid. No personnel records, private fields or original CSV are emitted. Separate from the historical record dataset. Website publication requires validation.
+
+
+## Next collections: POW and RNZAF locator profiling
+Three source SHA-256 values and known schema anchors pinned. Inspect 6,587 POW worksheet rows, 6,370 German captivity CSV rows and 3,967 populated RNZAF rows after first header. Only fixed archival-locator header vocabulary and identifier format counts may be logged. No names, raw rows, prisoner identifiers, sensitive biography details or inferred identities released. If usable archival locator columns are present, prepare a separate minimal or aggregate finding aid with source credit and verification gates.
