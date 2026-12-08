@@ -76,6 +76,21 @@ def analyse(rows,max_groups=50000,max_group_members=50):
         counts["disjoint_date_candidate_groups"]+=bool(conflicts)
         leads.append({"kind":g[0],"namespace":g[1],"value":g[2],"evidence":[key(r) for r in members],"distinct_declared_origins":len({r["origin"] for r in members}),"date_conflicts":conflicts,"status":"unreviewed lead"})
     return counts,leads
+STAGING_APPLICATION_ID=0x4E5A4833
+def open_staging(path):
+    # Reject non-staging databases rather than accidentally writing to the master.
+    if path.exists():
+        if not path.is_file() or not path.stat().st_size:raise ValueError("existing path is not a recognised staging database")
+        check=sqlite3.connect(path.as_uri()+"?mode=ro",uri=True)
+        try:
+            if check.execute("PRAGMA application_id").fetchone()[0]!=STAGING_APPLICATION_ID:raise ValueError("existing database is not research staging")
+        finally:check.close()
+        return sqlite3.connect(path)
+    import os
+    fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
+    db=sqlite3.connect(path)
+    db.execute("PRAGMA application_id="+str(STAGING_APPLICATION_ID))
+    return db
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("--db",required=True);p.add_argument("--input",required=True);p.add_argument("--private-leads");a=p.parse_args()
     dbpath=private_path(a.db);inp=private_path(a.input)
@@ -85,7 +100,7 @@ def main():
     import os
     os.umask(0o077)
     if dbpath.exists() and dbpath.stat().st_mode & 0o077:raise ValueError("existing staging database permissions must be private")
-    with sqlite3.connect(dbpath) as db:
+    with open_staging(dbpath) as db:
         ingest(db,json.loads(inp.read_text(encoding="utf-8")))
         rows=[json.loads(r[0]) for r in db.execute("SELECT payload FROM staging_evidence ORDER BY id")]
         counts,leads=analyse(rows)
