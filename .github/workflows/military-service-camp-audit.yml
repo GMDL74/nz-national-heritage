@@ -1,0 +1,37 @@
+name: Military service and camp code research diagnostic
+on:
+  push:
+    branches: [heritage/v3-military-service-camp-audit]
+    paths: ['tools/audit_military_service_camps.py','.github/workflows/military-service-camp-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test bounded field interpretation
+        run: |
+          python3 - <<'PY'
+          import sys
+          sys.path.insert(0,'tools')
+          from audit_military_service_camps import number,camp,compatibility
+          assert number('12/ 34')=='12/34'
+          assert number('AB')==''
+          assert number('12-34')!='1234'
+          assert camp('123')[0]=='numeric_code'
+          assert camp('unknown address or description')[1] is None
+          assert compatibility('Example','A B',[[1,2,3,'Example','Arthur Bernard','123','Rank','Unit']],True)=='compatible_name_and_number'
+          assert compatibility('Other','A B',[[1,2,3,'Example','Arthur Bernard','123','Rank','Unit']],True)=='different_surname'
+          PY
+      - name: Assess exact institutional source files
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          trap 'rm -rf "$tmp"' EXIT
+          curl --fail --silent --show-error --proto '=https' --max-filesize 2000000 --connect-timeout 15 --max-time 90 'https://zenodo.org/records/3955186/files/Germany_and_German_Occupied_Territories_Imperial_Prisoners_of_War_Section_4_New_Zealand_2NZEF%20Version%202.csv?download=1' -o "$tmp/german.csv"
+          curl --fail --silent --show-error --proto '=https' --max-filesize 2000000 --connect-timeout 15 --max-time 90 'https://zenodo.org/records/3860962/files/POW_WWII_MS_2009_8_Zenodo.xlsx?download=1' -o "$tmp/pow.xlsx"
+          python3 tools/audit_military_service_camps.py --german "$tmp/german.csv" --pow "$tmp/pow.xlsx"
