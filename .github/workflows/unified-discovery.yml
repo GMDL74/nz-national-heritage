@@ -5,6 +5,8 @@ on:
       - assets/unified-discovery.js
       - assets/source-evidence-explorer.js
       - assets/nominal-personnel-search.js
+      - assets/nominal-personnel-evidence.js
+      - tests/test_nominal_personnel_evidence.cjs
       - tests/test_nominal_personnel_search.cjs
       - data/nominal-personnel-v1/**
       - tests/test_source_evidence.cjs
@@ -25,3 +27,4 @@ jobs:
       - run: node tests/test_unified_discovery.cjs
       - run: node tests/test_source_evidence.cjs
       - run: node tests/test_nominal_personnel_search.cjs
+      - run: node tests/test_nominal_personnel_evidence.cjs
