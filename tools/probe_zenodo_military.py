@@ -105,14 +105,36 @@ def nominal_locator_profile(data):
     # Header schema diagnostic only. No individual name, service number, address,
     # next-of-kin, or other personnel field is emitted by this preflight.
     print(json.dumps({'nominal_header_labels':{str(i+1):v.strip() if re.fullmatch(r"[A-Za-z0-9 ._()/&:#,–'’-]{1,120}",v.strip()) else '[unrecognised header label]' for i,v in enumerate(header)}},sort_keys=True))
+    # Strict field selection. No street addresses, next of kin, marital status,
+    # occupation or enlistment place leaves this diagnostic. No personnel rows printed.
+    import unicodedata
+    expected={3:'surname',4:'forename',5:'army no.',6:'rank',7:'rank full',8:'unit',9:'unit full'}
+    if any(header[i].strip().casefold()!=label for i,label in expected.items()):
+        raise ValueError('nominal personnel schema changed')
+    eligible=[]; rejects=Counter(); field_stats={k:Counter() for k in ('army_number','rank','unit')}
+    def name_ok(v):
+        return 0<len(v)<=100 and any(c.isalpha() for c in v) and all(unicodedata.category(c).startswith(('L','M')) or c in " -'’." for c in v)
+    def optional_field(v,limit,pattern):
+        if not v:return '', 'empty'
+        if len(v)<=limit and re.fullmatch(pattern,v) and any(c.isalnum() for c in v):return v,'eligible'
+        return '', 'withheld'
     counts=Counter(); formats=Counter(); total=0
-    for row in rows:
+    for ordinal,row in enumerate(rows,2):
         if not any(row):continue
         total+=1
         if len(row)!=19:raise ValueError('nominal row width changed')
         v,p=(row[i].strip() for i in (1,2))
         if re.fullmatch(r'[0-9]{1,3}',v) and re.fullmatch(r'[0-9]{1,5}',p) and 1<=int(v)<=16 and 1<=int(p)<=10000:
             counts[(int(v),int(p))]+=1
+            surname,given=(row[i].strip() for i in (3,4))
+            if not name_ok(surname):rejects['surname_format']+=1
+            elif not name_ok(given):rejects['given_format']+=1
+            else:
+                number,nstate=optional_field(row[5].strip(),32,r"[A-Za-z0-9 /.-]+")
+                rank,rstate=optional_field(row[6].strip(),40,r"[A-Za-z0-9 /.'’-]+")
+                unit,ustate=optional_field(row[8].strip(),120,r"[A-Za-z0-9 /.,&()'’-]+")
+                for k,st in (('army_number',nstate),('rank',rstate),('unit',ustate)):field_stats[k][st]+=1
+                eligible.append([int(v),int(p),ordinal,surname,given,number,rank,unit])
         else:
             formats[('empty' if not v else 'numeric' if v.isascii() and v.isdigit() else 'other')+'/'+('empty' if not p else 'numeric' if p.isascii() and p.isdigit() else 'other')]+=1
     if total!=124630:raise ValueError('nominal row count changed')
@@ -120,6 +142,9 @@ def nominal_locator_profile(data):
     digest=hashlib.sha256(json.dumps(refs,separators=(',',':')).encode()).hexdigest()
     if len(refs)!=3210 or sum(counts.values())!=124630 or formats or digest!='ee384efc81d6ad31bafd69ed433b3ff8a012c40c59a3fd48319ce78ef78c559a':
         raise ValueError('locator candidate changed')
+    if len(eligible)+sum(rejects.values())!=total or len({r[2] for r in eligible})!=len(eligible):
+        raise ValueError('nominal projection count mismatch')
+    print(json.dumps({'nominal_personnel_preflight':{'source_rows':total,'eligible':len(eligible),'excluded':dict(rejects),'distinct_nonempty_army_numbers':len({r[5] for r in eligible if r[5]}),'field_stats':{k:dict(v) for k,v in field_stats.items()},'projection_sha256':hashlib.sha256(json.dumps(eligible,ensure_ascii=True,separators=(',',':')).encode()).hexdigest(),'projected_fields':['volume','page','logical_csv_ordinal','surname','forename','army_number','rank','unit'],'personnel_rows_exported':False}},sort_keys=True))
     # Public, nonpersonal volume/page/count transport; no source rows or names.
     for offset in range(0,len(refs),200):
         print('PUBLIC_NOMINAL_LOCATOR_CHUNK '+json.dumps({'offset':offset,'triples':refs[offset:offset+200]},separators=(',',':')))
