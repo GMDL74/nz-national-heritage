@@ -1,0 +1,25 @@
+name: Generate nominal-roll unit directory
+on:
+  push:
+    branches: [heritage/v3-military-unit-directory]
+    paths: ['.github/workflows/nominal-unit-directory.yml']
+permissions:
+  contents: write
+jobs:
+  generate:
+    if: github.repository == 'GMDL74/nz-national-heritage' && github.ref == 'refs/heads/heritage/v3-military-unit-directory'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - run: |
+          set -euo pipefail
+          python3 tools/build_nominal_unit_directory.py
+          python3 tools/build_nominal_unit_directory.py --check
+          git add -- data/nominal-personnel-v1/unit-directory.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Generate exact source-listed unit and rank directory"
+          git push origin HEAD:refs/heads/heritage/v3-military-unit-directory
