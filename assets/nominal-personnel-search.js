@@ -13,13 +13,13 @@ function selectKeys(manifest,mode,query,index={}){
 }
 function searchRows(rows,mode,query,given='',rank='',unit=''){
  const q=norm(query),g=norm(given),r=norm(rank),u=norm(unit);
- return rows.filter(x=>Array.isArray(x)&&x.length===8&&(mode==='number'?numberKey(x[5])===numberKey(query):norm(x[3]).startsWith(q))&&(!g||norm(x[4]).includes(g))&&(!r||norm(x[6]).includes(r))&&(!u||norm(x[7]).includes(u)));
+ return rows.filter(x=>Array.isArray(x)&&x.length===8&&(mode==='number'?numberKey(x[5])===numberKey(query):mode==='unit'?x[7]===query:norm(x[3]).startsWith(q))&&(!g||norm(x[4]).includes(g))&&(!r||norm(x[6]).includes(r))&&(!u||norm(x[7]).includes(u)));
 }
 if(typeof module!=='undefined'&&module.exports){module.exports={key,numberKey,selectKeys,searchRows};return;}
 const $=id=>document.getElementById(id),root=$('nominal-personnel-controls');if(!root)return;
 const status=$('nominal-personnel-status'),list=$('nominal-personnel-results'),prev=$('nominal-personnel-prev'),next=$('nominal-personnel-next');
 let rows=[],page=0,seq=0;const cache=new Map();
-function load(file){if(!/^(manifest|army-number-shards|surname-(?:[a-z]|other))\.json$/.test(file))throw Error('Invalid file');if(!cache.has(file))cache.set(file,fetch(DIR+file,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json();}).catch(e=>{cache.delete(file);throw e;}));return cache.get(file);}
+function load(file){if(!/^(manifest|unit-directory|army-number-shards|surname-(?:[a-z]|other))\.json$/.test(file))throw Error('Invalid file');if(!cache.has(file))cache.set(file,fetch(DIR+file,{credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('Unavailable');return r.json();}).catch(e=>{cache.delete(file);throw e;}));return cache.get(file);}
 function render(){
  list.replaceChildren();
  for(const [v,p,ordinal,surname,given,number,rank,unit] of rows.slice(page*30,page*30+30)){
@@ -31,14 +31,18 @@ function render(){
  prev.disabled=page===0;next.disabled=(page+1)*30>=rows.length;
 }
 async function run(){
- const token=++seq,mode=$('nominal-personnel-mode').value,q=$('nominal-personnel-query').value.trim(),g=$('nominal-personnel-given').value.trim(),rank=$('nominal-personnel-rank').value.trim(),unit=$('nominal-personnel-unit').value.trim();
+ const token=++seq,mode=$('nominal-personnel-mode').value,q=mode==='unit'?$('nominal-unit-select').value:$('nominal-personnel-query').value.trim(),g=$('nominal-personnel-given').value.trim(),rank=$('nominal-personnel-rank').value.trim(),unit=$('nominal-personnel-unit').value.trim();
  list.replaceChildren();prev.disabled=next.disabled=true;
- if(!q||q.length>100||(mode==='surname'&&norm(q).length<2)||(mode==='number'&&!/^[A-Za-z0-9 /.-]{1,32}$/.test(q))){status.textContent='Enter a surname prefix of at least two characters or an exact source-listed army number.';return;}
+ if(!q||q.length>(mode==='unit'?120:100)||(mode==='surname'&&norm(q).length<2)||(mode==='number'&&!/^[A-Za-z0-9 /.-]{1,32}$/.test(q))){status.textContent='Enter a surname prefix, exact source-listed army number, or select a source-listed unit.';return;}
  status.textContent='Searching the personnel dataset…';
  try{const m=await load('manifest.json');if(m.included!==104461||!Array.isArray(m.shards))throw Error('Invalid manifest');
- const i=mode==='number'?await load('army-number-shards.json'):{};const keys=selectKeys(m,mode,q,i);const all=await Promise.all(keys.map(k=>load('surname-'+k+'.json')));
+ const i=mode==='number'?await load('army-number-shards.json'):{};const directory=mode==='unit'?await load('unit-directory.json'):null;const entry=directory?.units.find(u=>u.label===q);const keys=mode==='unit'?(entry?.shards??[]).filter(k=>validKey(k)&&m.shards.some(s=>s.key===k)):selectKeys(m,mode,q,i);const all=await Promise.all(keys.map(k=>load('surname-'+k+'.json')));
  if(token!==seq)return;rows=searchRows(all.flat(),mode,q,g,rank,unit);page=0;render();
  }catch(e){if(token===seq)status.textContent='Personnel index unavailable. No incomplete results shown. Retry or consult the original source.';}
 }
-root.hidden=false;$('nominal-personnel-button').addEventListener('click',run);root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();run();}});prev.addEventListener('click',()=>{if(page>0){page--;render();}});next.addEventListener('click',()=>{if((page+1)*30<rows.length){page++;render();}});
+root.hidden=false;
+const unitSelect=$('nominal-unit-select'),unitStatus=$('nominal-unit-status'),modeSelect=$('nominal-personnel-mode');
+async function showUnits(){try{const d=await load('unit-directory.json');if(d.source_rows!==104461||!Array.isArray(d.units))throw Error('Invalid directory');unitSelect.replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent='Select a source-listed unit';unitSelect.append(empty);for(const u of d.units){const o=document.createElement('option');o.value=u.label;o.textContent=u.label+' ('+u.entries.toLocaleString()+' entries)';unitSelect.append(o);}unitStatus.textContent=d.units.length.toLocaleString()+' original unit labels; '+d.without_unit.toLocaleString()+' entries without a reproduced unit. Variants are not combined.';}catch(e){unitStatus.textContent='Unit directory unavailable; retry.';}}
+$('nominal-unit-load').addEventListener('click',showUnits);$('nominal-unit-browse').addEventListener('click',()=>{modeSelect.value='unit';run();});
+$('nominal-personnel-button').addEventListener('click',run);root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();run();}});prev.addEventListener('click',()=>{if(page>0){page--;render();}});next.addEventListener('click',()=>{if((page+1)*30<rows.length){page++;render();}});
 })();
