@@ -1,0 +1,65 @@
+{
+  "classification": "Aggregate research progress snapshot; not verified historical discoveries, identities or measured public impact",
+  "version": "1.0.0",
+  "assessment_date": "2026-12-08",
+  "source_runs": {
+    "service_and_camp": 48118106518,
+    "birthplace": 48118188607,
+    "source_days": 48111988399
+  },
+  "source_pins": {
+    "nominal_projection": "c34ed776e9b8b681c3b53a34ee05e91352636b40f0185daba0677b05dae4da93",
+    "german": "a390fe4000de93873c6f119865ddbb9f3faa28dad44323fd68d5e33e066719c4",
+    "pow": "005404b5762adc1e9d72fd9dd6c92af1317d207af4f23e88587544bb72aa3f37",
+    "rnzaf": "0d566905db83d3ea580ca4a7de0a3d506686c9e7ba7bc1d5ce3f4b8f928bf30b"
+  },
+  "rnzaf_dates": {
+    "source_rows": 3967,
+    "included": 3433,
+    "excluded": 534,
+    "earlier_than_1939": 4
+  },
+  "birthplace": {
+    "source_rows": 3967,
+    "bounded_place_label_candidate": 3939,
+    "distinct_candidate_labels": 724,
+    "empty": 23,
+    "address_or_qualified_review": 2,
+    "non_place_format_review": 3
+  },
+  "camp": {
+    "source_rows": 6370,
+    "eligible_code_rows": 6284,
+    "distinct_candidate_codes": 41,
+    "numeric_code": 2158,
+    "letter_number_code": 342,
+    "number_letter_code": 3784,
+    "empty": 12,
+    "qualified_or_unresolved": 74
+  },
+  "german_to_nominal": {
+    "source_rows": 6370,
+    "compatible_name_and_number": 6180,
+    "different_surname": 45,
+    "no_number_match": 35,
+    "surname_only": 106,
+    "unusable_number_or_name_locator": 4
+  },
+  "pow_to_nominal": {
+    "source_rows": 6587,
+    "compatible_name_and_number": 6098,
+    "conflicting_source_numbers": 21,
+    "different_surname": 314,
+    "no_number_match": 87,
+    "surname_only": 58,
+    "unusable_number_or_name_locator": 9
+  },
+  "shared_cenotaph_numbers": {
+    "equal_service_number": 5552,
+    "different_service_number": 331,
+    "multiple_source_numbers": 5
+  },
+  "verified_identity_merges": 0,
+  "verified_historical_discoveries": 0,
+  "person_level_rows_exported": false
+}

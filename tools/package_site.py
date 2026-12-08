@@ -270,6 +270,13 @@ def files():
     with (ROOT/'data/rnzaf-source-days-v1.csv').open(encoding='utf-8',newline='') as f:
         require(list(csv.reader(f))==[day['fields']]+[[str(x) for x in r] for r in rr],'RNZAF date CSV differs from JSON')
     names.update(['data/rnzaf-source-days-v1.json','data/rnzaf-source-days-v1.csv','assets/rnzaf-source-days.js'])
+    # Aggregate snapshot is explicitly allowlisted and pinned to the completed diagnostic runs.
+    progress=read('data/research-progress-v1.json')
+    require(progress['source_runs']=={'service_and_camp':48118106518,'birthplace':48118188607,'source_days':48111988399},'Research diagnostic run references changed')
+    require(progress['person_level_rows_exported'] is False and progress['verified_identity_merges']==progress['verified_historical_discoveries']==0,'Unreviewed research outcome')
+    require(progress['source_pins']['nominal_projection']==nominal['projection_sha256'] and progress['source_pins']['rnzaf']==day['source']['source_sha256'],'Research progress source pin changed')
+    require(progress['rnzaf_dates']['included']==day['counts']['included'] and progress['rnzaf_dates']['excluded']==day['counts']['excluded'],'Research progress date coverage mismatch')
+    names.add('data/research-progress-v1.json')
     payload={}
     for p in sorted(names):
         target=ROOT/p

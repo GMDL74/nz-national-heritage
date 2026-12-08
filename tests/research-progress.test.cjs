@@ -1,0 +1,3 @@
+'use strict';
+const assert=require('node:assert/strict'),test=require('node:test'),{snapshot,validate,render}=require('../tools/research-progress.cjs');
+test('aggregate research pipeline reconciles and never treats candidates as verified outcomes',()=>{const r=snapshot();assert.equal(r.shared_cenotaph_numbers.different_service_number,331);assert.equal(r.birthplace.distinct_candidate_labels,724);assert.equal(r.verified_identity_merges,0);assert.equal(r.verified_historical_discoveries,0);assert.match(render(r),/not new verified biographies/);assert.throws(()=>validate({...r,verified_identity_merges:1}));assert.throws(()=>validate({...r,private_rows:[]}));assert.throws(()=>validate({...r,camp:{...r.camp,eligible_code_rows:1}}));});
