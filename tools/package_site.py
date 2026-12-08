@@ -100,6 +100,19 @@ def files():
         reader=csv.reader(f)
         require(next(reader)==['cenotaph_id','source_row'] and list(reader)==[[i,str(r)] for i,r in pairs],'Reference CSV mismatch')
     names.update([stem+'.json',stem+'.csv','assets/ww1-reference-finder.js'])
+    # Aggregate institutional finding aid, no personal records.
+    stem='data/nominal-roll-finding-aid-v1'
+    aid=read(stem+'.json')
+    require(set(aid)=={'classification','version','source','counts','triples_sha256','triples'} and aid['classification']=='Institutional archival finding aid; aggregate source rows, not individual historical records' and aid['version']=='1.0.0','Invalid nominal finding aid metadata')
+    require(aid['source']=={"doi":"10.5281/zenodo.3530901","url":"https://zenodo.org/records/3530901","credit":"New Zealand Army, 2nd Expeditionary Force; Government Printer; Auckland War Memorial Museum (hosting institution)","licence":"CC BY 4.0","licence_url":"https://creativecommons.org/licenses/by/4.0/","source_sha256":"bf1b17b0569af2c3290cbe4916cb4b3bfa5e1ebbfda549a03b38013df94646a8","changes":"Aggregate count of source rows for each original volume and page; no individual fields reproduced."} and aid['counts']=={"source_rows":124630,"volumes":16,"distinct_volume_pages":3210,"excluded_rows":0},'Unapproved nominal finding aid provenance')
+    triples=aid['triples']
+    require(isinstance(triples,list) and len(triples)==3210 and all(isinstance(t,list) and len(t)==3 and all(type(n) is int for n in t) and 1<=t[0]<=16 and 1<=t[1]<=10000 and t[2]>0 for t in triples),'Invalid nominal finding aid shape')
+    require(len({(v,p) for v,p,n in triples})==3210 and {v for v,p,n in triples}==set(range(1,17)) and sum(n for v,p,n in triples)==124630 and triples==sorted(triples),'Nominal finding aid counts or order changed')
+    require(aid['triples_sha256']=='ee384efc81d6ad31bafd69ed433b3ff8a012c40c59a3fd48319ce78ef78c559a' and hashlib.sha256(json.dumps(triples,separators=(',',':')).encode()).hexdigest()==aid['triples_sha256'],'Nominal finding aid digest mismatch')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['volume','page','source_entries'] and list(reader)==[[str(n) for n in t] for t in triples],'Nominal finding aid CSV mismatch')
+    names.update([stem+'.json',stem+'.csv','assets/nominal-finding-aid.js'])
     payload={}
     for p in sorted(names):
         target=ROOT/p
