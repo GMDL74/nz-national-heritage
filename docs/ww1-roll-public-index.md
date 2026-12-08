@@ -13,3 +13,6 @@ Run 48021191713 succeeded: 7,289 rows processed, 101 numeric Cenotaph identifier
 
 
 Run 48021489569: 101 numeric identifiers, 7,123 other alpha-prefix identifiers, 65 other text; 7,289 source rows. Museum-hosted references show C-prefixed and numeric record URL conventions (e.g. https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/C11595 and https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/187081). Added strict uppercase C-prefix support only, preserving source ID exactly. Other prefixes and nonconforming values remain excluded; identifier syntax does not establish identity. Added a synthetic regression test. Candidate remains review-only.
+
+
+Run 48021895229 passed 6 synthetic tests and native conversion: 7,219 eligible source rows, 7,201 distinct identifiers, 65 nonconforming identifiers and 5 field exclusions. Candidate SHA-256 bbb7c762a4b74512b979d852f20c60c779dd0acfbad0f4074e7a0bdbebeab0fd. Pin counts and candidate digest before any future review; deterministic preflight only. Added fixed-origin CORS check against the original licensed file, no raw or candidate artifact upload. Browser runtime testing still needed before direct-source search can be enabled. No public person index authorised by these checks alone.

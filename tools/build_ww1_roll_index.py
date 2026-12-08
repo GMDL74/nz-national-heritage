@@ -70,6 +70,15 @@ def project(rows):
     if count!=7289:raise ValueError('unexpected primary worksheet row count')
     if not entries:raise ValueError('no eligible matched entries')
     return {'classification':'Institutional historical source references; not independently verified project records','version':'1.0.0','source':{'doi':'10.5281/zenodo.4456159','url':'https://zenodo.org/records/4456159','credit':'Victoria Passau; Auckland War Memorial Museum','licence':'CC BY 4.0','licence_url':'https://creativecommons.org/licenses/by/4.0/','source_sha256':SHA,'changes':'Selected fields from primary worksheet; omitted rank pending header review, next of kin, honours, filenames and supplementary sheet; excluded unmatched and flagged rows; preserved duplicate source rows.'},'counts':{'source_rows':count,'included':len(entries),'excluded':dict(skipped),'distinct_cenotaph_ids':len({e['cenotaph_id'] for e in entries})},'entries':entries}
+def verify_candidate(result):
+    # Pin source-derived population and deterministic digest for later review.
+    expected={'source_rows':7289,'included':7219,'excluded':{'field_requires_review':5,'unmatched_or_unrecognised_cenotaph_id':65},'distinct_cenotaph_ids':7201}
+    if result['counts']!=expected:raise ValueError('candidate population changed')
+    if any(set(e)!=set(FIELDS) for e in result['entries']):raise ValueError('candidate field drift')
+    content=(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n').encode('utf-8')
+    if hashlib.sha256(content).hexdigest()!='bbb7c762a4b74512b979d852f20c60c779dd0acfbad0f4074e7a0bdbebeab0fd':raise ValueError('candidate digest changed')
+    return content
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
     if a.output.resolve().is_relative_to(pathlib.Path(__file__).resolve().parents[1]):raise SystemExit('Use temporary output outside repository')
@@ -83,6 +92,6 @@ def main():
     a.output.mkdir(parents=True,exist_ok=True)
     target=a.output/'ww1-roll-index-candidate.json'
     if target.exists():raise SystemExit('Refusing overwrite')
-    target.write_text(json.dumps(result,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+    target.write_bytes(verify_candidate(result))
     print(json.dumps({'counts':result['counts'],'candidate_sha256':hashlib.sha256(target.read_bytes()).hexdigest(),'status':'candidate_requires_review'},sort_keys=True))
 if __name__=='__main__':main()
