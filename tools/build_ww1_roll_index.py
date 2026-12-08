@@ -8,8 +8,8 @@ from xml.etree import ElementTree as ET
 URL='https://zenodo.org/records/4456159/files/Roll%20of%20Honour%2C%20Auckland%20Province%201914-1918-MS-2016-2.xlsx?download=1'
 SHA='965d6896fb78410429e6ca636051fd6c66192ba20fa6a00bb366c263994173e6'
 NS='{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
-HEADERS=['Sequence','Filename','Online Cenotaph ID','Service No.','Rank','Last name','First name','Honours','Unit','Next of kin']
-FIELDS=('source_row','cenotaph_id','service_number','rank','last_name','first_name','unit')
+HEADERS=['Sequence','Filename','Online Cenotaph ID','Service No.','Rank','Last name','First name','Honours (if applicable)','Unit','Next of kin']
+FIELDS=('source_row','cenotaph_id','service_number','last_name','first_name','unit')
 def norm(s): return ' '.join(s.strip().casefold().split())
 def safe_text(s,maxlen):
     return len(s)<=maxlen and all(unicodedata.category(c)[0] in 'LMN' or c in " .,'’-()/&" for c in s)
@@ -37,26 +37,25 @@ def sheet_rows(data):
             if any(cells):yield int(row.get('r','0')),cells,formulas
 def project(rows):
     rows=iter(rows); row,header,formulas=next(rows)
-    if row!=1 or formulas or [norm(v) for v in header]!=[norm(v) for v in HEADERS]:
-        # The pinned workbook's first row is a documented header, not a personnel row.
-        # Emit only header labels after checking the five already observed anchors.
-        if row==1 and not formulas and len(header)==10 and all(norm(header[i])==v for i,v in {3:'service no.',5:'last name',6:'first name',8:'unit',9:'next of kin'}.items()):
-            print(json.dumps({'header_labels':[v if re.fullmatch(r"[A-Za-z0-9 ._()/&-]{1,80}",v) else '[review required]' for v in header]},sort_keys=True))
+    # Verify exact observed labels for selected fields and the neighbouring anchors.
+    # Rank is deliberately omitted until its unrecognised header is reviewed.
+    anchors={0:'sequence',1:'filename',2:'online cenotaph id',3:'service no.',5:'last name',6:'first name',7:'honours (if applicable)',8:'unit',9:'next of kin'}
+    if row!=1 or formulas or len(header)!=10 or any(norm(header[i])!=v for i,v in anchors.items()):
         raise ValueError('header mapping requires review')
     entries=[]; skipped=Counter(); seen=set(); count=0
     for row,c,formulas in rows:
         count+=1
         if row<=1 or row in seen:raise ValueError('invalid row numbering')
         seen.add(row)
-        if formulas.intersection({2,3,4,5,6,8}):skipped['formula_in_selected_field']+=1;continue
+        if formulas.intersection({2,3,5,6,8}):skipped['formula_in_selected_field']+=1;continue
         # Only numeric, provider-matched Cenotaph IDs; do not infer identity.
         if not re.fullmatch(r'[1-9][0-9]{0,9}',c[2]):skipped['unmatched_or_unrecognised_cenotaph_id']+=1;continue
-        if not c[5] or not all(safe_text(c[i],limit) for i,limit in [(3,48),(4,60),(5,100),(6,120),(8,180)]):
+        if not c[5] or not all(safe_text(c[i],limit) for i,limit in [(3,48),(5,100),(6,120),(8,180)]):
             skipped['field_requires_review']+=1;continue
-        entries.append(dict(zip(FIELDS,[row,c[2],c[3],c[4],c[5],c[6],c[8]])))
+        entries.append(dict(zip(FIELDS,[row,c[2],c[3],c[5],c[6],c[8]])))
     if count!=7289:raise ValueError('unexpected primary worksheet row count')
     if not entries:raise ValueError('no eligible matched entries')
-    return {'classification':'Institutional historical source references; not independently verified project records','version':'1.0.0','source':{'doi':'10.5281/zenodo.4456159','url':'https://zenodo.org/records/4456159','credit':'Victoria Passau; Auckland War Memorial Museum','licence':'CC BY 4.0','licence_url':'https://creativecommons.org/licenses/by/4.0/','source_sha256':SHA,'changes':'Selected fields from primary worksheet; omitted next of kin, honours, filenames and supplementary sheet; excluded unmatched and flagged rows; preserved duplicate source rows.'},'counts':{'source_rows':count,'included':len(entries),'excluded':dict(skipped),'distinct_cenotaph_ids':len({e['cenotaph_id'] for e in entries})},'entries':entries}
+    return {'classification':'Institutional historical source references; not independently verified project records','version':'1.0.0','source':{'doi':'10.5281/zenodo.4456159','url':'https://zenodo.org/records/4456159','credit':'Victoria Passau; Auckland War Memorial Museum','licence':'CC BY 4.0','licence_url':'https://creativecommons.org/licenses/by/4.0/','source_sha256':SHA,'changes':'Selected fields from primary worksheet; omitted rank pending header review, next of kin, honours, filenames and supplementary sheet; excluded unmatched and flagged rows; preserved duplicate source rows.'},'counts':{'source_rows':count,'included':len(entries),'excluded':dict(skipped),'distinct_cenotaph_ids':len({e['cenotaph_id'] for e in entries})},'entries':entries}
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=pathlib.Path,required=True);a=p.parse_args()
     if a.output.resolve().is_relative_to(pathlib.Path(__file__).resolve().parents[1]):raise SystemExit('Use temporary output outside repository')

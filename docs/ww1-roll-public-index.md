@@ -4,3 +4,6 @@ Source: https://zenodo.org/records/4456159 (v2, 13 January 2021), Victoria Passa
 This preflight uses temporary storage, prints only counts and digest, and deletes all source and candidate bytes at exit. No public upload, no master modification. Before publishing a candidate, inspect actual projected rows in a controlled review workspace, confirm semantic and cultural safeguards, review exclusions and source attribution, then publish versioned reference data with exact manifest and public search tests. Existing six-dataset library remains live.
 
 Preflight run 48020789352: 4 synthetic tests passed; exact workbook header differs from provider's descriptive field list. Added bounded header-only diagnostic, with five known anchors and restricted label characters; no personnel rows logged. Mapping remains fail-closed until actual labels confirmed.
+
+
+Observed header labels in run 48021057089: Sequence, Filename, Online Cenotaph ID, Service No., [unrecognised rank label], Last Name, First Name, Honours (if applicable), Unit, Next of Kin. The selected columns and neighbouring anchors are now pinned to the actual observed schema. Rank deliberately excluded pending confirmation; next of kin and all other non-selected columns remain excluded. No personnel values emitted. Revised projection remains temporary and review-only.

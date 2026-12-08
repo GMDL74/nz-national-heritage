@@ -11,7 +11,7 @@ class Projection(unittest.TestCase):
         result=project(rows());self.assertEqual(result['counts']['included'],7289)
         self.assertEqual(result['counts']['distinct_cenotaph_ids'],1)
         self.assertNotIn('PRIVATE SENTINEL',str(result))
-        self.assertEqual(set(result['entries'][0]),{'source_row','cenotaph_id','service_number','rank','last_name','first_name','unit'})
+        self.assertEqual(set(result['entries'][0]),{'source_row','cenotaph_id','service_number','last_name','first_name','unit'})
     def test_mapping_drift(self):
         with self.assertRaises(ValueError):project(iter([(1,['unexpected']*10,set())]))
     def test_exclusions(self):
