@@ -36,6 +36,62 @@ def shape(data, filename):
         if not sheets: raise ValueError('no sheets')
         return {'worksheet_count':len(sheets),'populated_rows_by_sheet_including_headers':sheets}
 
+# Header labels are emitted only if they match a fixed vocabulary, never source values.
+FIELDS = {
+    'name','names','full name','surname','last name','family name','forename','forenames',
+    'first name','given name','given names','initials','rank','unit','regiment','corps',
+    'service number','service no','service no.','service #','number','serial number',
+    'cenotaph','cenotaph id','cenotaph link','cenotaph url','cenotaph record','record id',
+    'date of death','death date','date died','date of birth','birth date','age','year',
+    'date','place of death','cemetery','memorial','burial','honours','awards','medals',
+    'embarkation','embarkation date','date of embarkation','embarkation unit','ship',
+    'occupation','address','next of kin','relationship','residence','district',
+    'camp','camp number','pow number','prisoner number','prisoner of war number',
+    'nationality','force','service','branch','notes','remarks','source','page','volume',
+    'url','link','id','reference','source reference','place of birth','birth place'
+}
+def labels(cells):
+    result={}
+    for index,value in enumerate(cells):
+        v=' '.join(str(value).casefold().strip().split())
+        if v in FIELDS: result[str(index+1)]=v
+    return result
+
+def header_profile(data,filename):
+    if filename.endswith('.csv'):
+        reader=csv.reader(io.StringIO(data.decode('utf-8-sig'),newline=''))
+        row=next(reader)
+        known=labels(row)
+        return {'header_columns':len(row),'recognised_labels':known,'unmapped_columns':len(row)-len(known)}
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        if len(z.infolist())>1000 or sum(m.file_size for m in z.infolist())>100000000: raise ValueError('expanded limit')
+        def xml(name):
+            raw=z.read(name)
+            if b'<!DOCTYPE' in raw.upper() or b'<!ENTITY' in raw.upper(): raise ValueError('unsupported XML')
+            return ET.fromstring(raw)
+        shared=[]
+        if 'xl/sharedStrings.xml' in z.namelist():
+            shared=[''.join(t.text or '' for t in si.iter(NS+'t')) for si in xml('xl/sharedStrings.xml').iter(NS+'si')]
+        best={}
+        for row in list(xml('xl/worksheets/sheet1.xml').iter(NS+'row'))[:12]:
+            values=['']*128
+            for c in row.findall(NS+'c'):
+                address=c.get('r','')
+                prefix=''.join(x for x in address if x.isalpha())
+                col=0
+                for x in prefix: col=26*col+ord(x)-64
+                if not 1<=col<=128: continue
+                val=c.findtext(NS+'v','')
+                if c.get('t')=='s':
+                    val=shared[int(val)] if val.isdigit() and int(val)<len(shared) else ''
+                elif c.get('t')=='inlineStr': val=''.join(t.text or '' for t in c.iter(NS+'t'))
+                values[col-1]=val
+            known=labels(values)
+            if len(known)>len(best.get('recognised_labels',{})):
+                populated=sum(bool(v) for v in values)
+                best={'candidate_header_row':int(row.get('r','0')),'populated_header_cells':populated,'recognised_labels':known,'unmapped_columns':populated-len(known)}
+        return best or {'recognised_labels':{},'manual_mapping_required':True}
+
 def main():
     selected=set(sys.argv[1:])
     if selected and not selected.issubset({s['id'] for s in SOURCES}): raise SystemExit('Unknown source ID')
@@ -58,6 +114,7 @@ def main():
                 report['md5_matches']=hashlib.md5(data,usedforsecurity=False).hexdigest()==s['md5']
                 if not report['md5_matches']: raise ValueError('provider digest mismatch')
                 report.update(shape(data,s['file']))
+                report['schema_profile']=header_profile(data,s['file'])
                 report['status']='integrity_and_structure_passed'
             except Exception as e:
                 report['status']='needs_review'

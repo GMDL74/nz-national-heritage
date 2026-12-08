@@ -16,3 +16,7 @@ Use direct official dataset downloads for research. No auto publication. Confirm
 
 ## Follow-up diagnostic
 The first four original files passed provider MD5 and structure checks in run 48018659126. The next run checks only the two remaining files, using the exact filenames and checksums published by Zenodo. German POW v2 is CC BY 4.0. WWII Roll of Honour has an open download but no explicit reuse licence visible; integrity checking only, no republication. Both sources remain link-only in the public library. Temporary files are deleted and no individual record values are emitted. No claim of acquisition success until the run completes.
+
+
+## Projection schema discovery
+Inspect the five confirmed CC BY releases using fixed header-label vocabulary, recording recognised columns and unmapped counts only. Do not print record values, addresses, names, or free text. First priority for a future reviewed public projection is the WWI Roll of Honour, with source citations and minimal necessary fields; do not assume a header mapping or that every row represents a verified deceased individual. Unresolved WWII roll remains link-only. No auto-publication or master writes.
