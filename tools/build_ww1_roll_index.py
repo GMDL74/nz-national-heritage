@@ -38,6 +38,7 @@ def sheet_rows(data):
 def id_shape(s):
     if not s:return 'empty'
     if re.fullmatch(r'[1-9][0-9]{0,9}',s):return 'numeric'
+    if re.fullmatch(r'C[1-9][0-9]{0,9}',s):return 'C-prefixed'
     if re.fullmatch(r'P[0-9]{1,10}',s,re.I):return 'P-prefixed'
     if re.fullmatch(r'[A-Za-z]{1,8}[0-9]{1,10}',s):return 'other-alpha-prefix'
     if re.fullmatch(r'[0-9]+\.0+',s):return 'numeric-decimal'
@@ -60,8 +61,8 @@ def project(rows):
         if row<=1 or row in seen:raise ValueError('invalid row numbering')
         seen.add(row)
         if formulas.intersection({2,3,5,6,8}):skipped['formula_in_selected_field']+=1;continue
-        # Only numeric, provider-matched Cenotaph IDs; do not infer identity.
-        if not re.fullmatch(r'[1-9][0-9]{0,9}',c[2]):skipped['unmatched_or_unrecognised_cenotaph_id']+=1;continue
+        # Accept numeric and museum-documented C-prefixed identifiers only; preserve original value.
+        if not re.fullmatch(r'C?[1-9][0-9]{0,9}',c[2]):skipped['unmatched_or_unrecognised_cenotaph_id']+=1;continue
         if not c[5] or not all(safe_text(c[i],limit) for i,limit in [(3,48),(5,100),(6,120),(8,180)]):
             skipped['field_requires_review']+=1;continue
         entries.append(dict(zip(FIELDS,[row,c[2],c[3],c[5],c[6],c[8]])))

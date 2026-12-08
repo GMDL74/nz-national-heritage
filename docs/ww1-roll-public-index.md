@@ -10,3 +10,6 @@ Observed header labels in run 48021057089: Sequence, Filename, Online Cenotaph I
 
 
 Run 48021191713 succeeded: 7,289 rows processed, 101 numeric Cenotaph identifiers retained, 7,188 excluded by overly narrow identifier predicate. This is not a count of unmatched individuals. Added aggregate-only identifier format profiling; no record values logged. No expansion of acceptance rules until source formats are established.
+
+
+Run 48021489569: 101 numeric identifiers, 7,123 other alpha-prefix identifiers, 65 other text; 7,289 source rows. Museum-hosted references show C-prefixed and numeric record URL conventions (e.g. https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/C11595 and https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/187081). Added strict uppercase C-prefix support only, preserving source ID exactly. Other prefixes and nonconforming values remain excluded; identifier syntax does not establish identity. Added a synthetic regression test. Candidate remains review-only.

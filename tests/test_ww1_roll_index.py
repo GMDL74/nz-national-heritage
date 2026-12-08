@@ -31,3 +31,11 @@ class Projection(unittest.TestCase):
         self.assertEqual(id_shape('1234.0'),'numeric-decimal')
         self.assertEqual(id_shape(''),'empty')
         self.assertEqual(id_shape('https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/1234'),'museum-record-url')
+
+    def test_c_prefixed_preserved_and_unknown_rejected(self):
+        def changed():
+            for i,c,f in rows():
+                if i==2:c[2]='C1234'
+                if i==3:c[2]='Z1234'
+                yield i,c,f
+        r=project(changed());self.assertEqual(r['counts']['included'],7288);self.assertEqual(r['entries'][0]['cenotaph_id'],'C1234');self.assertEqual(__import__('build_ww1_roll_index').id_shape('C1234'),'C-prefixed')
