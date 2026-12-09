@@ -1,0 +1,2829 @@
+{
+  "version": "0.3-candidate",
+  "classification": "Bibliographic references only; not verified historical findings",
+  "research_credit": "Gary Mitchell",
+  "source_archive": "LONG_TAN_RC2_Batch104_Recovery.zip",
+  "source_sha256": "f270008f9a8524a1ea62b53c4bc02dcbf331fa1206e30fc3d719feb1747eac43",
+  "registered": 364,
+  "included": 352,
+  "withheld": 12,
+  "scope": "Access labels as recorded in Batch 104; live link and rights review not repeated; no source content, archival media or internal locator notes reproduced.",
+  "records": [
+    {
+      "source_id": "S01",
+      "creator": "Ashley Ekins",
+      "title": "A very close thing indeed",
+      "publication": "Australian War Memorial, Wartime 55",
+      "url": "https://www.awm.gov.au/wartime/55/long-tan",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S02",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Battle of Long Tan 1966",
+      "publication": "Anzac Portal",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/operations/battle-long-tan-1966",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S03",
+      "creator": "New Zealand Ministry for Culture and Heritage",
+      "title": "Long Tan",
+      "publication": "VietnamWar.govt.nz, updated 18 August 2015",
+      "url": "https://vietnamwar.govt.nz/memory/long-tan",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S04",
+      "creator": "Harry Smith",
+      "title": "No time for fear",
+      "publication": "Australian War Memorial, Wartime 35 (2006)",
+      "url": "https://www.awm.gov.au/wartime/35/article",
+      "access": "EXAMINED PRIMARY (retrospective testimony, partial scope)"
+    },
+    {
+      "source_id": "S05",
+      "creator": "Harry Smith",
+      "title": "Transcript of interview 2571",
+      "publication": "Australians at War Film Archive, UNSW",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/htmlTranscript/2571",
+      "access": "EXAMINED PRIMARY (retrospective testimony, partial scope)"
+    },
+    {
+      "source_id": "S06",
+      "creator": "Michael Kelly",
+      "title": "The Last Post Ceremony commemorating the service of Second Lieutenant Gordon Cameron Sharp",
+      "publication": "Australian War Memorial, 18 August 2016",
+      "url": "https://www.awm.gov.au/collection/C2133838",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S07",
+      "creator": "Gerald Wallace Westbury (photographer); AWM (catalogue)",
+      "title": "Wounded Viet Cong prisoners arrive at the Vung Tau helicopter medical pad",
+      "publication": "AWM VN/66/0042/22, 19 August 1966",
+      "url": "https://www.awm.gov.au/collection/C1121363",
+      "access": "PARTIAL ACCESS (catalogue description examined)"
+    },
+    {
+      "source_id": "S08",
+      "creator": "Australian War Memorial",
+      "title": "Vietnam War 1962–75",
+      "publication": "Updated 30 October 2023",
+      "url": "https://www.awm.gov.au/articles/event/vietnam",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S09",
+      "creator": "Emma Campbell",
+      "title": "With the heel of my boot I marked the site: the story of the Long Tan Cross",
+      "publication": "AWM, 19 September 2012",
+      "url": "https://www.awm.gov.au/articles/blog/with-the-heel-of-my-boot-i-marked-the-site-the-story-of-the-long-tan-cross",
+      "access": "EXAMINED SECONDARY / reproduced testimony"
+    },
+    {
+      "source_id": "S10",
+      "creator": "Australian War Memorial",
+      "title": "Long Tan Cross finds a permanent home at Memorial",
+      "publication": "17 August 2018",
+      "url": "https://www.awm.gov.au/media/press-releases/long-tan-cross",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S11",
+      "creator": "Australian War Memorial",
+      "title": "AWM95 7/6/5 – 1–31 August 1966, Narrative, Duty Officer’s log, Maps, Annexes",
+      "publication": "6RAR commander’s diary",
+      "url": "https://www.awm.gov.au/collection/C1375400",
+      "access": "CATALOGUE/SEARCH LEAD — original access blocked"
+    },
+    {
+      "source_id": "S12",
+      "creator": "Ernest Chamberlain",
+      "title": "The Viet Cong D445 Battalion: Their Story (and the Battle of Long Tân)",
+      "publication": "2016; AWM library catalogue",
+      "url": "https://www.awm.gov.au/collection/LIB100046138",
+      "access": "CATALOGUE ONLY"
+    },
+    {
+      "source_id": "S13",
+      "creator": "Ian McNeill",
+      "title": "To Long Tan: The Australian Army and the Vietnam War 1950–1966",
+      "publication": "Allen & Unwin / AWM, 1993",
+      "url": "https://www.awm.gov.au/articles/event/vietnam",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S14",
+      "creator": "Australian War Memorial",
+      "title": "Long Tan",
+      "publication": "Commemoration page",
+      "url": "https://www.awm.gov.au/commemoration/long-tan",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S15",
+      "creator": "Robert Menzies",
+      "title": "Vietnam: Ministerial Statement",
+      "publication": "29 April 1965, PM Transcripts 1105",
+      "url": "https://pmtranscripts.pmc.gov.au/release/transcript-1105",
+      "access": "EXAMINED PRIMARY (official HTML transcription)"
+    },
+    {
+      "source_id": "S16",
+      "creator": "Provisional Government of the Democratic Republic of Vietnam",
+      "title": "Viet Nam: Declaration of Independence",
+      "publication": "2 September 1945, Refworld",
+      "url": "https://www.refworld.org/legal/legislation/natlegbod/1945/en/14459",
+      "access": "EXAMINED PRIMARY (published translation)"
+    },
+    {
+      "source_id": "S17",
+      "creator": "US Department of State, Office of the Historian",
+      "title": "Dien Bien Phu & the Fall of French Indochina, 1954",
+      "publication": "Milestones in the History of U.S. Foreign Relations",
+      "url": "https://history.state.gov/milestones/1953-1960/dien-bien-phu",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S18",
+      "creator": "Geneva Conference",
+      "title": "The Final Declaration on Indochina",
+      "publication": "21 July 1954, FRUS 1952–1954, vol. XVI, doc. 1038",
+      "url": "https://history.state.gov/historicaldocuments/frus1952-54v16/d1038",
+      "access": "EXAMINED PRIMARY (published transcription)"
+    },
+    {
+      "source_id": "S19",
+      "creator": "US Department of State, Office of the Historian",
+      "title": "A Guide to the United States’ History of Recognition, Diplomatic, and Consular Relations: Vietnam",
+      "publication": "Online institutional guide",
+      "url": "https://history.state.gov/countries/vietnam/summary",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S20",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Vietnamese struggle",
+      "publication": "Anzac Portal",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/cold-war-politics/vietnamese-struggle",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S21",
+      "creator": "National Museum of Australia",
+      "title": "Australian troops committed to Vietnam",
+      "publication": "Defining Moments",
+      "url": "https://www.nma.gov.au/defining-moments/resources/australian-troops-committed-to-vietnam",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S22",
+      "creator": "Australian War Memorial",
+      "title": "Australian Army Training Team Vietnam",
+      "publication": "3 August 2022",
+      "url": "https://www.awm.gov.au/articles/blog/australian-army-training-team-vietnam",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S23",
+      "creator": "Michael Kelly",
+      "title": "Last Post Ceremony: Kevin George Conway",
+      "publication": "3 August 2022, AWM C2846663",
+      "url": "https://www.awm.gov.au/collection/C2846663",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S24",
+      "creator": "National Archives of Australia",
+      "title": "National service, 1965–72",
+      "publication": "Online fact sheet",
+      "url": "https://www.naa.gov.au/help-your-research/fact-sheets/national-service-1965-72",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S25",
+      "creator": "Robert Rabel",
+      "title": "“We cannot afford to be left too far behind Australia”: New Zealand’s entry into the Vietnam War in May 1965",
+      "publication": "Journal of the Australian War Memorial 32",
+      "url": "https://www.awm.gov.au/articles/journal/j32/rabel",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S26",
+      "creator": "New Zealand Ministry for Culture and Heritage",
+      "title": "The Vietnam War",
+      "publication": "NZ History",
+      "url": "https://nzhistory.govt.nz/war/vietnam-war",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S27",
+      "creator": "Harold Holt",
+      "title": "Letter to President Johnson",
+      "publication": "4 March 1966, FRUS 1964–1968, vol. XXVII, doc. 11",
+      "url": "https://history.state.gov/historicaldocuments/frus1964-68v27/d11",
+      "access": "EXAMINED PRIMARY (published transcription)"
+    },
+    {
+      "source_id": "S28",
+      "creator": "Australian War Memorial",
+      "title": "Operation Smithfield after-action report",
+      "publication": "AWM102 42, 18–21 August 1966",
+      "url": "https://www.awm.gov.au/collection/C2633273",
+      "access": "CATALOGUE ONLY"
+    },
+    {
+      "source_id": "S29",
+      "creator": "Red Dune Films",
+      "title": "Official Documents",
+      "publication": "Battle of Long Tan website",
+      "url": "https://battleoflongtan.com/official-documents-battle-long-tan/",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S30",
+      "creator": "Sue Langford",
+      "title": "Appendix: The national service scheme, 1964–72",
+      "publication": "In Peter Edwards, A Nation at War (1997); AWM online",
+      "url": "https://www.awm.gov.au/articles/encyclopedia/viet_app",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S31",
+      "creator": "US Marine Corps History Division",
+      "title": "Brief Histories",
+      "publication": "Online",
+      "url": "https://www.usmcu.edu/Research/Marine-Corps-History-Division/Brief-Histories/A-Marine-Corps-Mess-Night/",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S32",
+      "creator": "H. D. Anderson; Phan Huy Quat",
+      "title": "Vietnam correspondence, 29 April 1965",
+      "publication": "Released 19 August 1971, PM Transcripts 2459",
+      "url": "https://pmtranscripts.pmc.gov.au/release/transcript-2459",
+      "access": "EXAMINED PRIMARY (official HTML transcription)"
+    },
+    {
+      "source_id": "S33",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Australian infantry serving during the Vietnam War",
+      "publication": "Anzac Portal",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/army/infantry",
+      "access": "EXAMINED SECONDARY / reproduced primary excerpt"
+    },
+    {
+      "source_id": "S34",
+      "creator": "Australian War Memorial",
+      "title": "1st Battalion, Royal Australian Regiment",
+      "publication": "U53496",
+      "url": "https://www.awm.gov.au/collection/U53496",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S35",
+      "creator": "Australian War Memorial",
+      "title": "50th Anniversary of the deployment of the first Australian combat troops to the Vietnam War",
+      "publication": "2015",
+      "url": "https://www.awm.gov.au/media/press-releases/1rar-02",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S36",
+      "creator": "Wayne Robson",
+      "title": "Memories of Viet Nam",
+      "publication": "17 July 2011, VietnamWar.govt.nz",
+      "url": "https://vietnamwar.govt.nz/memory/memories-viet-nam-wayne-robson",
+      "access": "EXAMINED PRIMARY (retrospective recollection)"
+    },
+    {
+      "source_id": "S37",
+      "creator": "Harold Holt",
+      "title": "Increased aid to Viet Nam",
+      "publication": "9 March 1966, PM Transcripts 1268",
+      "url": "https://pmtranscripts.pmc.gov.au/release/transcript-1268",
+      "access": "EXAMINED PRIMARY (official HTML transcription)"
+    },
+    {
+      "source_id": "S38",
+      "creator": "Harold Holt",
+      "title": "Death of Private Noack",
+      "publication": "25 May 1966, PM Transcripts 1320",
+      "url": "https://pmtranscripts.pmc.gov.au/release/transcript-1320",
+      "access": "EXAMINED PRIMARY (official HTML transcription)"
+    },
+    {
+      "source_id": "S39",
+      "creator": "Michael Kelly",
+      "title": "Last Post Ceremony: Errol Wayne Noack",
+      "publication": "13 February 2015, AWM C2104920",
+      "url": "https://www.awm.gov.au/collection/C2104920",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S40",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Australian Army personnel during the Vietnam War",
+      "publication": "Anzac Portal",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/army",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S41",
+      "creator": "Australian War Memorial",
+      "title": "6th Battalion, Royal Australian Regiment",
+      "publication": "U53501",
+      "url": "https://www.awm.gov.au/collection/U53501",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S42",
+      "creator": "Virtual War Memorial Australia",
+      "title": "6th Battalion, The Royal Australian Regiment (6RAR)",
+      "publication": "Unit history",
+      "url": "https://vwma.org.au/explore/units/505",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S43",
+      "creator": "James Eling",
+      "title": "55 – Preparing D Coy / 6 RAR for the Battle of Long Tan with LT COL Harry Smith",
+      "publication": "The Principles of War, October 10, 2020",
+      "url": "https://theprinciplesofwar.com/podcast/55-preparing-d-coy-6-rar-for-the-battle-of-long-tan-with-lt-col-harry-smith/",
+      "access": "EXAMINED SECONDARY (episode summary)"
+    },
+    {
+      "source_id": "S44",
+      "creator": "Maryborough Military & Colonial Museum",
+      "title": "Harry Smith SG MC",
+      "publication": "Museum biography",
+      "url": "https://www.maryboroughmuseum.org/hsmith.html",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S45",
+      "creator": "Australian Department of Defence",
+      "title": "A true hero of Vietnam War farewelled",
+      "publication": "September 6, 2023",
+      "url": "https://www.defence.gov.au/news-events/news/2023-09-06/true-hero-vietnam-war-farewelled",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S46",
+      "creator": "John Heslewood",
+      "title": "Transcript of interview 1749",
+      "publication": "Australians at War Film Archive, April 16, 2004",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/htmlTranscript/1749",
+      "access": "EXAMINED PRIMARY (retrospective testimony; selected passages)"
+    },
+    {
+      "source_id": "S47",
+      "creator": "Robert Buick",
+      "title": "Transcript of interview 2181",
+      "publication": "Australians at War Film Archive, July 23, 2004",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/htmlTranscript/2181",
+      "access": "EXAMINED PRIMARY (retrospective testimony; selected passages)"
+    },
+    {
+      "source_id": "S48",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "David Sabben’s veteran story",
+      "publication": "Anzac Portal, updated January 12, 2026",
+      "url": "https://anzacportal.dva.gov.au/stories/oral-histories/david-sabbens-story",
+      "access": "EXAMINED SECONDARY and reproduced primary interview extract"
+    },
+    {
+      "source_id": "S49",
+      "creator": "Adrian Threlfall",
+      "title": "1966: The Most Important Year",
+      "publication": "Shrine of Remembrance, Remembrance magazine 2025",
+      "url": "https://www.shrine.org.au/remembrance-magazine-2025/Vietnam-War-1966",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S50",
+      "creator": "Edward Miskiewicz",
+      "title": "Transcript of interview 1635",
+      "publication": "Australians at War Film Archive",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/htmlTranscript/1635",
+      "access": "EXAMINED PRIMARY (retrospective, selected passage)"
+    },
+    {
+      "source_id": "S51",
+      "creator": "Ross E Smith",
+      "title": "6 Battalion the Royal Australian Regiment (6RAR)",
+      "publication": "Vietnam Veterans Association of Australia, June 7, 2022",
+      "url": "https://vvaavic.org.au/2022/06/07/6-battalion-the-royal-australian-regiment-6rar/",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S52",
+      "creator": "Australian War Memorial",
+      "title": "Members of 8 platoon, C Company, 6th Battalion",
+      "publication": "C1212248",
+      "url": "https://www.awm.gov.au/collection/C1212248",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S53",
+      "creator": "OTU Association of Australia",
+      "title": "History / Aims / Experience",
+      "publication": "undated",
+      "url": "https://www.otu.asn.au/history-aims-experience/",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S54",
+      "creator": "Michael Kelly, Australian War Memorial",
+      "title": "Last Post Ceremony commemorating Gordon Cameron Sharp",
+      "publication": "August 18, 2016",
+      "url": "https://www.awm.gov.au/collection/C2133838",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S55",
+      "creator": "Loyalty and Service",
+      "title": "Graduates Progress",
+      "publication": "undated online edition",
+      "url": "https://pressbooks.pub/loyaltyandservice/chapter/graduates-progress/",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S56",
+      "creator": "David Douglas May / Australian War Memorial",
+      "title": "Shoalwater Bay aerial view of simulated village",
+      "publication": "April 1966, C325889",
+      "url": "https://www.awm.gov.au/collection/C325889",
+      "access": "EXAMINED PRIMARY (catalogue caption; image not downloaded)"
+    },
+    {
+      "source_id": "S57",
+      "creator": "David Douglas May / Australian War Memorial",
+      "title": "Hogan and Kelly at Exercise Foxhole",
+      "publication": "April 1966, MAY/66/0120/NC",
+      "url": "https://www.awm.gov.au/collection/C325887",
+      "access": "EXAMINED PRIMARY (catalogue caption; image not downloaded)"
+    },
+    {
+      "source_id": "S58",
+      "creator": "Australian War Memorial",
+      "title": "6 RAR exercise DPR/TV/370",
+      "publication": "April 16, 1966",
+      "url": "https://www.awm.gov.au/collection/F03764",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S59",
+      "creator": "Sea Power Centre",
+      "title": "HMAS Sydney (III)",
+      "publication": "undated",
+      "url": "https://seapower.navy.gov.au/history/units/hmas-sydney-iii",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S60",
+      "creator": "Australian War Memorial",
+      "title": "6RAR embarking Hercules at Rockhampton",
+      "publication": "April 1966, C325892",
+      "url": "https://collection.awm.gov.au/C325892",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S61",
+      "creator": "Australian War Memorial",
+      "title": "Last Post Ceremony commemorating Private Paul Andrew Large",
+      "publication": "August 18, 2013; C1423279",
+      "url": "https://www.awm.gov.au/collection/C1423279",
+      "access": "EXAMINED SECONDARY; reproduced letter extract"
+    },
+    {
+      "source_id": "S62",
+      "creator": "Australian War Memorial",
+      "title": "Last Post Ceremony commemorating Private Paul Andrew Large",
+      "publication": "August 18, 2015; C2122192",
+      "url": "https://www.awm.gov.au/collection/C2122192",
+      "access": "EXAMINED SECONDARY; reproduced testimony"
+    },
+    {
+      "source_id": "S63",
+      "creator": "Martin Walsh / Lawrie Lovegrove",
+      "title": "Remembering 21 year old Private Paul Large",
+      "publication": "August 18, 2012",
+      "url": "https://battleoflongtan.reddunefilms.com/2012/08/remembering-21-year-old-private-paul-large/",
+      "access": "PARTIAL ACCESS; reproduced letter"
+    },
+    {
+      "source_id": "S64",
+      "creator": "David Douglas May / Australian War Memorial",
+      "title": "6RAR farewell parade in Brisbane",
+      "publication": "1966; MAY/66/0135/NC",
+      "url": "https://www.awm.gov.au/collection/C325896",
+      "access": "EXAMINED PRIMARY (catalogue caption only)"
+    },
+    {
+      "source_id": "S65",
+      "creator": "Australian War Memorial",
+      "title": "Last Post Ceremony commemorating Private Michael James Birchell",
+      "publication": "November 21, 2017; C2278638",
+      "url": "https://www.awm.gov.au/collection/C2278638",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S66",
+      "creator": "Australian War Memorial",
+      "title": "6 Bn birthday parade & arrival HMAS Sydney Vietnam",
+      "publication": "June 6, 1966; F10097",
+      "url": "https://www.awm.gov.au/collection/F10097",
+      "access": "EXAMINED PRIMARY (catalogue description only)"
+    },
+    {
+      "source_id": "S67",
+      "creator": "Robert O’Neill",
+      "title": "Vietnam Task: The 5th Battalion, The Royal Australian Regiment, 1966–67",
+      "publication": "1968; ANU Press digital edition",
+      "url": "https://press-files.anu.edu.au/downloads/press/n10514/html/ch01.xhtml?page=8&referer=",
+      "access": "EXAMINED PRIMARY/SECONDARY"
+    },
+    {
+      "source_id": "S68",
+      "creator": "Ernest Chamberlain",
+      "title": "The Enemy: Uncontested Tenancy Prior to the Arrival of 1 ATF",
+      "publication": "Vietnam Vanguard, ANU Press, 2020",
+      "url": "https://press-files.anu.edu.au/downloads/press/n6124/html/appendix04.xhtml?page=31&referer=",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S69",
+      "creator": "Australian Army Journal",
+      "title": "The ‘Red Rats’ and Phuoc Tuy",
+      "publication": "Australian Army Research Centre, vol. 5 no. 1 online reproduction",
+      "url": "https://researchcentre.army.gov.au/library/australian-army-journal-aaj/volume-5-number-1/red-rats-and-phuoc-tuy",
+      "access": "EXAMINED PRIMARY/SECONDARY"
+    },
+    {
+      "source_id": "S70",
+      "creator": "Michitake Aso",
+      "title": "Profits or People? Rubber Plantations and Everyday Technology in Rural Indochina",
+      "publication": "Modern Asian Studies 46 no. 1 (2012): 19–45",
+      "url": "https://doi.org/10.1017/S0026749X11000552",
+      "access": "PARTIAL ACCESS"
+    },
+    {
+      "source_id": "S71",
+      "creator": "Trần Xuân Trí",
+      "title": "Khủng hoảng kinh tế ở Việt Nam giai đoạn 1929–1933: Nghiên cứu trường hợp trồng và xuất khẩu cao su",
+      "publication": "Tạp chí Khoa học Trường Đại học Sư phạm Hà Nội: Khoa học Xã hội 71 no. 2 (2026): 131–141",
+      "url": "https://hnuejs.edu.vn/ss/article/view/1430",
+      "access": "PARTIAL ACCESS"
+    },
+    {
+      "source_id": "S72",
+      "creator": "Ng. Cường (compiled extract)",
+      "title": "Phong trào đấu tranh tiêu biểu của công nhân cao su những năm Tuất",
+      "publication": "Vietnam Rubber Group, February 27, 2018",
+      "url": "https://news.vrg.vn/van-hoa/phong-trao-dau-tranh-tieu-bieu-cua-cong-nhan-cao-su-nhung-nam-tuat/",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S73",
+      "creator": "Hoàng Giang and Thanh Tuyền",
+      "title": "Chuyện ông Năm Hồi... và địa đạo Long Phước",
+      "publication": "Pháp Luật Thành phố Hồ Chí Minh, May 1, 2017",
+      "url": "https://plo.vn/chuyen-ong-nam-hoi-va-dia-dao-long-phuoc-post435131.html",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S74",
+      "creator": "Võ Văn Ấn",
+      "title": "Địa đạo quê hương",
+      "publication": "Bảo tàng Bà Rịa–Vũng Tàu",
+      "url": "https://www.baotangbrvt.org.vn/dia-dao-que-huong/",
+      "access": "EXAMINED PRIMARY/SECONDARY"
+    },
+    {
+      "source_id": "S75",
+      "creator": "Vũ Phong (compiler)",
+      "title": "Nông trường Xà Bang (Cao su Bà Rịa): Những hình ảnh tư liệu lịch sử",
+      "publication": "Vietnam Rubber Group, October 30, 2023",
+      "url": "https://news.vrg.vn/van-hoa/nong-truong-xa-bang-cao-su-ba-ria-nhung-hinh-anh-tu-lieu-lich-su/",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S77",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Nui Dat base in Phuoc Tuy Province during the Vietnam War",
+      "publication": "Anzac Portal",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/experiences/nui-dat-base-phuoc-tuy",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S78",
+      "creator": "Geneva Conference",
+      "title": "Agreement on the Cessation of Hostilities in Vietnam",
+      "publication": "July 20, 1954; FRUS 1952–1954, vol. XVI, doc. 1035",
+      "url": "https://history.state.gov/historicaldocuments/frus1952-54v16/d1035",
+      "access": "EXAMINED PRIMARY (official transcription)"
+    },
+    {
+      "source_id": "S79",
+      "creator": "Catholic Diocese of Ba Ria",
+      "title": "Hạt Bình Giã",
+      "publication": "Diocesan website, undated historical account",
+      "url": "https://www.giaophanbaria.org/giao-hat/hat-binh-gia",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S80",
+      "creator": "Hoàng Công Nga",
+      "title": "Bình Giã trên chặng đường di cư",
+      "publication": "Thổ Hoàng parish website",
+      "url": "https://gxthohoang.net/lich-su-giao-xu/binh-gia-tren-chang-duong-di-cu-249.html",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S81",
+      "creator": "Đinh Bạt Liệu",
+      "title": "Tìm Hiểu Lịch Sử và Tên Gọi Bình Giã",
+      "publication": "Bình Giả – Quê Hương Yêu Dấu website",
+      "url": "https://binhgia.us/tin-tuc/tim-hieu-lich-su-va-ten-goi-binh-gia-dinh-bat-lieu",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S82",
+      "creator": "US diplomatic and military officials",
+      "title": "Basic Counterinsurgency Plan for Viet-Nam",
+      "publication": "FRUS 1961–1963, vol. I, doc. 1, January 1961",
+      "url": "https://history.state.gov/historicaldocuments/frus1961-63v01/d1",
+      "access": "EXAMINED PRIMARY (official transcription)"
+    },
+    {
+      "source_id": "S83",
+      "creator": "Thomas Richardson",
+      "title": "Destroy and Build: Pacification in Phuoc Thuy, 1966–72, chapter 2: Phuoc Tuy, 1966",
+      "publication": "Cambridge University Press, 2017",
+      "url": "https://www.cambridge.org/core/books/abs/destroy-and-build/phuoc-tuy-1966/DFB735957F56AAA134184D3F3896BFEB",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S84",
+      "creator": "Robert K. Brigham",
+      "title": "A Brief History",
+      "publication": "PBS, Battlefield: Vietnam",
+      "url": "https://www.pbs.org/battlefieldvietnam/history/index.html",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S85",
+      "creator": "Nhân Dân",
+      "title": "Chiến dịch Bình Giã – chiến dịch đầu tiên của bộ đội chủ lực trên chiến trường miền nam",
+      "publication": "Nhân Dân, special feature",
+      "url": "https://special.nhandan.vn/chiendichbinhgia_bodoichuluc_chientruongmiennam/index.html",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S86",
+      "creator": "Maxwell D. Taylor",
+      "title": "Telegram From the Embassy in Vietnam to the Department of State",
+      "publication": "January 6, 1965, FRUS 1964–1968, vol. II, doc. 14",
+      "url": "https://history.state.gov/historicaldocuments/frus1964-68v02/d14",
+      "access": "EXAMINED PRIMARY (official transcription)"
+    },
+    {
+      "source_id": "S87",
+      "creator": "US Embassy in Vietnam, Mission Intelligence Committee",
+      "title": "Telegram From the Embassy in Vietnam to the Department of State",
+      "publication": "August 26, 1965, FRUS 1964–1968, vol. III, doc. 127",
+      "url": "https://history.state.gov/historicaldocuments/frus1964-68v03/d127",
+      "access": "EXAMINED PRIMARY (official transcription)"
+    },
+    {
+      "source_id": "S88",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Veterans’ Stories Vietnam",
+      "publication": "Anzac Portal",
+      "url": "https://anzacportal.dva.gov.au/resources/veterans-stories-vietnam",
+      "access": "EXAMINED SECONDARY / MEDIATED TESTIMONY"
+    },
+    {
+      "source_id": "S89",
+      "creator": "John Bathgate",
+      "title": "In Memoriam – Brigadier Oliver David Jackson",
+      "publication": "Australian Army Journal, vol. 2, no. 2",
+      "url": "https://researchcentre.army.gov.au/library/australian-army-journal-aaj/volume-2-number-2/memoriam-brigadier-oliver-david-jackson",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S90",
+      "creator": "Australian War Memorial",
+      "title": "Records of Headquarters Australian Force Vietnam (Army Component)",
+      "publication": "AWM98 finding aid",
+      "url": "https://www.awm.gov.au/collection/C1375401",
+      "access": "EXAMINED SECONDARY (finding aid narrative)"
+    },
+    {
+      "source_id": "S91",
+      "creator": "Australian War Memorial",
+      "title": "Two soldiers from 6th Battalion begin to set up living quarters",
+      "publication": "P02763.034, c. 1966",
+      "url": "https://www.awm.gov.au/collection/C361943",
+      "access": "EXAMINED CATALOGUE DESCRIPTION"
+    },
+    {
+      "source_id": "S92",
+      "creator": "Manatū Taonga — Ministry for Culture and Heritage",
+      "title": "Vietnam War map",
+      "publication": "NZHistory, updated September 15, 2014",
+      "url": "https://nzhistory.govt.nz/media/photo/vietnam-war-map",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S93",
+      "creator": "Headquarters, 1 Australian Task Force",
+      "title": "1–31 May 1966, Narrative, Duty Officer’s log, Annexes",
+      "publication": "AWM95 1/4/1, RCDIG1027718",
+      "url": "https://www.awm.gov.au/collection/C1372802",
+      "access": "CATALOGUE ONLY"
+    },
+    {
+      "source_id": "S94",
+      "creator": "Australian War Memorial",
+      "title": "Headquarters, 1 Australian Task Force",
+      "publication": "AWM95 subclass 1/4",
+      "url": "https://www.awm.gov.au/collection/C1374458",
+      "access": "CATALOGUE ONLY"
+    },
+    {
+      "source_id": "S95",
+      "creator": "Craig Wilcox",
+      "title": "Life at the Dat",
+      "publication": "Australian War Memorial, Wartime 29",
+      "url": "https://www.awm.gov.au/wartime/29/dat",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S96",
+      "creator": "Robert O’Neill",
+      "title": "Vietnam Task: The 5th Battalion, The Royal Australian Regiment, 1966–67",
+      "publication": "1968; ANU Press digital edition",
+      "url": "https://press-files.anu.edu.au/downloads/press/n10514/html/ch03.xhtml",
+      "access": "EXAMINED PRIMARY/SECONDARY"
+    },
+    {
+      "source_id": "S97",
+      "creator": "Hoàng Nhị",
+      "title": "Sức sống mới tại miền đất Long Phước một thời khói lửa",
+      "publication": "VietnamPlus, April 3, 2025",
+      "url": "https://www.vietnamplus.vn/suc-song-moi-tai-mien-dat-long-phuoc-mot-thoi-khoi-lua-post1024535.vnp",
+      "access": "EXAMINED SECONDARY / reproduced firsthand testimony"
+    },
+    {
+      "source_id": "S98",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "A Popular War: Our Vietnam War",
+      "publication": "Anzac Portal documentary transcript",
+      "url": "https://anzacportal.dva.gov.au/resources/popular-war-our-vietnam-war",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S99",
+      "creator": "Michael Kelly; Kevin Borger; John O’Callaghan",
+      "title": "Eyewitness accounts of Private Errol Noack’s wounding",
+      "publication": "Australian War Memorial, September 27, 2019; updated March 30, 2021",
+      "url": "https://www.awm.gov.au/articles/blog/eyewitness-accounts-private-errol-noacks-wounding",
+      "access": "EXAMINED PRIMARY (retrospective eyewitness testimony reproduced)"
+    },
+    {
+      "source_id": "S100",
+      "creator": "Australian War Memorial",
+      "title": "Roll of Honour: Errol Wayne Noack",
+      "publication": "AWM153 Roll of Honour cards, Vietnam",
+      "url": "https://www.awm.gov.au/collection/R1714723",
+      "access": "EXAMINED PRIMARY (online record transcription)"
+    },
+    {
+      "source_id": "S101",
+      "creator": "Australian War Memorial",
+      "title": "Private Errol Noack",
+      "publication": "Memorial Boxes case study",
+      "url": "https://www.awm.gov.au/learn/memorial-boxes/2/case-studies/errol-noack",
+      "access": "EXAMINED SECONDARY / mediated letter"
+    },
+    {
+      "source_id": "S102",
+      "creator": "Headquarters, 1st Australian Task Force; Brigadier O. D. Jackson",
+      "title": "Combat Operations After Action Report: Operations Hobart I and II",
+      "publication": "24 August 1966, AWM95 1/4/11, RCDIG1027730",
+      "url": "https://s3-ap-southeast-2.amazonaws.com/awm-media/collection/RCDIG1027730/bundled/RCDIG1027730.pdf",
+      "access": "PARTIAL ACCESS — EXAMINED PRIMARY text extraction"
+    },
+    {
+      "source_id": "S103",
+      "creator": "Australian War Memorial",
+      "title": "Soldier digging at Xa Long Tan, July 1966",
+      "publication": "Photograph P02763.016, C361925",
+      "url": "https://www.awm.gov.au/collection/C361925",
+      "access": "EXAMINED CATALOGUE DESCRIPTION; prior search reproduction only"
+    },
+    {
+      "source_id": "S104",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Australia’s Vung Tau base during the Vietnam War",
+      "publication": "Anzac Portal, updated August 10, 2026",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/experiences/vung-tau-base-phuoc-tuy",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S105",
+      "creator": "Tim Roberts",
+      "title": "Mission of care in the Vietnam War: 2 Field Ambulance, 1966–1967",
+      "publication": "Australian War Memorial, August 30, 2023",
+      "url": "https://www.awm.gov.au/articles/blog/mission-of-care-in-the-vietnam-war",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S106",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "No 9 Squadron RAAF during the Vietnam War",
+      "publication": "Anzac Portal, updated June 12, 2026",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/raaf/9-squadron",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S107",
+      "creator": "Australian War Memorial",
+      "title": "Informal portrait of John William Kirby, ELL/59/0455/MC",
+      "publication": "Collection C383370",
+      "url": "https://www.awm.gov.au/collection/C383370",
+      "access": "EXAMINED SECONDARY (catalogue description)"
+    },
+    {
+      "source_id": "S108",
+      "creator": "Ashley Ekins and Ian McNeill",
+      "title": "Kirby, John William (1935–1967)",
+      "publication": "Australian Dictionary of Biography, vol. 15 (2000); online 2006",
+      "url": "https://adb.anu.edu.au/biography/kirby-john-william-10750",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S109",
+      "creator": "Australian War Memorial",
+      "title": "Last Post Ceremony commemorating John William Kirby",
+      "publication": "June 12, 2013; collection C2078209",
+      "url": "https://www.awm.gov.au/collection/C2078209",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S110",
+      "creator": "Beverley Buick",
+      "title": "Transcript of interview 2570",
+      "publication": "Australians at War Film Archive, May 1, 2000",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/htmlTranscript/2570",
+      "access": "EXAMINED PRIMARY (retrospective testimony)"
+    },
+    {
+      "source_id": "S111",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Smith and Sharp decision report",
+      "publication": "2016 DHAAT 27",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2016/08/2016_DHAAT_27_Smith-Sharp-Decision-Report.pdf",
+      "access": "PARTIAL ACCESS (extracted primary administrative record)"
+    },
+    {
+      "source_id": "S112",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Thomas Henry Buddy Lea: Stories of Service",
+      "publication": "Anzac Portal, undated",
+      "url": "https://anzacportal.dva.gov.au/resources/thomas-henry-buddy-lea-stories-service",
+      "access": "EXAMINED SECONDARY and reproduced testimony"
+    },
+    {
+      "source_id": "S113",
+      "creator": "Australian War Memorial",
+      "title": "Informal group portrait of D Company after Long Tan",
+      "publication": "P05889.001; 19 August 1966",
+      "url": "https://www.awm.gov.au/collection/C1205329",
+      "access": "EXAMINED SECONDARY (catalogue description)"
+    },
+    {
+      "source_id": "S114",
+      "creator": "Australian War Memorial",
+      "title": "Informal portrait of Gordon Cameron Sharp",
+      "publication": "P09388.001, c. 1966",
+      "url": "https://www.awm.gov.au/collection/C1259635",
+      "access": "EXAMINED SECONDARY (catalogue description)"
+    },
+    {
+      "source_id": "S115",
+      "creator": "James Cruickshank",
+      "title": "Interview 770",
+      "publication": "Australians at War Film Archive, 2003",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/htmlTranscript/770",
+      "access": "EXAMINED PRIMARY (retrospective testimony)"
+    },
+    {
+      "source_id": "S116",
+      "creator": "Australian War Memorial",
+      "title": "Neil Jackson Rankin interview by Greg Swanborough for The Sharp End",
+      "publication": "F10633, 1992 catalogue",
+      "url": "https://www.awm.gov.au/collection/F10633",
+      "access": "EXAMINED SECONDARY (interview catalogue summary)"
+    },
+    {
+      "source_id": "S117",
+      "creator": "Paul O’Sullivan",
+      "title": "Paul O’Sullivan AM MBE",
+      "publication": "NSW War Memorials Register, undated",
+      "url": "https://www.warmemorialsregister.nsw.gov.au/nsw-stories/paul-osullivan-am-mbe",
+      "access": "EXAMINED PRIMARY (published retrospective interview)"
+    },
+    {
+      "source_id": "S118",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Smith and Campbell decision report",
+      "publication": "2016 DHAAT 18",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2016/08/2016_DHAAT_18_Smith-Campbell-Decision-Report.pdf",
+      "access": "PARTIAL ACCESS (extracted primary administrative record)"
+    },
+    {
+      "source_id": "S119",
+      "creator": "Australian War Memorial",
+      "title": "David Rae Sabben interviewed by Ian McNeill",
+      "publication": "S00038, 27 August 1984",
+      "url": "https://www.awm.gov.au/collection/C87778",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S120",
+      "creator": "Virtual War Memorial Australia",
+      "title": "Geoffrey Martin Kendall",
+      "publication": "Public service profile, undated",
+      "url": "https://vwma.org.au/explore/people/797074",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S121",
+      "creator": "Australian War Memorial",
+      "title": "Geoff Martin Kendall interviewed by Greg Swanborough for The Sharp End",
+      "publication": "F10635",
+      "url": "https://www.awm.gov.au/collection/F10635",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S122",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Smith and Roche",
+      "publication": "2016 DHAAT 26, 2016",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2016/08/2016_DHAAT_26_Smith-Roche-Decision-Report.pdf",
+      "access": "EXAMINED SECONDARY / reproduced testimony"
+    },
+    {
+      "source_id": "S123",
+      "creator": "Virtual War Memorial Australia; Graham Kevin Jackson",
+      "title": "Phillip Ness (Doc) Dobson",
+      "publication": "Community biography, undated",
+      "url": "https://vwma.org.au/explore/people/797038",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S124",
+      "creator": "ABC News",
+      "title": "Long Tan veteran, army medic Phil Doc Dobson remembered for bravery on battlefield",
+      "publication": "July 13, 2016",
+      "url": "https://www.abc.net.au/news/2016-07-13/long-tan-veteran-army-medic-phil-dobson-remembered/7625254",
+      "access": "EXAMINED SECONDARY / reproduced testimony"
+    },
+    {
+      "source_id": "S125",
+      "creator": "Australian War Memorial",
+      "title": "FOR/66/0676/VN",
+      "publication": "Photograph, August 19, 1966",
+      "url": "https://www.awm.gov.au/collection/C36898",
+      "access": "EXAMINED SECONDARY (catalogue description only)"
+    },
+    {
+      "source_id": "S126",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "All The Way: Our Vietnam War",
+      "publication": "Anzac Portal, documentary transcript",
+      "url": "https://anzacportal.dva.gov.au/resources/all-way-our-vietnam-war",
+      "access": "EXAMINED SECONDARY / reproduced testimony"
+    },
+    {
+      "source_id": "S127",
+      "creator": "Thomas Henry Lea; Serving Country",
+      "title": "Thomas Henry (Buddy) Lea",
+      "publication": "Undated personal account",
+      "url": "https://servingcountry.com.au/portfolio/thomas-henry-buddy-lea/",
+      "access": "EXAMINED PRIMARY (retrospective first-person text as published)"
+    },
+    {
+      "source_id": "S128",
+      "creator": "Australian War Memorial",
+      "title": "Indigenous service in Australia’s armed forces in peace and war",
+      "publication": "Updated July 4, 2025",
+      "url": "https://www.awm.gov.au/articles/indigenous-service/report-executive-summary",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S129",
+      "creator": "Australian War Memorial",
+      "title": "Vietnam veteran Jack Jewry honoured at Australian War Memorial",
+      "publication": "August 14, 2024",
+      "url": "https://www.awm.gov.au/media/press-releases/vietnam-veteran-jack-jewry-honoured-at-australian-war-memorial",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S130",
+      "creator": "Australian War Memorial",
+      "title": "Roll of Honour: Jack Jewry",
+      "publication": "AWM153 source, R1715901",
+      "url": "https://www.awm.gov.au/collection/R1715901",
+      "access": "EXAMINED SECONDARY (register transcription)"
+    },
+    {
+      "source_id": "S131",
+      "creator": "Australian War Memorial",
+      "title": "CUN/65/0831A/MC",
+      "publication": "Photograph catalogue lead",
+      "url": "https://www.awm.gov.au/collection/C398909",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S134",
+      "creator": "Nguyễn Long",
+      "title": "Khánh thành công viên Chiến Thắng, tri ân Tiểu đoàn 445 anh hùng",
+      "publication": "Thanh Niên, November 29, 2024",
+      "url": "https://thanhnien.vn/khanh-thanh-cong-vien-chien-thang-tri-an-tieu-doan-445-anh-hung-185241129103536587.htm",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S135",
+      "creator": "Quân đội nhân dân / Sự kiện và Nhân chứng",
+      "title": "Phối hợp hiệp đồng giải phóng Vũng Tàu",
+      "publication": "April 16, 2026",
+      "url": "https://sknc.qdnd.vn/ky-niem-sau-sac/phoi-hop-hiep-dong-giai-phong-vung-tau-504158",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S136",
+      "creator": "Ernest Chamberlain",
+      "title": "Appendix D. The Enemy: Uncontested Tenancy Prior to the Arrival of 1 ATF",
+      "publication": "Vietnam Vanguard, ANU Press",
+      "url": "https://press-files.anu.edu.au/downloads/press/n6124/html/appendix04.xhtml?page=31&referer=",
+      "access": "EXAMINED SECONDARY (selected sections)"
+    },
+    {
+      "source_id": "S137",
+      "creator": "Bob Hall",
+      "title": "Book Review – The Viet Cong D445 Battalion: Their Story",
+      "publication": "Australian Army Journal 9, no. 1 (Autumn 2012)",
+      "url": "https://researchcentre.army.gov.au/library/australian-army-journal-aaj/volume-9-number-1-autumn/book-review-viet-cong-d445-battalion-their-story",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S139",
+      "creator": "Vietnamese military conference website",
+      "title": "Đổi mới hình thức giáo dục chính trị ở Sư đoàn 5, Quân khu 7",
+      "publication": "July 10, 2023",
+      "url": "https://btllang.mod.gov.vn/hoi-thao-khoa-hoc-phat-huy-gia-tri-di-tich-chu-tich-ho-chi-minh-vao-giao-duc-chinh-tri-trong-quan-doi-nhan-dan-viet-nam/13789-doi-moi-hinh-thuc-giao-duc-chinh-tri-o-su-doan-5-quan-khu-7.html",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S140",
+      "creator": "Military Region 7 newspaper",
+      "title": "Trung đoàn 5 viết tiếp truyền thống “vượt mọi khó khăn, liên tục đánh thắng”",
+      "publication": "May 31, 2022",
+      "url": "https://baoquankhu7.vn/trung-doan-5-viet-tiep-truyen-thong-vuot-moi-kho-khan-lien-tuc-danh-thang--589224449-0028516s38810gs",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S141",
+      "creator": "Vietnam News Agency (TTXVN), via Dân trí",
+      "title": "Nguyên Thứ trưởng Bộ Quốc phòng Nguyễn Thới Bưng từ trần",
+      "publication": "January 23, 2014",
+      "url": "https://dantri.com.vn/thoi-su/nguyen-thu-truong-bo-quoc-phong-nguyen-thoi-bung-tu-tran-1390944269.htm",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S142",
+      "creator": "Hồ Sơn Đài, ed.",
+      "title": "Lịch sử Sư đoàn Bộ binh 5 (1965–2005)",
+      "publication": "Hà Nội: People’s Army Publishing House, 2005",
+      "url": "https://press-files.anu.edu.au/downloads/press/n6124/html/appendix04.xhtml?page=31&referer=",
+      "access": "PARTIAL ACCESS / MEDIATED SECONDARY"
+    },
+    {
+      "source_id": "S143",
+      "creator": "Hồ Sơn Đài, ed.",
+      "title": "Lịch sử Trung đoàn Bộ binh 5 (1965–2015)",
+      "publication": "Hà Nội: People’s Army Publishing House, 2015",
+      "url": "https://press-files.anu.edu.au/downloads/press/n6124/html/appendix04.xhtml?page=31&referer=",
+      "access": "PARTIAL ACCESS / MEDIATED SECONDARY"
+    },
+    {
+      "source_id": "S144",
+      "creator": "Lyndon B. Johnson",
+      "title": "Presidential Unit Citation Awarded to the 52d Ranger Battalion, Army of the Republic of Vietnam, and Attached Units",
+      "publication": "November 18, 1966",
+      "url": "https://www.presidency.ucsb.edu/documents/presidential-unit-citation-awarded-the-52d-ranger-battalion-army-the-republic-vietnam-and",
+      "access": "EXAMINED PRIMARY / TRANSCRIPTION"
+    },
+    {
+      "source_id": "S149",
+      "creator": "1st Australian Task Force",
+      "title": "First intelligence summary supporting Operation Hardihood",
+      "publication": "May 1966, as cited",
+      "url": "https://press-files.anu.edu.au/downloads/press/n6124/html/appendix04.xhtml?page=31&referer=",
+      "access": "PARTIAL ACCESS / MEDIATED PRIMARY"
+    },
+    {
+      "source_id": "S150",
+      "creator": "Ian McNeill",
+      "title": "To Long Tan, interviews and interpretation",
+      "publication": "1993, pp. 362–371 and 366 as cited",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/operations/battle-long-tan-1966",
+      "access": "PARTIAL ACCESS / MEDIATED SECONDARY AND TESTIMONY"
+    },
+    {
+      "source_id": "S153",
+      "creator": "Noel Clegg",
+      "title": "Transcript of interview 1950",
+      "publication": "Australians at War Film Archive, UNSW",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/htmlTranscript/1950",
+      "access": "EXAMINED PRIMARY / RETROSPECTIVE"
+    },
+    {
+      "source_id": "S154",
+      "creator": "Gene Owens",
+      "title": "Transcript of interview 406",
+      "publication": "Australians at War Film Archive, UNSW",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/htmlTranscript/406",
+      "access": "EXAMINED PRIMARY / RETROSPECTIVE"
+    },
+    {
+      "source_id": "S155",
+      "creator": "George Wainwright",
+      "title": "Transcript of interview 2408",
+      "publication": "Australians at War Film Archive, UNSW",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/htmlTranscript/2408",
+      "access": "EXAMINED PRIMARY / RETROSPECTIVE"
+    },
+    {
+      "source_id": "S156",
+      "creator": "Wayne Robson",
+      "title": "Memories of Viet Nam",
+      "publication": "New Zealand Ministry for Culture and Heritage, VietnamWar.govt.nz",
+      "url": "https://vietnamwar.govt.nz/memory/memories-viet-nam-wayne-robson",
+      "access": "EXAMINED PRIMARY / RETROSPECTIVE"
+    },
+    {
+      "source_id": "S157",
+      "creator": "Headquarters 1 Australian Task Force",
+      "title": "AWM95 1/4/6 PART 1, August 1966 Narrative, Duty Officer’s log",
+      "publication": "Australian War Memorial RCDIG1028611",
+      "url": "https://www.awm.gov.au/collection/C1373699",
+      "access": "CATALOGUE ONLY / ACCESS BLOCKED"
+    },
+    {
+      "source_id": "S158",
+      "creator": "Headquarters 1 Australian Task Force",
+      "title": "AWM95 1/4/6 PART 2, August 1966 operations orders, sitreps and intelligence",
+      "publication": "Australian War Memorial",
+      "url": "https://www.awm.gov.au/collection/C1373700",
+      "access": "CATALOGUE ONLY"
+    },
+    {
+      "source_id": "S159",
+      "creator": "Australian War Memorial",
+      "title": "40th anniversary of the battle of Long Tan",
+      "publication": "Commemorative speech, 2006",
+      "url": "https://www.awm.gov.au/commemoration/speeches/40th-anniversary-battle-long-tan",
+      "access": "EXAMINED SECONDARY — speech text"
+    },
+    {
+      "source_id": "S160",
+      "creator": "Max Carroll, Peter Isaacs, Roger Wainwright, and Robert O’Neill",
+      "title": "5 RAR on Operations, May–September 1966",
+      "publication": "Vietnam Vanguard, ANU Press, 2020",
+      "url": "https://press-files.anu.edu.au/downloads/press/n6124/html/ch04.xhtml",
+      "access": "EXAMINED PRIMARY / RETROSPECTIVE"
+    },
+    {
+      "source_id": "S161",
+      "creator": "Red Dune Films",
+      "title": "Official Documents: 6RAR Commander’s Diary, August 1966",
+      "publication": "Battle of Long Tan document index",
+      "url": "https://battleoflongtan.com/wp-content/uploads/2023/12/AWM95-7-6-5_6RAR-Diary-20231213-123933.pdf",
+      "access": "LINK ONLY / ACCESS FAILED"
+    },
+    {
+      "source_id": "S162",
+      "creator": "Red Dune Films",
+      "title": "Official Documents: 1ATF Commander’s Diary, August 1966, part 1",
+      "publication": "Battle of Long Tan document index",
+      "url": "https://battleoflongtan.com/wp-content/uploads/2023/12/AWM95-1-4-7part1_1ATF-Diary-Jackson.pdf",
+      "access": "LINK ONLY / ACCESS FAILED"
+    },
+    {
+      "source_id": "S163",
+      "creator": "Australian Signals Directorate",
+      "title": "547 Signal Troop in Vietnam, 1966 to 1971",
+      "publication": "ASD Declassified, March 11, 2022",
+      "url": "https://www.asd.gov.au/about/history/declassified/2022-03-11-547-signal-troop-vietnam-1966-1971",
+      "access": "EXAMINED SECONDARY / OFFICIAL"
+    },
+    {
+      "source_id": "S164",
+      "creator": "Denis Hare",
+      "title": "Battle of Long Tan and Signals Intelligence",
+      "publication": "Pronto, August 2014",
+      "url": "https://pronto.au104.org/547Sigs/547story4.html",
+      "access": "EXAMINED SECONDARY / MEDIATED PRIMARY"
+    },
+    {
+      "source_id": "S165",
+      "creator": "Australian Army Journal",
+      "title": "The Role of Signals Intelligence in Australian Military Operations, 1939–72",
+      "publication": "Australian Army Journal 2, no. 2",
+      "url": "https://researchcentre.army.gov.au/library/australian-army-journal-aaj/volume-2-number-2/role-signals-intelligence-australian-military-operations-1939-72",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S166",
+      "creator": "Australian War Memorial",
+      "title": "Patricia Thelma Little Pattie Amphlett",
+      "publication": "Person record",
+      "url": "https://www.awm.gov.au/collection/P1078570",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S167",
+      "creator": "Claire Hunter",
+      "title": "It’s an honour and a privilege",
+      "publication": "Australian War Memorial, June 1, 2021",
+      "url": "https://www.awm.gov.au/articles/blog/patricia-amphlett",
+      "access": "EXAMINED PRIMARY / MEDIATED"
+    },
+    {
+      "source_id": "S168",
+      "creator": "Australian Broadcasting Corporation",
+      "title": "What A Wonderful World | Little Pattie",
+      "publication": "ABC News, August 23, 2016",
+      "url": "https://www.abc.net.au/news/2016-08-23/what-a-wonderful-world/7770872",
+      "access": "EXAMINED PRIMARY / RETROSPECTIVE TRANSCRIPT"
+    },
+    {
+      "source_id": "S169",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Concerts, entertainers and music during the Vietnam War",
+      "publication": "Anzac Portal, updated July 31, 2026",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/experiences/concerts-entertainers-music",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S170",
+      "creator": "Australian War Memorial",
+      "title": "Col Joye concert in Vietnam DPR/TV/422",
+      "publication": "F03783, 18 August 1966",
+      "url": "https://www.awm.gov.au/collection/C252321",
+      "access": "EXAMINED ARCHIVAL CATALOGUE"
+    },
+    {
+      "source_id": "S171",
+      "creator": "Darrell Colin Ford",
+      "title": "Little Pattie on makeshift stage",
+      "publication": "AWM P02283.001, August 1966",
+      "url": "https://www.awm.gov.au/collection/C305116",
+      "access": "EXAMINED ARCHIVAL CAPTION"
+    },
+    {
+      "source_id": "S172",
+      "creator": "Darrell Colin Ford",
+      "title": "Little Pattie and Private Vincent George Borrett",
+      "publication": "AWM P02283.002, August 1966",
+      "url": "https://www.awm.gov.au/collection/C305117",
+      "access": "EXAMINED ARCHIVAL CAPTION"
+    },
+    {
+      "source_id": "S173",
+      "creator": "Patricia Thompson",
+      "title": "Interview by Greg Swanborough for The sharp end",
+      "publication": "AWM C1067769",
+      "url": "https://www.awm.gov.au/collection/C1067769",
+      "access": "EXAMINED CATALOGUE SUMMARY"
+    },
+    {
+      "source_id": "S174",
+      "creator": "Roy Elliott",
+      "title": "Little Pattie performs with Col Joye and the Joy Boys",
+      "publication": "AWM P10598.007, 18 August 1966",
+      "url": "https://www.awm.gov.au/collection/C1289854",
+      "access": "EXAMINED ARCHIVAL CAPTION / NEXT SEGMENT LEAD"
+    },
+    {
+      "source_id": "S175",
+      "creator": "Darrell Colin Ford",
+      "title": "Little Pattie on 18 August 1966",
+      "publication": "AWM P02283.003, 18 August 1966",
+      "url": "https://www.awm.gov.au/collection/C305118",
+      "access": "EXAMINED ARCHIVAL CAPTION / NEXT SEGMENT LEAD"
+    },
+    {
+      "source_id": "S176",
+      "creator": "Colin Jacobson",
+      "title": "Interview by Greg Swanborough for The sharp end",
+      "publication": "AWM F10651",
+      "url": "https://www.awm.gov.au/collection/F10651",
+      "access": "EXAMINED ARCHIVAL CATALOGUE (alternate URL)"
+    },
+    {
+      "source_id": "S177",
+      "creator": "National Library of New Zealand",
+      "title": "Stanley, Maurice David, 1931–2010",
+      "publication": "Authority record",
+      "url": "https://natlib.govt.nz/records/35402864",
+      "access": "EXAMINED ARCHIVAL BIOGRAPHICAL RECORD"
+    },
+    {
+      "source_id": "S178",
+      "creator": "Governor-General of New Zealand",
+      "title": "Mentioned in Despatches Ceremony — Wellington",
+      "publication": "Government House, citation of Lance Corporal William Walker",
+      "url": "https://gg.govt.nz/image-galleries/8089/media",
+      "access": "EXAMINED PRIMARY / REPRODUCED CITATION"
+    },
+    {
+      "source_id": "S179",
+      "creator": "Judith Martin",
+      "title": "A Long Tan Legend Remembers",
+      "publication": "Army News 546, September 2023, p. 4",
+      "url": "https://www.nzdf.mil.nz/assets/Uploads/DocumentLibrary/ArmyNews-Issue546.pdf",
+      "access": "EXAMINED SECONDARY AND MEDIATED RETROSPECTIVE TESTIMONY"
+    },
+    {
+      "source_id": "S180",
+      "creator": "Maurice Stanley, interviewed by Brenton Beach",
+      "title": "Interview with Maurice Stanley",
+      "publication": "Alexander Turnbull Library, OHInt-0959-104, 4–8 August 2008",
+      "url": "https://natlib.govt.nz/records/35863567",
+      "access": "EXAMINED CATALOGUE / RESTRICTED RECORDING"
+    },
+    {
+      "source_id": "S181",
+      "creator": "Murray Broomhall",
+      "title": "Jungle Daydream — Memories of Long Tan",
+      "publication": "Old Comrades Tales from the Trails",
+      "url": "https://losthistory.net/rnza/tales/longtan1.htm",
+      "access": "CATALOGUE LEAD / DIRECT ACCESS FAILED"
+    },
+    {
+      "source_id": "S182",
+      "creator": "Murray Broomhall",
+      "title": "Remembering the Battle of Long Tan",
+      "publication": "Royal New Zealand Artillery Association, issue 200, 2023 commemorative address",
+      "url": "https://www.rnzaa.org.nz/wp-content/uploads/2025/05/RNZAA-NEWSLETTER-200.pdf",
+      "access": "EXAMINED PRIMARY RETROSPECTIVE / EXTRACTED PDF"
+    },
+    {
+      "source_id": "S183",
+      "creator": "Mike McSweeney",
+      "title": "Battle retold",
+      "publication": "Army Newspaper, 7 September 2006; reprinted in Cascabel 89 (October 2006), pp. 11–12",
+      "url": "https://artilleryvic.org.au/wp-content/uploads/2018/02/Issue89-Oct-2006.pdf",
+      "access": "EXAMINED MEDIATED PRIMARY / EXTRACTED PDF"
+    },
+    {
+      "source_id": "S184",
+      "creator": "Headquarters, 1 Australian Task Force",
+      "title": "Combat Operations After Action Report: Operation Smithfield",
+      "publication": "December 1966, R723-1-5; AWM95 1/4/26, filed January 1967",
+      "url": "https://battleoflongtan.com/wp-content/uploads/2023/12/Long-Tan-After-Action-Reports.pdf",
+      "access": "EXAMINED PRIMARY / SCANNED PAGE IMAGES"
+    },
+    {
+      "source_id": "S185",
+      "creator": "Louise Maher",
+      "title": "Battle of Long Tan: Vietnam veterans reflect on 50th anniversary",
+      "publication": "ABC News, August 18, 2016",
+      "url": "https://www.abc.net.au/news/2016-08-18/vietnam-veterans-remember-battle-of-long-tan-50-years-on/7700826",
+      "access": "EXAMINED MEDIATED PRIMARY TESTIMONY"
+    },
+    {
+      "source_id": "S186",
+      "creator": "Anthony Scully",
+      "title": "Long Tan: Veteran reflects on anniversary with images from inside nerve centre",
+      "publication": "ABC News, August 18, 2016",
+      "url": "https://www.abc.net.au/news/2016-08-18/veteran-reflects-on-long-tan-anniversary-with-images-from-war/7763732",
+      "access": "EXAMINED MEDIATED PRIMARY TESTIMONY"
+    },
+    {
+      "source_id": "S187",
+      "creator": "William Akell",
+      "title": "Bill “Yank” Akell",
+      "publication": "Vietnam: Our War – Our Peace, Department of Veterans’ Affairs, 2006",
+      "url": "https://anzacportal.dva.gov.au/resources/vietnam-our-war-our-peace",
+      "access": "EXAMINED PRIMARY / RETROSPECTIVE"
+    },
+    {
+      "source_id": "S188",
+      "creator": "William Akell",
+      "title": "Veterans Heritage Project oral history excerpt",
+      "publication": "Ballarat Ranger Military Museum, November 1, 2017",
+      "url": "https://static1.squarespace.com/static/5af3bf87372b96f2e6dcc478/t/5b30348c03ce6498ad5b649a/1529885837634/Bill%2BAkell_Transcript.pdf",
+      "access": "EXAMINED PRIMARY / EXTRACTED PDF"
+    },
+    {
+      "source_id": "S189",
+      "creator": "Michael Kelly",
+      "title": "Last Post Ceremony: Private Francis Brett Topp",
+      "publication": "Australian War Memorial, August 18, 2019",
+      "url": "https://www.awm.gov.au/collection/C2647810",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S190",
+      "creator": "Michael Kelly",
+      "title": "Last Post Ceremony: Private Kenneth Howard Gant",
+      "publication": "Australian War Memorial, August 17, 2016",
+      "url": "https://www.awm.gov.au/collection/C2133837",
+      "access": "EXAMINED SECONDARY / MEDIATED FAMILY TESTIMONY"
+    },
+    {
+      "source_id": "S191",
+      "creator": "Australian War Memorial",
+      "title": "Last Post Ceremony: Private Douglas Javing Salveron",
+      "publication": "August 18, 2014",
+      "url": "https://www.awm.gov.au/collection/C2092343",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S192",
+      "creator": "Australian War Memorial",
+      "title": "John Charles Robbins interviewed by Greg Swanborough for The Sharp End",
+      "publication": "Catalogue C1067728, 1992",
+      "url": "https://www.awm.gov.au/collection/C1067728",
+      "access": "EXAMINED CATALOGUE SUMMARY"
+    },
+    {
+      "source_id": "S193",
+      "creator": "Department of Veterans’ Affairs",
+      "title": "Jim Richmond’s story",
+      "publication": "Anzac Portal, updated January 15, 2026",
+      "url": "https://anzacportal.dva.gov.au/stories/oral-histories/jim-richmonds-story",
+      "access": "EXAMINED BIOGRAPHY AND PRIMARY INTERVIEW TRANSCRIPT"
+    },
+    {
+      "source_id": "S194",
+      "creator": "ANZAC Day Commemoration Committee",
+      "title": "Being a historian",
+      "publication": "Undated educational resource, source 4",
+      "url": "https://anzacday.org.au/being-a-historian/",
+      "access": "EXAMINED MEDIATED PRIMARY EXCERPTS"
+    },
+    {
+      "source_id": "S195",
+      "creator": "Australian War Memorial",
+      "title": "Roll of Honour: Victor Roy Grice",
+      "publication": "AWM153 Roll of Honour cards, Vietnam",
+      "url": "https://www.awm.gov.au/collection/R1716289",
+      "access": "EXAMINED OFFICIAL REGISTER"
+    },
+    {
+      "source_id": "S196",
+      "creator": "William James Cunneen",
+      "title": "Private Barry Meller in hospital",
+      "publication": "Australian War Memorial, CUN/66/0715A/VN, August 26, 1966",
+      "url": "https://www.awm.gov.au/collection/C315235",
+      "access": "EXAMINED PHOTOGRAPH CATALOGUE"
+    },
+    {
+      "source_id": "S197",
+      "creator": "Paul Macmichael",
+      "title": "Private James Peter Richmond following recovery",
+      "publication": "Australian War Memorial, P05655.015, August 19, 1966",
+      "url": "https://www.awm.gov.au/collection/C1193269",
+      "access": "EXAMINED PHOTOGRAPH CATALOGUE"
+    },
+    {
+      "source_id": "S198",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Smith and the Department of Defence Re: Magnussen [2016] DHAAT 21",
+      "publication": "Decision, August 1, 2016",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2016/08/2016_DHAAT_21_Smith-Magnussen-Decision-Report.pdf",
+      "access": "EXAMINED EXTRACTED PDF; MEDIATED PRIMARY TESTIMONY"
+    },
+    {
+      "source_id": "S199",
+      "creator": "southburnett.com.au",
+      "title": "When A Marble Decided Your Destiny",
+      "publication": "August 18, 2022",
+      "url": "https://southburnett.com.au/news2/2022/08/18/when-a-marble-decided-your-destiny/",
+      "access": "EXAMINED REPORTED FAMILY TESTIMONY"
+    },
+    {
+      "source_id": "S200",
+      "creator": "Virtual War Memorial Australia",
+      "title": "James Michael Houston",
+      "publication": "Service profile",
+      "url": "https://vwma.org.au/explore/people/654393",
+      "access": "EXAMINED FULL PROFILE TEXT"
+    },
+    {
+      "source_id": "S201",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Smith and the Department of Defence Re: Moore [2016] DHAAT 23",
+      "publication": "August 1, 2016",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2016/08/2016_DHAAT_23_Smith-Moore-Decision-Report.pdf",
+      "access": "EXAMINED PDF EXTRACTED TEXT"
+    },
+    {
+      "source_id": "S202",
+      "creator": "Michael Kelly, Australian War Memorial",
+      "title": "Last Post Ceremony: Private Colin Joseph Whiston",
+      "publication": "2020, speech transcript",
+      "url": "https://www.awm.gov.au/collection/C2695084",
+      "access": "EXAMINED INSTITUTIONAL BIOGRAPHY"
+    },
+    {
+      "source_id": "S203",
+      "creator": "Fred Fairhead",
+      "title": "The Battle of Long Tan, 18 August 1966",
+      "publication": "March 2019",
+      "url": "https://www.bobbuick.com/Long_Tan_Booklet.pdf",
+      "access": "EXAMINED PDF EXTRACTED TEXT"
+    },
+    {
+      "source_id": "S204",
+      "creator": "Australian War Memorial",
+      "title": "Long Tan remembrance DPR/TV/1164",
+      "publication": "Film dated August 18, 1969, F04376",
+      "url": "https://www.awm.gov.au/collection/F04376",
+      "access": "EXAMINED CATALOGUE"
+    },
+    {
+      "source_id": "S205",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Kasper on behalf of McCutchen [2026] DHAAT 14",
+      "publication": "2026; historical background",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2026/08/Kasper-obo-McCutchen-2026-DHAAT-14-1.pdf#page=34",
+      "access": "PARTIAL ACCESS: EXAMINED EXTRACTED PDF TEXT"
+    },
+    {
+      "source_id": "S206",
+      "creator": "Virtual War Memorial Australia",
+      "title": "Australian Honour Roll: Drabble and McCormack entries",
+      "publication": "Honour roll search result",
+      "url": "https://vwma.org.au/honour_roll?campaign_id=103&conflict_id=&date%5Bday%5D=&date%5Bmonth%5D=&date%5Byear%5D=&died_in_service%3F=true&history_events.campaign_id=64&history_events.conflict_id=5&memorial_id=1292&memorial_people.memorial_id=4869&unit_id=&utf8=%E2%9C%93",
+      "access": "EXAMINED SEARCH EXTRACT"
+    },
+    {
+      "source_id": "S207",
+      "creator": "Bruce Atkinson",
+      "title": "Remembrance Day: Long Tan unsung hero remembered for calmness under fire",
+      "publication": "ABC News, November 11, 2015",
+      "url": "https://www.abc.net.au/news/2015-11-11/long-tan-unsung-hero-remembered-for-calmness-under-fire/6929362",
+      "access": "EXAMINED REPORTED PRIMARY TESTIMONY"
+    },
+    {
+      "source_id": "S208",
+      "creator": "David Sabben and Peter Meehan",
+      "title": "Live at the Shrine: Mentions in Despatches with Dave Sabben MG",
+      "publication": "Shrine of Remembrance, updated August 18, 2024",
+      "url": "https://www.shrine.org.au/live-shrine-mentions-despatches-dave-sabben-mg",
+      "access": "EXAMINED TRANSCRIPT OF RETROSPECTIVE INTERVIEW"
+    },
+    {
+      "source_id": "S209",
+      "creator": "Australians at War Film Archive",
+      "title": "Geoffrey Kendall (Geoff), interview 2139",
+      "publication": "July 16, 2004",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/2139",
+      "access": "CATALOGUE SEARCH LEAD ONLY"
+    },
+    {
+      "source_id": "S210",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Smith and the Department of Defence Re: Peters",
+      "publication": "2016 DHAAT 24",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2016/08/2016_DHAAT_24_Smith-Peters-Decision-Report.pdf",
+      "access": "EXAMINED EXTRACTED ADMINISTRATIVE RECORD / REPRODUCED TESTIMONY"
+    },
+    {
+      "source_id": "S211",
+      "creator": "Roz Bluett",
+      "title": "The Battle of Long Tan: Australian soldiers return after 50 years",
+      "publication": "ABC Earshot, August 17, 2016, updated August 22",
+      "url": "https://www.abc.net.au/listen/programs/earshot/the-battle-of-long-tan-50-years-on-australian-soldiers-return/7734828",
+      "access": "EXAMINED REPORTED RETROSPECTIVE TESTIMONY"
+    },
+    {
+      "source_id": "S212",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Smith and Defence re Grimes",
+      "publication": "2016 DHAAT 19",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2016/08/2016_DHAAT_19_Smith-Grimes-Decision-Report.pdf",
+      "access": "EXAMINED SEARCH EXTRACT"
+    },
+    {
+      "source_id": "S213",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Smith and Defence re Bextrum",
+      "publication": "2016 DHAAT 16",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2016/08/2016_DHAAT_16_Smith-Bextrum-Decision-Report.pdf",
+      "access": "EXAMINED EXTRACTED PRIMARY DECISION"
+    },
+    {
+      "source_id": "S214",
+      "creator": "Martin Walsh",
+      "title": "Vale Noel Grimes",
+      "publication": "2023",
+      "url": "https://battleoflongtan.com/vale-noel-grimes/",
+      "access": "EXAMINED SEARCH EXTRACT"
+    },
+    {
+      "source_id": "S215",
+      "creator": "Department of Veterans Affairs",
+      "title": "David Sabben’s veteran story",
+      "publication": "Undated",
+      "url": "https://anzacportal.dva.gov.au/stories/oral-histories/david-sabbens-story",
+      "access": "EXAMINED BIOGRAPHY AND MEDIATED PRIMARY TRANSCRIPT"
+    },
+    {
+      "source_id": "S216",
+      "creator": "Jarrod Lucas",
+      "title": "Long Tan survivor remembers the day all hell broke loose",
+      "publication": "The West Australian, August 16, 2016",
+      "url": "https://thewest.com.au/news/wa/long-tan-survivor-remembers-the-day-all-hell-broke-loose-ng-ya-115579",
+      "access": "EXAMINED MEDIATED PRIMARY TESTIMONY"
+    },
+    {
+      "source_id": "S217",
+      "creator": "Australian War Memorial",
+      "title": "Sergeant Jim “Paddy” Todd of 12 Platoon, D Company",
+      "publication": "Photograph CUN/66/0718/VN, August 26, 1966",
+      "url": "https://www.awm.gov.au/collection/C314423",
+      "access": "EXAMINED CONTEMPORARY PHOTOGRAPH CATALOGUE"
+    },
+    {
+      "source_id": "S218",
+      "creator": "Sunshine Coast Council",
+      "title": "Lawrence Drinkwater, The Battle of Long Tan",
+      "publication": "September 12, 2019",
+      "url": "https://www.sunshinecoast.qld.gov.au/news/backward-glance-in-his-own-words-lawrence-drinkwater-the-battle-of-long-tan-120919",
+      "access": "EXAMINED MEDIATED PRIMARY TESTIMONY"
+    },
+    {
+      "source_id": "S219",
+      "creator": "ABC News",
+      "title": "Veterans of Vietnam War remembered",
+      "publication": "August 18, 2013",
+      "url": "https://www.abc.net.au/news/2013-08-18/veterans-of-vietnam-war-remembered/4894964",
+      "access": "EXAMINED MEDIATED PRIMARY TESTIMONY"
+    },
+    {
+      "source_id": "S220",
+      "creator": "Alan L Parr",
+      "title": "Rebuff to Long Tan Ambush Theory",
+      "publication": "Vietnam Veterans Association of Australia, Victoria, undated",
+      "url": "https://vvaavic.org.au/references/the-battle-of-long-tan/",
+      "access": "EXAMINED RETROSPECTIVE PARTICIPANT ACCOUNT"
+    },
+    {
+      "source_id": "S221",
+      "creator": "New Zealand Ministry for Culture and Heritage",
+      "title": "LCpl William Greening Walker",
+      "publication": "VietnamWar.govt.nz",
+      "url": "https://vietnamwar.govt.nz/veteran/lcpl-william-greening-walker",
+      "access": "EXAMINED NOMINAL ROLL DERIVATIVE"
+    },
+    {
+      "source_id": "S222",
+      "creator": "Australian War Memorial",
+      "title": "105 Field Battery",
+      "publication": "Unit history, U53449",
+      "url": "https://www.awm.gov.au/collection/U53449",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S223",
+      "creator": "Peter Norman Tedder; Greg Swanborough",
+      "title": "Interview for The Sharp End",
+      "publication": "AWM F10617, 27 May 1992",
+      "url": "https://www.awm.gov.au/collection/C1067688",
+      "access": "EXAMINED CATALOGUE ONLY"
+    },
+    {
+      "source_id": "S224",
+      "creator": "Doug Heazlewood",
+      "title": "Life as a gun section commander",
+      "publication": "Vietnam Vanguard, ch. 12, ANU Press, 2020",
+      "url": "https://press-files.anu.edu.au/downloads/press/n6124/html/ch12.xhtml?page=22&referer=",
+      "access": "EXAMINED RETROSPECTIVE PARTICIPANT ACCOUNT"
+    },
+    {
+      "source_id": "S225",
+      "creator": "Jim King",
+      "title": "A Gunner’s Story: A Gun Sergeants Recollections of Long Tan",
+      "publication": "VVAA Victorian Branch newsletter, Summer 2019",
+      "url": "https://vvaavic.org.au/wp-content/uploads/2019/12/Summer-2019-PP.pdf",
+      "access": "EXAMINED RETROSPECTIVE PARTICIPANT ACCOUNT (extracted text)"
+    },
+    {
+      "source_id": "S226",
+      "creator": "John Griggs",
+      "title": "Overview",
+      "publication": "Vietnam Vanguard, ch. 12, ANU Press, 2020",
+      "url": "https://press-files.anu.edu.au/downloads/press/n6124/html/ch12.xhtml",
+      "access": "EXAMINED RETROSPECTIVE PARTICIPANT ACCOUNT"
+    },
+    {
+      "source_id": "S227",
+      "creator": "Matthew Martin; Danny McCort",
+      "title": "The Battle of Long Tan—A Gunners Perspective",
+      "publication": "Gunner News, no. 170 (2016), 24–25",
+      "url": "https://www.rnzaa.org.nz/wp-content/uploads/2025/05/RNZAA-NEWSLETTER-170.pdf",
+      "access": "EXAMINED RETROSPECTIVE INTERVIEW REPRODUCTION (extracted text)"
+    },
+    {
+      "source_id": "S228",
+      "creator": "Royal Australian Artillery Historical Company",
+      "title": "Warrant Officer Class Two William Frederick [Bill] Giles, BEM, RNZA",
+      "publication": "Undated obituary",
+      "url": "https://www.artilleryhistory.org/gunners_past_and_present/obituaries/obituaries_g/pdf/giles_william_frederick.pdf",
+      "access": "EXAMINED SECONDARY / REPRODUCED CITATION (extracted text)"
+    },
+    {
+      "source_id": "S229",
+      "creator": "Australian Army Journal",
+      "title": "A Closer Look at US-Australian Operations in the Vietnam War: Operation Toan Thang I and the Defence of Fire Support Base Coral, April-June 1968",
+      "publication": "vol. 1, no. 1",
+      "url": "https://researchcentre.army.gov.au/library/australian-army-journal-aaj/volume-1-number-1/closer-look-us-australian-operations-vietnam-war-operation-toan-thang-i-and-defence-fire-support-base-coral-april-june-1968",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S230",
+      "creator": "State Library Victoria",
+      "title": "Long Tan at 50",
+      "publication": "18 August 2016",
+      "url": "https://blogs.slv.vic.gov.au/our-stories/long-tan-at-50/",
+      "access": "EXAMINED SECONDARY — comparison only"
+    },
+    {
+      "source_id": "S231",
+      "creator": "R. M. C. Cubis; David Chinn (interviewer)",
+      "title": "Lieutenant Colonel R. M. C. Cubis, CO 1 FD REGT, South Vietnam, 1966",
+      "publication": "Australian War Memorial, S00635, interview 21 September 1989; transcription January 1990",
+      "url": "https://s3-ap-southeast-2.amazonaws.com/awm-media/collection/S00635/document/9163067.PDF",
+      "access": "EXAMINED RETROSPECTIVE PRIMARY (transcript extracted text)"
+    },
+    {
+      "source_id": "S232",
+      "creator": "New Zealand Ministry for Culture and Heritage",
+      "title": "Unit notes — Vietnam Veterans List",
+      "publication": "VietnamWar.govt.nz",
+      "url": "https://vietnamwar.govt.nz/unit-notes-vietnam-veterans-list",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S233",
+      "creator": "Maurice David Stanley",
+      "title": "Gunfire at Long Tan: The FO’s Story (Part 2 of 2)",
+      "publication": "The New Zealand Gunner, no. 143 (September 2009), 5–6",
+      "url": "https://rnzaa.org.nz/sites/all/files/Newsletter%20143.pdf",
+      "access": "EXAMINED RETROSPECTIVE PRIMARY (extracted PDF text)"
+    },
+    {
+      "source_id": "S234",
+      "creator": "Sandy Hayes, compiler; New Zealand Gazette citation as reproduced",
+      "title": "Member of the Order of British Empire (MBE): Maurice David Stanley",
+      "publication": "The Vietnam List, version seven, 2001; cites NZ Gazette no. 39, 22 June 1967",
+      "url": "https://vietnamwar.govt.nz/sites/default/files/documents/honours-awards/stanley-mbe.pdf",
+      "access": "EXAMINED REPRODUCED PRIMARY (extracted PDF text)"
+    },
+    {
+      "source_id": "S235",
+      "creator": "Australian Army Research Centre",
+      "title": "Book Review — The Viet Cong D445 Battalion: Their Story",
+      "publication": "Australian Army Journal 9, no. 1 (Autumn)",
+      "url": "https://researchcentre.army.gov.au/library/australian-army-journal-aaj/volume-9-number-1-autumn/book-review-viet-cong-d445-battalion-their-story",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S236",
+      "creator": "John Burns",
+      "title": "John Burns",
+      "publication": "Museum of Understanding Through Tolerance and Inclusion, undated first-person account",
+      "url": "https://mutti.org.au/avada_portfolio/john-burns/",
+      "access": "EXAMINED PRIMARY (retrospective published personal account)"
+    },
+    {
+      "source_id": "S237",
+      "creator": "Phượng Ngọc (signed byline)",
+      "title": "Trận đánh trên quê hương Đất Đỏ",
+      "publication": "Sự kiện và Nhân chứng, Quân đội nhân dân, April 14, 2024",
+      "url": "https://sknc.qdnd.vn/ky-niem-sau-sac/tran-danh-tren-que-huong-dat-do-503321",
+      "access": "EXAMINED PRIMARY (retrospective published first-person text)"
+    },
+    {
+      "source_id": "S239",
+      "creator": "Google Books",
+      "title": "A Soldier Returns: A Long Tan Veteran Discovers the Other Side of Vietnam",
+      "publication": "Bibliographic catalogue, 1990 edition",
+      "url": "https://books.google.com/books/about/A_Soldier_Returns.html?id=92duAAAAMAAJ",
+      "access": "CATALOGUE ONLY"
+    },
+    {
+      "source_id": "S240",
+      "creator": "Chris Clark",
+      "title": "Raw, Peter Frank (1922–1988)",
+      "publication": "Australian Dictionary of Biography, vol. 18, 2012",
+      "url": "https://adb.anu.edu.au/biography/raw-peter-frank-14290",
+      "access": "EXAMINED SECONDARY — indexed article text; direct page inaccessible"
+    },
+    {
+      "source_id": "S241",
+      "creator": "Keith White (supplied by)",
+      "title": "RAAF No. 9 Squadron History",
+      "publication": "Vietnam Veterans Association of Australia, Victoria, undated",
+      "url": "https://vvaavic.org.au/references/raaf-no-9-squadron-history/",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S242",
+      "creator": "Royal Australian Air Force",
+      "title": "Arrival of No 9 Squadron in Vietnam",
+      "publication": "Our Journey, historical entry",
+      "url": "https://www.airforce.gov.au/about-us/history/our-journey/arrival-no-9-squadron-vietnam",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S243",
+      "creator": "Leigh (Laddie) Hindley",
+      "title": "9SQN Operations at Long Tan, 18 August 1966",
+      "publication": "Air Force Association ACT, page updated August 17, 2025",
+      "url": "https://www.raafaact.org.au/topics/longtan.html",
+      "access": "EXAMINED RETROSPECTIVE PARTICIPANT ACCOUNT"
+    },
+    {
+      "source_id": "S244",
+      "creator": "Chris Clark",
+      "title": "The RAAF at Long Tan",
+      "publication": "History and Heritage – Air Force, August 2022; originally Pathfinder no. 138",
+      "url": "https://www.airforce.gov.au/sites/default/files/2022-11/HH-AF-RAAF-in-the-Vietnam-War-RAAF-at-Long-Tan.pdf",
+      "access": "EXAMINED SECONDARY — PDF text; pp.1–2 visually checked"
+    },
+    {
+      "source_id": "S245",
+      "creator": "Royal Australian Air Force",
+      "title": "Battle of Long Tan",
+      "publication": "Our Journey, historical entry",
+      "url": "https://www.airforce.gov.au/about-us/history/our-journey/battle-long-tan",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S246",
+      "creator": "Gerald Wallace Westbury; Australian War Memorial (catalogue)",
+      "title": "Aircraft of No. 9 Squadron at Nui Dat, VN/66/0043/04",
+      "publication": "c. August 1966; later catalogue description",
+      "url": "https://www.awm.gov.au/collection/C1121369",
+      "access": "EXAMINED CATALOGUE TEXT"
+    },
+    {
+      "source_id": "S247",
+      "creator": "Australian War Memorial (catalogue)",
+      "title": "RAAF helicopter forced landing, VN/67/0050/05",
+      "publication": "11 May 1967; later catalogue description",
+      "url": "https://www.awm.gov.au/collection/C1149999",
+      "access": "EXAMINED CATALOGUE TEXT"
+    },
+    {
+      "source_id": "S248",
+      "creator": "J. J. Shelton",
+      "title": "Chinn, George Ernest (1927–1981)",
+      "publication": "Australian Dictionary of Biography, vol. 17 (2007)",
+      "url": "https://adb.anu.edu.au/biography/chinn-george-ernest-12314",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S249",
+      "creator": "Llew O'Brien",
+      "title": "Battle of Long Tan",
+      "publication": "House of Representatives, constituency statement, 2 December 2020; OpenAustralia transcript",
+      "url": "https://www.openaustralia.org.au/debate/?id=2020-12-02.145.2",
+      "access": "EXAMINED PRIMARY (2020 parliamentary statement)"
+    },
+    {
+      "source_id": "S250",
+      "creator": "ABC News",
+      "title": "Long Tan film to clear misconceptions",
+      "publication": "8 February 2005",
+      "url": "https://www.abc.net.au/news/2005-02-08/long-tan-film-to-clear-misconceptions/633268",
+      "access": "EXAMINED SECONDARY WITH RETROSPECTIVE PARTICIPANT TESTIMONY"
+    },
+    {
+      "source_id": "S251",
+      "creator": "Laura Morelli",
+      "title": "‘There were Viet Cong everywhere’: Long Tan’s sole Indigenous survivor",
+      "publication": "NITV News, August 18, 2016; updated August 19",
+      "url": "https://www.sbs.com.au/nitv/article/there-were-viet-cong-everywhere-long-tans-sole-indigenous-survivor/hn5t1c556",
+      "access": "EXAMINED MEDIATED PRIMARY TESTIMONY; reproduced letter"
+    },
+    {
+      "source_id": "S252",
+      "creator": "Australian War Memorial",
+      "title": "FOR/66/0671/VN: After the Battle of Long Tan",
+      "publication": "AWM collection catalogue, photograph dated August 19, 1966",
+      "url": "https://www.awm.gov.au/collection/C36751",
+      "access": "EXAMINED CATALOGUE DESCRIPTION"
+    },
+    {
+      "source_id": "S253",
+      "creator": "Brian Mortimer",
+      "title": "Interview 644",
+      "publication": "Australians at War Film Archive",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/htmlTranscript/644",
+      "access": "EXAMINED PRIMARY (retrospective transcript, scoped)"
+    },
+    {
+      "source_id": "S254",
+      "creator": "Australian War Memorial / Darrell Colin Ford",
+      "title": "Visit to Australian wounded [ex Long Tan] DPR/TV/426",
+      "publication": "Film F03786, August 1966, catalogue description",
+      "url": "https://www.awm.gov.au/collection/F03786",
+      "access": "CATALOGUE ONLY (description examined)"
+    },
+    {
+      "source_id": "S255",
+      "creator": "Australian War Memorial / Gerald Wallace Westbury",
+      "title": "Bruce Lane after medical evacuation",
+      "publication": "Photograph VN/66/0042/24, August 19, 1966, catalogue description",
+      "url": "https://www.awm.gov.au/collection/C1121365",
+      "access": "CATALOGUE ONLY (description examined)"
+    },
+    {
+      "source_id": "S256",
+      "creator": "Australian Department of Veterans’ Affairs / Francis Adrian Roberts",
+      "title": "Francis Adrian Roberts’s veteran story",
+      "publication": "Anzac Portal; interview 2016",
+      "url": "https://anzacportal.dva.gov.au/stories/oral-histories/adrian-robertss-story",
+      "access": "EXAMINED PRIMARY (retrospective transcript); secondary introduction"
+    },
+    {
+      "source_id": "S257",
+      "creator": "Australian War Memorial / Francis Adrian Roberts / Ian McNeill",
+      "title": "Colonel Francis Adrian Roberts interviewed by Ian McNeill",
+      "publication": "Oral history S01475, February 10, 1978",
+      "url": "https://www.awm.gov.au/collection/C88351",
+      "access": "CATALOGUE ONLY (description examined)"
+    },
+    {
+      "source_id": "S258",
+      "creator": "Australian Department of Veterans’ Affairs / Paul Macmichael",
+      "title": "Paul Macmichael’s veteran story",
+      "publication": "Anzac Portal; interview 2024",
+      "url": "https://anzacportal.dva.gov.au/stories/oral-histories/paul-macmichaels-veteran-story",
+      "access": "EXAMINED PRIMARY (retrospective transcript); secondary introduction"
+    },
+    {
+      "source_id": "S259",
+      "creator": "Australian War Memorial / David William Davies",
+      "title": "Group portrait of men of 2, 3 and 4 Troop",
+      "publication": "Photograph P08599.009, July 1966",
+      "url": "https://www.awm.gov.au/collection/C1241462",
+      "access": "CATALOGUE ONLY (description examined)"
+    },
+    {
+      "source_id": "S260",
+      "creator": "Australian War Memorial",
+      "title": "Trooper (Temporary Corporal) Peter Edward Clements",
+      "publication": "Person record P10318979",
+      "url": "https://www.awm.gov.au/collection/P10318979",
+      "access": "EXAMINED SECONDARY (official personnel summary)"
+    },
+    {
+      "source_id": "S261",
+      "creator": "Australian War Memorial / Greg Swanborough / Francis Adrian Roberts",
+      "title": "Francis Adrian Roberts interviewed for The Sharp End",
+      "publication": "Film F10612, May 26, 1992",
+      "url": "https://www.awm.gov.au/collection/C1067678",
+      "access": "CATALOGUE ONLY (description examined)"
+    },
+    {
+      "source_id": "S262",
+      "creator": "Virtual War Memorial Australia",
+      "title": "Charles Sidney Mollison",
+      "publication": "Biographical service entry",
+      "url": "https://vwma.org.au/explore/people/797696",
+      "access": "HTML examined"
+    },
+    {
+      "source_id": "S263",
+      "creator": "Peter Aspinall / Australians at War Film Archive",
+      "title": "Peter Aspinall",
+      "publication": "UNSW Australians at War Film Archive, interview 1972 (archive identifier)",
+      "url": "https://australiansatwarfilmarchive.unsw.edu.au/archive/htmlTranscript/1972",
+      "access": "HTML interview transcript examined"
+    },
+    {
+      "source_id": "S264",
+      "creator": "Australian War Memorial / Michael Greenwood / Barry Clugston",
+      "title": "Mick Greenwood, A Company, 6th Battalion, interviewed about Vietnam service",
+      "publication": "S01865, May 14, 1998",
+      "url": "https://www.awm.gov.au/collection/C372341",
+      "access": "Catalogue only"
+    },
+    {
+      "source_id": "S265",
+      "creator": "Australian War Memorial / David William Davies",
+      "title": "Members of 1st Armoured Personnel Carrier Squadron on board an aircraft carrier",
+      "publication": "P08599.014, April–May 1966",
+      "url": "https://www.awm.gov.au/collection/C1241467",
+      "access": "EXAMINED PHOTOGRAPH CATALOGUE"
+    },
+    {
+      "source_id": "S266",
+      "creator": "Virtual War Memorial Australia",
+      "title": "Peter Edward (Pete) Clements",
+      "publication": "Biographical entry",
+      "url": "https://vwma.org.au/explore/people/654266",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S267",
+      "creator": "Australian War Memorial",
+      "title": "Peter Edward Clements",
+      "publication": "Roll of Honour R1715677; source AWM153 Roll of Honour cards, Vietnam",
+      "url": "https://www.awm.gov.au/collection/R1715677",
+      "access": "EXAMINED OFFICIAL REGISTER"
+    },
+    {
+      "source_id": "S268",
+      "creator": "Virtual War Memorial Australia",
+      "title": "John Alexander Carter DCM, OAM",
+      "publication": "Biographical entry",
+      "url": "https://vwma.org.au/explore/people/797142",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S269",
+      "creator": "Australian War Memorial / Paul Macmichael",
+      "title": "23 Section, Long Tan area",
+      "publication": "Photograph P05655.011, August 19, 1966",
+      "url": "https://www.awm.gov.au/collection/C1193262",
+      "access": "EXAMINED PHOTOGRAPH CATALOGUE"
+    },
+    {
+      "source_id": "S270",
+      "creator": "Australian Department of Defence / Dan Tehan",
+      "title": "Military awards for Long Tan veterans",
+      "publication": "Defence Ministers, August 10, 2016",
+      "url": "https://www.minister.defence.gov.au/media-releases/2016-08-10/military-awards-long-tan-veterans",
+      "access": "EXAMINED OFFICIAL RELEASE"
+    },
+    {
+      "source_id": "S272",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Reviews 2016",
+      "publication": "Official decisions index",
+      "url": "https://defence-honours-tribunal.gov.au/review/reviews-2016/",
+      "access": "EXAMINED OFFICIAL INDEX"
+    },
+    {
+      "source_id": "S273",
+      "creator": "Australian Department of Defence / Dan Tehan",
+      "title": "Investiture ceremony for Long Tan soldiers",
+      "publication": "Defence Ministers, November 5, 2016",
+      "url": "https://www.minister.defence.gov.au/media-releases/2016-11-05/investiture-ceremony-long-tan-soldiers",
+      "access": "EXAMINED OFFICIAL RELEASE"
+    },
+    {
+      "source_id": "S274",
+      "creator": "Paul Macmichael; Australian War Memorial (catalogue)",
+      "title": "Private Barry Meller following recovery",
+      "publication": "Photograph P05655.022, August 19, 1966",
+      "url": "https://www.awm.gov.au/collection/C1193277",
+      "access": "EXAMINED PHOTOGRAPH CATALOGUE"
+    },
+    {
+      "source_id": "S275",
+      "creator": "Australian War Memorial (catalogue)",
+      "title": "Wounded Vietnamese prisoner questioned by Bryan Wickens",
+      "publication": "Photograph FOR/66/0661/VN, August 19, 1966",
+      "url": "https://www.awm.gov.au/collection/C36893",
+      "access": "EXAMINED PHOTOGRAPH CATALOGUE"
+    },
+    {
+      "source_id": "S276",
+      "creator": "Gerald Wallace Westbury; Australian War Memorial (catalogue)",
+      "title": "Brian Boyd Hill checking medical details of wounded prisoner",
+      "publication": "Photograph VN/66/0042/07, August 19, 1966",
+      "url": "https://www.awm.gov.au/collection/C1121347",
+      "access": "EXAMINED PHOTOGRAPH CATALOGUE"
+    },
+    {
+      "source_id": "S277",
+      "creator": "Roger Herbert Mitchell; Lance Logan; Australian War Memorial (catalogue)",
+      "title": "Captain Roger Herbert Mitchell as a surgeon 2nd Field Ambulance",
+      "publication": "Sound S03476, 1966",
+      "url": "https://www.awm.gov.au/collection/S03476",
+      "access": "EXAMINED CATALOGUE ONLY"
+    },
+    {
+      "source_id": "S278",
+      "creator": "William James Cunneen; Australian War Memorial (catalogue)",
+      "title": "Private Jimmy Richmond receiving treatment from US Army Nurse Moore",
+      "publication": "Photograph CUN/66/0717/VN, August 26, 1966",
+      "url": "https://www.awm.gov.au/collection/C314422",
+      "access": "EXAMINED PHOTOGRAPH CATALOGUE"
+    },
+    {
+      "source_id": "S279",
+      "creator": "Australian War Memorial",
+      "title": "AWM95 Subclass 11/2 — 2 Field Ambulance",
+      "publication": "Official record index RCDIG1029279, AWM95 11/2",
+      "url": "https://www.awm.gov.au/collection/C1374366",
+      "access": "EXAMINED INDEX ONLY — RESEARCH LEAD"
+    },
+    {
+      "source_id": "S280",
+      "creator": "Larissa Romensky, ABC Central Victoria",
+      "title": "Long Tan: Keeping a brother’s memory alive after Vietnam War",
+      "publication": "ABC News, August 18, 2016",
+      "url": "https://www.abc.net.au/news/2016-08-18/long-tan-keeping-brothers-memory-alive/7761746",
+      "access": "EXAMINED SECONDARY; mediated family testimony"
+    },
+    {
+      "source_id": "S281",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Our Vietnam war dead",
+      "publication": "Office of Australian War Graves",
+      "url": "https://www.dva.gov.au/recognition-and-commemoration/office-australian-war-graves/commemorate-our-war-dead/our-vietnam-war-dead",
+      "access": "EXAMINED SECONDARY — official policy summary"
+    },
+    {
+      "source_id": "S282",
+      "creator": "Anzac Square & Memorial Galleries, State Library of Queensland",
+      "title": "Douglas Salveron: Remembrance Day 2024",
+      "publication": "2024",
+      "url": "https://www.anzacsquare.qld.gov.au/stories/douglas-salveron-remembrance-day-2024",
+      "access": "EXAMINED SECONDARY; mediated family testimony"
+    },
+    {
+      "source_id": "S283",
+      "creator": "Australian War Memorial",
+      "title": "Roll of Honour: Albert Frederick McCormack",
+      "publication": "R1714573; AWM153 Roll of Honour cards, Vietnam",
+      "url": "https://www.awm.gov.au/collection/R1714573",
+      "access": "EXAMINED OFFICIAL REGISTER"
+    },
+    {
+      "source_id": "S284",
+      "creator": "Australian War Memorial",
+      "title": "6 RAR [Long Tan] memorial service DPR/TV/435",
+      "publication": "F03791, September 7, 1966",
+      "url": "https://www.awm.gov.au/collection/C252523",
+      "access": "CATALOGUE/SEARCH LEAD — description examined"
+    },
+    {
+      "source_id": "S285",
+      "creator": "Tien Phong, reproduced by VietNamNet Bridge",
+      "title": "No more wandering souls",
+      "publication": "VietNamNet, July 29, 2013",
+      "url": "https://vietnamnet.vn/en/no-more-wandering-souls-E81958.html",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S286",
+      "creator": "Department of Veterans’ Affairs; Robert Hall",
+      "title": "Robert Hall’s story",
+      "publication": "Anzac Portal, updated February 2, 2026",
+      "url": "https://anzacportal.dva.gov.au/stories/oral-histories/robert-halls-story",
+      "access": "EXAMINED BIOGRAPHY AND PRIMARY INTERVIEW TRANSCRIPT"
+    },
+    {
+      "source_id": "S287",
+      "creator": "University of New South Wales",
+      "title": "Operation Wandering Souls helps to find Vietnam’s missing in action",
+      "publication": "UNSW, September 2019",
+      "url": "https://www.unsw.edu.au/news/2019/09/operation-wandering-souls-helps-to-find-vietnams-missing-in-acti",
+      "access": "EXAMINED SECONDARY — institutional project account"
+    },
+    {
+      "source_id": "S288",
+      "creator": "Margaret Burin",
+      "title": "Vietnam War: Veterans hope for answers from former enemy in return to Long Tan",
+      "publication": "ABC News, August 17, 2016",
+      "url": "https://www.abc.net.au/news/2016-08-17/vietnam-veterans-hope-for-answers-upon-return-to-long-tan/7749238",
+      "access": "EXAMINED SECONDARY; mediated participant testimony"
+    },
+    {
+      "source_id": "S289",
+      "creator": "Robert O’Neill",
+      "title": "Vietnam Task, chapter 6 — A Frustrated Effort",
+      "publication": "1968; ANU Press digital edition",
+      "url": "https://press-files.anu.edu.au/downloads/press/n10514/html/ch06.xhtml?page=13&referer=",
+      "access": "PARTIAL ACCESS / EXAMINED PARTICIPANT ACCOUNT"
+    },
+    {
+      "source_id": "S290",
+      "creator": "Andrew Ross",
+      "title": "Remembering Long Tan: Australian Army Operations in South Vietnam 1966–1971",
+      "publication": "The Strategist, August 18, 2016",
+      "url": "https://www.aspistrategist.org.au/remembering-long-tan-australian-army-operations-south-vietnam-1966-1971/",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S291",
+      "creator": "Battle of Long Tan website",
+      "title": "Battle of Long Tan Facts & Figures",
+      "publication": "Online research summary, accessed December 5, 2026",
+      "url": "https://battleoflongtan.com/facts-figures-battle-of-long-tan/",
+      "access": "EXAMINED SECONDARY / MEDIATED RESEARCH SUMMARY"
+    },
+    {
+      "source_id": "S292",
+      "creator": "Department of Veterans’ Affairs",
+      "title": "Australians in Operation Bribie 1967",
+      "publication": "Anzac Portal, updated 13 June 2026",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/operations/bribie-battle-ap-my-an-1967",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S293",
+      "creator": "Australian War Memorial",
+      "title": "Major Ian McKay, Officer Commanding B Company, 6th Battalion, The Royal Australian Regiment ...",
+      "publication": "Photograph catalogue P02809.001, 18 February 1967",
+      "url": "https://www.awm.gov.au/collection/C394902",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S294",
+      "creator": "Thomas Richardson",
+      "title": "Book Review — Fighting to the Finish: the Australian Army and the Vietnam War, 1968–1975",
+      "publication": "Australian Army Journal 9, no. 3 (Summer)",
+      "url": "https://researchcentre.army.gov.au/library/australian-army-journal-aaj/volume-9-number-3-summer/book-review-fighting-finish-australian-army-and-vietnam-war-1968-1975",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S295",
+      "creator": "Department of Veterans’ Affairs",
+      "title": "Civilian aid and the 1st Civil Affairs Unit",
+      "publication": "Anzac Portal",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/army/civilian-aid",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S296",
+      "creator": "Australian War Memorial",
+      "title": "Battle of Binh Ba",
+      "publication": "50th anniversary commemorative account",
+      "url": "https://www.awm.gov.au/commemoration/binh-ba",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S297",
+      "creator": "Department of Veterans’ Affairs",
+      "title": "Operation Ivanhoe and the Battle of Nui Le 1971",
+      "publication": "Anzac Portal",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/operations/ivanhoe-battle-of-nui-le-1971",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S298",
+      "creator": "Department of Veterans’ Affairs",
+      "title": "Withdrawal of Australian personnel from Vietnam War 1971 to 1973",
+      "publication": "Anzac Portal",
+      "url": "https://anzacportal.dva.gov.au/wars-and-missions/vietnam-war/operations/withdrawal-from-1971",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S299",
+      "creator": "Manatū Taonga — Ministry for Culture and Heritage",
+      "title": "Deadline for Vietnam pull-out announced",
+      "publication": "NZ History, 18 August 1971 event",
+      "url": "https://nzhistory.govt.nz/deadline-for-nzs-combat-forces-to-be-withdrawn-from-vietnam-announced",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S300",
+      "creator": "Defence Honours and Awards Tribunal",
+      "title": "Inquiry into Unresolved Recognition Issues for the Battle of Long Tan",
+      "publication": "Public version, 2009",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2019/11/Long-Tan-Inquiry-Report.pdf",
+      "access": "EXAMINED EXTRACTED PRIMARY ADMINISTRATIVE RECORD"
+    },
+    {
+      "source_id": "S301",
+      "creator": "Australian War Memorial",
+      "title": "Military Cross presentation to Major Harry Smith DPR/TV/539",
+      "publication": "January 1967 film catalogue F10125",
+      "url": "https://www.awm.gov.au/collection/F10125",
+      "access": "EXAMINED CATALOGUE"
+    },
+    {
+      "source_id": "S302",
+      "creator": "Australian War Memorial",
+      "title": "United States Presidential Distinguished Unit Citation Insignia: D Company, 6 Battalion, Royal Australian Regiment",
+      "publication": "REL35563",
+      "url": "https://www.awm.gov.au/collection/REL35563",
+      "access": "EXAMINED CATALOGUE / REPRODUCED PRIMARY TEXT"
+    },
+    {
+      "source_id": "S303",
+      "creator": "Australian War Memorial",
+      "title": "Guide to the Vietnam Collection",
+      "publication": "Series 9, subseries 8",
+      "url": "https://www.awm.gov.au/collection/accessing-records-at-the-memorial/findingaids/special/ephemera/vietnam",
+      "access": "EXAMINED FINDING AID"
+    },
+    {
+      "source_id": "S304",
+      "creator": "Peter McCutcheon",
+      "title": "Long Tan veterans fight for gallantry awards as 50th anniversary approaches",
+      "publication": "ABC News, July 26, 2016",
+      "url": "https://www.abc.net.au/news/2016-07-26/long-tan-commander-battles-for-greater-recognition/7660722",
+      "access": "EXAMINED SECONDARY / REPRODUCED INTERVIEW"
+    },
+    {
+      "source_id": "S305",
+      "creator": "John Howard",
+      "title": "Review of Recognition for the Battle of Long Tan",
+      "publication": "PM Transcripts 15431, October 12, 2007",
+      "url": "https://pmtranscripts.pmc.gov.au/release/transcript-15431",
+      "access": "EXAMINED PRIMARY TRANSCRIPTION"
+    },
+    {
+      "source_id": "S306",
+      "creator": "Mike Kelly",
+      "title": "Release of Inquiry into Unresolved Recognition Issues for the Battle of Long Tan",
+      "publication": "October 28, 2009, 068/2009",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2011/06/Long_Tan_Recommendations.pdf",
+      "access": "EXAMINED EXTRACTED PRIMARY RELEASE"
+    },
+    {
+      "source_id": "S307",
+      "creator": "Governor-General of the Commonwealth of Australia",
+      "title": "Presentation of Long Tan awards to Major Geoff Kendall MG (Retd) and the late Flight Lieutenant Clifford Dohle DSM",
+      "publication": "August 17, 2010",
+      "url": "https://www.gg.gov.au/about-governor-general/governor-generals-program/presentation-long-tan-awards-major-geoff-kendall-mg-retd-and-late-flight-lieutenant-clifford-dohle-dsm",
+      "access": "EXAMINED PRIMARY OFFICIAL PROGRAMME RECORD"
+    },
+    {
+      "source_id": "S308",
+      "creator": "Governor-General of the Commonwealth of Australia",
+      "title": "Vietnam Veterans’ Remembrance Day Service; 45th anniversary of the Battle of Long Tan and the presentation of the Unit Citation for Gallantry",
+      "publication": "August 18, 2011",
+      "url": "https://www.gg.gov.au/about-governor-general/governor-generals-program/vietnam-veterans-remembrance-day-service-45th-anniversary-battle-long-tan-and-presen",
+      "access": "EXAMINED PRIMARY OFFICIAL PROGRAMME RECORD"
+    },
+    {
+      "source_id": "S309",
+      "creator": "Australian War Memorial",
+      "title": "Informal outdoor portrait of Major Harry Smith",
+      "publication": "C1228435",
+      "url": "https://www.awm.gov.au/collection/C1228435",
+      "access": "EXAMINED SEARCH EXTRACT"
+    },
+    {
+      "source_id": "S310",
+      "creator": "Australian War Memorial",
+      "title": "Members of 6th Battalion, Royal Australian Regiment march through the streets of Brisbane",
+      "publication": "C1212258",
+      "url": "https://www.awm.gov.au/collection/C1212258",
+      "access": "EXAMINED SEARCH EXTRACT"
+    },
+    {
+      "source_id": "S311",
+      "creator": "Australian War Memorial",
+      "title": "6th Battalion, Royal Australian Regiment",
+      "publication": "Unit history",
+      "url": "https://www.awm.gov.au/collection/U53501",
+      "access": "EXAMINED SEARCH EXTRACT"
+    },
+    {
+      "source_id": "S312",
+      "creator": "Australian War Memorial",
+      "title": "40th anniversary of the battle of Long Tan",
+      "publication": "Commemorative speech, 2006",
+      "url": "https://www.awm.gov.au/commemoration/speeches/40th-anniversary-battle-long-tan",
+      "access": "EXAMINED SEARCH EXTRACT"
+    },
+    {
+      "source_id": "S313",
+      "creator": "Australian War Memorial",
+      "title": "Vietnam, October 1966: Jack Kirby and Major Harry Smith",
+      "publication": "C315046",
+      "url": "https://www.awm.gov.au/collection/C315046",
+      "access": "EXAMINED SEARCH EXTRACT"
+    },
+    {
+      "source_id": "S314",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Smith and the Department of Defence re: Kirby [2016] DHAAT 20",
+      "publication": "August 1, 2016",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2016/08/2016_DHAAT_20_Smith-Kirby-Decision-Report.pdf",
+      "access": "EXAMINED EXTRACTED PRIMARY DECISION"
+    },
+    {
+      "source_id": "S315",
+      "creator": "Defence Honours and Awards Appeals Tribunal",
+      "title": "Smith and the Department of Defence re: May [2016] DHAAT 22",
+      "publication": "2016",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2016/08/2016_DHAAT_22_Smith-May-Decision-Report.pdf",
+      "access": "EXAMINED EXTRACTED PRIMARY DECISION"
+    },
+    {
+      "source_id": "S316",
+      "creator": "Commonwealth of Australia",
+      "title": "Government Notices: Gallantry awards for actions during the Vietnam War",
+      "publication": "Commonwealth of Australia Gazette, November 2, 2016",
+      "url": "https://www.gg.gov.au/sites/default/files/2020-02/gallantry_awards_vietnam_war_2_nov_2016.pdf",
+      "access": "EXAMINED PRIMARY PAGE IMAGE AND EXTRACTED TEXT"
+    },
+    {
+      "source_id": "S317",
+      "creator": "Governor-General of the Commonwealth of Australia",
+      "title": "Archived Governors-General Program: Canberra, ACT",
+      "publication": "November 8, 2016",
+      "url": "https://www.gg.gov.au/about-governor-general/governor-generals-program/archive?page=34",
+      "access": "EXAMINED PRIMARY OFFICIAL PROGRAMME"
+    },
+    {
+      "source_id": "S318",
+      "creator": "ABC News",
+      "title": "Battle of Long Tan soldiers “finally” awarded bravery medals 50 years on",
+      "publication": "November 8, 2016",
+      "url": "https://www.abc.net.au/news/2016-11-08/battle-of-long-tan-soldiers-awarded-bravery-medals-50-years-on/8005708",
+      "access": "EXAMINED CONTEMPORARY REPORT"
+    },
+    {
+      "source_id": "S319",
+      "creator": "Kerrin Thomas",
+      "title": "Soldier who died in Battle of Long Tan among 10 recognised with gallantry award",
+      "publication": "ABC News, November 5, 2016",
+      "url": "https://www.abc.net.au/news/2016-11-05/gordon-sharp-posthumous-award-long-tan/7995620",
+      "access": "EXAMINED CONTEMPORARY REPORT"
+    },
+    {
+      "source_id": "S320",
+      "creator": "Australian War Memorial",
+      "title": "Australian Vietnam Forces Welcome Home Parade, PAIU1987/230.33",
+      "publication": "October 3, 1987; collection C990379",
+      "url": "https://collection.awm.gov.au/C990379",
+      "access": "EXAMINED SEARCH EXTRACT OF CATALOGUE"
+    },
+    {
+      "source_id": "S321",
+      "creator": "Julia Gillard and Warren Snowdon",
+      "title": "Remembering Vietnam Veterans 45 years on",
+      "publication": "PM Transcripts 18074, August 18, 2011",
+      "url": "https://pmtranscripts.pmc.gov.au/release/transcript-18074",
+      "access": "EXAMINED PRIMARY OFFICIAL RELEASE"
+    },
+    {
+      "source_id": "S322",
+      "creator": "Ashley Ekins",
+      "title": "Unique memorial — the Long Tan cross",
+      "publication": "Wartime 55; AWM, updated June 20, 2022",
+      "url": "https://www.awm.gov.au/wartime/55/long-tan-cross",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S323",
+      "creator": "Australian War Memorial",
+      "title": "Members of the 6th Battalion, The Royal Australian Regiment – New Zealand (Anzac) during memorial dedication",
+      "publication": "P02946.001; C376660; August 18, 1969",
+      "url": "https://www.awm.gov.au/collection/C376660",
+      "access": "EXAMINED CATALOGUE"
+    },
+    {
+      "source_id": "S324",
+      "creator": "Leonard Sidney Eacott; Australian War Memorial",
+      "title": "The Long Tan Memorial",
+      "publication": "P04041.008; C1016928; August 1993",
+      "url": "https://www.awm.gov.au/collection/C1016928",
+      "access": "EXAMINED CATALOGUE"
+    },
+    {
+      "source_id": "S325",
+      "creator": "Julie Bishop and Dan Tehan",
+      "title": "Cancellation of the 50th anniversary service at Long Tan",
+      "publication": "DFAT, August 17, 2016",
+      "url": "https://www.dfat.gov.au/news/news/Pages/cancellation-of-the-50th-anniversary-service-at-long-tan",
+      "access": "EXAMINED PRIMARY"
+    },
+    {
+      "source_id": "S326",
+      "creator": "Malcolm Turnbull; Neil Mitchell",
+      "title": "Interview with Neil Mitchell, 3AW",
+      "publication": "PM Transcripts 40397, August 19, 2016",
+      "url": "https://pmtranscripts.pmc.gov.au/release/transcript-40397",
+      "access": "EXAMINED PRIMARY"
+    },
+    {
+      "source_id": "S327",
+      "creator": "Australian War Memorial; Harry Smith",
+      "title": "That’s where it belongs – on the wall in the War Memorial",
+      "publication": "AWM, December 7, 2017",
+      "url": "https://www.awm.gov.au/articles/blog/harry-smith-reflects-on-long-tan-cross-and-the-battle-of-long-tan",
+      "access": "EXAMINED SECONDARY / reproduced interview"
+    },
+    {
+      "source_id": "S328",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "National Commemorative Service",
+      "publication": "Updated July 29, 2025",
+      "url": "https://www.dva.gov.au/recognition-and-commemoration/commemoration-services/commemorative-services-in-australia/50th-anniversary-of-the-end-of-australias-involvement-in-the-vietnam-war/national-commemorative-service",
+      "access": "EXAMINED PRIMARY OFFICIAL ACCOUNT"
+    },
+    {
+      "source_id": "S329",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Long Tan Bursaries awarded to veteran families",
+      "publication": "September 25, 2025",
+      "url": "https://www.dva.gov.au/news/latest-stories/long-tan-bursaries-awarded-to-veteran-families",
+      "access": "EXAMINED PRIMARY OFFICIAL RELEASE"
+    },
+    {
+      "source_id": "S330",
+      "creator": "Manatū Taonga Ministry for Culture and Heritage",
+      "title": "Vietnam Veterans’ Day 2026",
+      "publication": "Event listing, August 18, 2026",
+      "url": "https://www.mch.govt.nz/events/vietnam-veterans-day-2026",
+      "access": "EXAMINED PRIMARY OFFICIAL LISTING"
+    },
+    {
+      "source_id": "S331",
+      "creator": "Australian War Memorial",
+      "title": "Roll of Honour: Gordon Cameron Sharp",
+      "publication": "R1716145",
+      "url": "https://www.awm.gov.au/collection/R1716145",
+      "access": "EXAMINED OFFICIAL REGISTER TRANSCRIPTION"
+    },
+    {
+      "source_id": "S332",
+      "creator": "Australian War Memorial",
+      "title": "Roll of Honour: Richard Alfred Aldersea",
+      "publication": "R1715743",
+      "url": "https://www.awm.gov.au/collection/R1715743",
+      "access": "EXAMINED OFFICIAL REGISTER TRANSCRIPTION"
+    },
+    {
+      "source_id": "S333",
+      "creator": "Australian War Memorial",
+      "title": "Roll of Honour: Kenneth Howard Gant",
+      "publication": "R1714960",
+      "url": "https://www.awm.gov.au/collection/R1714960",
+      "access": "EXAMINED OFFICIAL REGISTER TRANSCRIPTION"
+    },
+    {
+      "source_id": "S334",
+      "creator": "Australian War Memorial",
+      "title": "Roll of Honour: Paul Andrew Large",
+      "publication": "R1715244",
+      "url": "https://www.awm.gov.au/collection/R1715244",
+      "access": "EXAMINED OFFICIAL REGISTER TRANSCRIPTION"
+    },
+    {
+      "source_id": "S335",
+      "creator": "Australian War Memorial",
+      "title": "Private Ernest Francis Grant",
+      "publication": "P10319587",
+      "url": "https://www.awm.gov.au/collection/P10319587",
+      "access": "EXAMINED OFFICIAL PERSON PROFILE"
+    },
+    {
+      "source_id": "S336",
+      "creator": "Virtual War Memorial Australia",
+      "title": "Glenn Alfred Drabble",
+      "publication": "Service profile",
+      "url": "https://vwma.org.au/explore/people/654304",
+      "access": "EXAMINED SECONDARY PROFILE"
+    },
+    {
+      "source_id": "S337",
+      "creator": "Virtual War Memorial Australia",
+      "title": "Dennis James McCormack",
+      "publication": "Service profile",
+      "url": "https://vwma.org.au/explore/people/654460",
+      "access": "EXAMINED SECONDARY PROFILE"
+    },
+    {
+      "source_id": "S338",
+      "creator": "Virtual War Memorial Australia",
+      "title": "Warren David Mitchell",
+      "publication": "Service profile",
+      "url": "https://vwma.org.au/explore/people/654481",
+      "access": "EXAMINED SECONDARY PROFILE"
+    },
+    {
+      "source_id": "S339",
+      "creator": "Virtual War Memorial Australia",
+      "title": "Paul Andrew Large",
+      "publication": "Service profile",
+      "url": "https://vwma.org.au/explore/people/654426",
+      "access": "EXAMINED SECONDARY PROFILE"
+    },
+    {
+      "source_id": "S340",
+      "creator": "Academic journal article",
+      "title": "“Laid to Rest in Australian Soil”: The Legacies of Repatriation Policy Change during the Vietnam War",
+      "publication": "Australian Journal of Politics & History; DOI 10.1111/ajph.13044",
+      "url": "https://onlinelibrary.wiley.com/doi/full/10.1111/ajph.13044",
+      "access": "EXAMINED HTML FIGURE CAPTION / PARTIAL"
+    },
+    {
+      "source_id": "S341",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Official commemoration",
+      "publication": "Departmental guidance",
+      "url": "https://www.dva.gov.au/recognition-and-commemoration/office-of-australian-war-graves/commemorate-our-war-dead/official-commemoration",
+      "access": "EXAMINED SEARCH EXTRACT"
+    },
+    {
+      "source_id": "S342",
+      "creator": "Australian War Memorial",
+      "title": "Warren David Mitchell",
+      "publication": "Roll of Honour (AWM153 Vietnam cards)",
+      "url": "https://www.awm.gov.au/collection/R1714854",
+      "access": "EXAMINED OFFICIAL REGISTER"
+    },
+    {
+      "source_id": "S343",
+      "creator": "Australian War Memorial",
+      "title": "Douglas Javing Salveron",
+      "publication": "Roll of Honour (AWM153 Vietnam cards)",
+      "url": "https://www.awm.gov.au/collection/R1714952",
+      "access": "EXAMINED OFFICIAL REGISTER"
+    },
+    {
+      "source_id": "S344",
+      "creator": "Australian War Memorial",
+      "title": "Francis Brett Topp",
+      "publication": "Roll of Honour (AWM153 Vietnam cards)",
+      "url": "https://www.awm.gov.au/collection/R1715798",
+      "access": "EXAMINED OFFICIAL REGISTER"
+    },
+    {
+      "source_id": "S345",
+      "creator": "Australian War Memorial",
+      "title": "Maxwell Ray Wales",
+      "publication": "Roll of Honour (AWM153 Vietnam cards)",
+      "url": "https://www.awm.gov.au/collection/R1715937",
+      "access": "EXAMINED OFFICIAL REGISTER"
+    },
+    {
+      "source_id": "S346",
+      "creator": "Australian War Memorial",
+      "title": "Colin Joseph Whiston",
+      "publication": "Roll of Honour (AWM153 Vietnam cards)",
+      "url": "https://www.awm.gov.au/collection/R1714605",
+      "access": "EXAMINED INDEXED OFFICIAL REGISTER FIELDS"
+    },
+    {
+      "source_id": "S347",
+      "creator": "Australian War Memorial",
+      "title": "Men of the 6th Battalion, the Royal Australian regiment march down Queen Street prior to ...",
+      "publication": "Photograph catalogue P12659.001",
+      "url": "https://www.awm.gov.au/collection/C2149160",
+      "access": "CATALOGUE/SEARCH LEAD"
+    },
+    {
+      "source_id": "S348",
+      "creator": "Virtual War Memorial Australia",
+      "title": "David John Thomas",
+      "publication": "Individual service profile",
+      "url": "https://vwma.org.au/explore/people/654631",
+      "access": "EXAMINED INDEXED SECONDARY PROFILE"
+    },
+    {
+      "source_id": "S349",
+      "creator": "Australian Department of Veterans’ Affairs",
+      "title": "Dennis James McCormack",
+      "publication": "Vietnam War Service certificate",
+      "url": "https://nominal-rolls.dva.gov.au/certificate/1254744/VIETNAM",
+      "access": "PARTIAL ACCESS — INDEXED CERTIFICATE FIELDS"
+    },
+    {
+      "source_id": "S350",
+      "creator": "Australian War Memorial",
+      "title": "Private Glenn Alfred Drabble",
+      "publication": "Person profile P11025271",
+      "url": "https://www.awm.gov.au/collection/P11025271",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S351",
+      "creator": "Australian War Memorial",
+      "title": "Glenn Alfred Drabble",
+      "publication": "Roll of Honour R1714676",
+      "url": "https://www.awm.gov.au/collection/R1714676",
+      "access": "EXAMINED OFFICIAL REGISTER"
+    },
+    {
+      "source_id": "S352",
+      "creator": "Bendigo Military Museum",
+      "title": "Letter and Envelopes",
+      "publication": "Victorian Collections, item 1870.5",
+      "url": "https://victoriancollections.net.au/items/58f94a33d0ce511a78672942",
+      "access": "EXAMINED CATALOGUE"
+    },
+    {
+      "source_id": "S353",
+      "creator": "Australian War Memorial",
+      "title": "South Vietnam",
+      "publication": "Collection place PL2712",
+      "url": "https://www.awm.gov.au/collection/PL2712",
+      "access": "EXAMINED CATALOGUE"
+    },
+    {
+      "source_id": "S354",
+      "creator": "National Archives Foundation / National Archives",
+      "title": "Letter from Ho Chi Minh to President Harry S. Truman",
+      "publication": "February 28, 1946; RG 226, NAID 305263",
+      "url": "https://docsteach.org/document/ho-chi-minh-to-truman/",
+      "access": "PARTIAL ACCESS — institutional description examined"
+    },
+    {
+      "source_id": "S355",
+      "creator": "G. Frederick Reinhardt",
+      "title": "Telegram From the Ambassador in Vietnam (Reinhardt) to the Department of State",
+      "publication": "July 16, 1955; FRUS 1955–1957, Vietnam, vol. I, doc. 230",
+      "url": "https://history.state.gov/historicaldocuments/frus1955-57v01/d230",
+      "access": "EXAMINED PRIMARY — published diplomatic transcription"
+    },
+    {
+      "source_id": "S356",
+      "creator": "Manatū Taonga — Ministry for Culture and Heritage",
+      "title": "New Zealand artillery opens fire in Vietnam",
+      "publication": "NZ History, updated October 8, 2021",
+      "url": "https://nzhistory.govt.nz/nz-artillery-opens-fire-in-vietnam",
+      "access": "EXAMINED SECONDARY"
+    },
+    {
+      "source_id": "S357",
+      "creator": "An Encyclopaedia of New Zealand, ed. A. H. McLintock",
+      "title": "Vietnam",
+      "publication": "1966, digitised Te Ara",
+      "url": "https://teara.govt.nz/en/1966/wars-malaya-and-vietnam/page-2",
+      "access": "EXAMINED SECONDARY — contemporary encyclopaedia"
+    },
+    {
+      "source_id": "S358",
+      "creator": "The Vietnam List – NZ in Vietnam 1964–75",
+      "title": "South Vietnamese Presidential Unit Citation",
+      "publication": "Reproduction of citation presented 8 May 1971, hosted by VietnamWar.govt.nz",
+      "url": "https://vietnamwar.govt.nz/sites/default/files/documents/honours-awards/161bty-sv-puc.pdf",
+      "access": "EXAMINED PDF EXTRACTED TEXT; screenshot failed"
+    },
+    {
+      "source_id": "S359",
+      "creator": "Royal New Zealand Artillery Association (host)",
+      "title": "Regimental history, 1975 updated (filename)",
+      "publication": "RNZAA hosted PDF",
+      "url": "https://www.rnzaa.org.nz/wp-content/uploads/2025/05/Regt-history-1975-updated.pdf",
+      "access": "INDEXED LEAD ONLY; direct PDF open failed"
+    },
+    {
+      "source_id": "S360",
+      "creator": "Bryan Rupert Dunne; Australian War Memorial (catalogue)",
+      "title": "Sergeant John Carter at Exercise Riflebird",
+      "publication": "DNE/68/0471/NC, September 1968",
+      "url": "https://www.awm.gov.au/collection/C326049",
+      "access": "EXAMINED PHOTOGRAPH CATALOGUE"
+    },
+    {
+      "source_id": "S361",
+      "creator": "Australian War Memorial; W. Cox (donor)",
+      "title": "Xa Long Tan, Vietnam. July 1966. Soldiers of the 6th Battalion, The Royal Australian Regiment …",
+      "publication": "P02763.029; C361938; July 1966",
+      "url": "https://www.awm.gov.au/collection/C361938",
+      "access": "EXAMINED CATALOGUE DESCRIPTION"
+    },
+    {
+      "source_id": "S362",
+      "creator": "Fred Fairhead",
+      "title": "A Duty Done: A History of the Royal Australian Regiment in the Vietnam War, second edition",
+      "publication": "Second edition, ISBN 978-0-9924704-4-9; PDF hosted by RAR Association SA",
+      "url": "https://rarasa.org.au/wp-content/uploads/2018/06/ADD-2-Ed-Combined-MkII-3.pdf",
+      "access": "EXAMINED SECONDARY — extracted PDF text"
+    },
+    {
+      "source_id": "S363",
+      "creator": "Australian War Memorial",
+      "title": "Catalogue entry for Operations Hobart I and II report",
+      "publication": "AWM115 46; C2936234",
+      "url": "https://collection.awm.gov.au/C2936234",
+      "access": "CATALOGUE/SEARCH LEAD — prior Batch90 catalogue retrieval"
+    },
+    {
+      "source_id": "S364",
+      "creator": "5th Battalion, Royal Australian Regiment",
+      "title": "Op Instr No 1 (For 5 RAR participation in Op HOBART)",
+      "publication": "26 July 1966; RCDIG1030127",
+      "url": "https://s3-ap-southeast-2.amazonaws.com/awm-media/collection/RCDIG1030127/bundled/RCDIG1030127.pdf#page=81",
+      "access": "EXAMINED PRIMARY — prior Batch90 extracted text only"
+    }
+  ]
+}
