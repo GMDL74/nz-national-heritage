@@ -1,0 +1,119 @@
+{
+  "version": "0.16",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted comparison of Vietnamese original-language public text, official Australian institutional publications and archival metadata. English summaries are paraphrases, not certified translations. Vietnamese decision page-image request failed. Photographs and objects not inspected. Original classifications preserved.",
+  "sources": [
+    {
+      "id": "VN1",
+      "title": "Vietnam Ministry of Culture, Sports and Tourism, Decision 156/QĐ-BVHTTDL, 18 January 2017",
+      "url": "https://bvhttdl.mediacdn.vn/documents/181351/512002/3636321776813551.pdf",
+      "scope": "Official decision, extracted Vietnamese text, articles 1–3; page-image request failed. AI-assisted English paraphrase."
+    },
+    {
+      "id": "VN2",
+      "title": "Thúy Nga, Cây thập tự Long Tân được trưng bày tại Australia, Báo Đồng Nai, 29 July 2011",
+      "url": "https://baodongnai.com.vn/chinhtri/201107/cay-thap-tu-long-tan-duoc-trung-bay-tai-australia-2085213/",
+      "scope": "Contemporary provincial press report and 2008 photo caption; photo not inspected. Reports proposed loan, not actual exhibition."
+    },
+    {
+      "id": "VN3",
+      "title": "Báo Đồng Nai, heritage management and education for peace, November 2013",
+      "url": "https://baodongnai.com.vn/hoi-thao-khoa-hoc-quoc-te-di-san-van-hoa/201311/cong-tac-quan-ly-gan-voi-viec-phat-huy-cac-gia-tri-cua-di-san-van-hoa-dong-nai-trong-giao-duc-va-phat-trien-hoa-binh-2277852/",
+      "scope": "Published Vietnamese conference contribution, sections on cultural cooperation; eight-month loan and return of memorabilia. Other battle claims not adopted."
+    },
+    {
+      "id": "A1",
+      "title": "AWM photograph P01293.012, 17 June 1988",
+      "url": "https://www.awm.gov.au/collection/C242918",
+      "scope": "Catalogue describes removal and August 1989 replica dedication; photograph not visually inspected."
+    },
+    {
+      "id": "A2",
+      "title": "Australian DVA, Vietnam — Long Tan Cross Memorial",
+      "url": "https://www.dva.gov.au/recognition-and-commemoration/memorials/memorials-asia-pacific/vietnam-long-tan-cross-memorial",
+      "scope": "Official historical account of Pioneer Platoon construction and 15 April 2002 unveiling. Outdated present-location wording not adopted."
+    },
+    {
+      "id": "A3",
+      "title": "AWM, Long Tan cross in Australia for first time, 2012",
+      "url": "https://www.awm.gov.au/media/press-releases/long-tan-cross-australian-first-time",
+      "scope": "Contemporary exhibition announcement; prospective exhibition dates."
+    },
+    {
+      "id": "A4",
+      "title": "UNSW, Operation Wandering Souls, September 2019",
+      "url": "https://www.unsw.edu.au/news/2019/09/operation-wandering-souls-helps-to-find-vietnams-missing-in-acti",
+      "scope": "Institutional project overview; not evidence of individual identifications."
+    },
+    {
+      "id": "VN4",
+      "title": "Thanh Niên, Cựu binh Úc trao kỷ vật chiến tranh, 1 August 2013",
+      "url": "https://thanhnien.vn/cuu-binh-uc-trao-ky-vat-chien-tranh-18519739.htm",
+      "scope": "Contemporary press report of handover; underlying objects and accession records not inspected."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL495",
+      "assessment": "Construction attribution corroborated",
+      "evidence": "DVA identifies WO1 James Cruickshank as the originator of the memorial idea and the Pioneer Platoon as its builders, dating erection to 18 August 1969.",
+      "sources": [
+        "A2"
+      ],
+      "remaining": "The guard membership and original plaque are not established by this account."
+    },
+    {
+      "claim_id": "CL497",
+      "assessment": "Museum custody and replacement chronology strengthened",
+      "evidence": "Vietnamese provincial reporting places the cross at Dong Nai Museum in 2011 and captions a visit there in 2008. The AWM catalogue for a June 1988 photograph records a replica dedication in August 1989. The 1988 Vietnamese heritage decision and the museum acquisition date are separate events.",
+      "sources": [
+        "VN1",
+        "VN2",
+        "A1"
+      ],
+      "remaining": "The museum accession date of 1984 versus 1988 remains unresolved; no accession ledger or photograph inspected."
+    },
+    {
+      "claim_id": "CL498",
+      "assessment": "Historic designation and later revocation documented",
+      "evidence": "Vietnam's Ministry decision 156/QĐ-BVHTTDL dated 18 January 2017 revokes decision 1288-VH/QĐ dated 16 November 1988, citing absence of original constituent elements. This establishes the historical classification and revocation, not the present legal status after any subsequent decisions.",
+      "sources": [
+        "VN1",
+        "VN2"
+      ],
+      "remaining": "Original 1988 instrument and plaque not inspected. Vietnamese extracted wording only; screenshot failed. No inference of diplomatic motive or present visitation rules."
+    },
+    {
+      "claim_id": "CL499",
+      "assessment": "Exact restoration unveiling date recovered",
+      "evidence": "DVA dates the unveiling of the renovated memorial to 15 April 2002 and identifies the Australian Veterans Vietnam Reconstruction Group and local committee involvement.",
+      "sources": [
+        "A2"
+      ],
+      "remaining": "Original restoration project records not inspected. Distinguish the unveiling from the completion date."
+    },
+    {
+      "claim_id": "CL500",
+      "assessment": "Bilateral loan chronology corroborated",
+      "evidence": "Báo Đồng Nai on 29 July 2011 reported government instructions to arrange a loan of the original cross. AWM's 2012 announcement gives the planned August 2012 to April 2013 display; a Vietnamese conference contribution in November 2013 retrospectively confirms the eight-month exhibition.",
+      "sources": [
+        "VN2",
+        "A3",
+        "VN3"
+      ],
+      "remaining": "Original loan agreement and transport/return receipts not inspected; precise return day and interview dates unestablished."
+    },
+    {
+      "claim_id": "CL508",
+      "assessment": "Vietnamese remembrance evidence expanded",
+      "evidence": "A Vietnamese conference contribution records a 30 July 2013 return of wartime memorabilia and 40 pencil drawings associated with Long Tan to Dong Nai Museum. Thanh Niên also reports the handover. UNSW describes Operation Wandering Souls as a project assisting Vietnam with missing-person information. This documents reconciliation efforts without implying that every Vietnamese perspective is represented.",
+      "sources": [
+        "VN3",
+        "VN4",
+        "A4"
+      ],
+      "remaining": "No individual identification, ownership or rights to reproduce artwork established; original objects not inspected. No casualty estimates adopted."
+    }
+  ]
+}
