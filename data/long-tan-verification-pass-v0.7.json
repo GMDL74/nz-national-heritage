@@ -1,0 +1,85 @@
+{
+  "version": "0.7",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted comparison of institution-hosted digitised text and published citations. Page image retrieval was attempted but failed for all three PDFs; no image inspection claimed. Original Batch 104 classifications remain unchanged.",
+  "sources": [
+    {
+      "id": "NZG",
+      "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1967/1967%20ISSUE%20039.pdf#page=15",
+      "title": "New Zealand Gazette, no. 39, 22 June 1967, p. 1077",
+      "access": "Digitised issue text inspected; page image retrieval failed."
+    },
+    {
+      "id": "LG",
+      "url": "https://www.thegazette.co.uk/London/issue/44328/supplement/6312/data.pdf",
+      "title": "London Gazette supplement, issue 44328, 10 June 1967, p. 6312",
+      "access": "Digitised page text inspected; page image retrieval failed."
+    },
+    {
+      "id": "SC",
+      "url": "https://vietnamwar.govt.nz/sites/default/files/documents/honours-awards/stanley-mbe.pdf",
+      "title": "Stanley MBE citation, Vietnam List reproduction",
+      "access": "Published transcription text inspected; page image retrieval failed."
+    },
+    {
+      "id": "WC",
+      "url": "https://gg.govt.nz/image-galleries/8089/media",
+      "title": "Government House, Walker citation",
+      "access": "Institutional published citation text inspected."
+    },
+    {
+      "id": "CDEC",
+      "url": "https://www.vietnam.ttu.edu/resources/cdec/",
+      "title": "Texas Tech CDEC collection digitization project",
+      "access": "Institutional project description accessed; exact target document not retrieved."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL184",
+      "assessment": "Partially strengthened by contemporary gazette notices",
+      "evidence": "The New Zealand and London notices establish Stanley’s Royal New Zealand Artillery affiliation and military MBE. The New Zealand notice records captain with temporary major rank at publication; London lists captain. The published citation supports his career chronology.",
+      "sources": [
+        "NZG",
+        "LG",
+        "SC"
+      ],
+      "remaining": "The gazette notices do not establish his full career chronology; the citation remains the support for that part. The notices represent the same honours process, not independent corroboration of conduct."
+    },
+    {
+      "claim_id": "CL186",
+      "assessment": "Supported within official published citation scope",
+      "evidence": "Government House’s published citation supports the enlistment, prior squadron, posting and arrival chronology, and identifies Walker’s communications role.",
+      "sources": [
+        "WC"
+      ],
+      "remaining": "The service file has not been examined. The citation is a published reproduction, not an inspected contemporary scan."
+    },
+    {
+      "claim_id": "CL286",
+      "assessment": "Posting corroborated within citation scope",
+      "evidence": "Government House identifies Walker as serving with 161 Battery RNZA while attached to the Australian unit; that is compatible with a nominal-roll corps distinction and should not be conflated with a transfer of corps.",
+      "sources": [
+        "WC"
+      ],
+      "remaining": "Original or digitised personnel and pay records not obtained; corps and rank chronology remains qualified."
+    },
+    {
+      "claim_id": "CL314",
+      "assessment": "Award gazetted; citation description supported as attributed",
+      "evidence": "The two gazettes confirm the military MBE. The Ministry-hosted citation attributes the award to Stanley’s contribution and describes weather-related restrictions on air support.",
+      "sources": [
+        "NZG",
+        "LG",
+        "SC"
+      ],
+      "remaining": "The gazette notices do not reproduce the detailed operational citation. Neither its factual assertions nor original signed recommendation are independently verified by the award notices."
+    }
+  ],
+  "open_lead": {
+    "source": "CDEC",
+    "reference": "F034600130787; CDEC Bulletin 1092; log 09-2123-66",
+    "scope": "Collection digitization is confirmed; exact item has not been retrieved."
+  }
+}
