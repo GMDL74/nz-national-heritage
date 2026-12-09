@@ -1,0 +1,5 @@
+# Visual expansion — 9 December 2026
+
+Owner-requested visual expansion, PR #99. The preparation workflow (48266059124) retrieved 13 candidate images. Eleven were selected following visual and source metadata review; two reverse-side views were excluded. Integration workflow 48266733562 succeeded, producing commit d58b5d0faa4a62213e6fcbe79d4f43ba221e7d4e. The collection index contains 13 distinct cover images and the visual archive contains 22 entries. The new assets are hosted locally as JPEG and responsive WebP, with source references, licences, derivative notes and checksums. No new historical record claims or institutional endorsements are made.
+
+The integration job ran the existing Python public archive validator and Node search tests successfully. Separate pull-request workflows reported action_required without executing jobs on the automation-authored commit. Full pull-request checks and live Pages verification remain release gates; do not bypass them. This is a website visual update, not a new historical dataset release. AI-assisted image selection and verification, subject to correction through the published procedure.
