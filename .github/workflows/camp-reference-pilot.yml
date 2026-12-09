@@ -1,10 +1,10 @@
 name: Institutional captivity reference pilot
 on:
   pull_request:
-    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.1.json','.github/workflows/camp-reference-pilot.yml']
+    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.3.json','docs/camp-reference-pilot-v1.1.json','.github/workflows/camp-reference-pilot.yml']
   push:
-    branches: [heritage/v3-camp-reference-pilot, heritage/v3-camp-locality-evidence, heritage/v3-camp-reference-v12]
-    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','.github/workflows/camp-reference-pilot.yml']
+    branches: [heritage/v3-camp-reference-pilot, heritage/v3-camp-locality-evidence, heritage/v3-camp-reference-v12, heritage/v3-camp-reference-v13]
+    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.3.json','.github/workflows/camp-reference-pilot.yml']
 permissions:
   contents: read
 jobs:
@@ -24,6 +24,20 @@ jobs:
           d=json.loads(Path('docs/camp-reference-pilot-v1.2.json').read_text())
           old=json.loads(Path('docs/camp-reference-pilot-v1.1.json').read_text())
           assert d['entries'][:6]==old['entries']
+          newer=json.loads(Path('docs/camp-reference-pilot-v1.3.json').read_text())
+          assert newer['entries'][:12]==d['entries']
+          assert len(newer['entries'])==18
+          for entry in newer['entries'][12:]:
+              assert len({src['url'].split('/')[2] for src in entry['sources']})>=2
+              assert all(src['url'].startswith('https://') and src['locator'] for src in entry['sources'])
+          newidx={}
+          for entry in newer['entries']:
+              for alias in entry['candidate_codes']:
+                  newidx.setdefault(code_key(alias),set()).add(entry['id'])
+          assert newidx[code_key('VIII-B')]=={'lamsdorf','teschen'}
+          assert newidx[code_key('XVIII-C')]=={'markt-pongau'}
+          assert newidx[code_key('IX-B')]=={'bad-orb'}
+          assert all(code_key(x) not in newidx for x in ['317','OFLAG XII-A','LAZARETT IX-B','LUFT III','XI-D','321','357'])
           idx={}
           for e in d['entries']:
               for alias in e['candidate_codes']:
@@ -61,4 +75,8 @@ jobs:
           python3 tools/match_camp_reference_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/v12-repeat.json" --v12
           cmp "$tmp/v12.json" "$tmp/v12-repeat.json"
           test "$(stat -c '%a' "$tmp/v12.json")" = 600
-          echo "PASS: both expanded catalogue versions reproduced; no private artifacts uploaded."
+          python3 tools/match_camp_reference_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/v13.json" --v13
+          python3 tools/match_camp_reference_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/v13-repeat.json" --v13
+          cmp "$tmp/v13.json" "$tmp/v13-repeat.json"
+          test "$(stat -c '%a' "$tmp/v13.json")" = 600
+          echo "PASS: all expanded catalogue versions reproduced; no private artifacts uploaded."
