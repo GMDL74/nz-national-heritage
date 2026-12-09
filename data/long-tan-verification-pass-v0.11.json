@@ -1,0 +1,79 @@
+{
+  "version": "0.11",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted inspection of digitised official Gazette extracted text, compiled veterans list, published eulogy and institutional Korean War chronology. Gazette page-image retrieval failed. Original register labels retained; specific award facts verified separately from citation wording and service chronology.",
+  "sources": [
+    {
+      "id": "GZ",
+      "title": "New Zealand Gazette, no. 38, 23 June 1966, p. 1000",
+      "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1966/1966%20ISSUE%20038.pdf#page=12",
+      "scope": "Contemporary official honours list, extracted text inspected on PDF page index 11. Page-image retrieval attempted and failed."
+    },
+    {
+      "id": "VR",
+      "title": "Manatū Taonga, Vietnam Veterans List",
+      "url": "https://vietnamwar.govt.nz/resources/veterans-list?field_service_number_value=&field_surname_value=G&field_unit_target_id=All&order=field_service_number&sort=asc",
+      "scope": "Pay-record-derived compiled list confirms Giles's name and rank. Individual detail page retrieval failed."
+    },
+    {
+      "id": "RA",
+      "title": "Royal Australian Artillery Historical Company, William Frederick Giles, BEM",
+      "url": "https://www.artilleryhistory.org/gunners_past_and_present/obituaries/obituaries_g/giles_william_frederick.html",
+      "scope": "Published eulogy by Brian Meyer and reproduced citation, text inspected. Not independent of S228 print version."
+    },
+    {
+      "id": "KH",
+      "title": "Manatū Taonga, Kayforce joins the conflict",
+      "url": "https://nzhistory.govt.nz/war/korean-war/fifth-phase-offensive",
+      "scope": "Institutional chronology of the battle of Kap’yong, April 1951."
+    },
+    {
+      "id": "UN",
+      "title": "Manatū Taonga, Vietnam Veterans List unit notes",
+      "url": "https://vietnamwar.govt.nz/unit-notes-vietnam-veterans-list",
+      "scope": "Previously inspected compiled unit notes, 161 Battery commander list."
+    },
+    {
+      "id": "DI",
+      "title": "Australian War Memorial, alternative catalogue locator for AWM95 7/6/5",
+      "url": "https://www.awm.gov.au/collection/AWM95%3A7%3A6%3A5",
+      "scope": "Indexed institutional description confirms 208-page official record RCDIG1030311; direct catalogue and PDF retrieval unsuccessful."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL303",
+      "assessment": "Award and pre-battle chronology verified in contemporary official record",
+      "evidence": "The 23 June 1966 New Zealand Gazette lists Sergeant William Frederick Giles, Royal New Zealand Artillery (Regular Force), serving in South Vietnam, under the military British Empire Medal honours. The award therefore predates Long Tan. The published eulogy reproduces a citation praising his professional competence and leadership.",
+      "sources": [
+        "GZ",
+        "RA"
+      ],
+      "remaining": "The gazette establishes the award, rank and service affiliation, not the detailed citation wording. The reproduced citation is not a separately inspected signed original; page-image retrieval failed."
+    },
+    {
+      "claim_id": "CL302",
+      "assessment": "Rank and affiliation strengthened; source date error explicitly resolved",
+      "evidence": "The gazette and pay-record-derived veterans list support Giles's rank and Vietnam service. The eulogy identifies his survey appointment and earlier military service. Its April 1950 date for Kap’yong is wrong: the Ministry's Korean War history places the battle in April 1951.",
+      "sources": [
+        "GZ",
+        "VR",
+        "RA",
+        "KH"
+      ],
+      "remaining": "Individual Korean and Vietnam service records not inspected. Do not treat the institutional battle chronology as proof of Giles's individual presence or duties."
+    },
+    {
+      "claim_id": "CL309",
+      "assessment": "Kenning's rank and prior service verified; changeover date remains qualified",
+      "evidence": "The June 1966 gazette names Major Donald Richard Kenning, Royal New Zealand Artillery (Regular Force), serving in South Vietnam, as an MBE recipient. This independently establishes his rank, affiliation and award before the Honnor appointment date in the compiled unit notes.",
+      "sources": [
+        "GZ",
+        "UN"
+      ],
+      "remaining": "The honours notice is not a battery appointment order and does not independently establish the 15 July handover."
+    }
+  ],
+  "access_note": "Alternative AWM catalogue locator confirmed in indexed text. Direct page and bundled PDF retrieval failed; no diary contents examined."
+}
