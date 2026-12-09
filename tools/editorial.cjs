@@ -41,6 +41,7 @@ function figure(p,prefix,mode='standard'){
 // Contextual collection cards use already-registered visuals and explicit limits.
 function contextualCard(p,prefix,note,link){
  let h=figure(p,prefix,'card').replace('editorial-figure editorial-portrait editorial-card','editorial-figure editorial-card editorial-portrait');
+ if(p.height===p.width)h=h.replace('class="editorial-figure editorial-card"','class="editorial-figure editorial-card editorial-portrait"');
  const caption='<strong>'+e(p.title)+'</strong>';
  if(!h.includes(caption)||!h.includes('</figcaption>'))throw Error('Missing contextual visual caption');
  return h.replace(caption,()=>caption+'<p>'+e(p.caption)+'</p>').replace('</figcaption>',()=>'<p>'+e(note)+(link?' <a href="'+e(link[0])+'">'+e(link[1])+'</a>.':'')+'</p></figcaption>');
