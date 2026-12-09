@@ -1,0 +1,130 @@
+{
+  "version": "0.18",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted review of public institutional catalogue descriptions and bibliographic metadata. Document image and PDF retrieval failed; no new original document contents verified. Original register classifications retained. Archival pathways are not claim verification.",
+  "sources": [
+    {
+      "id": "H",
+      "title": "AWM chronological guide: Vietnam War official historians’ records",
+      "url": "https://www.awm.gov.au/get-involved/donations-bequests/findingaids/chronological-guide/vietnam",
+      "scope": "Guide identifies AWM257 as McNeill and Ekins research records; individual interview file not located."
+    },
+    {
+      "id": "M",
+      "title": "AWM, Ian Graham McNeill biography",
+      "url": "https://www.awm.gov.au/collection/P60088",
+      "scope": "Institutional biography describing his official history research; not the underlying interviews."
+    },
+    {
+      "id": "D",
+      "title": "AWM P01293.011, 17 June 1988",
+      "url": "https://www.awm.gov.au/collection/C242917",
+      "scope": "Catalogue text inspected; photograph not viewed. Attribution transcribed from catalogue, not visual identification."
+    },
+    {
+      "id": "G",
+      "title": "AWM P01293.008, 17 June 1988",
+      "url": "https://collection.awm.gov.au/C242913",
+      "scope": "Indexed catalogue description inspected; direct retrieval unsuccessful. Same meeting and photographic series as D."
+    },
+    {
+      "id": "T",
+      "title": "AWM Townsend papers, 3DRL/6117",
+      "url": "https://collection.awm.gov.au/C89938",
+      "scope": "Catalogue describes open access and expired copyright of original contents; separate digital reproduction provisions apply."
+    },
+    {
+      "id": "R",
+      "title": "AWM2021.22.144, Townsend official records",
+      "url": "https://collection.awm.gov.au/C2788697",
+      "scope": "120 digitised images listed; catalogue inspected; bundled PDF retrieval failed."
+    },
+    {
+      "id": "N",
+      "title": "AWM2021.22.150, Townsend notebook",
+      "url": "https://www.awm.gov.au/collection/C2792396",
+      "scope": "20 digitised images listed; catalogue inspected; bundled PDF retrieval failed."
+    },
+    {
+      "id": "A",
+      "title": "AWM2016.38.179, artillery logbook",
+      "url": "https://www.awm.gov.au/collection/C2142802",
+      "scope": "69 digitised images listed; catalogue inspected; bundled PDF retrieval failed."
+    },
+    {
+      "id": "B",
+      "title": "Victorian Collections, A Soldier Returns, copy 1",
+      "url": "https://victoriancollections.net.au/items/656691e4604a79f689674b24",
+      "scope": "Indexed collection record identifies a held copy; direct page retrieval failed."
+    },
+    {
+      "id": "L",
+      "title": "Google Books, Terry Burstall, A Soldier Returns",
+      "url": "https://books.google.com/books/about/A_Soldier_Returns.html?id=92duAAAAMAAJ",
+      "scope": "Bibliographic record gives UQP, 1990, 215 pages; no relevant full pages available."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL142",
+      "assessment": "Additional archival provenance and a catalogue naming discrepancy",
+      "evidence": "Two descriptions from the same 17 June 1988 photographic series identify Nguyễn Văn Kiềm and Nguyễn Đức Thu as participants in a meeting with official historian Ian McNeill. They differ in the rendering of the name of the then-current D445 commander (Minh versus Binh). The AWM guide identifies series AWM257 as the historian’s research papers, offering a specific route towards locating underlying interviews.",
+      "sources": [
+        "D",
+        "G",
+        "H",
+        "M"
+      ],
+      "remaining": "The captions share a source lineage and do not independently settle the 1966 command dispute. Neither photograph nor interview transcript inspected; no identity inferred from appearance."
+    },
+    {
+      "claim_id": "CL145",
+      "assessment": "Original reporting collection identified",
+      "evidence": "The catalogue for Townsend’s papers identifies two dated after-action reports, 7 September and 2 November 1966, and a draft. AWM2021.22.144 has 120 digitised images. These are distinct potential documentary witnesses whose contents must be compared before resolving disputed interpretations.",
+      "sources": [
+        "T",
+        "R",
+        "H"
+      ],
+      "remaining": "No report page retrieved or inspected. No finding about what the reports conclude or about opposing force intentions is made."
+    },
+    {
+      "claim_id": "CL169",
+      "assessment": "Contemporary records located for future comparison",
+      "evidence": "The Townsend collection includes a digitised contemporary notebook and artillery logbook, with 20 and 69 images respectively. The archive locators identify potential records for checking the provenance of later histories.",
+      "sources": [
+        "T",
+        "N",
+        "A"
+      ],
+      "remaining": "Catalogues only; all bundled PDF retrieval attempts failed. The records’ contents and relevance to the specific claim are not established."
+    },
+    {
+      "claim_id": "CL319",
+      "assessment": "Institutional book-holding pathway established",
+      "evidence": "Victorian Collections lists a held copy of Burstall’s A Soldier Returns. The bibliographic record identifies the 1990 University of Queensland Press publication with 215 pages. Together they identify a lawful route to examine the previously cited pages.",
+      "sources": [
+        "B",
+        "L"
+      ],
+      "remaining": "Pages 141–142 and original interview have not been examined; no new biographical facts are accepted."
+    },
+    {
+      "claim_id": "CL320",
+      "assessment": "Exact edition and lawful access pathway strengthened",
+      "evidence": "The same holding and bibliographic records establish a route to consult the relevant 1990 edition rather than relying on a third-party reproduction.",
+      "sources": [
+        "B",
+        "L"
+      ],
+      "remaining": "Pages 141–143 and underlying account remain unexamined; existing public wording retained."
+    }
+  ],
+  "archive_summary": {
+    "collection": "3DRL/6117",
+    "digitised_image_count": 209,
+    "document_images_examined": 0,
+    "scope": "Three catalogue-listed files, not an exhaustive count of all archive holdings. Original contents copyright expired; digital reproduction provisions distinct."
+  }
+}
