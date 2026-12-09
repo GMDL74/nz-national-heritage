@@ -307,6 +307,18 @@ def files():
         reader=csv.DictReader(f)
         require(reader.fieldnames==fields and list(reader)==entries,'Long Tan CSV/JSON mismatch')
     names.update([stem+'.json',stem+'.csv'])
+    # Long Tan bibliography: exact public metadata candidate; no private source text.
+    stem='data/long-tan-source-catalogue-v0.3'
+    require(hashlib.sha256((ROOT/(stem+'.csv')).read_bytes()).hexdigest()=='f8a97e4fea4df49aacaef83d3c6b18a664789f05f897d57e2ce350b0dcf29d3c','Long Tan bibliography CSV differs from reviewed candidate')
+    require(hashlib.sha256((ROOT/(stem+'.json')).read_bytes()).hexdigest()=='c4f6e4adc3f47b3404087610161d6988b406b94a1338a20f0567217bf215d7ba','Long Tan bibliography JSON differs from reviewed candidate')
+    bibliography=read(stem+'.json')
+    require(bibliography['classification']=='Bibliographic references only; not verified historical findings' and bibliography['included']==352 and bibliography['registered']==364 and bibliography['withheld']==12,'Long Tan bibliography classification or counts changed')
+    refs=bibliography['records']
+    require(len(refs)==352 and len({r['source_id'] for r in refs})==352,'Duplicate or missing Long Tan bibliography identifiers')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.DictReader(f)
+        require(reader.fieldnames==['source_id','creator','title','publication','url','access'] and list(reader)==refs,'Long Tan bibliography CSV/JSON mismatch')
+    names.update([stem+'.csv',stem+'.json'])
     payload={}
     for p in sorted(names):
         target=ROOT/p
