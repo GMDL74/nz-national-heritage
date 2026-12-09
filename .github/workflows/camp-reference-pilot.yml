@@ -1,10 +1,10 @@
 name: Institutional captivity reference pilot
 on:
   pull_request:
-    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.1.json','.github/workflows/camp-reference-pilot.yml']
+    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.1.json','.github/workflows/camp-reference-pilot.yml']
   push:
-    branches: [heritage/v3-camp-reference-pilot, heritage/v3-camp-locality-evidence]
-    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','.github/workflows/camp-reference-pilot.yml']
+    branches: [heritage/v3-camp-reference-pilot, heritage/v3-camp-locality-evidence, heritage/v3-camp-reference-v12]
+    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','.github/workflows/camp-reference-pilot.yml']
 permissions:
   contents: read
 jobs:
@@ -18,7 +18,22 @@ jobs:
       - name: Test code formatting safeguards
         run: |
           PYTHONPATH=tools python3 - <<'PY'
-          from match_camp_reference_candidates import code_key
+          from match_camp_reference_candidates import code_key, match
+          import json
+          from pathlib import Path
+          d=json.loads(Path('docs/camp-reference-pilot-v1.2.json').read_text())
+          old=json.loads(Path('docs/camp-reference-pilot-v1.1.json').read_text())
+          assert d['entries'][:6]==old['entries']
+          idx={}
+          for e in d['entries']:
+              for alias in e['candidate_codes']:
+                  idx.setdefault(code_key(alias),set()).add(e['id'])
+          assert idx[code_key('VIII-B')]=={'lamsdorf','teschen'}
+          assert idx[code_key('VIII-C')]=={'zagan'}
+          assert code_key('LUFT III') not in idx
+          assert idx[code_key('XI-B')]=={'fallingbostel'}
+          assert all(code_key(x) not in idx for x in ['XI-D','321','357'])
+          assert all(len({s['url'].split('/')[2] for s in e['sources']})>=2 for e in d['entries'][6:])
           assert code_key('VIII-B') == code_key('VIII B')
           assert code_key('VIII-B') != code_key('8B')
           assert code_key('344') != code_key('0344')
@@ -42,4 +57,8 @@ jobs:
           python3 tools/match_camp_reference_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/repeat.json" --expanded
           cmp "$tmp/camp.json" "$tmp/repeat.json"
           test "$(stat -c '%a' "$tmp/camp.json")" = 600
-          echo "PASS: reproducible institutional camp references; no private artifacts uploaded."
+          python3 tools/match_camp_reference_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/v12.json" --v12
+          python3 tools/match_camp_reference_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/v12-repeat.json" --v12
+          cmp "$tmp/v12.json" "$tmp/v12-repeat.json"
+          test "$(stat -c '%a' "$tmp/v12.json")" = 600
+          echo "PASS: both expanded catalogue versions reproduced; no private artifacts uploaded."
