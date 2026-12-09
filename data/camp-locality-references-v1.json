@@ -1,0 +1,137 @@
+{
+  "classification": "Institutional historical locality references, not verified individual captivity locations or surveyed camp boundaries",
+  "version": "1.0.0",
+  "review_date": "2026-12-09",
+  "entries": [
+    {
+      "id": "lamsdorf",
+      "camp": "Stalag VIII-B / 344",
+      "locality": "Łambinowice (Lamsdorf), Poland",
+      "scope": "Renumbering and changing camp boundaries require date-specific interpretation. VIII-B alone does not distinguish Lamsdorf from Teschen.",
+      "sources": [
+        {
+          "provider": "Australian War Memorial",
+          "url": "https://www.awm.gov.au/collection/C1244835",
+          "locator": "Catalogue narrative: 1943 renumbering"
+        },
+        {
+          "provider": "Central Museum of Prisoners of War",
+          "url": "https://www.cmjw.pl/en/wystawy1/wystawy-stale/",
+          "locator": "Permanent exhibitions: former VIII B (344) camp area"
+        }
+      ],
+      "coordinate": null,
+      "individual_associations": 0
+    },
+    {
+      "id": "moosburg",
+      "camp": "Stalag VII-A",
+      "locality": "Moosburg an der Isar, Germany",
+      "scope": "Municipal historical context and the 31 December 1944 American POW and civilian internee list support the locality, not a surveyed camp footprint or individual New Zealand prisoner location.",
+      "sources": [
+        {
+          "provider": "City of Moosburg",
+          "url": "https://www.moosburg.de/Stalag-Neustadt-Museum",
+          "locator": "Museum account of Stalag VII A and subsequent town development"
+        },
+        {
+          "provider": "National Museum of the United States Air Force",
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground forces camps: Stalag VII A"
+        }
+      ],
+      "coordinate": null,
+      "individual_associations": 0
+    },
+    {
+      "id": "wolfsberg",
+      "camp": "Stalag XVIII-A",
+      "locality": "Wolfsberg, Austria",
+      "scope": "The main camp and outlying work detachments must be distinguished.",
+      "sources": [
+        {
+          "provider": "International Committee of the Red Cross",
+          "url": "https://avarchives.icrc.org/Picture/6865",
+          "locator": "V-P-HIST-01719-01; main camp location in description"
+        },
+        {
+          "provider": "International Committee of the Red Cross",
+          "url": "https://avarchives.icrc.org/Picture/6859",
+          "locator": "V-P-HIST-01718-02; visit dated 22 October 1941"
+        },
+        {
+          "provider": "National Museum of the United States Air Force",
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground forces camps: Stalag XVIII A (spelling variant Wolfberg)"
+        }
+      ],
+      "coordinate": null,
+      "individual_associations": 0
+    },
+    {
+      "id": "hohenfels",
+      "camp": "Stalag 383",
+      "locality": "Hohenfels, Bavaria, Germany",
+      "scope": "Camp locality in the institutional records; no exact boundary or prisoner movement is established.",
+      "sources": [
+        {
+          "provider": "International Committee of the Red Cross",
+          "url": "https://avarchives.icrc.org/Picture/7178",
+          "locator": "V-P-HIST-01798-35, August 1944 catalogue caption"
+        },
+        {
+          "provider": "National Museum of the United States Air Force",
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground forces camps: Stalag 383"
+        }
+      ],
+      "coordinate": null,
+      "individual_associations": 0
+    },
+    {
+      "id": "hammelburg",
+      "camp": "Stalag XIII-C",
+      "locality": "Hammelburg, Germany",
+      "scope": "References concern the camp locality, not all subsidiary accommodations.",
+      "sources": [
+        {
+          "provider": "International Committee of the Red Cross",
+          "url": "https://avarchives.icrc.org/Picture/25152",
+          "locator": "Catalogue caption: Hammelburg and XIII C"
+        },
+        {
+          "provider": "Australian War Memorial",
+          "url": "https://www.awm.gov.au/collection/C315058",
+          "locator": "P02387.010: prisoners from Stalag XIII-C, photographed at Königshofen"
+        },
+        {
+          "provider": "National Museum of the United States Air Force",
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground forces camps: Stalag XIII C"
+        }
+      ],
+      "coordinate": null,
+      "individual_associations": 0
+    },
+    {
+      "id": "teschen",
+      "camp": "Stalag VIII-B",
+      "locality": "Teschen (Cieszyn area)",
+      "scope": "VIII-B is listed at Teschen in the 31 December 1944 American POW and civilian internee list. The exact site and modern jurisdiction require separate research; no modern point assigned.",
+      "sources": [
+        {
+          "provider": "National Museum of the United States Air Force",
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground forces camps: Stalag VIII B, dated register"
+        },
+        {
+          "provider": "Australian War Memorial",
+          "url": "https://www.awm.gov.au/collection/C115227",
+          "locator": "Blanket catalogue: Stalag 8B at Teschen"
+        }
+      ],
+      "coordinate": null,
+      "individual_associations": 0
+    }
+  ]
+}
