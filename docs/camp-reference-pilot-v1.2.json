@@ -1,0 +1,271 @@
+{
+  "classification": "Institutional camp reference leads, not verified individual captivity locations",
+  "version": "1.2.0",
+  "entries": [
+    {
+      "id": "lamsdorf",
+      "camp": "Stalag VIII-B / 344",
+      "locality": "Lamsdorf",
+      "country_today": "Poland",
+      "candidate_codes": [
+        "VIII-B",
+        "344",
+        "8B"
+      ],
+      "scope": "Renumbering and changing camp boundaries require date-specific interpretation. VIII-B alone does not distinguish Lamsdorf from Teschen.",
+      "sources": [
+        {
+          "url": "https://www.awm.gov.au/collection/C1244835",
+          "locator": "Catalogue narrative: 1943 renumbering"
+        },
+        {
+          "url": "https://www.cmjw.pl/en/wystawy1/wystawy-stale/",
+          "locator": "Permanent exhibitions: former VIII B (344) camp area"
+        }
+      ]
+    },
+    {
+      "id": "moosburg",
+      "camp": "Stalag VII-A",
+      "locality": "Moosburg",
+      "country_today": "Germany",
+      "candidate_codes": [
+        "VII-A",
+        "7A"
+      ],
+      "scope": "Municipal historical context and the 31 December 1944 American POW and civilian internee list support the locality, not a surveyed camp footprint or individual New Zealand prisoner location.",
+      "sources": [
+        {
+          "url": "https://www.moosburg.de/Stalag-Neustadt-Museum",
+          "locator": "Museum account of Stalag VII A and subsequent town development"
+        },
+        {
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground forces camps: Stalag VII A"
+        }
+      ]
+    },
+    {
+      "id": "wolfsberg",
+      "camp": "Stalag XVIII-A",
+      "locality": "Wolfsberg",
+      "country_today": "Austria",
+      "candidate_codes": [
+        "XVIII-A",
+        "18A"
+      ],
+      "scope": "The main camp and outlying work detachments must be distinguished.",
+      "sources": [
+        {
+          "url": "https://avarchives.icrc.org/Picture/6865",
+          "locator": "V-P-HIST-01719-01; main camp location in description"
+        },
+        {
+          "url": "https://avarchives.icrc.org/Picture/6859",
+          "locator": "V-P-HIST-01718-02; visit dated 22 October 1941"
+        },
+        {
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground forces camps: Stalag XVIII A (spelling variant Wolfberg)"
+        }
+      ]
+    },
+    {
+      "id": "hohenfels",
+      "camp": "Stalag 383",
+      "locality": "Hohenfels",
+      "country_today": "Germany",
+      "candidate_codes": [
+        "383"
+      ],
+      "scope": "Camp locality in the institutional records; no exact boundary or prisoner movement is established.",
+      "sources": [
+        {
+          "url": "https://avarchives.icrc.org/Picture/7178",
+          "locator": "V-P-HIST-01798-35, August 1944 catalogue caption"
+        },
+        {
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground forces camps: Stalag 383"
+        }
+      ]
+    },
+    {
+      "id": "hammelburg",
+      "camp": "Stalag XIII-C",
+      "locality": "Hammelburg",
+      "country_today": "Germany",
+      "candidate_codes": [
+        "XIII-C",
+        "13C"
+      ],
+      "scope": "References concern the camp locality, not all subsidiary accommodations.",
+      "sources": [
+        {
+          "url": "https://avarchives.icrc.org/Picture/25152",
+          "locator": "Catalogue caption: Hammelburg and XIII C"
+        },
+        {
+          "url": "https://www.awm.gov.au/collection/C315058",
+          "locator": "P02387.010: prisoners from Stalag XIII-C, photographed at Königshofen"
+        },
+        {
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground forces camps: Stalag XIII C"
+        }
+      ]
+    },
+    {
+      "id": "teschen",
+      "camp": "Stalag VIII-B",
+      "locality": "Teschen (Cieszyn area)",
+      "country_today": "Exact modern jurisdiction unreviewed",
+      "candidate_codes": [
+        "VIII-B",
+        "8B"
+      ],
+      "scope": "VIII-B is listed at Teschen in the 31 December 1944 American POW and civilian internee list. The exact site and modern jurisdiction require separate research; no modern point assigned.",
+      "sources": [
+        {
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground forces camps: Stalag VIII B, dated register"
+        },
+        {
+          "url": "https://www.awm.gov.au/collection/C115227",
+          "locator": "Blanket catalogue: Stalag 8B at Teschen"
+        }
+      ]
+    },
+    {
+      "id": "muhlberg",
+      "camp": "Stalag IV-B",
+      "locality": "Mühlberg",
+      "country_today": "Germany",
+      "candidate_codes": [
+        "IV-B",
+        "4B"
+      ],
+      "scope": "Main camp vicinity; AWM historical regional wording is not a current administrative boundary.",
+      "sources": [
+        {
+          "url": "https://www.awm.gov.au/collection/C1163350",
+          "locator": "P04935.001; catalogue description and place field"
+        },
+        {
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground-force camps, American POW and civilian internee list as of 31 December 1944: Stalag IV-B"
+        }
+      ]
+    },
+    {
+      "id": "torun",
+      "camp": "Stalag XX-A",
+      "locality": "Toruń (Thorn)",
+      "country_today": "Poland",
+      "candidate_codes": [
+        "XX-A",
+        "20A"
+      ],
+      "scope": "Fort complexes and date-specific designations; no equivalence to 357 inferred.",
+      "sources": [
+        {
+          "url": "https://www.awm.gov.au/collection/C1259796",
+          "locator": "P09391.004; place field, caption, 1941–1945"
+        },
+        {
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground-force camps, American POW and civilian internee list as of 31 December 1944: Stalag XX-A"
+        }
+      ]
+    },
+    {
+      "id": "bad-sulza",
+      "camp": "Stalag IX-C",
+      "locality": "Bad Sulza",
+      "country_today": "Germany",
+      "candidate_codes": [
+        "IX-C",
+        "9C"
+      ],
+      "scope": "Keep hospital and work-detachment designations distinct.",
+      "sources": [
+        {
+          "url": "https://avarchives.icrc.org/Picture/6802",
+          "locator": "V-P-HIST-01705-06; caption, 7 August 1940"
+        },
+        {
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground-force camps, American POW and civilian internee list as of 31 December 1944: Stalag IX-C"
+        }
+      ]
+    },
+    {
+      "id": "kaisersteinbruch",
+      "camp": "Stalag XVII-A",
+      "locality": "Kaisersteinbruch",
+      "country_today": "Austria",
+      "candidate_codes": [
+        "XVII-A",
+        "17A"
+      ],
+      "scope": "Main camp, cemetery and work detachments are distinct geographical features.",
+      "sources": [
+        {
+          "url": "https://gams.uni-graz.at/archive/objects/o:derla.bur/methods/sdef:GML/get?locale=de",
+          "locator": "DERLA Burgenland memorial catalogue; Kaisersteinbruch/Sommerein camp cemetery historical context"
+        },
+        {
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground-force camps, American POW and civilian internee list as of 31 December 1944: Stalag XVII-A"
+        }
+      ]
+    },
+    {
+      "id": "zagan",
+      "camp": "Stalag VIII-C",
+      "locality": "Żagań (Sagan)",
+      "country_today": "Poland",
+      "candidate_codes": [
+        "VIII-C",
+        "8C"
+      ],
+      "scope": "Ground-force camp VIII-C is distinct from Stalag Luft III; the dated US list uses historical locality wording.",
+      "sources": [
+        {
+          "url": "https://muzeum.zagan.pl/obozy-jenieckie/",
+          "locator": "Museum historical sections for Stalag VIII C and Stalag Luft 3"
+        },
+        {
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground-force camps, American POW and civilian internee list as of 31 December 1944: Stalag VIII-C"
+        }
+      ]
+    },
+    {
+      "id": "fallingbostel",
+      "camp": "Stalag XI-B",
+      "locality": "Fallingbostel",
+      "country_today": "Germany",
+      "candidate_codes": [
+        "XI-B",
+        "11B"
+      ],
+      "scope": "XI-D/321 became a branch in 1942; this does not establish identical camp identity or equivalence to 357.",
+      "sources": [
+        {
+          "url": "https://www.gedenkstaettenfoerderung.de/en/our-work/research-documentation/pow-camps",
+          "locator": "XI B Fallingbostel and XI D (321) Oerbke sections"
+        },
+        {
+          "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+          "locator": "Ground-force camps, American POW and civilian internee list as of 31 December 1944: Stalag XI-B"
+        }
+      ]
+    }
+  ],
+  "research_guides": [
+    "https://www.awm.gov.au/research/guide/pow-ww2-europe",
+    "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/british-prisoners-second-world-war-korean-war/"
+  ],
+  "reuse": "AI-assisted camp-level candidate reference notes and source links only; no copied archival text or imagery. New entries cross-checked against directly accessible institutional pages on 2026-12-09. No individual locations or coordinates approved."
+}
