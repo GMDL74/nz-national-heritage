@@ -385,6 +385,13 @@ def files():
     require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing fifth pass scope')
     require(all(r['limit'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['people']),'Missing personnel scope')
     names.add(followup_path)
+    # Long Tan sixth verification ledger: contemporary Gazette evidence.
+    followup_path='data/long-tan-verification-pass-v0.11.json'
+    followup=read(followup_path)
+    require(followup['version']=='0.11' and followup['research_credit']=='Gary Mitchell' and len(followup['records'])==3 and {r['claim_id'] for r in followup['records']}=={'CL303','CL302','CL309'},'Unexpected sixth Long Tan ledger')
+    require(len(followup['sources'])==6 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid sixth pass sources')
+    require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing sixth pass scope')
+    names.add(followup_path)
     payload={}
     for p in sorted(names):
         target=ROOT/p
