@@ -1,0 +1,147 @@
+{
+  "version": "0.10",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted institutional source comparison. Graham award PDF extracted text inspected, screenshot unsuccessful; other records inspected as published text. No underlying photographs, service files or contemporary signed award instrument inspected. Original register classifications retained.",
+  "sources": [
+    {
+      "id": "G",
+      "url": "https://vietnamwar.govt.nz/sites/default/files/documents/honours-awards/graham-gcss.pdf",
+      "title": "Tasman Alexander Graham — Cross of Gallantry with Silver Star",
+      "scope": "Published award record, extracted text inspected; screenshot retrieval failed. Retrospective explanation attributed to Harry Honnor, not contemporary citation."
+    },
+    {
+      "id": "GN",
+      "url": "https://vietnamwar.govt.nz/veteran/bdr-tasman-alexander-graham",
+      "title": "Tasman Alexander Graham — veteran record",
+      "scope": "Published nominal roll; two tours and decoration."
+    },
+    {
+      "id": "D",
+      "url": "https://vietnamwar.govt.nz/memory/australian-military-forces-pocketbook",
+      "title": "Australian Military Forces Pocketbook",
+      "scope": "Ministry editorial article and quotation from Ian McGibbon, New Zealand's Vietnam War, p. 154; book page not separately inspected."
+    },
+    {
+      "id": "DN",
+      "url": "https://vietnamwar.govt.nz/resources/veterans-list?field_service_number_value=&field_surname_value=&field_unit_target_id=All&order=field_surname&page=19&sort=asc",
+      "title": "Vietnam Veterans List — Deacon",
+      "scope": "Compiled roll listing full name; association with Ken Deacon is a name comparison, not service-file verification."
+    },
+    {
+      "id": "T",
+      "url": "https://vietnamwar.govt.nz/photo/terry-hughes",
+      "title": "Terry Hughes",
+      "scope": "Editorial photograph caption inspected; photograph not independently examined. Visitor comments not used."
+    },
+    {
+      "id": "J",
+      "url": "https://vietnamwar.govt.nz/photo/john-gosney",
+      "title": "John Gosney",
+      "scope": "Editorial photograph caption inspected; photograph not independently examined."
+    },
+    {
+      "id": "R",
+      "url": "https://vietnamwar.govt.nz/unit/534?page=2",
+      "title": "161 Battery attachments veterans list",
+      "scope": "Compiled unit roster confirms Gosney's full name and listed rank; dates not inferred."
+    },
+    {
+      "id": "S",
+      "url": "https://vietnamwar.govt.nz/veteran/gnr-william-grover-cutlitt-subrizsky",
+      "title": "William Grover Cutlitt Subrizsky",
+      "scope": "Published veteran biography; heading and narrative spellings differ. Collective support description does not establish individual duty."
+    },
+    {
+      "id": "L",
+      "url": "https://vietnamwar.govt.nz/memory/long-tan",
+      "title": "Long Tan",
+      "scope": "Institutional historical synthesis."
+    },
+    {
+      "id": "O",
+      "url": "https://vietnamwar.govt.nz/ground-operations-no-front-line",
+      "title": "Ground Operations — No Front Line",
+      "scope": "Institutional overview identifies Terence Hughes and his crew leadership in 1966."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL05",
+      "assessment": "Named personnel and collective support evidence expanded",
+      "evidence": "The Graham award explanation attributed to Honnor, the published Subrizsky biography and the Ministry pocketbook article provide further evidence of collective battery support and named personnel.",
+      "sources": [
+        "G",
+        "S",
+        "D"
+      ],
+      "remaining": "These do not supply a complete duty roster or establish individual clerical and driving assignments."
+    },
+    {
+      "claim_id": "CL293",
+      "assessment": "Collective contribution corroborated in published accounts",
+      "evidence": "The Graham award explanation and Subrizsky biography describe broad participation among battery personnel, supporting the Ministry's account of logistical contributions.",
+      "sources": [
+        "G",
+        "S",
+        "L"
+      ],
+      "remaining": "Source independence is not established; do not infer individual assignments or a complete roll."
+    },
+    {
+      "claim_id": "CL83",
+      "assessment": "Relocation and operational control distinguished",
+      "evidence": "The Subrizsky biography describes relocation in May 1966 and subsequent incorporation into the Australian task force, consistent with the earlier distinction between movement and operational control.",
+      "sources": [
+        "S"
+      ],
+      "remaining": "The exact date discrepancy recorded in pass 3 remains unresolved; contemporary orders or scans not inspected."
+    }
+  ],
+  "people": [
+    {
+      "name": "Tasman Alexander Graham",
+      "evidence": "The Ministry-hosted award record dates his South Vietnamese Cross of Gallantry with Silver Star to 21 August 1966. Honnor's retrospective account identifies Graham as the battery representative selected for his leadership at Long Tan. His nominal roll lists two Vietnam tours.",
+      "sources": [
+        "G",
+        "GN"
+      ],
+      "limit": "No contemporary citation was presented according to the award account. The published explanation is retrospective; not a signed contemporary award instrument."
+    },
+    {
+      "name": "Ken Deacon (probable nominal-roll match: Kenneth Milton Deacon)",
+      "evidence": "The Ministry pocketbook article places Ken Deacon with 161 Battery from July 1965 to November 1966, and cites McGibbon concerning his command-post work at Long Tan. The compiled roll lists Kenneth Milton Deacon.",
+      "sources": [
+        "D",
+        "DN"
+      ],
+      "limit": "Full-name match is provisional pending individual service evidence. The quoted book page was not separately examined."
+    },
+    {
+      "name": "Staff Sergeant Steve Day",
+      "evidence": "The Ministry pocketbook article cites McGibbon and identifies Steve Day in its account of the severe weather affecting the battery.",
+      "sources": [
+        "D"
+      ],
+      "limit": "Full name and precise appointment not established. No private medical details or original service records included."
+    },
+    {
+      "name": "Terry (Terence) Hughes",
+      "evidence": "The Ministry photograph caption places Hughes with 161 Battery at Nui Dat during Long Tan, and the institutional operations overview identifies Terence Hughes as a crew leader in 1966.",
+      "sources": [
+        "T",
+        "O"
+      ],
+      "limit": "Published caption and overview, not an inspected contemporary duty roster or photograph."
+    },
+    {
+      "name": "John Ernest Gosney",
+      "evidence": "The Ministry photo caption identifies John Gosney as attached to 161 Battery at Nui Dat during Long Tan. The battery attachments roll lists Lance Corporal John Ernest Gosney.",
+      "sources": [
+        "J",
+        "R"
+      ],
+      "limit": "Name association supported by both institutional listings; precise duties and individual service file unexamined."
+    }
+  ]
+}
