@@ -1,0 +1,68 @@
+{
+  "version": "0.1",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted bounded public summaries, Batch 104; selected institutional sources rechecked; not independent peer review",
+  "rights": "Original factual paraphrases only; no third-party media or quoted text",
+  "records": [
+    {
+      "id": "LT-001",
+      "claims": "CL02",
+      "subject": "Battle of Long Tan",
+      "date": "1966-08-18",
+      "summary": "Australian infantry and New Zealand personnel served together in the Battle of Long Tan in South Vietnam.",
+      "source": "https://vietnamwar.govt.nz/memory/long-tan",
+      "source_id": "S03",
+      "scope": "Institutional account; opposing force strength is disputed."
+    },
+    {
+      "id": "LT-002",
+      "claims": "CL04;CL183;CL288",
+      "subject": "Maurice Stanley; Murray Broomhall; William Greening Walker",
+      "date": "1966-08-18",
+      "summary": "The Ministry for Culture and Heritage identifies these three men as the New Zealand forward observation party.",
+      "source": "https://vietnamwar.govt.nz/memory/long-tan",
+      "source_id": "S03",
+      "scope": "Institutional history; individual actions and exact contemporary ranks are not independently established here."
+    },
+    {
+      "id": "LT-003",
+      "claims": "CL05;CL293",
+      "subject": "161 Field Battery support personnel",
+      "date": "1966-08-18",
+      "summary": "The Ministry describes drivers and clerks helping the battery sustain its work during the battle.",
+      "source": "https://vietnamwar.govt.nz/memory/long-tan",
+      "source_id": "S03",
+      "scope": "No individual support personnel identified; original duty records not inspected."
+    },
+    {
+      "id": "LT-004",
+      "claims": "CL289",
+      "subject": "New Zealand, Australian and United States artillery",
+      "date": "1966-08-18",
+      "summary": "The official New Zealand account identifies artillery support from all three allied countries.",
+      "source": "https://vietnamwar.govt.nz/memory/long-tan",
+      "source_id": "S03",
+      "scope": "Institutional account; original artillery records not inspected."
+    },
+    {
+      "id": "LT-005",
+      "claims": "CL286",
+      "subject": "William Greening Walker",
+      "date": "1966-08-18",
+      "summary": "The published Vietnam nominal roll identifies Walker with the Royal New Zealand Armoured Corps and 161 Battery.",
+      "source": "https://vietnamwar.govt.nz/veteran/lcpl-william-greening-walker",
+      "source_id": "S221",
+      "scope": "Compiled nominal roll; original service and pay records not inspected."
+    },
+    {
+      "id": "LT-006",
+      "claims": "CL04;CL286",
+      "subject": "Recognition of the observation party",
+      "date": "",
+      "summary": "The Ministry records Stanley's MBE and Walker's mention in despatches; its honours list identifies all three men for the Australian Unit Citation for Gallantry.",
+      "source": "https://vietnamwar.govt.nz/honours-and-awards",
+      "source_id": "S03;S221; supplemental honours list",
+      "scope": "Published institutional lists; original award instruments not inspected. Recognition occurred after the battle."
+    }
+  ]
+}
