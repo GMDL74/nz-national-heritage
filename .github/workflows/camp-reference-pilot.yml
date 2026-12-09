@@ -1,10 +1,10 @@
 name: Institutional captivity reference pilot
 on:
   pull_request:
-    paths: ['tools/match_camp_reference_candidates.py','tools/prioritise_camp_reference_review.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.3.json','docs/camp-reference-pilot-v1.1.json','.github/workflows/camp-reference-pilot.yml']
+    paths: ['tools/match_camp_reference_candidates.py','tools/prioritise_camp_reference_review.py','tools/screen_dated_camp_register.py','docs/camp-dated-register-screen-v1.json','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.3.json','docs/camp-reference-pilot-v1.1.json','.github/workflows/camp-reference-pilot.yml']
   push:
-    branches: [heritage/v3-camp-reference-pilot, heritage/v3-camp-locality-evidence, heritage/v3-camp-reference-v12, heritage/v3-camp-reference-v13, heritage/v3-camp-priority-review]
-    paths: ['tools/match_camp_reference_candidates.py','tools/prioritise_camp_reference_review.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.3.json','.github/workflows/camp-reference-pilot.yml']
+    branches: [heritage/v3-camp-reference-pilot, heritage/v3-camp-locality-evidence, heritage/v3-camp-reference-v12, heritage/v3-camp-reference-v13, heritage/v3-camp-priority-review, heritage/v3-dated-camp-register]
+    paths: ['tools/match_camp_reference_candidates.py','tools/prioritise_camp_reference_review.py','tools/screen_dated_camp_register.py','docs/camp-dated-register-screen-v1.json','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.3.json','.github/workflows/camp-reference-pilot.yml']
 permissions:
   contents: read
 jobs:
@@ -83,4 +83,8 @@ jobs:
           python3 tools/prioritise_camp_reference_review.py --queue "$tmp/queue.json" --private-output "$tmp/priorities-repeat.json"
           cmp "$tmp/priorities.json" "$tmp/priorities-repeat.json"
           test "$(stat -c '%a' "$tmp/priorities.json")" = 600
-          echo "PASS: all expanded catalogue versions and private priorities reproduced; no private artifacts uploaded."
+          python3 tools/screen_dated_camp_register.py --queue "$tmp/queue.json" --private-output "$tmp/screen.json"
+          python3 tools/screen_dated_camp_register.py --queue "$tmp/queue.json" --private-output "$tmp/screen-repeat.json"
+          cmp "$tmp/screen.json" "$tmp/screen-repeat.json"
+          test "$(stat -c '%a' "$tmp/screen.json")" = 600
+          echo "PASS: dated single-source screening and earlier candidate runs reproduced; no private artifacts uploaded."
