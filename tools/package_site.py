@@ -331,6 +331,20 @@ def files():
         reader=csv.DictReader(f)
         require(reader.fieldnames==['claim_id','topic','register_status','classification','public_source_ids','withheld_source_count','scope','detail_treatment'] and list(reader)==entries,'Long Tan claim topic CSV/JSON mismatch')
     names.update([stem+'.csv',stem+'.json'])
+    # Expanded Long Tan register; preserves existing research descriptions and scope.
+    stem='data/long-tan-research-register-v0.5'
+    require(hashlib.sha256((ROOT/(stem+'.csv')).read_bytes()).hexdigest()=='e95bea4b305921f4679f00d8163404872d9fcbe5c21007076928a23f9c06f18f','Long Tan expanded register differs from preserved candidate')
+    register=read(stem+'.json')
+    require(register['classification']=='Expanded public historical research register; original claim descriptions and qualified evidence scope' and register['version']=='0.5' and register['registered']==508 and register['counts']=={'VERIFIED':55,'QUALIFIED':420,'DISPUTED':33} and register['narrowly_edited_descriptions']==3 and register['without_public_source_links']==8,'Long Tan expanded register metadata changed')
+    entries=register['records']
+    require(len(entries)==508 and len({r['claim_id'] for r in entries})==508,'Missing or duplicate research groups')
+    public_ids={s['source_id'] for s in read('data/long-tan-source-catalogue-v0.3.json')['records']}
+    require(all(re.fullmatch(r'CL[0-9]+',r['claim_id']) and r['classification'] in register['counts'] and all(x in public_ids for x in r['public_source_ids'].split(';') if x) for r in entries),'Unknown public claim or source identifier')
+    require(sum(r['detail_treatment']=='narrow privacy/source edit' for r in entries)==3 and sum(not r['public_source_ids'] for r in entries)==8,'Long Tan register scope counts changed')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.DictReader(f)
+        require(reader.fieldnames==['claim_id','proposition','register_status','classification','public_source_ids','withheld_source_count','scope','detail_treatment'] and list(reader)==entries,'Long Tan expanded register CSV/JSON mismatch')
+    names.update([stem+'.csv',stem+'.json'])
     payload={}
     for p in sorted(names):
         target=ROOT/p
