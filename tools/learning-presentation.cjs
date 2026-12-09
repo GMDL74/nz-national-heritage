@@ -9,7 +9,8 @@ const guides=[
  ['correction-worksheet','Correction and takedown worksheet','Prepare a specific, evidence-linked correction or rights concern.'],
  ["local-history","Local history research guide","Trace a place, building or community using maps, newspapers and local archives."],
  ["civilian-family-history","Civilian family history research guide","Trace family connections using documented identity evidence and privacy-aware research."],
- ["oral-history-care","Ethical oral history research guide","Plan consent-led interviews and preserve testimony without assuming publication rights."]
+ ["oral-history-care","Ethical oral history research guide","Plan consent-led interviews and preserve testimony without assuming publication rights."],
+ ["research-toolkit","National heritage research toolkit","Download blank evidence, search, rights and correction registers for private offline research."]
 ];
 function learningPresentation(out,shell,packs){
  const main=/<main id="main" tabindex="-1">[\s\S]*?<\/main>/;
