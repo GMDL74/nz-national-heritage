@@ -354,6 +354,13 @@ def files():
     require(len(followup['sources'])==13 and all(r['url'].startswith('https://') for r in followup['sources']),'Unexpected verification source catalogue')
     require(all(r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} and r['remaining'] for r in followup['records']),'Missing verification scope or references')
     names.add(review_path)
+    # Long Tan second verification ledger: digital text and citation provenance.
+    followup_path='data/long-tan-verification-pass-v0.7.json'
+    followup=read(followup_path)
+    require(followup['version']=='0.7' and followup['research_credit']=='Gary Mitchell' and len(followup['records'])==4 and {r['claim_id'] for r in followup['records']}=={'CL184','CL186','CL286','CL314'},'Unexpected Long Tan second verification ledger')
+    require(len(followup['sources'])==5 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid digital evidence source')
+    require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing source scope')
+    names.add(followup_path)
     payload={}
     for p in sorted(names):
         target=ROOT/p
