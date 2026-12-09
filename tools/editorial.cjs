@@ -49,30 +49,23 @@ function contextualCard(p,prefix,note,link){
 function insert(h,marker,content){if(!h.includes(marker))throw Error('Missing visual placement '+marker);return h.replace(marker,()=>content+marker);}
 function editorialOutputs(outputs,items,gallery,rows,cols,paths,release,read,variants){
  const all=[...items,...gallery.map(p=>({...p,collections:['antarctic'],records:[],kind:'archival photograph'}))].map(p=>({...p,responsive:variants.get(p.id)})),byId=new Map(all.map(p=>[p.id,p]));
- const hero=byId.get('sixth-contingent-1901'),cover={gallantry:'hardham-1920',antarctic:'scott-base-2006','lost-voices':'sixth-contingent-1901','service-memory':'merchant-navy-1940',photographs:'sixth-contingent-1901','document-recovery':'warner-letter-1915','military-families':'warner-letter-1915',education:'warner-letter-1915','forgotten-conflicts':'korea-service-medal','war-dead':'parnell-korea-memorial',lifesaving:'mount-lifesaving-2008'};
+ const hero=byId.get('sixth-contingent-1901'),cover={gallantry:'crichton-vc',antarctic:'crossing-party-scott-base','lost-voices':'warner-letter-1915','service-memory':'military-group-81949',photographs:'sixth-contingent-1901','document-recovery':'war-contingent-letter','military-families':'whitaker-postcard-1916',education:'historical-classroom','forgotten-conflicts':'bayliss-badge','war-dead':'auckland-cenotaph',lifesaving:'lyall-bay-lifesaving','record-restoration':'waiuku-rolls','oral-history':'korean-veterans-2013'};
  const get=p=>strip(outputs[p]??read(p));
  let h=get('index.html');
  h=h.replace('<aside class="hero-aside">',()=>'<aside class="hero-aside">'+figure(hero,'','hero'));
- for(const [id,pid] of Object.entries(cover)){const pic=byId.get(id==='lost-voices'?'warner-letter-1915':pid);
+ for(const [id,pid] of Object.entries(cover)){const pic=byId.get(pid);
  h=h.replace(/<article class="collection">[\s\S]*?<\/article>/g,a=>a.includes('href="collections/'+id+'.html"')?a.replace('<article class="collection">',()=>'<article class="collection">'+figure(pic,'','card')):a);}
  h=insert(h,'<p><a class="editorial-link" href="exhibitions.html">',begin+'<p class="visual-directory-link"><a href="visual-archive.html">Explore the visual archive</a> — authentic photographs and artwork, with original sources.</p>'+end);
  outputs['index.html']=h;
  h=get('collections.html');
- const waiuku='https://commons.wikimedia.org/wiki/File:Rolls_of_honour,_Waiuku_War_Memorial.jpg',remembrance='https://gg.govt.nz/image-galleries/anzac-day-national-service-2024';
- const contextual={
-  'lost-voices':['warner-letter-1915','An original example of personal correspondence; explore the archive’s other letters and diaries.',null],
-  'record-restoration':['parnell-korea-memorial','Contextual memorial photograph, not evidence of the Waiuku or other reviewed amendments.',[waiuku,'View the Waiuku rolls photograph at its external source']],
-  education:['cumming-british-war-medal','Use the inscription and museum catalogue to practise comparing a material object with documentary evidence.',['https://commons.wikimedia.org/wiki/File:19th_century_classroom,_Auckland_-_0785.jpg','View a 2006 photograph of a historical classroom at its external source']],
-  'oral-history':['korea-service-medal','Context for Korean War recollections; this medal is not linked to an interviewee.',[remembrance,'View the official 2024 national remembrance photo gallery']]
- };
- for(const [id,pid] of Object.entries({...cover,'record-restoration':'parnell-korea-memorial','oral-history':'korea-service-medal'}))h=h.replace(/<article class="collection">[\s\S]*?<\/article>/g,a=>a.includes('href="collections/'+id+'.html"')?a.replace('<article class="collection">',()=>'<article class="collection">'+(contextual[id]?contextualCard(byId.get(contextual[id][0]),'',contextual[id][1],contextual[id][2]):figure(byId.get(pid),'','card'))):a);
+ for(const [id,pid] of Object.entries(cover))h=h.replace(/<article class="collection">[\s\S]*?<\/article>/g,a=>a.includes('href="collections/'+id+'.html"')?a.replace('<article class="collection">',()=>'<article class="collection">'+figure(byId.get(pid),'','card')):a);
  outputs['collections.html']=h;
  for(const [id,pid] of Object.entries(cover)){
   const f='collections/'+id+'.html';h=get(f);
-  const extras=id==='antarctic'?figure(byId.get('cape-hallett-northwind-arneb'),'../','standard'):id==='forgotten-conflicts'?figure(byId.get('parnell-korea-memorial'),'../','standard'):id==='lost-voices'?figure(byId.get('warner-letter-1915'),'../','standard'):'';
+  const extras=id==='antarctic'?figure(byId.get('cape-hallett-northwind-arneb'),'../','standard'):id==='forgotten-conflicts'?figure(byId.get('parnell-korea-memorial'),'../','standard'):id==='lost-voices'?figure(byId.get('sixth-contingent-1901'),'../','standard'):'';
   h=insert(h,'<!-- BEGIN GENERATED COLLECTION RECORDS -->',figure(byId.get(pid),'../','banner')+extras);outputs[f]=h;
  }
- // Source-led features for the two collections without suitable inspected imagery.
+ // Source-led features supplement contextual imagery; evidence remains distinct.
  const evidenceSets={
   'record-restoration':{heading:'Follow a documented correction',note:'The museum’s announcement identifies a planned memorial change; it does not by itself establish which amendment applied. No new correction or institutional acceptance is claimed.',ids:['PR015-010']},
   'oral-history':{heading:'Discover recorded recollections',note:'These are links to published interview descriptions and original host pages. The archive does not reproduce the recordings or claim new consent or transcription.',ids:['PR029-006','PR029-007']}
@@ -81,8 +74,7 @@ function editorialOutputs(outputs,items,gallery,rows,cols,paths,release,read,var
   const f='collections/'+id+'.html',rs=s.ids.map(x=>rows.find(r=>r.id===x&&r.collection===id));
   if(rs.some(r=>!r))throw Error('Missing source-led record '+id);
   const cards=rs.map(r=>'<article class="source-feature"><p class="eyebrow">'+e(r.date_type)+' · '+e(r.date)+'</p><h3><a href="../records/'+e(paths[r.id])+'.html">'+e(r.title)+'</a></h3><p>'+e(r.summary)+'</p><p><a href="'+e(r.sources[0].url)+'">Original institutional source</a> · <a href="../records/'+e(paths[r.id])+'.html">Evidence and verification scope</a></p></article>').join('');
-  const visual=id==='record-restoration'?contextualCard(byId.get('parnell-korea-memorial'),'../','This is contextual imagery of remembrance, not evidence of a particular corrected inscription.',[waiuku,'View the Waiuku rolls photograph at its external source']):contextualCard(byId.get('korea-service-medal'),'../','This object illustrates the Korean War context; it is not linked to the individuals interviewed on this page.',[remembrance,'Official national remembrance photo gallery (external)']);
-  outputs[f]=insert(get(f),'<!-- BEGIN GENERATED COLLECTION RECORDS -->',begin+visual.slice(begin.length,-end.length)+'<section class="source-led-feature"><p class="eyebrow">Source-led feature</p><h2>'+e(s.heading)+'</h2><p>'+e(s.note)+'</p><div class="source-feature-grid">'+cards+'</div></section>'+end);
+  outputs[f]=insert(outputs[f],'<!-- BEGIN GENERATED COLLECTION RECORDS -->',begin+'<section class="source-led-feature"><p class="eyebrow">Source-led feature</p><h2>'+e(s.heading)+'</h2><p>'+e(s.note)+'</p><div class="source-feature-grid">'+cards+'</div></section>'+end);
  }
  const guides='guides/lost-voices-south-african-war.html';h=get(guides);outputs[guides]=insert(h,'<h2>Source-linked examples</h2>',figure(hero,'../','banner'));
  for(const r of rows){
