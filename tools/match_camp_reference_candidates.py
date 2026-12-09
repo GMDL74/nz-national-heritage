@@ -12,7 +12,8 @@ def match(queue,catalogue):
     if catalogue.get('classification')!='Institutional camp reference leads, not verified individual captivity locations':raise ValueError('invalid catalogue')
     index=collections.defaultdict(set)
     entries={e['id']:e for e in catalogue['entries']}
-    if len(entries)!=(6 if catalogue.get('version')=='1.1.0' else 5):raise ValueError('reference count changed')
+    expected={'1.0.0':5,'1.1.0':6,'1.2.0':12}
+    if catalogue.get('version') not in expected or len(entries)!=expected[catalogue['version']] or len(catalogue['entries'])!=len(entries):raise ValueError('reference count or version changed')
     for e in entries.values():
         for v in e['candidate_codes']:index[code_key(v)].add(e['id'])
     counts=collections.Counter();source_counts=collections.Counter();out=[]
@@ -26,10 +27,10 @@ def match(queue,catalogue):
     if sum(counts.values())!=41 or sum(source_counts.values())!=6284:raise ValueError('unexpected queue coverage')
     return out,dict(counts),dict(source_counts)
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--queue',required=True);p.add_argument('--private-output',required=True);p.add_argument('--expanded',action='store_true');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--queue',required=True);p.add_argument('--private-output',required=True);g=p.add_mutually_exclusive_group();g.add_argument('--expanded',action='store_true');g.add_argument('--v12',action='store_true');a=p.parse_args()
     q=private_path(a.queue);out=private_path(a.private_output)
     if q.stat().st_size>10000000:raise ValueError('queue size')
-    raw=(ROOT/('docs/camp-reference-pilot-v1.1.json' if a.expanded else 'docs/camp-reference-pilot-v1.json')).read_bytes();r=json.loads(raw)
+    raw=(ROOT/('docs/camp-reference-pilot-v1.2.json' if a.v12 else 'docs/camp-reference-pilot-v1.1.json' if a.expanded else 'docs/camp-reference-pilot-v1.json')).read_bytes();r=json.loads(raw)
     rows,counts,source_counts=match(json.loads(q.read_bytes()),r)
     os.umask(0o077)
     with out.open('x',encoding='utf-8') as f:json.dump({'classification':'Private institutional captivity reference candidates only','reference_sha256':hashlib.sha256(raw).hexdigest(),'cases':rows},f,indent=2)
