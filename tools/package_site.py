@@ -295,6 +295,18 @@ def files():
     camp_refs=read('data/camp-locality-references-v1.json')
     require(camp_refs['version']=='1.0.0' and len(camp_refs['entries'])==6 and all(r['coordinate'] is None and r['individual_associations']==0 for r in camp_refs['entries']),'Unexpected camp coordinates or individual associations')
     names.add('data/camp-locality-references-v1.json')
+    # Owner-authorised bounded Long Tan public extract; not reviewed archive records.
+    stem='data/long-tan-public-v0.1'
+    long_tan=read(stem+'.json')
+    fields=['id','claims','subject','date','summary','source','source_id','scope']
+    require(set(long_tan)=={'version','research_credit','method','rights','records'} and long_tan['version']=='0.1' and long_tan['research_credit']=='Gary Mitchell','Long Tan extract metadata changed')
+    entries=long_tan['records']
+    require(isinstance(entries,list) and len(entries)==6 and all(set(e)==set(fields) and all(isinstance(v,str) for v in e.values()) and e['source'].startswith('https://vietnamwar.govt.nz/') for e in entries),'Invalid Long Tan public extract')
+    require([e['id'] for e in entries]==['LT-%03d'%i for i in range(1,7)],'Unexpected Long Tan extract identifiers')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.DictReader(f)
+        require(reader.fieldnames==fields and list(reader)==entries,'Long Tan CSV/JSON mismatch')
+    names.update([stem+'.json',stem+'.csv'])
     payload={}
     for p in sorted(names):
         target=ROOT/p
