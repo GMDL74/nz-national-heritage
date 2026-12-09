@@ -144,5 +144,115 @@
     "document-summary",
     "Date of later catalogued interview",
     "MacDonald, William James Peter, 1926–2022 · Interview with Peter MacDonald, 29 November 2005"
+  ],
+  [
+    "PR035-ANT-001",
+    "Early restoration of the Ross Island expedition huts",
+    "NZHistory records that a dedicated restoration team began work in December 1960 under Les Quartermain, assisted by builder J. Sandman, at Cape Evans and Cape Royds. Quartermain’s 1961 Polar Record extract describes earlier repairs and cleaning by naval parties and Scott Base personnel.",
+    "Reviewed factual summary",
+    "2c733925b582c983f5ab9847",
+    "",
+    "",
+    "1960–1961",
+    "",
+    [
+      "PR035-S-HUTS",
+      "Historical account, lines 43–49",
+      "PR035-S-Q",
+      "Extract lines 472–474; bibliographic details lines 480–484"
+    ],
+    "document-summary",
+    "reported restoration period",
+    "Restoring historic huts in Antarctica · Restoration of the Scott and Shackleton huts on Ross Island, 1960–61"
+  ],
+  [
+    "PR035-ANT-002",
+    "Eric Gibbs — restoration of Discovery Hut",
+    "NZHistory records that Eric Gibbs led a New Zealand Antarctic Society volunteer team restoring Scott’s hut at Hut Point during the 1963–64 summer. The account also names Rodney Smith and naval contributor N. T. Greenhall in subsequent work.",
+    "Reviewed factual summary",
+    "4b037800533a580233fb25b6",
+    "",
+    "",
+    "1963–1964",
+    "",
+    [
+      "PR035-S-HUTS",
+      "Historical account, line 50"
+    ],
+    "document-summary",
+    "reported restoration season",
+    "Restoring historic huts in Antarctica"
+  ],
+  [
+    "PR035-ANT-003",
+    "Ross Sea Party tent — recovery by New Zealand restoration team",
+    "The Antarctic Heritage Trust attributes recovery of the surviving Ross Sea Party tent to the New Zealand Antarctic Division restoration expedition led by Leslie Quartermain in 1960–61. The Trust describes repairs visible in its fabric and poles.",
+    "Reviewed factual summary",
+    "60556863a0cb2d56e6d32a2f",
+    "",
+    "",
+    "1960–1961",
+    "",
+    [
+      "PR035-S-TENT",
+      "Recovery and conservation account, lines 47–52"
+    ],
+    "document-summary",
+    "reported artefact recovery period",
+    "Ross Sea Party Tent"
+  ],
+  [
+    "NZNH500-B02-012",
+    "The original Scott Base buildings — 2022 research note",
+    "Frederick J. Davey’s 2022 research note examines the design, construction and funding of the original Scott Base. He describes how the New Zealand party of the Commonwealth Transantarctic Expedition and the New Zealand International Geophysical Year expedition both shaped the base’s development.",
+    "Reviewed factual summary",
+    "beb3d20898563f309402baf0",
+    "",
+    "",
+    "2022-05-13",
+    "",
+    [
+      "NZNH500-B02-012-S01",
+      "Author and date, lines 433–443; abstract and bibliographic details, lines 464–490"
+    ],
+    "document-summary",
+    "publication date",
+    "The original Scott Base buildings"
+  ],
+  [
+    "NZNH500-B03-016",
+    "Scott Base — conservation of historic geomagnetic instruments",
+    "The Antarctic Heritage Trust reported a donation from GNS Science of instruments installed in Scott Base huts G and H in 1957–58. They supported the geomagnetic research programme.",
+    "Reviewed factual summary",
+    "cc1e552e8cb461f3c491393f",
+    "",
+    "",
+    "2025-04-07",
+    "",
+    [
+      "NZNH500-B03-016-S01",
+      "Lines 143–155"
+    ],
+    "document-summary",
+    "Trust announcement date",
+    "Historic Instruments Donated"
+  ],
+  [
+    "NZNH500-B03-017",
+    "Robert Baden Thomson — Antarctic place-name reference",
+    "The Australian Antarctic Gazetteer associates Thomson Massif with Robert Baden Thomson, who led New Zealand’s DSIR Antarctic Division between 1965 and 1988.",
+    "Reviewed factual summary",
+    "295d16c0d9353fd698b2d3b3",
+    "",
+    "",
+    "1965–1988",
+    "",
+    [
+      "NZNH500-B03-017-S01",
+      "Gazetteer ID 1316; lines 21–36, 105–113"
+    ],
+    "document-summary",
+    "gazetteer-reported DSIR directorship period",
+    "Thomson Massif"
   ]
 ]

@@ -1,15 +1,15 @@
 {
   "format": 2,
-  "total": 230,
+  "total": 316,
   "shards": [
     {
       "collection": "lost-voices",
-      "count": 16,
+      "count": 17,
       "file": "lost-voices-00000.json"
     },
     {
       "collection": "service-memory",
-      "count": 21,
+      "count": 64,
       "file": "service-memory-00000.json"
     },
     {
@@ -19,12 +19,12 @@
     },
     {
       "collection": "record-restoration",
-      "count": 8,
+      "count": 32,
       "file": "record-restoration-00000.json"
     },
     {
       "collection": "war-dead",
-      "count": 1,
+      "count": 2,
       "file": "war-dead-00000.json"
     },
     {
@@ -34,7 +34,7 @@
     },
     {
       "collection": "document-recovery",
-      "count": 3,
+      "count": 4,
       "file": "document-recovery-00000.json"
     },
     {
@@ -49,17 +49,17 @@
     },
     {
       "collection": "photographs",
-      "count": 10,
+      "count": 12,
       "file": "photographs-00000.json"
     },
     {
       "collection": "forgotten-conflicts",
-      "count": 3,
+      "count": 11,
       "file": "forgotten-conflicts-00000.json"
     },
     {
       "collection": "antarctic",
-      "count": 8,
+      "count": 14,
       "file": "antarctic-00000.json"
     }
   ]

@@ -3,7 +3,7 @@
     "collection": "antarctic",
     "status": "candidate-for-institutional-review",
     "purpose": "Evidence-linked finding aid and invitation to assess reuse or enrichment; not a submitted correction or a claimed discovery.",
-    "dataset_version": "1.14.0",
+    "dataset_version": "1.15.0",
     "records": [
       {
         "id": "PR001-ANT-001",
@@ -129,10 +129,10 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/a2ae2ed30e60ac44be10c82f.html",
         "sources": [
           {
+            "locator": "IGY committee report, paragraph beginning The National Committee now has pleasure",
             "source_id": "ANT-S003",
             "title": "The Royal Society of New Zealand — IGY and Antarctic Research Committee reports",
-            "url": "https://paperspast.natlib.govt.nz/periodicals/TPRSNZ1957-85.2.9.14",
-            "locator": "IGY committee report, paragraph beginning The National Committee now has pleasure"
+            "url": "https://paperspast.natlib.govt.nz/periodicals/TPRSNZ1957-85.2.9.14"
           }
         ],
         "attribution": "Royal Society of New Zealand, digitised by National Library of New Zealand — Papers Past; original factual description.",
@@ -148,20 +148,140 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/5711f66ed35119cfff904e9d.html",
         "sources": [
           {
+            "locator": "OHInt-0608-02; OHInt-1008-10",
             "source_id": "ANT-S005",
             "title": "MacDonald, William James Peter, 1926–2022",
-            "url": "https://natlib.govt.nz/records/22514183",
-            "locator": "OHInt-0608-02; OHInt-1008-10"
+            "url": "https://natlib.govt.nz/records/22514183"
           },
           {
+            "locator": "OHInt-1008-10; date, finding aids, access",
             "source_id": "ANT-S019",
             "title": "Interview with Peter MacDonald, 29 November 2005",
-            "url": "https://natlib.govt.nz/records/35862724",
-            "locator": "OHInt-1008-10; date, finding aids, access"
+            "url": "https://natlib.govt.nz/records/35862724"
           }
         ],
         "attribution": "Alexander Turnbull Library, National Library of New Zealand; original factual description.",
         "reuse_notice": "Original factual description and source references only; no source text or media reproduced."
+      },
+      {
+        "id": "PR035-ANT-001",
+        "title": "Early restoration of the Ross Island expedition huts",
+        "summary": "NZHistory records that a dedicated restoration team began work in December 1960 under Les Quartermain, assisted by builder J. Sandman, at Cape Evans and Cape Royds. Quartermain’s 1961 Polar Record extract describes earlier repairs and cleaning by naval parties and Scott Base personnel.",
+        "date": "1960–1961",
+        "date_type": "reported restoration period",
+        "verification_scope": "Institutional account and contemporary article extract inspected. Full article, original records and images not examined. The accounts may share source lineage; no independent authentication asserted.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/2c733925b582c983f5ab9847.html",
+        "sources": [
+          {
+            "locator": "Historical account, lines 43–49",
+            "source_id": "PR035-S-HUTS",
+            "title": "Restoring historic huts in Antarctica",
+            "url": "https://nzhistory.govt.nz/media/interactive/scott-hutt-restoration"
+          },
+          {
+            "locator": "Extract lines 472–474; bibliographic details lines 480–484",
+            "source_id": "PR035-S-Q",
+            "title": "Restoration of the Scott and Shackleton huts on Ross Island, 1960–61",
+            "url": "https://www.cambridge.org/core/journals/polar-record/article/abs/restoration-of-the-scott-and-shackleton-huts-on-ross-island-196061/FBBA40E28CD8BECEBA73187ABCD56E3D"
+          }
+        ],
+        "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory; L. B. Quartermain, Polar Record, Cambridge University Press",
+        "reuse_notice": "Original factual summary and source links only; no archival text, scans, images or other assets reproduced."
+      },
+      {
+        "id": "PR035-ANT-002",
+        "title": "Eric Gibbs — restoration of Discovery Hut",
+        "summary": "NZHistory records that Eric Gibbs led a New Zealand Antarctic Society volunteer team restoring Scott’s hut at Hut Point during the 1963–64 summer. The account also names Rodney Smith and naval contributor N. T. Greenhall in subsequent work.",
+        "date": "1963–1964",
+        "date_type": "reported restoration season",
+        "verification_scope": "Institutional historical account inspected; underlying field records, oral histories and images not examined. No claim of complete expedition roster.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/4b037800533a580233fb25b6.html",
+        "sources": [
+          {
+            "locator": "Historical account, line 50",
+            "source_id": "PR035-S-HUTS",
+            "title": "Restoring historic huts in Antarctica",
+            "url": "https://nzhistory.govt.nz/media/interactive/scott-hutt-restoration"
+          }
+        ],
+        "attribution": "Manatū Taonga — Ministry for Culture and Heritage, NZHistory",
+        "reuse_notice": "Original factual summary and source links only; no archival text, scans, images or other assets reproduced."
+      },
+      {
+        "id": "PR035-ANT-003",
+        "title": "Ross Sea Party tent — recovery by New Zealand restoration team",
+        "summary": "The Antarctic Heritage Trust attributes recovery of the surviving Ross Sea Party tent to the New Zealand Antarctic Division restoration expedition led by Leslie Quartermain in 1960–61. The Trust describes repairs visible in its fabric and poles.",
+        "date": "1960–1961",
+        "date_type": "reported artefact recovery period",
+        "verification_scope": "Institutional artefact account inspected; physical object, original records, video and photographs not examined or reproduced. Recovery is attributed to the Trust’s account, not a new discovery.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/60556863a0cb2d56e6d32a2f.html",
+        "sources": [
+          {
+            "locator": "Recovery and conservation account, lines 47–52",
+            "source_id": "PR035-S-TENT",
+            "title": "Ross Sea Party Tent",
+            "url": "https://nzaht.org/conserve/famous-discoveries/ross-sea-party-tent/"
+          }
+        ],
+        "attribution": "Antarctic Heritage Trust",
+        "reuse_notice": "Original factual summary and source links only; no archival text, scans, images or other assets reproduced."
+      },
+      {
+        "id": "NZNH500-B02-012",
+        "title": "The original Scott Base buildings — 2022 research note",
+        "summary": "Frederick J. Davey’s 2022 research note examines the design, construction and funding of the original Scott Base. He describes how the New Zealand party of the Commonwealth Transantarctic Expedition and the New Zealand International Geophysical Year expedition both shaped the base’s development.",
+        "date": "2022-05-13",
+        "date_type": "publication date",
+        "verification_scope": "Publisher heading, abstract and bibliographic metadata inspected; author’s interpretation attributed, underlying archival documentation not checked. No article text or image reproduced.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/beb3d20898563f309402baf0.html",
+        "sources": [
+          {
+            "locator": "Author and date, lines 433–443; abstract and bibliographic details, lines 464–490",
+            "source_id": "NZNH500-B02-012-S01",
+            "title": "The original Scott Base buildings",
+            "url": "https://www.cambridge.org/core/journals/polar-record/article/original-scott-base-buildings/B11DE4331493999401D5C7C5AA0702C8"
+          }
+        ],
+        "attribution": "Frederick J. Davey / Polar Record, Cambridge University Press",
+        "reuse_notice": "Original factual summary and source links only; no archival text, images, inscriptions or documents reproduced. Source material retains its original rights."
+      },
+      {
+        "id": "NZNH500-B03-016",
+        "title": "Scott Base — conservation of historic geomagnetic instruments",
+        "summary": "The Antarctic Heritage Trust reported a donation from GNS Science of instruments installed in Scott Base huts G and H in 1957–58. They supported the geomagnetic research programme.",
+        "date": "2025-04-07",
+        "date_type": "Trust announcement date",
+        "verification_scope": "Trust announcement only; no artefact or historic data inspected. Distinct donation and conservation event; cross-link to existing IGY and Scott Base research records.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/cc1e552e8cb461f3c491393f.html",
+        "sources": [
+          {
+            "locator": "Lines 143–155",
+            "source_id": "NZNH500-B03-016-S01",
+            "title": "Historic Instruments Donated",
+            "url": "https://nzaht.org/historic-instruments-donated/"
+          }
+        ],
+        "attribution": "Antarctic Heritage Trust",
+        "reuse_notice": "Original factual summary and source links only; no archival text, images, inscriptions or documents reproduced. Source material retains its original rights."
+      },
+      {
+        "id": "NZNH500-B03-017",
+        "title": "Robert Baden Thomson — Antarctic place-name reference",
+        "summary": "The Australian Antarctic Gazetteer associates Thomson Massif with Robert Baden Thomson, who led New Zealand’s DSIR Antarctic Division between 1965 and 1988.",
+        "date": "1965–1988",
+        "date_type": "gazetteer-reported DSIR directorship period",
+        "verification_scope": "Gazetteer narrative only, not original naming decision or personnel record. No claim that the feature is in New Zealand territory.",
+        "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/295d16c0d9353fd698b2d3b3.html",
+        "sources": [
+          {
+            "locator": "Gazetteer ID 1316; lines 21–36, 105–113",
+            "source_id": "NZNH500-B03-017-S01",
+            "title": "Thomson Massif",
+            "url": "https://data.aad.gov.au/aadc/gaz/display_name.cfm?gaz_id=1316"
+          }
+        ],
+        "attribution": "Australian Antarctic Data Centre / Australian Antarctic Division; Antarctic New Zealand narrative credited in the gazetteer",
+        "reuse_notice": "Original factual summary and source links only; no archival text, images, inscriptions or documents reproduced. Source material retains its original rights."
       }
     ],
     "external_submission": null,
@@ -171,7 +291,7 @@
     "collection": "gallantry",
     "status": "candidate-for-institutional-review",
     "purpose": "Evidence-linked finding aid and invitation to assess reuse or enrichment; not a submitted correction or a claimed discovery.",
-    "dataset_version": "1.14.0",
+    "dataset_version": "1.15.0",
     "records": [
       {
         "id": "PR001-GB-001",
@@ -625,16 +745,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/9938955f3b454aad674fded8.html",
         "sources": [
           {
+            "locator": "p13472, lines 88–106",
             "source_id": "GB-S10-012",
             "title": "London Gazette issue 31012, supplement 1918-11-15, p13472",
-            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/harry-laurent-vc.pdf",
-            "locator": "p13472, lines 88–106"
+            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/harry-laurent-vc.pdf"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-VC",
             "title": "NZ Victoria Cross recipients",
-            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -650,16 +770,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/051e63b242e6ee479e9eb6cb.html",
         "sources": [
           {
+            "locator": "p14040, lines 62–86",
             "source_id": "GB-S10-013",
             "title": "London Gazette issue 31034, supplement 1918-11-27, p14040",
-            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/john-grant-vc.pdf",
-            "locator": "p14040, lines 62–86"
+            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/john-grant-vc.pdf"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-VC",
             "title": "NZ Victoria Cross recipients",
-            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -675,16 +795,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/b8bf40eedd0400eaed27e45e.html",
         "sources": [
           {
+            "locator": "lines 7–77",
             "source_id": "GB-S-NG",
             "title": "London Gazette: Ngārimu VC",
-            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/m-ngarimu-vc.pdf",
-            "locator": "lines 7–77"
+            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/m-ngarimu-vc.pdf"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-VC",
             "title": "NZ Victoria Cross recipients",
-            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/nz-victoria-cross-recipients"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -700,16 +820,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/d2bd552f866a3a485d7142fa.html",
         "sources": [
           {
+            "locator": "p. 336; award notice, named recipient",
             "source_id": "GB-S7-G1876",
             "title": "New Zealand Gazette No. 27, 1876-05-11",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
-            "locator": "p. 336; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -725,16 +845,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/6b9b2a6d21e8bbe648193500.html",
         "sources": [
           {
+            "locator": "p. 335–336; award notice, named recipient",
             "source_id": "GB-S7-G1876",
             "title": "New Zealand Gazette No. 27, 1876-05-11",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
-            "locator": "p. 335–336; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -750,16 +870,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/7fb6390cdf56d6c2db6eb0ba.html",
         "sources": [
           {
+            "locator": "No.16 p159",
             "source_id": "GB-S2-G1869",
             "title": "New Zealand Gazette No.16, 25 March 1869",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20016.pdf#page=5",
-            "locator": "No.16 p159"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20016.pdf#page=5"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -775,16 +895,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/99111ee1f659dca8403eab90.html",
         "sources": [
           {
+            "locator": "No.16 p159",
             "source_id": "GB-S2-G1869",
             "title": "New Zealand Gazette No.16, 25 March 1869",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20016.pdf#page=5",
-            "locator": "No.16 p159"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20016.pdf#page=5"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -800,16 +920,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/61a8897fb6f29ba845f6d602.html",
         "sources": [
           {
+            "locator": "p319",
             "source_id": "GB-S8-CARK",
             "title": "New Zealand Gazette No. 36, 1870-07-07",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1870/1870%20ISSUE%20036.pdf",
-            "locator": "p319"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1870/1870%20ISSUE%20036.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -825,16 +945,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/11560efc00327e5427f58a26.html",
         "sources": [
           {
+            "locator": "p671",
             "source_id": "GB-S8-FEATH",
             "title": "New Zealand Gazette No. 60, 1875-10-28",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1875/1875%20ISSUE%20060.pdf",
-            "locator": "p671"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1875/1875%20ISSUE%20060.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -850,16 +970,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/3ed9e40d1122b237602ac6d3.html",
         "sources": [
           {
+            "locator": "pp303–304",
             "source_id": "GB-S8-HILL",
             "title": "New Zealand Gazette No. 34, 1869-06-26",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20034.pdf",
-            "locator": "pp303–304"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20034.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -875,16 +995,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/16c455affdcf830cfd1b1daf.html",
         "sources": [
           {
+            "locator": "Exhibit 29 p90, lines 1616–1622",
             "source_id": "GB-S2-W1909",
             "title": "AJHR 1909 II I-2b: Wrigg petition report, evidence and exhibits",
-            "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1909-II.2.5.3.5",
-            "locator": "Exhibit 29 p90, lines 1616–1622"
+            "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1909-II.2.5.3.5"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -900,16 +1020,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/59652467000248157d665f24.html",
         "sources": [
           {
+            "locator": "p. 335; award notice, named recipient",
             "source_id": "GB-S7-G1876",
             "title": "New Zealand Gazette No. 27, 1876-05-11",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
-            "locator": "p. 335; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -925,16 +1045,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/d013ba74889590010a428439.html",
         "sources": [
           {
+            "locator": "p. 429; award notice, named recipient",
             "source_id": "GB-S7-G1886",
             "title": "New Zealand Gazette No. 20, 1886-04-01",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1886/1886%20ISSUE%2000020.pdf",
-            "locator": "p. 429; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1886/1886%20ISSUE%2000020.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -950,16 +1070,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/dee12defc29ed8476e101b3a.html",
         "sources": [
           {
+            "locator": "p. 335; award notice, named recipient",
             "source_id": "GB-S7-G1876",
             "title": "New Zealand Gazette No. 27, 1876-05-11",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
-            "locator": "p. 335; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -975,16 +1095,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/207d33c137283a050ec24362.html",
         "sources": [
           {
+            "locator": "p. 429; award notice, named recipient",
             "source_id": "GB-S7-G1886",
             "title": "New Zealand Gazette No. 20, 1886-04-01",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1886/1886%20ISSUE%2000020.pdf",
-            "locator": "p. 429; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1886/1886%20ISSUE%2000020.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1000,16 +1120,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/a99665a689d4dcf20c6d4db3.html",
         "sources": [
           {
+            "locator": "p. 1922; award notice, named recipient",
             "source_id": "GB-S7-G1910",
             "title": "New Zealand Gazette No. 67, 1910-07-07",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1910/1910%20ISSUE%2000067.pdf",
-            "locator": "p. 1922; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1910/1910%20ISSUE%2000067.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1025,16 +1145,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/b1725d15c6259ff70a561f9b.html",
         "sources": [
           {
+            "locator": "p. 335; award notice, named recipient",
             "source_id": "GB-S7-G1876",
             "title": "New Zealand Gazette No. 27, 1876-05-11",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
-            "locator": "p. 335; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1050,16 +1170,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/e5e3514e1967aa96c871e833.html",
         "sources": [
           {
+            "locator": "p. 335; award notice, named recipient",
             "source_id": "GB-S7-G1876",
             "title": "New Zealand Gazette No. 27, 1876-05-11",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
-            "locator": "p. 335; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1075,16 +1195,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/1d4218251c74d3e53ccf3d00.html",
         "sources": [
           {
+            "locator": "p. 336; award notice, named recipient",
             "source_id": "GB-S7-G1876",
             "title": "New Zealand Gazette No. 27, 1876-05-11",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
-            "locator": "p. 336; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1100,16 +1220,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/e168b0f1980bef898b4259ea.html",
         "sources": [
           {
+            "locator": "p. 335; award notice, named recipient",
             "source_id": "GB-S7-G1876",
             "title": "New Zealand Gazette No. 27, 1876-05-11",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
-            "locator": "p. 335; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1125,16 +1245,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/821620f8586d95a9fb54e392.html",
         "sources": [
           {
+            "locator": "p590",
             "source_id": "GB-S8-SMITH",
             "title": "New Zealand Gazette No. 63, 1869-11-06",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20063.pdf",
-            "locator": "p590"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20063.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1150,16 +1270,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/2f3ddc5602b0edc17c94c3a1.html",
         "sources": [
           {
+            "locator": "No.16 p159",
             "source_id": "GB-S2-G1869",
             "title": "New Zealand Gazette No.16, 25 March 1869",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20016.pdf#page=5",
-            "locator": "No.16 p159"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1869/1869%20ISSUE%20016.pdf#page=5"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1175,16 +1295,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/380168685b0d6a4e54e212f2.html",
         "sources": [
           {
+            "locator": "p. 335; award notice, named recipient",
             "source_id": "GB-S7-G1876",
             "title": "New Zealand Gazette No. 27, 1876-05-11",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
-            "locator": "p. 335; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1200,16 +1320,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/0134425bde4c6c35bf870796.html",
         "sources": [
           {
+            "locator": "p. 335; award notice, named recipient",
             "source_id": "GB-S7-G1876",
             "title": "New Zealand Gazette No. 27, 1876-05-11",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
-            "locator": "p. 335; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1225,16 +1345,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/10c14f65b9ebe8241cefc8c3.html",
         "sources": [
           {
+            "locator": "p. 335; award notice, named recipient",
             "source_id": "GB-S7-G1876",
             "title": "New Zealand Gazette No. 27, 1876-05-11",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf",
-            "locator": "p. 335; award notice, named recipient"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1876/1876%20ISSUE%2000027.pdf"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1250,16 +1370,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/99f31fc3822fec8045bd3504.html",
         "sources": [
           {
+            "locator": "Exhibit 2 p82, lines 1492–1494",
             "source_id": "GB-S2-W1909",
             "title": "AJHR 1909 II I-2b: Wrigg petition report, evidence and exhibits",
-            "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1909-II.2.5.3.5",
-            "locator": "Exhibit 2 p82, lines 1492–1494"
+            "url": "https://paperspast.natlib.govt.nz/parliamentary/AJHR1909-II.2.5.3.5"
           },
           {
+            "locator": "Named recipient and Gazette announcement date; historical reference, not updated",
             "source_id": "GB-PUB-REF-NZC",
             "title": "Te Ara — 1966 New Zealand Cross roll",
-            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4",
-            "locator": "Named recipient and Gazette announcement date; historical reference, not updated"
+            "url": "https://teara.govt.nz/en/1966/new-zealand-cross/page-4"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1275,16 +1395,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/891f83864636024b973a1dbf.html",
         "sources": [
           {
+            "locator": "lines 19–32",
             "source_id": "GB-S12-052",
             "title": "London Gazette 1879-10-10, p5830",
-            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/henry-darcy-citation.pdf",
-            "locator": "lines 19–32"
+            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/henry-darcy-citation.pdf"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-WIDE",
             "title": "NZHistory — Victoria Cross recipients with NZ connection",
-            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1300,16 +1420,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/106c44a0b4940306a07e351a.html",
         "sources": [
           {
+            "locator": "lines 0–23",
             "source_id": "GB-S12-053",
             "title": "London Gazette issue 27208, 1900-07-06, p4197",
-            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/horace-martineau-vc.pdf",
-            "locator": "lines 0–23"
+            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/horace-martineau-vc.pdf"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-WIDE",
             "title": "NZHistory — Victoria Cross recipients with NZ connection",
-            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1325,16 +1445,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/6099226d3df4364d5cad7d39.html",
         "sources": [
           {
+            "locator": "lines 40–63",
             "source_id": "GB-S12-054",
             "title": "London Gazette issue 29170, 1915-05-22, p4990",
-            "url": "https://www.thegazette.co.uk/London/issue/29170/supplement/4990/data.pdf#page=1",
-            "locator": "lines 40–63"
+            "url": "https://www.thegazette.co.uk/London/issue/29170/supplement/4990/data.pdf#page=1"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-WIDE",
             "title": "NZHistory — Victoria Cross recipients with NZ connection",
-            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1350,16 +1470,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/d70f3f0257d25a1c2f496aa4.html",
         "sources": [
           {
+            "locator": "lines 73–95",
             "source_id": "GB-S12-055",
             "title": "London Gazette issue 29328, 1915-10-15, p10153",
-            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/alfred-shout-citation.pdf",
-            "locator": "lines 73–95"
+            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/alfred-shout-citation.pdf"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-WIDE",
             "title": "NZHistory — Victoria Cross recipients with NZ connection",
-            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1375,16 +1495,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/bc35087e9a9a287ac3ada4d8.html",
         "sources": [
           {
+            "locator": "lines 67–79",
             "source_id": "GB-S12-056",
             "title": "London Gazette issue 29740, 1916-09-09, p8870",
-            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/thomas-cooke-citation.pdf",
-            "locator": "lines 67–79"
+            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/thomas-cooke-citation.pdf"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-WIDE",
             "title": "NZHistory — Victoria Cross recipients with NZ connection",
-            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1400,16 +1520,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/16d2f47a55e6aa258360fe23.html",
         "sources": [
           {
+            "locator": "lines 12–49",
             "source_id": "GB-S12-057",
             "title": "London Gazette issue 29866, 1916-12-15, p12307",
-            "url": "https://www.thegazette.co.uk/London/issue/29866/supplement/12307/data.pdf",
-            "locator": "lines 12–49"
+            "url": "https://www.thegazette.co.uk/London/issue/29866/supplement/12307/data.pdf"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-WIDE",
             "title": "NZHistory — Victoria Cross recipients with NZ connection",
-            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1425,16 +1545,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/82973ccbf199ed628542acf2.html",
         "sources": [
           {
+            "locator": "lines 14–21",
             "source_id": "GB-S12-058",
             "title": "London Gazette issue 30147, 1917-06-22, p6253",
-            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/william-sanders-citation.pdf#page=1",
-            "locator": "lines 14–21"
+            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/william-sanders-citation.pdf#page=1"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-WIDE",
             "title": "NZHistory — Victoria Cross recipients with NZ connection",
-            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1450,16 +1570,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/8a4c63cffb199b494c34d629.html",
         "sources": [
           {
+            "locator": "lines 9–43",
             "source_id": "GB-S12-059",
             "title": "London Gazette issue 30733, 1918-06-07, p6775",
-            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/percey-storkey-citation.pdf",
-            "locator": "lines 9–43"
+            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/percey-storkey-citation.pdf"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-WIDE",
             "title": "NZHistory — Victoria Cross recipients with NZ connection",
-            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1475,16 +1595,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/ae57132cecc27ebce86c4ac5.html",
         "sources": [
           {
+            "locator": "lines 75–93",
             "source_id": "GB-S12-060",
             "title": "London Gazette issue 31082, 1918-12-26, p15118",
-            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/lawrence-weathers-citation.pdf",
-            "locator": "lines 75–93"
+            "url": "https://nzhistory.govt.nz/sites/default/files/documents/vc-citations/lawrence-weathers-citation.pdf"
           },
           {
+            "locator": "Named recipient entry",
             "source_id": "GB-S-WIDE",
             "title": "NZHistory — Victoria Cross recipients with NZ connection",
-            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection",
-            "locator": "Named recipient entry"
+            "url": "https://nzhistory.govt.nz/page/victoria-cross-recipients-nz-connection"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1500,16 +1620,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/20a92c7db2100760867716a3.html",
         "sources": [
           {
+            "locator": "52837 p.2783, 18 Feb 1992; effective 19 Dec 1991",
             "source_id": "GB-S-GU",
             "title": "London Gazette: Guthrie GC",
-            "url": "https://www.thegazette.co.uk/London/issue/52837/supplement/2783/data.pdf",
-            "locator": "52837 p.2783, 18 Feb 1992; effective 19 Dec 1991"
+            "url": "https://www.thegazette.co.uk/London/issue/52837/supplement/2783/data.pdf"
           },
           {
+            "locator": "Named entry: Stewart Graeme Guthrie",
             "source_id": "GB-S-GC",
             "title": "NZDF George Cross",
-            "url": "https://www.nzdf.mil.nz/heritage-and-education/medals-and-awards/explore-medals-and-awards/the-george-cross/",
-            "locator": "Named entry: Stewart Graeme Guthrie"
+            "url": "https://www.nzdf.mil.nz/heritage-and-education/medals-and-awards/explore-medals-and-awards/the-george-cross/"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1525,16 +1645,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/95d15a92d14e72fc6a582923.html",
         "sources": [
           {
+            "locator": "46371 p.8809, 11 Oct 1974; effective 26 Sep 1974",
             "source_id": "GB-S-HU",
             "title": "London Gazette: Hudson GC",
-            "url": "https://vietnamwar.govt.nz/sites/default/files/documents/hudson-george-cross-citation.pdf",
-            "locator": "46371 p.8809, 11 Oct 1974; effective 26 Sep 1974"
+            "url": "https://vietnamwar.govt.nz/sites/default/files/documents/hudson-george-cross-citation.pdf"
           },
           {
+            "locator": "Named entry: Murray Ken Hudson",
             "source_id": "GB-S-GC",
             "title": "NZDF George Cross",
-            "url": "https://www.nzdf.mil.nz/heritage-and-education/medals-and-awards/explore-medals-and-awards/the-george-cross/",
-            "locator": "Named entry: Murray Ken Hudson"
+            "url": "https://www.nzdf.mil.nz/heritage-and-education/medals-and-awards/explore-medals-and-awards/the-george-cross/"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1550,16 +1670,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/b94a996953acb085b781ff40.html",
         "sources": [
           {
+            "locator": "33575 p.645, 31 Jan 1930",
             "source_id": "GB-S-WI",
             "title": "London Gazette: Wiltshire EGM",
-            "url": "https://www.thegazette.co.uk/London/issue/33575/page/645/data.pdf",
-            "locator": "33575 p.645, 31 Jan 1930"
+            "url": "https://www.thegazette.co.uk/London/issue/33575/page/645/data.pdf"
           },
           {
+            "locator": "Named entry: Sidney Noel Wiltshire",
             "source_id": "GB-S-GCHIST",
             "title": "1966 George Cross article",
-            "url": "https://teara.govt.nz/en/1966/all/print?page=345",
-            "locator": "Named entry: Sidney Noel Wiltshire"
+            "url": "https://teara.govt.nz/en/1966/all/print?page=345"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1575,10 +1695,10 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/3a834130f150520de669b40d.html",
         "sources": [
           {
+            "locator": "31678 p.15189, 9 Dec 1919; Crown Office 5 Dec",
             "source_id": "GB-S-RI",
             "title": "London Gazette: Ridling AM",
-            "url": "https://www.thegazette.co.uk/London/issue/31678/page/15189/data.pdf",
-            "locator": "31678 p.15189, 9 Dec 1919; Crown Office 5 Dec"
+            "url": "https://www.thegazette.co.uk/London/issue/31678/page/15189/data.pdf"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1594,16 +1714,16 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/0524dbee5b78b62fc93f4583.html",
         "sources": [
           {
+            "locator": "p4970",
             "source_id": "GB-S2-NEWALL",
             "title": "London Gazette 29588, 19 May 1916",
-            "url": "https://www.thegazette.co.uk/London/issue/29588/page/4970/data.pdf#page=1",
-            "locator": "p4970"
+            "url": "https://www.thegazette.co.uk/London/issue/29588/page/4970/data.pdf#page=1"
           },
           {
+            "locator": "Biography",
             "source_id": "GB-S2-NEWALLNZ",
             "title": "Te Ara 1966: Newall",
-            "url": "https://teara.govt.nz/en/1966/newall-first-baron-marshal-of-the-royal-air-force-sir-cyril-louis-norton-newall-gcb-om-gcmg-cbe",
-            "locator": "Biography"
+            "url": "https://teara.govt.nz/en/1966/newall-first-baron-marshal-of-the-royal-air-force-sir-cyril-louis-norton-newall-gcb-om-gcmg-cbe"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1619,22 +1739,22 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/ec1a6a3b66d5d46f94d6e02c.html",
         "sources": [
           {
+            "locator": "p.5141, lines 13–64",
             "source_id": "GB-S4-DALE-LG",
             "title": "London Gazette 36259, 23 November 1943, p.5141",
-            "url": "https://www.thegazette.co.uk/London/issue/36259/supplement/5141/data.pdf",
-            "locator": "p.5141, lines 13–64"
+            "url": "https://www.thegazette.co.uk/London/issue/36259/supplement/5141/data.pdf"
           },
           {
+            "locator": "Named entry",
             "source_id": "GB-S3-DALE-NAVY",
             "title": "National Museum of the Royal New Zealand Navy: Leading Stoker Donald Dale",
-            "url": "https://navymuseum.co.nz/explore/by-themes/world-war-two-by-themes/people/leading-stoker-donald-dale/",
-            "locator": "Named entry"
+            "url": "https://navymuseum.co.nz/explore/by-themes/world-war-two-by-themes/people/leading-stoker-donald-dale/"
           },
           {
+            "locator": "Page 270; award entry, service number and name order",
             "source_id": "GB-S3-DALE-NZG",
             "title": "New Zealand Gazette No. 22, 20 March 1944",
-            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1944/1944%20ISSUE%20022.pdf#page=2",
-            "locator": "Page 270; award entry, service number and name order"
+            "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1944/1944%20ISSUE%20022.pdf#page=2"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
@@ -1650,10 +1770,10 @@
         "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/6593bf27db1823a5a674a2da.html",
         "sources": [
           {
+            "locator": "PDF p69, lines 3404–3431",
             "source_id": "GB-S5-ADM",
             "title": "Admiralty lifesaving medal register ADM 171/65, digital copy via LSARS",
-            "url": "https://lsars.org.uk/research_resources/Lifesaving-medals-to-RN-officers-and-men-1833-1917-the-ADM-171-65-file.pdf#page=69",
-            "locator": "PDF p69, lines 3404–3431"
+            "url": "https://lsars.org.uk/research_resources/Lifesaving-medals-to-RN-officers-and-men-1833-1917-the-ADM-171-65-file.pdf#page=69"
           }
         ],
         "attribution": "Original factual summary with cited historical record and institutional references.",
