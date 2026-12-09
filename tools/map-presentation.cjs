@@ -26,6 +26,7 @@ function mapPresentation(h,places){
  h=h.replace(/<article class="feature-record" id="place-([^"]+)">/g,(_m,id)=>'<article class="feature-record" id="place-'+e(id)+'" data-evidence-group="'+(byId.get(id).coordinate?'plotted':'unplotted')+'">');
  const preserved=[...h.matchAll(/<article class="feature-record" id="place-[^"]+" data-evidence-group="[^"]+">[\s\S]*?<\/article>/g)].map(m=>m[0].replace(/ data-evidence-group="[^"]+"/,''));
  if(JSON.stringify(preserved)!==JSON.stringify(entries.map(m=>m[0])))throw Error('Historical place evidence altered');
+ h=h.replace('<h2 id="place-evidence-title">Place evidence cards</h2>',()=>require('./camp-localities.cjs').markup()+'<h2 id="place-evidence-title">Place evidence cards</h2>');
  return h;
 }
 module.exports={mapPresentation};
