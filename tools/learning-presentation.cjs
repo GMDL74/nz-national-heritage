@@ -6,7 +6,10 @@ const guides=[
  ['citation','Historical citation worksheet','Record the repository, item identifier, page and source locator.'],
  ['photograph','Photograph research and attribution guide','Distinguish a documented identity from an assumption; record reuse conditions.'],
  ['research-log','Historical research log worksheet','Track searches, source references, unresolved questions and next steps.'],
- ['correction-worksheet','Correction and takedown worksheet','Prepare a specific, evidence-linked correction or rights concern.']
+ ['correction-worksheet','Correction and takedown worksheet','Prepare a specific, evidence-linked correction or rights concern.'],
+ ["local-history","Local history research guide","Trace a place, building or community using maps, newspapers and local archives."],
+ ["civilian-family-history","Civilian family history research guide","Trace family connections using documented identity evidence and privacy-aware research."],
+ ["oral-history-care","Ethical oral history research guide","Plan consent-led interviews and preserve testimony without assuming publication rights."]
 ];
 function learningPresentation(out,shell,packs){
  const main=/<main id="main" tabindex="-1">[\s\S]*?<\/main>/;
