@@ -38,6 +38,13 @@ function figure(p,prefix,mode='standard'){
  const hero=mode==='hero',short=mode==='card',full=mode==='gallery',cls='editorial-figure '+(p.height>p.width?'editorial-portrait ':'')+'editorial-'+mode;
  return begin+'<figure class="'+cls+'"'+(full?' id="visual-'+e(p.id)+'"':'')+'><a href="'+prefix+e(p.file)+'"><picture><source type="image/webp" media="(max-width: 760px)" srcset="'+prefix+e(p.responsive.file)+'"><img src="'+prefix+e(p.file)+'" width="'+p.width+'" height="'+p.height+'" alt="'+e(p.alt)+'" '+(hero?'loading="eager" fetchpriority="high"':'loading="lazy"')+' decoding="async"></picture></a><figcaption><strong>'+e(p.title)+'</strong>'+(short?'':'<p>'+e(p.caption)+'</p>')+'<span class="editorial-credit">'+e(p.credit)+'</span> <a href="'+e(p.catalogue)+'">Source</a> · <a href="'+e(p.rights_url)+'">'+e(p.rights)+'</a>'+(full?'<p><a href="'+e(p.original_url)+'">Original image file</a> · '+e(p.derivative_note)+'</p>':'')+'</figcaption></figure>'+end;
 }
+// Contextual collection cards use already-registered visuals and explicit limits.
+function contextualCard(p,prefix,note,link){
+ let h=figure(p,prefix,'card').replace('editorial-figure editorial-portrait editorial-card','editorial-figure editorial-card editorial-portrait');
+ const caption='<strong>'+e(p.title)+'</strong>';
+ if(!h.includes(caption)||!h.includes('</figcaption>'))throw Error('Missing contextual visual caption');
+ return h.replace(caption,()=>caption+'<p>'+e(p.caption)+'</p>').replace('</figcaption>',()=>'<p>'+e(note)+(link?' <a href="'+e(link[0])+'">'+e(link[1])+'</a>.':'')+'</p></figcaption>');
+}
 function insert(h,marker,content){if(!h.includes(marker))throw Error('Missing visual placement '+marker);return h.replace(marker,()=>content+marker);}
 function editorialOutputs(outputs,items,gallery,rows,cols,paths,release,read,variants){
  const all=[...items,...gallery.map(p=>({...p,collections:['antarctic'],records:[],kind:'archival photograph'}))].map(p=>({...p,responsive:variants.get(p.id)})),byId=new Map(all.map(p=>[p.id,p]));
@@ -50,7 +57,14 @@ function editorialOutputs(outputs,items,gallery,rows,cols,paths,release,read,var
  h=insert(h,'<p><a class="editorial-link" href="exhibitions.html">',begin+'<p class="visual-directory-link"><a href="visual-archive.html">Explore the visual archive</a> — authentic photographs and artwork, with original sources.</p>'+end);
  outputs['index.html']=h;
  h=get('collections.html');
- for(const [id,pid] of Object.entries(cover))h=h.replace(/<article class="collection">[\s\S]*?<\/article>/g,a=>a.includes('href="collections/'+id+'.html"')?a.replace('<article class="collection">',()=>'<article class="collection">'+figure(byId.get(pid),'','card')):a);
+ const waiuku='https://commons.wikimedia.org/wiki/File:Rolls_of_honour,_Waiuku_War_Memorial.jpg',remembrance='https://gg.govt.nz/image-galleries/anzac-day-national-service-2024';
+ const contextual={
+  'lost-voices':['warner-letter-1915','An original example of personal correspondence; explore the archive’s other letters and diaries.',null],
+  'record-restoration':['parnell-korea-memorial','Contextual memorial photograph, not evidence of the Waiuku or other reviewed amendments.',[waiuku,'View the Waiuku rolls photograph at its external source']],
+  education:['cumming-british-war-medal','Use the inscription and museum catalogue to practise comparing a material object with documentary evidence.',['https://commons.wikimedia.org/wiki/File:19th_century_classroom,_Auckland_-_0785.jpg','View a 2006 photograph of a historical classroom at its external source']],
+  'oral-history':['korea-service-medal','Context for Korean War recollections; this medal is not linked to an interviewee.',[remembrance,'View the official 2024 national remembrance photo gallery']]
+ };
+ for(const [id,pid] of Object.entries({...cover,'record-restoration':'parnell-korea-memorial','oral-history':'korea-service-medal'}))h=h.replace(/<article class="collection">[\s\S]*?<\/article>/g,a=>a.includes('href="collections/'+id+'.html"')?a.replace('<article class="collection">',()=>'<article class="collection">'+(contextual[id]?contextualCard(byId.get(contextual[id][0]),'',contextual[id][1],contextual[id][2]):figure(byId.get(pid),'','card'))):a);
  outputs['collections.html']=h;
  for(const [id,pid] of Object.entries(cover)){
   const f='collections/'+id+'.html';h=get(f);
@@ -66,7 +80,8 @@ function editorialOutputs(outputs,items,gallery,rows,cols,paths,release,read,var
   const f='collections/'+id+'.html',rs=s.ids.map(x=>rows.find(r=>r.id===x&&r.collection===id));
   if(rs.some(r=>!r))throw Error('Missing source-led record '+id);
   const cards=rs.map(r=>'<article class="source-feature"><p class="eyebrow">'+e(r.date_type)+' · '+e(r.date)+'</p><h3><a href="../records/'+e(paths[r.id])+'.html">'+e(r.title)+'</a></h3><p>'+e(r.summary)+'</p><p><a href="'+e(r.sources[0].url)+'">Original institutional source</a> · <a href="../records/'+e(paths[r.id])+'.html">Evidence and verification scope</a></p></article>').join('');
-  outputs[f]=insert(get(f),'<!-- BEGIN GENERATED COLLECTION RECORDS -->',begin+'<section class="source-led-feature"><p class="eyebrow">Source-led feature</p><h2>'+e(s.heading)+'</h2><p>'+e(s.note)+'</p><div class="source-feature-grid">'+cards+'</div></section>'+end);
+  const visual=id==='record-restoration'?contextualCard(byId.get('parnell-korea-memorial'),'../','This is contextual imagery of remembrance, not evidence of a particular corrected inscription.',[waiuku,'View the Waiuku rolls photograph at its external source']):contextualCard(byId.get('korea-service-medal'),'../','This object illustrates the Korean War context; it is not linked to the individuals interviewed on this page.',[remembrance,'Official national remembrance photo gallery (external)']);
+  outputs[f]=insert(get(f),'<!-- BEGIN GENERATED COLLECTION RECORDS -->',begin+visual.slice(begin.length,-end.length)+'<section class="source-led-feature"><p class="eyebrow">Source-led feature</p><h2>'+e(s.heading)+'</h2><p>'+e(s.note)+'</p><div class="source-feature-grid">'+cards+'</div></section>'+end);
  }
  const guides='guides/lost-voices-south-african-war.html';h=get(guides);outputs[guides]=insert(h,'<h2>Source-linked examples</h2>',figure(hero,'../','banner'));
  for(const r of rows){
