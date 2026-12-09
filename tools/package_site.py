@@ -319,6 +319,18 @@ def files():
         reader=csv.DictReader(f)
         require(reader.fieldnames==['source_id','creator','title','publication','url','access'] and list(reader)==refs,'Long Tan bibliography CSV/JSON mismatch')
     names.update([stem+'.csv',stem+'.json'])
+    # Complete Long Tan claim-group public topic index; not reviewed historical records.
+    stem='data/long-tan-claim-topic-index-v0.4'
+    require(hashlib.sha256((ROOT/(stem+'.csv')).read_bytes()).hexdigest()=='3be969f199a170c8c7820debf6ed99d24ec0d2d84c6a8a265d8c6b0eb9677809','Long Tan claim topic CSV differs from preserved candidate')
+    index=read(stem+'.json')
+    require(index['classification']=='Public research topic index; not a release of verified historical findings' and index['version']=='0.4' and index['registered']==508 and index['counts']=={'VERIFIED':55,'QUALIFIED':420,'DISPUTED':33} and index['generalised_topics']==237,'Long Tan claim index metadata changed')
+    entries=index['records']
+    require(len(entries)==508 and len({r['claim_id'] for r in entries})==508,'Missing or duplicate claim groups')
+    require(all(re.fullmatch(r'CL[0-9]+',r['claim_id']) and r['classification'] in index['counts'] and all(x in {s['source_id'] for s in read('data/long-tan-source-catalogue-v0.3.json')['records']} for x in r['public_source_ids'].split(';') if x) for r in entries),'Unknown public claim or source identifier')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.DictReader(f)
+        require(reader.fieldnames==['claim_id','topic','register_status','classification','public_source_ids','withheld_source_count','scope','detail_treatment'] and list(reader)==entries,'Long Tan claim topic CSV/JSON mismatch')
+    names.update([stem+'.csv',stem+'.json'])
     payload={}
     for p in sorted(names):
         target=ROOT/p
