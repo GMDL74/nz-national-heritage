@@ -1,0 +1,107 @@
+{
+  "version": "0.17",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted comparison of public Vietnamese historical text, archival catalogue metadata, published reviews and contemporary reporting. Vietnamese summaries are paraphrases. The 1985 book page images were requested but could not be retrieved; photographs and original sketches were not examined. Original classifications retained.",
+  "sources": [
+    {
+      "id": "VN85",
+      "title": "Đồng Nai Những Đơn Vị Anh Hùng, Đồng Nai Publishing House, 1985",
+      "url": "https://books.thuviendongnai.gov.vn/greenstone3/library/sites/localsite/collect/books201/index/assoc/HASHba57.dir/doc.pdf#page=7",
+      "scope": "Vietnamese library-hosted historical book, title and D445 section extracted text; screenshots failed. Retrospective commemorative account; casualty and combat claims not adopted."
+    },
+    {
+      "id": "VN25",
+      "title": "Quân đội nhân dân, D445 60th anniversary meeting, 17 May 2025",
+      "url": "https://www.qdnd.vn/nuoi-duong-van-hoa-bo-doi-cu-ho/hop-mat-ky-niem-60-nam-ngay-thanh-lap-tieu-doan-445-anh-hung-828749",
+      "scope": "Indexed article confirms commemorated date; direct article retrieval failed."
+    },
+    {
+      "id": "AW",
+      "title": "Australian War Memorial, P01293.010 (C242915), 17 June 1988",
+      "url": "https://www.awm.gov.au/collection/C242915",
+      "scope": "Catalogue description and accession inspected; image and original interview not viewed."
+    },
+    {
+      "id": "RR",
+      "title": "Royal Australian Regiment Association, 2016 D445 Battalion history",
+      "url": "https://rarnational.org.au/d-445-battalion-history/",
+      "scope": "Author publication description identifies 2004 Vietnamese history as the basis of the 2016 translation."
+    },
+    {
+      "id": "AA",
+      "title": "Australian Army Research Centre, review of Chamberlain’s D445 Battalion history",
+      "url": "https://researchcentre.army.gov.au/library/australian-army-journal-aaj/volume-9-number-1-autumn/book-review-viet-cong-d445-battalion-their-story",
+      "scope": "Published review describes earlier edition based on 1991 Vietnamese history; not a review of the 2016 translation."
+    },
+    {
+      "id": "V37",
+      "title": "VietNamNet, Australia returns relics to the family of Vietnamese martyrs",
+      "url": "https://vietnamnet.vn/en/australia-returns-relics-to-the-family-of-vietnamese-martyrs-E76622.html",
+      "scope": "Published article and caption report 37 sketches; original inventory not inspected."
+    },
+    {
+      "id": "V40",
+      "title": "VietNamNet, No more wandering souls, 29 July 2013",
+      "url": "https://vietnamnet.vn/en/no-more-wandering-souls-E81958.html",
+      "scope": "Published article describes approximately 40 sketches and reported notebook provenance; no original objects inspected."
+    },
+    {
+      "id": "TN",
+      "title": "Thanh Niên, Cựu binh Úc trao kỷ vật chiến tranh, 1 August 2013",
+      "url": "https://thanhnien.vn/cuu-binh-uc-trao-ky-vat-chien-tranh-18519739.htm",
+      "scope": "Indexed contemporary handover report describes 40 sketches; direct page retrieval failed."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL126",
+      "assessment": "Earlier Vietnamese published evidence supports foundation date",
+      "evidence": "The 1985 Đồng Nai unit history states that D445 was formally founded on 19 May 1965. The 2025 anniversary report commemorates that same date. The earlier account documents the date well before modern anniversary publications.",
+      "sources": [
+        "VN85",
+        "VN25"
+      ],
+      "remaining": "Original establishment order and recruitment records not inspected. The two publications may share institutional traditions; independence not established."
+    },
+    {
+      "claim_id": "CL127",
+      "assessment": "May formation date strengthened without resolving administrative sequence",
+      "evidence": "The 1985 account explicitly describes the May date as formal formation. This adds an earlier published witness to the chronology already documented in the register.",
+      "sources": [
+        "VN85"
+      ],
+      "remaining": "February appointment and September designation dates remain separate unresolved questions; no contemporaneous order inspected."
+    },
+    {
+      "claim_id": "CL142",
+      "assessment": "Competing commander attribution precisely located in archival metadata",
+      "evidence": "The AWM catalogue for P01293.010, dated 17 June 1988, attributes D445 command at Long Tan to Nguyễn Văn Kiềm and names Nguyễn Đức Thu as a former company commander. This is an explicit competing attribution, not a resolution of the dispute recorded in the register.",
+      "sources": [
+        "AW"
+      ],
+      "remaining": "Catalogue statement is retrospective; underlying interview, appointment orders and photograph not examined. No one identified from visual appearance."
+    },
+    {
+      "claim_id": "CL450",
+      "assessment": "Translation editions and review scope distinguished",
+      "evidence": "The Australian Army Research Centre review identifies the 1991 Vietnamese unit history as the basis for the earlier Chamberlain translation. The RAR Association's 2016 publication description identifies the 2004 history as the basis of the later work.",
+      "sources": [
+        "AA",
+        "RR"
+      ],
+      "remaining": "Do not treat the earlier review as independent confirmation of the later edition or its exact annex and note numbering."
+    },
+    {
+      "claim_id": "CL508",
+      "assessment": "Sketch provenance expanded and inventory discrepancy documented",
+      "evidence": "VietNamNet reports that a notebook and sketches were retained by an Australian officer and contributed to Operation Wandering Souls in 2012. One published caption reports 37 sketches, another account approximately 40; the August 2013 Thanh Niên report describes 40 handed to Đồng Nai Museum. These are reported counts, not an independently verified object inventory.",
+      "sources": [
+        "V37",
+        "V40",
+        "TN"
+      ],
+      "remaining": "Artist identity, original inventory and rights remain unresolved. Do not infer that other returned personal effects originated at Long Tan."
+    }
+  ]
+}
