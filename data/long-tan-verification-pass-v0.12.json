@@ -1,0 +1,135 @@
+{
+  "version": "0.12",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted comparison of institutional official records. Gazette PDF page image visually inspected. Two other PDF screenshot requests failed; extracted text used within its limits. Original classifications preserved. No independent human review claimed.",
+  "sources": [
+    {
+      "id": "G",
+      "title": "Commonwealth of Australia Gazette, 2 November 2016, p. 1",
+      "url": "https://www.gg.gov.au/sites/default/files/2020-02/gallantry_awards_vietnam_war_2_nov_2016.pdf",
+      "scope": "Official PDF page image visually inspected; two-column extraction order unreliable."
+    },
+    {
+      "id": "T",
+      "title": "Defence Honours and Awards Tribunal, Long Tan inquiry report, 2009",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2019/11/Long-Tan-Inquiry-Report.pdf",
+      "scope": "Extracted official report text, paras 27–30; screenshot failed. Retrospective account of earlier decisions."
+    },
+    {
+      "id": "P",
+      "title": "Prime Minister's announcement, 12 October 2007",
+      "url": "https://pmtranscripts.pmc.gov.au/release/transcript-15431",
+      "scope": "Official contemporary transcript, ID 15431."
+    },
+    {
+      "id": "M",
+      "title": "Government acceptance of 2009 inquiry, 28 October 2009",
+      "url": "https://defence-honours-tribunal.gov.au/wp-content/uploads/2011/06/Long_Tan_Recommendations.pdf",
+      "scope": "Contemporary official statement, extracted text; screenshot failed."
+    },
+    {
+      "id": "A",
+      "title": "Minister for Defence Personnel, 10 August 2016",
+      "url": "https://www.minister.defence.gov.au/media-releases/2016-08-10/military-awards-long-tan-veterans",
+      "scope": "Contemporary recommendations announcement."
+    },
+    {
+      "id": "R",
+      "title": "Defence Honours and Awards Appeals Tribunal, reviews 2016",
+      "url": "https://defence-honours-tribunal.gov.au/review/reviews-2016/",
+      "scope": "Official decision index, Smith decisions DHAAT 15–27."
+    },
+    {
+      "id": "I",
+      "title": "Defence minister's investiture announcement, 5 November 2016",
+      "url": "https://www.minister.defence.gov.au/media-releases/2016-11-05/investiture-ceremony-long-tan-soldiers",
+      "scope": "Contemporary prospective announcement, including acknowledgement of New Zealand support."
+    },
+    {
+      "id": "C",
+      "title": "Governor-General's archived programme, 8 November 2016",
+      "url": "https://www.gg.gov.au/about-governor-general/governor-generals-program/archive?page=34",
+      "scope": "Indexed official retrospective programme entry confirms actual ceremony."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL473",
+      "assessment": "Official retrospective confirmation of 2004 approval",
+      "evidence": "Paragraph 28 of the 2009 inquiry records permission to wear the intended foreign individual awards for 22 people. Paragraph 29 separately records the 2008 unit award approval.",
+      "sources": [
+        "T"
+      ],
+      "remaining": "The original 2004 approval and recipient list were not inspected."
+    },
+    {
+      "claim_id": "CL474",
+      "assessment": "Verified within contemporary announcement scope",
+      "evidence": "The 12 October 2007 prime ministerial announcement names Peter Abigail, Steve Gower and Gerry Warner, describes their backgrounds and sets out the review remit.",
+      "sources": [
+        "P"
+      ],
+      "remaining": "This establishes the announcement and proposed remit, not the subsequent conduct of the review."
+    },
+    {
+      "claim_id": "CL475",
+      "assessment": "Chronology and distinction between review and government decision strengthened",
+      "evidence": "The 2009 inquiry, paragraphs 29–30, dates the earlier review to March 2008, describes the three individual upgrades and records the government's separate approval of foreign unit citation wear on 18 August 2008, contrary to the panel recommendation.",
+      "sources": [
+        "T"
+      ],
+      "remaining": "Original 2008 report and individual award instruments not inspected; names and award types not independently established by this passage."
+    },
+    {
+      "claim_id": "CL477",
+      "assessment": "Government acceptance confirmed in contemporary statement",
+      "evidence": "The 28 October 2009 statement accepts the tribunal's recommendations for Dohle's Distinguished Service Medal, no other individual awards at that stage, and Delta Company's Unit Citation for Gallantry.",
+      "sources": [
+        "M"
+      ],
+      "remaining": "The statement is an acceptance record, not the conferral instrument. The source does not independently establish the unit award's creation date; screenshot failed."
+    },
+    {
+      "claim_id": "CL486",
+      "assessment": "Thirteen outcomes and acceptance chronology corroborated",
+      "evidence": "The official tribunal index lists thirteen Smith decisions (DHAAT 15–27) accepted on 10 August 2016. The ministerial announcement distinguishes ten positive recommendations from three decisions affirming refusals.",
+      "sources": [
+        "A",
+        "R"
+      ],
+      "remaining": "The acceptance date is distinct from gazettal and investiture."
+    },
+    {
+      "claim_id": "CL487",
+      "assessment": "Verified within visually inspected Gazette scope",
+      "evidence": "The official page image establishes three Medals for Gallantry (Alcorta, Magnussen, Roberts) and seven Commendations for Gallantry (Bextrum, Brett, Campbell, Grimes, Peters, Roche, Sharp). The visual column layout correctly associates the award headings with the recipients. It confirms the spelling William Alfred Roche, rather than the August announcement's typographical error.",
+      "sources": [
+        "G",
+        "A"
+      ],
+      "remaining": "The Gazette uses Frank Alcorta rather than the expanded Francis Xavier name used in the ministerial statement. Official award citations are not independent verification of every underlying event; no scan reproduced."
+    },
+    {
+      "claim_id": "CL488",
+      "assessment": "Actual ceremony date verified within official programme scope",
+      "evidence": "The 5 November announcement anticipates the 8 November investiture; the Governor-General's archived programme records that it occurred at Government House, Canberra, on 8 November 2016.",
+      "sources": [
+        "I",
+        "C"
+      ],
+      "remaining": "Full guest list and individual family representation not established by these sources."
+    },
+    {
+      "claim_id": "CL397",
+      "assessment": "Award approval and ceremony chronology strengthened",
+      "evidence": "The August recommendation names Alcorta and Roberts; the visually inspected November Gazette confirms both Medals for Gallantry, and the official programme establishes the subsequent ceremony.",
+      "sources": [
+        "A",
+        "G",
+        "C"
+      ],
+      "remaining": "Individual physical attendance is not established by the Gazette or general programme entry."
+    }
+  ]
+}
