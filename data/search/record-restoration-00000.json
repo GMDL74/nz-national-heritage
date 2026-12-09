@@ -146,5 +146,437 @@
     "document-summary",
     "reported year of original memorial planting",
     "Harihari war memorial gate"
+  ],
+  [
+    "PR036-001",
+    "Thames — additions to the First World War memorial",
+    "NZHistory reports that 47 names were added to the Thames cenotaph roll in 1953 and two more in 2014, following an earlier appeal in 1929. The account illustrates the development of a local memorial over time.",
+    "Reviewed factual summary",
+    "98ebd05216a12712fa0b39d6",
+    "",
+    "",
+    "1953–2014",
+    "",
+    [
+      "PR036-001-S",
+      "Historical narrative, lines 37–45"
+    ],
+    "document-summary",
+    "reported amendment years",
+    "Thames First World War war memorial"
+  ],
+  [
+    "PR036-002",
+    "Hikurangi — revised First World War roll of honour",
+    "NZHistory records that the community recognised incompleteness in its 2003 memorial tablet and unveiled an updated First World War roll at the district memorial hall in 2015.",
+    "Reviewed factual summary",
+    "33bc0bd602b1b7bf0a34fc1b",
+    "",
+    "",
+    "2015",
+    "",
+    [
+      "PR036-002-S",
+      "Historical narrative and sources, lines 41–49"
+    ],
+    "document-summary",
+    "reported unveiling year",
+    "Hikurangi Museum war memorial"
+  ],
+  [
+    "NZNH500-B02-008",
+    "Thames — South African War memorial",
+    "NZHistory records the unveiling of the South African War memorial at Thames on 18 December 1902. The monument was originally beside Pollen Street and subsequently moved to Victoria Park.",
+    "Reviewed factual summary",
+    "b590c8e0bfa9df03a31be8a0",
+    "",
+    "",
+    "1902-12-18",
+    "",
+    [
+      "NZNH500-B02-008-S01",
+      "Memorial description, lines 23–29"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Thames South African War memorial"
+  ],
+  [
+    "NZNH500-B05-028",
+    "Ōamaru — Isabel Clark memorial oak inscription",
+    "NZHistory identifies the memorial oak as commemorating nurse Isabel Clark and notes that the memorial spells her given name Isobel.",
+    "Reviewed factual summary",
+    "4440219501f705f538de16fe",
+    "",
+    "",
+    "1915",
+    "",
+    [
+      "NZNH500-B05-028-S01",
+      "Lines 23–27: given name and memorial spelling"
+    ],
+    "document-summary",
+    "date of commemorated loss, not planting date; original precision: 1915-10 (month, no day established)",
+    "Nurse Isabel Clark memorial"
+  ],
+  [
+    "NZNH500-B06-024",
+    "Cambridge — district war memorial",
+    "The Cambridge District War Memorial was unveiled on 11 December 1923. NZHistory records its rededication on Anzac Day 1952, by which time the First World War panels had been replaced and Second World War tablets added.",
+    "Reviewed factual summary",
+    "d56029d0ccd0206fc4a0e4ab",
+    "",
+    "",
+    "1923-12-11",
+    "",
+    [
+      "NZNH500-B06-024-S01",
+      "Institutional text lines 47–53"
+    ],
+    "document-summary",
+    "reported unveiling date",
+    "Cambridge District War Memorial"
+  ],
+  [
+    "NZNH500-B06-025",
+    "Wainuiomata — First World War memorial",
+    "The memorial register dates the unveiling of Wainuiomata’s First World War obelisk to August 1921.",
+    "Reviewed factual summary",
+    "a2dca31ff52fcebe4d7e30ff",
+    "",
+    "",
+    "1921-08-18",
+    "",
+    [
+      "NZNH500-B06-025-S01",
+      "Institutional text lines 20–24"
+    ],
+    "document-summary",
+    "register unveiling date",
+    "Wainuiomata war memorial"
+  ],
+  [
+    "NZNH500-B06-026",
+    "Waipū — First World War memorial",
+    "NZHistory records a First World War monument at Waipū, an obelisk at a road junction with an unveiling year of 1919.",
+    "Reviewed factual summary",
+    "01eae6771a40adeae5d698d1",
+    "",
+    "",
+    "1919",
+    "",
+    [
+      "NZNH500-B06-026-S01",
+      "Institutional text lines 6–11"
+    ],
+    "document-summary",
+    "register unveiling year",
+    "Waipū First World War memorial"
+  ],
+  [
+    "NZNH500-B06-027",
+    "Kaitāia — civic memorial and centenary restoration",
+    "The civic memorial began with an angel monument unveiled in 1916. The centenary restoration in 2016 included another plaque commemorating 35 people not previously on the First World War list.",
+    "Reviewed factual summary",
+    "d4d43c30d9c21e11c618bcbf",
+    "",
+    "",
+    "1916-03-24",
+    "",
+    [
+      "NZNH500-B06-027-S01",
+      "Institutional text lines 14–17, 70–78"
+    ],
+    "document-summary",
+    "reported original unveiling date",
+    "Kaitāia First World War memorial"
+  ],
+  [
+    "NZNH500-B06-028",
+    "Lumsden — war memorial hall and lodge board",
+    "The hall opened in October 1954 and now displays an Oddfellows lodge honour board commemorating members who served during the First World War.",
+    "Reviewed factual summary",
+    "e5ac39e0bf082bb918a2f936",
+    "",
+    "",
+    "1954-10-04",
+    "",
+    [
+      "NZNH500-B06-028-S01",
+      "Institutional text lines 26–27"
+    ],
+    "document-summary",
+    "reported opening date",
+    "Lumsden War Memorial Hall"
+  ],
+  [
+    "NZNH500-B06-029",
+    "Kaitāia — school First World War roll of honour",
+    "The school honour roll was presented on Anzac Day 1920 and is reported to be held at the Far North Museum in Te Ahu.",
+    "Reviewed factual summary",
+    "6e681563612f8d19878a116c",
+    "",
+    "",
+    "1920-04-25",
+    "",
+    [
+      "NZNH500-B06-029-S01",
+      "Institutional text lines 27–28"
+    ],
+    "document-summary",
+    "reported unveiling date",
+    "Kaitāia school roll of honour"
+  ],
+  [
+    "NZNH500-B06-030",
+    "Te Rore — Second World War memorial garden",
+    "A memorial garden opened in July 1946 at Te Rore. NZHistory describes the surviving memorial area as the Memorial Triangle, while noting uncertainty over when all the original features were completed.",
+    "Reviewed factual summary",
+    "c736b60aa17538faddc5073a",
+    "",
+    "",
+    "1946",
+    "",
+    [
+      "NZNH500-B06-030-S01",
+      "Institutional text lines 6–9"
+    ],
+    "document-summary",
+    "reported opening month; original precision: 1946-07 (month, no day established)",
+    "Te Rore war memorial"
+  ],
+  [
+    "NZNH500-B06-031",
+    "Wellington — Greek–New Zealand memorial",
+    "The memorial was dedicated in 1995 to acknowledge the relationship between Greece and New Zealand that developed during the 1941 campaigns and the assistance given by Greek civilians.",
+    "Reviewed factual summary",
+    "828f65a11c737ec3fa03d01c",
+    "",
+    "",
+    "1995",
+    "",
+    [
+      "NZNH500-B06-031-S01",
+      "Institutional text lines 5–8"
+    ],
+    "document-summary",
+    "reported dedication year",
+    "Greek-New Zealand memorial in Wellington"
+  ],
+  [
+    "NZNH500-B06-032",
+    "Martinborough — First World War memorial",
+    "The memorial register describes the 1921 First World War monument at Martinborough as a gateway with lamps.",
+    "Reviewed factual summary",
+    "55e1d51ccd76072f400ff64b",
+    "",
+    "",
+    "1921",
+    "",
+    [
+      "NZNH500-B06-032-S01",
+      "Institutional text lines 27–30"
+    ],
+    "document-summary",
+    "register unveiling year",
+    "Martinborough First World War memorial"
+  ],
+  [
+    "NZNH500-B06-033",
+    "Whangārei — railway staff roll of honour",
+    "Railway workers funded a memorial honouring colleagues who had served in the First World War. It was unveiled at Whangārei station in August 1920 and is reported to be held at the local museum and heritage park.",
+    "Reviewed factual summary",
+    "2f16c1cf25be18ae379ba673",
+    "",
+    "",
+    "1920-08-04",
+    "",
+    [
+      "NZNH500-B06-033-S01",
+      "Institutional text lines 22–30"
+    ],
+    "document-summary",
+    "reported unveiling date",
+    "Whangārei NZ Railways roll of honour board"
+  ],
+  [
+    "NZNH500-B06-034",
+    "Kaitāia College — Vietnam War honour roll",
+    "The college unveiled a memorial roll in 2012 for 41 former students of the college and its predecessor school who served in South Vietnam.",
+    "Reviewed factual summary",
+    "600ebfda24f9225e9fa42fef",
+    "",
+    "",
+    "2012-05-31",
+    "",
+    [
+      "NZNH500-B06-034-S01",
+      "Institutional text lines 18–19"
+    ],
+    "document-summary",
+    "reported unveiling date",
+    "Kaitāia College Vietnam War Honour Roll"
+  ],
+  [
+    "NZNH500-B06-035",
+    "Waikiekie — district war rolls of honour",
+    "NZHistory distinguishes the cemetery entrance memorial gates from the honour rolls displayed in the nearby hall. Both hall rolls were erected after the Second World War; the existence of any earlier First World War roll is not established.",
+    "Reviewed factual summary",
+    "9c6ae4c77f61220c4e3dc42e",
+    "",
+    "",
+    "1945",
+    "",
+    [
+      "NZNH500-B06-035-S01",
+      "Institutional text lines 38–39"
+    ],
+    "document-summary",
+    "reported period of roll erection; chronology anchor only, after 1945, not an event date in 1945",
+    "Waikiekie war memorial"
+  ],
+  [
+    "NZNH500-B07-051",
+    "Levin — war memorial hall and roll of honour",
+    "At the 1956 opening, Levin unveiled a remembrance shrine for 50 men. The shrine subsequently moved to the RSA premises, and the cenotaph received a related roll in 2010.",
+    "Reviewed factual summary",
+    "27183b0792c1f045fc46bf73",
+    "",
+    "",
+    "1956-02-16",
+    "",
+    [
+      "NZNH500-B07-051-S01",
+      "Institutional narrative lines 27–31"
+    ],
+    "document-summary",
+    "opening date",
+    "Levin and District War Memorial Hall"
+  ],
+  [
+    "NZNH500-B07-052",
+    "Pukekohe — Second World War memorial hall",
+    "Governor-General Viscount Cobham opened the hall in October 1958. NZHistory records that a First World War memorial pillar was moved beside its entrance in 1980.",
+    "Reviewed factual summary",
+    "c83b04fafcd16e96b1581334",
+    "",
+    "",
+    "1958-10-04",
+    "",
+    [
+      "NZNH500-B07-052-S01",
+      "Institutional narrative lines 7–14"
+    ],
+    "document-summary",
+    "opening date",
+    "Pukekohe war memorial hall"
+  ],
+  [
+    "NZNH500-B07-053",
+    "Te Awamutu — RSA district roll of honour",
+    "Howard Kippenberger opened the district RSA clubrooms in 1950. The memorial roll was enlarged in 2014 to include further names from surrounding communities.",
+    "Reviewed factual summary",
+    "4282bb723e5b22f975c5c1c3",
+    "",
+    "",
+    "1950-09-23",
+    "",
+    [
+      "NZNH500-B07-053-S01",
+      "Institutional narrative lines 35–42"
+    ],
+    "document-summary",
+    "clubrooms opening date",
+    "Te Awamutu and Districts RSA roll of honour"
+  ],
+  [
+    "NZNH500-B07-054",
+    "Wellington Harbour Board — staff roll of honour",
+    "The harbour board unveiled its First World War staff memorial in 1926. The central panel distinguishes those who died from other staff who served.",
+    "Reviewed factual summary",
+    "a9862ba031d8cdce079b37bc",
+    "",
+    "",
+    "1926",
+    "",
+    [
+      "NZNH500-B07-054-S01",
+      "Institutional narrative lines 5–6"
+    ],
+    "document-summary",
+    "unveiling year",
+    "Wellington Harbour Board roll of honour"
+  ],
+  [
+    "NZNH500-B07-055",
+    "Audit Department — staff roll of honour",
+    "The Audit Office established its staff honour board in December 1916. The initial 22 names eventually increased to 32, with five marked as having died on service.",
+    "Reviewed factual summary",
+    "59943f411c6002948742240d",
+    "",
+    "",
+    "1916-12-22",
+    "",
+    [
+      "NZNH500-B07-055-S01",
+      "Institutional narrative lines 4–9"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Audit Department roll of honour board"
+  ],
+  [
+    "NZNH500-B07-056",
+    "Wellington — national Railways Department roll of honour",
+    "The national railway staff memorial was unveiled by Prime Minister William Massey in 1922 and relocated to the new railway station in 1937. The original 446 names increased to 450.",
+    "Reviewed factual summary",
+    "b03428e752e982670299fd11",
+    "",
+    "",
+    "1922-04-30",
+    "",
+    [
+      "NZNH500-B07-056-S01",
+      "Institutional narrative lines 34–42"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Railways Department roll of honour boards, Wellington"
+  ],
+  [
+    "NZNH500-B07-057",
+    "Greymouth — railway staff roll of honour",
+    "NZHistory dates the Greymouth railway staff memorial’s unveiling to about 1921. It honours 11 employees who died during the First World War. The source does not establish the whereabouts of the separate Westport board.",
+    "Reviewed factual summary",
+    "41c7e52b5e0b068a6bcd9458",
+    "",
+    "",
+    "1921",
+    "",
+    [
+      "NZNH500-B07-057-S01",
+      "Institutional narrative lines 19–23"
+    ],
+    "document-summary",
+    "approximate unveiling year",
+    "Greymouth NZ Railways roll of honour board"
+  ],
+  [
+    "NZNH500-B07-058",
+    "Public Trust Office — restoration of staff memorial boards",
+    "After years in storage, the Public Trust’s two war memorial tablets returned to their former Lambton Quay building. A rededication followed in February 2016.",
+    "Reviewed factual summary",
+    "67c822f1b4605d8861b2fc8b",
+    "",
+    "",
+    "2016",
+    "",
+    [
+      "NZNH500-B07-058-S01",
+      "Institutional narrative lines 5–18"
+    ],
+    "document-summary",
+    "rededication month; original precision: 2016-02 (month, no day established)",
+    "Public Trust Office roll of honour boards"
   ]
 ]

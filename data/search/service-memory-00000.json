@@ -382,5 +382,781 @@
     "document-summary",
     "Displayed catalogue range; description extends to 1974",
     "South African War, 1899-1902 - Military personnel, New Zealand"
+  ],
+  [
+    "NZNH500-B01-007",
+    "New Zealand Services Medical Team — Vietnam",
+    "A New Zealand military surgical team worked at Bong Son under an American public health assistance programme. The official unit notes distinguish it from the separate civilian surgical team based at Qui Nhon.",
+    "Reviewed factual summary",
+    "7f4731996288c9b08a6bc399",
+    "",
+    "",
+    "1967–1971",
+    "",
+    [
+      "NZNH500-B01-007-S01",
+      "Services Medical Team, lines 146–166"
+    ],
+    "document-summary",
+    "period of listed team command appointments",
+    "Unit notes – Vietnam Veterans List"
+  ],
+  [
+    "NZNH500-B01-008",
+    "New Zealand Civilian Surgical Team — Vietnam",
+    "New Zealand’s civilian surgical team in Qui Nhon was part of the government aid effort and preceded the deployment of military units. The unit notes list successive surgical leaders between March 1963 and April 1975.",
+    "Reviewed factual summary",
+    "2a9e4adc8f8fe86f84a68257",
+    "",
+    "",
+    "1963–1975",
+    "",
+    [
+      "NZNH500-B01-008-S01",
+      "Civilian Surgical Team, lines 168–180"
+    ],
+    "document-summary",
+    "period of listed surgical leadership appointments",
+    "Unit notes – Vietnam Veterans List"
+  ],
+  [
+    "NZNH500-B01-011",
+    "Royal New Zealand Navy — British nuclear test weather support",
+    "NZHistory records that the New Zealand frigates Pukaki and Rotoiti supported British nuclear testing near Christmas Island by providing weather services in 1957.",
+    "Reviewed factual summary",
+    "717e5bb9e59cb5e55bf9e535",
+    "",
+    "",
+    "1957",
+    "",
+    [
+      "NZNH500-B01-011-S01",
+      "NZHistory Post-war operations, nuclear tests, lines 21–23"
+    ],
+    "document-summary",
+    "year of support",
+    "Post-war operations"
+  ],
+  [
+    "NZNH500-B01-012",
+    "New Zealand — Regional Assistance Mission to Solomon Islands",
+    "NZDF’s medal history records the extension of service recognition to New Zealand participants in the Regional Assistance Mission to Solomon Islands and police personnel assisting the restoration of public order, from 24 July 2003.",
+    "Reviewed factual summary",
+    "1f33eb4acf2ae2516fc86cdd",
+    "",
+    "",
+    "2003-07-24",
+    "",
+    [
+      "NZNH500-B01-012-S01",
+      "NZDF medal overview, lines 20–25 and eligibility lines 32–40"
+    ],
+    "document-summary",
+    "start of cited medal eligibility period",
+    "The New Zealand General Service Medal 2002 (Solomon Islands)"
+  ],
+  [
+    "NZNH500-B02-001",
+    "Herbert Austin Glenie — South African War embarkation reference",
+    "The NZHistory embarkation database identifies Herbert Austin Glenie as private, registration number 5659, with the Eighth Contingent, South Island Regiment, E Squadron. The listed voyage was aboard Cornwall, departing on 08 February 1902.",
+    "Reviewed factual summary",
+    "7caaec06f12860a3427732f5",
+    "",
+    "",
+    "1902-02-08",
+    "",
+    [
+      "NZNH500-B02-001-S01",
+      "Name, registration number, contingent, rank, unit and ship fields; lines 17–53"
+    ],
+    "document-summary",
+    "database embarkation date",
+    "Herbert Austin Glenie"
+  ],
+  [
+    "NZNH500-B02-002",
+    "Alexander Wilson — South African War embarkation reference",
+    "The NZHistory embarkation database identifies Alexander Wilson as private, registration number 3803, with the Sixth Contingent, No. 20 Company. The listed voyage was aboard Cornwall, departing on 30 January 1901.",
+    "Reviewed factual summary",
+    "f4731119117202bcec44e8b1",
+    "",
+    "",
+    "1901-01-30",
+    "",
+    [
+      "NZNH500-B02-002-S01",
+      "Name, registration number, contingent, rank, unit and ship fields; lines 17–53"
+    ],
+    "document-summary",
+    "database embarkation date",
+    "Alexander Wilson"
+  ],
+  [
+    "NZNH500-B02-003",
+    "Alexander Charles Hadfield — South African War embarkation reference",
+    "The NZHistory embarkation database identifies Alexander Charles Hadfield as corporal, registration number 373, with the Second Contingent, Hotchkiss Detachment. The listed voyage was aboard Waiwera, departing on 20 January 1900.",
+    "Reviewed factual summary",
+    "6ae19c9930e3751ba2303169",
+    "",
+    "",
+    "1900-01-20",
+    "",
+    [
+      "NZNH500-B02-003-S01",
+      "Name, registration number, contingent, rank, unit and ship fields; lines 17–53"
+    ],
+    "document-summary",
+    "database embarkation date",
+    "Alexander Charles Hadfield"
+  ],
+  [
+    "NZNH500-B02-004",
+    "James Neill Clarke — South African War embarkation reference",
+    "The NZHistory embarkation database identifies James Neill Clarke as private, registration number 7869, with the Ninth Contingent, South Island Regiment, A Squadron. The listed voyage was aboard Kent, departing on 12 March 1902.",
+    "Reviewed factual summary",
+    "fd72d94fb3965d7c5fe188c5",
+    "",
+    "",
+    "1902-03-12",
+    "",
+    [
+      "NZNH500-B02-004-S01",
+      "Name, registration number, contingent, rank, unit and ship fields; lines 17–53"
+    ],
+    "document-summary",
+    "database embarkation date",
+    "James Neill Clarke"
+  ],
+  [
+    "NZNH500-B02-005",
+    "Robert Lawrence — South African War embarkation reference",
+    "The NZHistory embarkation database identifies Robert Lawrence as private, registration number 4543, with the Seventh Contingent, No. 25 Company (Otago section). The listed voyage was aboard Gulf of Taranto, departing on 06 April 1901.",
+    "Reviewed factual summary",
+    "29c409d3334d04f0d3c20b73",
+    "",
+    "",
+    "1901-04-06",
+    "",
+    [
+      "NZNH500-B02-005-S01",
+      "Name, registration number, contingent, rank, unit and ship fields; lines 25–61"
+    ],
+    "document-summary",
+    "database embarkation date",
+    "Robert Lawrence"
+  ],
+  [
+    "NZNH500-B02-006",
+    "Leonard Couper Tennent — South African War embarkation reference",
+    "The NZHistory embarkation database identifies Leonard Couper Tennent as regimental quartermaster-sergeant, registration number 8501, with the Tenth Contingent, North Island Regiment staff. The listed voyage was aboard Drayton Grange, departing on 14 April 1902.",
+    "Reviewed factual summary",
+    "46732f2568da5c2d553eb377",
+    "",
+    "",
+    "1902-04-14",
+    "",
+    [
+      "NZNH500-B02-006-S01",
+      "Name, registration number, contingent, rank, unit and ship fields; lines 17–53"
+    ],
+    "document-summary",
+    "database embarkation date",
+    "Leonard Couper Tennent"
+  ],
+  [
+    "NZNH500-B02-007",
+    "George Roland Bradford — South African War service",
+    "NZHistory identifies Bradford as a First Contingent farrier who died in hospital on 28 December 1899. The biography notes that accounts of his final days differ and records a memorial erected at Paeroa in 1903.",
+    "Reviewed factual summary",
+    "1b07d181b5a1837de26c0a15",
+    "",
+    "",
+    "1899-12-28",
+    "",
+    [
+      "NZNH500-B02-007-S01",
+      "Biography lines 24–25, 28–32, 44–50"
+    ],
+    "document-summary",
+    "reported death date",
+    "George Bradford"
+  ],
+  [
+    "NZNH500-B02-009",
+    "Ethel Watkins (later Pritchard) — First World War nursing",
+    "Marie E. Burgess’s biography records that Watkins completed nursing training in Christchurch in 1910 and joined the first group of 50 New Zealand Army Nursing Service nurses overseas in April 1915. Her wartime assignments included hospital work in Alexandria and England.",
+    "Reviewed factual summary",
+    "acf2861a24c188f1b9fc9ec2",
+    "",
+    "",
+    "1915-04-08",
+    "",
+    [
+      "NZNH500-B02-009-S01",
+      "Biography lines 13–16"
+    ],
+    "document-summary",
+    "departure date",
+    "Pritchard, Ethel — Marie E. Burgess"
+  ],
+  [
+    "NZNH500-B04-001",
+    "Pāpāmoa — civic war memorial",
+    "The register dates the opening of the granite memorial in Pāpāmoa Domain to Armistice Day 2018. It describes subsequent changes to the surrounding grounds and additions to the commemorative inscription.",
+    "Reviewed factual summary",
+    "e9ac46f583ab98a061c6ea56",
+    "",
+    "",
+    "2018-11-11",
+    "",
+    [
+      "NZNH500-B04-001-S01",
+      "lines 5–7"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Pāpāmoa war memorial"
+  ],
+  [
+    "NZNH500-B04-002",
+    "Parnell — Korean War memorial",
+    "The memorial in Dove-Myer Robinson Park was unveiled on the armistice anniversary in 1992. The register identifies it as a South Korean gift developed with New Zealand veterans and records that its central stone came from Kapyong.",
+    "Reviewed factual summary",
+    "e779055b42356e0def852645",
+    "",
+    "",
+    "1992-07-27",
+    "",
+    [
+      "NZNH500-B04-002-S01",
+      "lines 5–8"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Korean War Memorial, Parnell"
+  ],
+  [
+    "NZNH500-B04-003",
+    "Wellington — Hall of Memories",
+    "The National War Memorial’s commemorative hall opened on 5 April 1964 after delays to construction. Its alcoves commemorate different branches of military service, and the hall is used for remembrance ceremonies.",
+    "Reviewed factual summary",
+    "0689454c19ca3f227ed6900e",
+    "",
+    "",
+    "1964-04-05",
+    "",
+    [
+      "NZNH500-B04-003-S01",
+      "lines 5–8, 137–141"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Hall of Memories"
+  ],
+  [
+    "NZNH500-B04-004",
+    "Balfour — replacement war memorial",
+    "Balfour erected a replacement memorial in 2015 near its former monument. The register reports that the earlier plaques were moved to the RSA, while the new structure carries a combined commemorative roll.",
+    "Reviewed factual summary",
+    "2c64e8f7590b6be3b7c5b73c",
+    "",
+    "",
+    "2015",
+    "",
+    [
+      "NZNH500-B04-004-S01",
+      "lines 22–23"
+    ],
+    "document-summary",
+    "construction year",
+    "Balfour war memorial"
+  ],
+  [
+    "NZNH500-B04-005",
+    "Glorit — war memorial hall",
+    "The register describes Glorit's hall as a post-Second World War memorial. It identifies a framed wooden commemorative tablet covering service in both world wars and Korea.",
+    "Reviewed factual summary",
+    "909997ad550502bdaac0ee8a",
+    "",
+    "",
+    "1945",
+    "",
+    [
+      "NZNH500-B04-005-S01",
+      "line 23"
+    ],
+    "document-summary",
+    "post-war construction period; exact date not stated; chronology anchor only, original open-ended date 1945– (no end year established)",
+    "Glorit war memorial hall"
+  ],
+  [
+    "NZNH500-B04-006",
+    "Rotorua — Citizens War Memorial park",
+    "Rotorua's lakefront memorial park and entrance gates were inaugurated on Anzac Day 1958. The register describes later commemorative additions, including an olive tree associated with Crete and plaques for further conflicts.",
+    "Reviewed factual summary",
+    "6ab8734e36c4b3da7824e673",
+    "",
+    "",
+    "1958-04-25",
+    "",
+    [
+      "NZNH500-B04-006-S01",
+      "lines 4–6"
+    ],
+    "document-summary",
+    "park opening date",
+    "Rotorua Citizens War Memorial"
+  ],
+  [
+    "NZNH500-B04-007",
+    "Awakino — First World War memorial",
+    "Awakino's memorial arch was unveiled in January 1920 in front of the existing community hall. The register distinguishes the memorial tablets and a separate district service roll from the hall itself, which predates the war.",
+    "Reviewed factual summary",
+    "30f1981de575d93150832202",
+    "",
+    "",
+    "1920-01-23",
+    "",
+    [
+      "NZNH500-B04-007-S01",
+      "lines 39–40"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Awakino war memorial"
+  ],
+  [
+    "NZNH500-B04-008",
+    "Gisborne — First World War memorial",
+    "The district's First World War monument opened on Anzac Day 1923 near Kaiti Esplanade. NZHistory credits the design to Edward Armstrong, a local architect who had served in the war.",
+    "Reviewed factual summary",
+    "3193d6937cd025d9a2d46a40",
+    "",
+    "",
+    "1923-04-25",
+    "",
+    [
+      "NZNH500-B04-008-S01",
+      "line 60"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Gisborne First World War memorial"
+  ],
+  [
+    "NZNH500-B04-009",
+    "Gisborne — war memorial theatre",
+    "NZHistory dates the opening of the Gisborne and District War Memorial in Bright Street to 22 September 1957. The complex housed an auditorium and community facilities, and the foyer originally displayed a Second World War roll of honour.",
+    "Reviewed factual summary",
+    "3d9586f0e9af97ec039d103e",
+    "",
+    "",
+    "1957-09-22",
+    "",
+    [
+      "NZNH500-B04-009-S01",
+      "line 34"
+    ],
+    "document-summary",
+    "formal opening date",
+    "Gisborne war memorial theatre"
+  ],
+  [
+    "NZNH500-B04-010",
+    "Wellington — Scots Memorial Church",
+    "NZHistory records that Richard Seddon laid the Wellington church's foundation stone in August 1901. The memorial to South African War troopers inside the building was unveiled later that year by Hector Macdonald.",
+    "Reviewed factual summary",
+    "4933b748d602b578c3db31ff",
+    "",
+    "",
+    "1901-11-01",
+    "",
+    [
+      "NZNH500-B04-010-S01",
+      "line 19"
+    ],
+    "document-summary",
+    "troopers’ memorial unveiling date",
+    "Scots Memorial Church"
+  ],
+  [
+    "NZNH500-B04-011",
+    "New Plymouth — St Mary’s Peace Memorial Hall",
+    "The hall was developed as a parish thanksgiving memorial following the First World War, separate from the church's existing brass commemorative tablet. Its foundation stone was laid in June 1924.",
+    "Reviewed factual summary",
+    "b46fe18b59cb1b5b1e1e1ddf",
+    "",
+    "",
+    "1924-06-01",
+    "",
+    [
+      "NZNH500-B04-011-S01",
+      "lines 46–48"
+    ],
+    "document-summary",
+    "foundation stone date",
+    "St Mary’s Peace Memorial Hall, New Plymouth"
+  ],
+  [
+    "NZNH500-B04-012",
+    "Motunui — Waihi Memorial Hall",
+    "The Waihi Memorial Hall opened in December 1923. The register describes the local First World War commemorative tablet unveiled at the same ceremony, fashioned from marble with a wooden surround.",
+    "Reviewed factual summary",
+    "088a001d09d4db093c7e1759",
+    "",
+    "",
+    "1923-12-09",
+    "",
+    [
+      "NZNH500-B04-012-S01",
+      "line 18"
+    ],
+    "document-summary",
+    "opening date",
+    "Waihi Memorial Hall, Motunui"
+  ],
+  [
+    "NZNH500-B04-013",
+    "Nelson — South African War memorial",
+    "Nelson's Queen's Gardens monument was unveiled in June 1906. The register describes a civic holiday and a volunteers' parade marking the occasion, and identifies the memorial as a tribute to the province's war dead.",
+    "Reviewed factual summary",
+    "46e0a182bf6b987046d974f3",
+    "",
+    "",
+    "1906-06-04",
+    "",
+    [
+      "NZNH500-B04-013-S01",
+      "lines 41–46"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Nelson South African War memorial"
+  ],
+  [
+    "NZNH500-B04-014",
+    "Gisborne — South African War memorial tablets",
+    "The South African War names initially appeared on the Cook monument. In May 1912 work began on separate marble tablets at the Trafalgar band rotunda. NZHistory describes later relocations to a beach pavilion and the RSA annexe, without establishing every transfer date.",
+    "Reviewed factual summary",
+    "7581d023b04613335af332db",
+    "",
+    "",
+    "1912",
+    "",
+    [
+      "NZNH500-B04-014-S01",
+      "lines 18–22"
+    ],
+    "document-summary",
+    "month of tablet relocation work; original precision: 1912-05 (month, no day established)",
+    "Gisborne South African War Memorial"
+  ],
+  [
+    "NZNH500-B04-015",
+    "Ōkato — war memorial and later additions",
+    "The local First World War memorial was unveiled in November 1922. A further commemorative inscription for Second World War losses was unveiled in April 1948.",
+    "Reviewed factual summary",
+    "149cfb782e9dbf16f8911ffd",
+    "",
+    "",
+    "1922-11-12",
+    "",
+    [
+      "NZNH500-B04-015-S01",
+      "lines 38–39"
+    ],
+    "document-summary",
+    "original unveiling date",
+    "Ōkato war memorial"
+  ],
+  [
+    "NZNH500-B04-016",
+    "Mahoenui — flagpole and memorial hall",
+    "Mahoenui's earlier school flagpole served as a First World War memorial from 1922. Its plaque was subsequently relocated to the community's Second World War memorial hall, which opened in October 1954.",
+    "Reviewed factual summary",
+    "9ed69f10bcf8c43bb579b2cc",
+    "",
+    "",
+    "1954-10-30",
+    "",
+    [
+      "NZNH500-B04-016-S01",
+      "lines 30–32"
+    ],
+    "document-summary",
+    "hall opening date",
+    "Mahoenui War Memorial Hall"
+  ],
+  [
+    "NZNH500-B04-017",
+    "Strathmore — replacement district memorial",
+    "The new district monument opened in November 2008 on the site of a demolished memorial hall. The register distinguishes the surviving hall plaque, the relocated rolls at Stratford RSA and the replacement commemorative structure.",
+    "Reviewed factual summary",
+    "4b506db9fc7a5f356803a24d",
+    "",
+    "",
+    "2008-11-08",
+    "",
+    [
+      "NZNH500-B04-017-S01",
+      "lines 34–35"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Strathmore war memorial"
+  ],
+  [
+    "NZNH500-B04-018",
+    "Limehills — early wartime memorial",
+    "Limehills unveiled its memorial during the First World War in December 1916. The register describes a list apparently ordered by enlistment and records further commemorative landscaping and gates added in 2015.",
+    "Reviewed factual summary",
+    "6e32261c1352bc56734745c5",
+    "",
+    "",
+    "1916-12-20",
+    "",
+    [
+      "NZNH500-B04-018-S01",
+      "lines 44–47"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Limehills memorial"
+  ],
+  [
+    "NZNH500-B04-019",
+    "Ōpunake — Second World War roll of honour",
+    "A wooden roll commemorating local men and women who served was unveiled at the town hall on Anzac Day 1950. The register distinguishes this service roll from the additions made to the earlier monument that day.",
+    "Reviewed factual summary",
+    "3697a5f3641f447f451ed09b",
+    "",
+    "",
+    "1950-04-25",
+    "",
+    [
+      "NZNH500-B04-019-S01",
+      "line 27"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Opunake roll of honour"
+  ],
+  [
+    "NZNH500-B04-020",
+    "Gladstone — Maungaraki war memorial and oaks",
+    "After the Second World War, the Maungaraki memorial committee considered a sports-ground scheme and a monument overlooking the Taueru River. Gareth Winter’s account records the selection of the riverside site and planting of nearby oaks; it does not establish an unveiling date.",
+    "Reviewed factual summary",
+    "1f79fa692e911d7602957e40",
+    "",
+    "",
+    "1945",
+    "",
+    [
+      "NZNH500-B04-020-S01",
+      "lines 37–40"
+    ],
+    "document-summary",
+    "post-Second World War period; exact date not stated; chronology anchor only, original open-ended date 1945– (no end year established)",
+    "Maungaraki war memorial, Gladstone"
+  ],
+  [
+    "NZNH500-B04-021",
+    "Eketāhuna — memorial building and rededication",
+    "The district's original First World War memorial was a public restroom opened in 1924. Following earthquake damage in 1942, the building was reconstructed and rededicated for both world wars in July 1955.",
+    "Reviewed factual summary",
+    "f61fe70bf4231fca3d34520a",
+    "",
+    "",
+    "1924-09-28",
+    "",
+    [
+      "NZNH500-B04-021-S01",
+      "lines 34–35, 38"
+    ],
+    "document-summary",
+    "original opening date",
+    "Eketāhuna war memorial"
+  ],
+  [
+    "NZNH500-B04-022",
+    "Matakohe — First World War memorial",
+    "Gordon Coates unveiled Matakohe’s granite obelisk on 3 January 1922. NZHistory identifies Hukatere stone from a local quarry and records that the monument acknowledges local men and an unknown warrior.",
+    "Reviewed factual summary",
+    "c9a0085af8f8345ef808d9fc",
+    "",
+    "",
+    "1922-01-03",
+    "",
+    [
+      "NZNH500-B04-022-S01",
+      "lines 43–47"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Matakohe war memorial"
+  ],
+  [
+    "NZNH500-B04-023",
+    "Clive — First World War memorial",
+    "Andrew Russell unveiled the Clive monument on Anzac Day 1921. The register identifies the principal sculpture as a granite infantryman mounted above a pedestal.",
+    "Reviewed factual summary",
+    "17962ecb5462533924f0be0c",
+    "",
+    "",
+    "1921-04-25",
+    "",
+    [
+      "NZNH500-B04-023-S01",
+      "line 38"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Clive war memorial"
+  ],
+  [
+    "NZNH500-B04-024",
+    "Featherston — Anzac Hall and district memorial",
+    "The outdoor district memorial was unveiled on Anzac Day 1927, partly funded by the former Wairarapa Anzac Club. The register traces its relationship to the hall and identifies later Second World War inscriptions added in 1950.",
+    "Reviewed factual summary",
+    "e7f27173da9ebba8dde34895",
+    "",
+    "",
+    "1927-04-25",
+    "",
+    [
+      "NZNH500-B04-024-S01",
+      "lines 35–46",
+      "NZNH500-B04-024-S02",
+      "line 7"
+    ],
+    "document-summary",
+    "outdoor memorial unveiling date",
+    "Featherston First World War memorial · Featherston First World War memorial hall"
+  ],
+  [
+    "NZNH500-B04-025",
+    "Invercargill — South African War memorial",
+    "The Southland monument was unveiled in June 1908 following debates over its commemorative scope and design. The register describes the eventual recognition of both the district's dead and other Southland participants in the conflict.",
+    "Reviewed factual summary",
+    "e9c4626cebd5355291433f5c",
+    "",
+    "",
+    "1908-06-03",
+    "",
+    [
+      "NZNH500-B04-025-S01",
+      "lines 29–39"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Invercargill South African War memorial"
+  ],
+  [
+    "NZNH500-B04-026",
+    "Ōamaru — memorial and conserved roll of honour",
+    "The monument was unveiled in April 1926, with a bronze container holding the district's overseas service roll. The register records that the document was transferred to the local museum in 2003, where it was later conserved and transcribed.",
+    "Reviewed factual summary",
+    "43aea20eb78c969c179b9fad",
+    "",
+    "",
+    "1926-04-25",
+    "",
+    [
+      "NZNH500-B04-026-S01",
+      "lines 40–42"
+    ],
+    "document-summary",
+    "unveiling date",
+    "Ōamaru war memorial"
+  ],
+  [
+    "NZNH500-B05-025",
+    "Waimate — Marquette nurses memorial plaque",
+    "A plaque remembering nursing personnel lost in the Marquette disaster was unveiled at the Waimate hospital monument in 2015. Local nursing staff helped fund it.",
+    "Reviewed factual summary",
+    "131f1fdefcdbcad3261a317a",
+    "",
+    "",
+    "2015-10-23",
+    "",
+    [
+      "NZNH500-B05-025-S01",
+      "Lines 5–8: dedication, fundraising and unveiling"
+    ],
+    "document-summary",
+    "reported unveiling date",
+    "Marquette Nurses’ Memorial, Waimate"
+  ],
+  [
+    "NZNH500-B05-026",
+    "National War Memorial — Nurses’ bell fundraising",
+    "Nurses contributed towards a Carillon bell commemorating wartime nursing and voluntary aid personnel. Jessie Bicknell helped lead the fundraising.",
+    "Reviewed factual summary",
+    "5e21107fd2d4a17b08f44c6d",
+    "",
+    "",
+    "1926",
+    "",
+    [
+      "NZNH500-B05-026-S01",
+      "Lines 34, 39–43: dedication and fundraising"
+    ],
+    "document-summary",
+    "reported fundraising year",
+    "The Nurses’ bell"
+  ],
+  [
+    "NZNH500-B05-027",
+    "Mikra Memorial, Greece — New Zealand Expeditionary Force commemoration",
+    "The NZHistory entry describes New Zealand Expeditionary Force personnel commemorated at Mikra following the Marquette loss. Margaret Rogers is separately recorded as buried at the associated cemetery.",
+    "Reviewed factual summary",
+    "cf86ffaa848e77cbe0bdb320",
+    "",
+    "",
+    "1915-10-23",
+    "",
+    [
+      "NZNH500-B05-027-S01",
+      "Line 17: memorial and cemetery distinction"
+    ],
+    "document-summary",
+    "date of commemorated event, not memorial construction",
+    "Mikra Memorial"
+  ],
+  [
+    "NZNH500-B05-029",
+    "National War Memorial — Medical Services bell no. 36",
+    "The Carillon’s Medical Services bell commemorates Wellington medical personnel who died in the First World War. Its design incorporates a medical-service emblem.",
+    "Reviewed factual summary",
+    "5c8b79d8c762b7e0fdd8f515",
+    "",
+    "",
+    "1914–1918",
+    "",
+    [
+      "NZNH500-B05-029-S01",
+      "Lines 19–24: dedication and emblem"
+    ],
+    "document-summary",
+    "period commemorated, not casting date",
+    "Bell no. 36 (Medical Services)"
+  ],
+  [
+    "NZNH500-B05-030",
+    "New Zealand Army Nursing Service — establishment",
+    "The army nursing service was established to staff New Zealand Expeditionary Force hospitals. Nurses served in Egypt from June 1915 and later in other theatres and on hospital ships.",
+    "Reviewed factual summary",
+    "ae87f7c3b4c4f43d66bd9a80",
+    "",
+    "",
+    "1915",
+    "",
+    [
+      "NZNH500-B05-030-S01",
+      "Lines 9–10: formation and service settings"
+    ],
+    "document-summary",
+    "reported establishment month; original precision: 1915-01 (month, no day established)",
+    "New Zealand Army Nursing Service"
   ]
 ]
