@@ -392,6 +392,13 @@ def files():
     require(len(followup['sources'])==6 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid sixth pass sources')
     require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing sixth pass scope')
     names.add(followup_path)
+    # Long Tan seventh verification ledger: visually inspected Gazette and honours chronology.
+    followup_path='data/long-tan-verification-pass-v0.12.json'
+    followup=read(followup_path)
+    require(followup['version']=='0.12' and followup['research_credit']=='Gary Mitchell' and len(followup['records'])==8 and {r['claim_id'] for r in followup['records']}=={'CL473','CL474','CL475','CL477','CL486','CL487','CL488','CL397'},'Unexpected seventh Long Tan ledger')
+    require(len(followup['sources'])==8 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid seventh pass sources')
+    require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing seventh pass scope')
+    names.add(followup_path)
     payload={}
     for p in sorted(names):
         target=ROOT/p
