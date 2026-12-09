@@ -361,6 +361,14 @@ def files():
     require(len(followup['sources'])==5 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid digital evidence source')
     require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing source scope')
     names.add(followup_path)
+    # Long Tan third verification ledger: institutional catalogue and chronology.
+    followup_path='data/long-tan-verification-pass-v0.8.json'
+    followup=read(followup_path)
+    require(followup['version']=='0.8' and followup['research_credit']=='Gary Mitchell' and len(followup['records'])==5 and {r['claim_id'] for r in followup['records']}=={'CL188','CL288','CL83','CL287','CL479'},'Unexpected Long Tan third verification ledger')
+    require(len(followup['sources'])==9 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid third pass source list')
+    require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing third pass source scope')
+    require(set(followup['award_note']['sources'])<={s['id'] for s in followup['sources']},'Invalid award note sources')
+    names.add(followup_path)
     payload={}
     for p in sorted(names):
         target=ROOT/p
