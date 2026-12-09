@@ -435,6 +435,14 @@ def files():
     require(len(followup['sources'])==8 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid twelfth pass sources')
     require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing twelfth pass scope')
     names.add(followup_path)
+    # Long Tan thirteenth verification ledger: archive catalogue pathways.
+    followup_path='data/long-tan-verification-pass-v0.18.json'
+    followup=read(followup_path)
+    require(followup['version']=='0.18' and followup['research_credit']=='Gary Mitchell' and len(followup['records'])==5 and {r['claim_id'] for r in followup['records']}=={'CL142','CL145','CL169','CL319','CL320'},'Unexpected thirteenth Long Tan ledger')
+    require(len(followup['sources'])==10 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid thirteenth pass sources')
+    require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing thirteenth pass scope')
+    require(followup['archive_summary']['digitised_image_count']==209 and followup['archive_summary']['document_images_examined']==0,'Invalid archive access scope')
+    names.add(followup_path)
     payload={}
     for p in sorted(names):
         target=ROOT/p
