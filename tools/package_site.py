@@ -407,6 +407,13 @@ def files():
     require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing eighth pass scope')
     require(followup['archive_note']['source'] in {s['id'] for s in followup['sources']},'Missing aviation archive reference')
     names.add(followup_path)
+    # Long Tan ninth verification ledger: unit history and catalogue evidence.
+    followup_path='data/long-tan-verification-pass-v0.14.json'
+    followup=read(followup_path)
+    require(followup['version']=='0.14' and followup['research_credit']=='Gary Mitchell' and len(followup['records'])==4 and {r['claim_id'] for r in followup['records']}=={'CL31','CL468','CL470','CL493'},'Unexpected ninth Long Tan ledger')
+    require(len(followup['sources'])==6 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid ninth pass sources')
+    require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing ninth pass scope')
+    names.add(followup_path)
     payload={}
     for p in sorted(names):
         target=ROOT/p
