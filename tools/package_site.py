@@ -377,6 +377,14 @@ def files():
     require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing fourth pass source scope')
     require(all(r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['access_updates']),'Invalid access update source')
     names.add(followup_path)
+    # Long Tan fifth verification ledger: additional personnel and award evidence.
+    followup_path='data/long-tan-verification-pass-v0.10.json'
+    followup=read(followup_path)
+    require(followup['version']=='0.10' and followup['research_credit']=='Gary Mitchell' and len(followup['records'])==3 and {r['claim_id'] for r in followup['records']}=={'CL05','CL293','CL83'},'Unexpected fifth Long Tan ledger')
+    require(len(followup['sources'])==10 and len(followup['people'])==5 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid fifth pass sources')
+    require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing fifth pass scope')
+    require(all(r['limit'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['people']),'Missing personnel scope')
+    names.add(followup_path)
     payload={}
     for p in sorted(names):
         target=ROOT/p
