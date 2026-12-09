@@ -88,7 +88,7 @@ function featuredStories(h,rows,paths,scope){
    const r=byId.get(id);if(!r||r.status!=='Reviewed factual summary'||typeof scope[id]!=='string'||!paths[id])throw Error('Missing public evidence '+id);
    return '<li><p><strong><a href="records/'+e(paths[id])+'.html">'+e(r.title)+'</a></strong> — '+e(caption)+'</p><p class="record-date">'+e(r.date_type)+' · '+e(r.date)+'</p><p>'+e(r.summary)+'</p><p><strong>Verification limits:</strong> '+e(scope[id])+'</p></li>';
   }).join('');
-  return '<section class="exhibit-section" aria-labelledby="story-'+e(s.id)+'"><div class="room-copy"><p class="eyebrow">Featured story · '+s.records.length+' linked records</p><h2 id="story-'+e(s.id)+'">'+e(s.title)+'</h2><p class="lead">'+e(s.intro)+'</p></div><ol>'+entries+'</ol><div class="notice"><h3>Read with care</h3><p>'+e(s.reflection)+'</p></div><p><a href="'+e(s.next)+'">'+e(s.nextLabel)+'</a> · <a href="#featured-stories">Back to featured stories</a></p></section>';
+  return '<section class="exhibit-section" aria-labelledby="story-'+e(s.id)+'"><div class="room-intro"><div class="room-copy"><p class="eyebrow">Featured story · '+s.records.length+' linked records</p><h2 id="story-'+e(s.id)+'">'+e(s.title)+'</h2><p class="lead">'+e(s.intro)+'</p></div></div><ol>'+entries+'</ol><div class="notice"><h3>Read with care</h3><p>'+e(s.reflection)+'</p></div><p><a href="'+e(s.next)+'">'+e(s.nextLabel)+'</a> · <a href="#featured-stories">Back to featured stories</a></p></section>';
  }).join('');
  return h.replace(marker,()=>section+marker);
 }
