@@ -1,10 +1,10 @@
 name: Institutional captivity reference pilot
 on:
   pull_request:
-    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.3.json','docs/camp-reference-pilot-v1.1.json','.github/workflows/camp-reference-pilot.yml']
+    paths: ['tools/match_camp_reference_candidates.py','tools/prioritise_camp_reference_review.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.3.json','docs/camp-reference-pilot-v1.1.json','.github/workflows/camp-reference-pilot.yml']
   push:
-    branches: [heritage/v3-camp-reference-pilot, heritage/v3-camp-locality-evidence, heritage/v3-camp-reference-v12, heritage/v3-camp-reference-v13]
-    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.3.json','.github/workflows/camp-reference-pilot.yml']
+    branches: [heritage/v3-camp-reference-pilot, heritage/v3-camp-locality-evidence, heritage/v3-camp-reference-v12, heritage/v3-camp-reference-v13, heritage/v3-camp-priority-review]
+    paths: ['tools/match_camp_reference_candidates.py','tools/prioritise_camp_reference_review.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.2.json','docs/camp-reference-pilot-v1.3.json','.github/workflows/camp-reference-pilot.yml']
 permissions:
   contents: read
 jobs:
@@ -79,4 +79,8 @@ jobs:
           python3 tools/match_camp_reference_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/v13-repeat.json" --v13
           cmp "$tmp/v13.json" "$tmp/v13-repeat.json"
           test "$(stat -c '%a' "$tmp/v13.json")" = 600
-          echo "PASS: all expanded catalogue versions reproduced; no private artifacts uploaded."
+          python3 tools/prioritise_camp_reference_review.py --queue "$tmp/queue.json" --private-output "$tmp/priorities.json"
+          python3 tools/prioritise_camp_reference_review.py --queue "$tmp/queue.json" --private-output "$tmp/priorities-repeat.json"
+          cmp "$tmp/priorities.json" "$tmp/priorities-repeat.json"
+          test "$(stat -c '%a' "$tmp/priorities.json")" = 600
+          echo "PASS: all expanded catalogue versions and private priorities reproduced; no private artifacts uploaded."
