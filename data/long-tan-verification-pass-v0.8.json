@@ -1,0 +1,126 @@
+{
+  "version": "0.8",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted review of publicly available institutional catalogue metadata, published citations, official programmes and ministerial records. No independent human review or direct inspection of the photograph is claimed. Original claim classifications retained for audit.",
+  "sources": [
+    {
+      "id": "A",
+      "title": "Australian War Memorial, photograph WAR/70/0686/VN",
+      "url": "https://www.awm.gov.au/collection/C329357",
+      "scope": "Catalogue and public-domain rights statement inspected; image retrieval failed."
+    },
+    {
+      "id": "B",
+      "title": "Manatū Taonga, honours and awards",
+      "url": "https://vietnamwar.govt.nz/honours-and-awards",
+      "scope": "Published honours list, MBE, MID and Australian Unit Citation for Gallantry sections."
+    },
+    {
+      "id": "C",
+      "title": "New Zealand Government, Minister congratulates Vietnam War hero, 30 May 2010",
+      "url": "https://www.beehive.govt.nz/release/minister-congratulates-vietnam-war-hero",
+      "scope": "Contemporary government announcement of Stanley's presentation."
+    },
+    {
+      "id": "D",
+      "title": "Australian Governor-General, 18 August 2011 programme",
+      "url": "https://www.gg.gov.au/about-governor-general/governor-generals-program/vietnam-veterans-remembrance-day-service-45th-anniversary-battle-long-tan-and-presen",
+      "scope": "Contemporary official programme account."
+    },
+    {
+      "id": "E",
+      "title": "New Zealand Government, Australian Unit Citation for 161 Battery, 19 February 2019",
+      "url": "https://www.beehive.govt.nz/release/australian-unit-citation-161-battery-royal-new-zealand-artillery-gallantry-vietnam",
+      "scope": "Official announcement and historical background."
+    },
+    {
+      "id": "F",
+      "title": "Manatū Taonga, Vietnam War timeline",
+      "url": "https://vietnamwar.govt.nz/resources/timeline",
+      "scope": "Institutional timeline, July 1965 and June 1966 entries."
+    },
+    {
+      "id": "G",
+      "title": "Manatū Taonga, Vietnam Veterans List unit notes",
+      "url": "https://vietnamwar.govt.nz/unit-notes-vietnam-veterans-list",
+      "scope": "Compiled unit history, 161 Battery section."
+    },
+    {
+      "id": "H",
+      "title": "New Zealand Governor-General, Mentioned in Despatches ceremonies",
+      "url": "https://gg.govt.nz/governor-general/blog/2019/02/mentioned-despatches-awards-auckland-and-wellington",
+      "scope": "15 February 2019 account of citation presentations."
+    },
+    {
+      "id": "I",
+      "title": "New Zealand Governor-General, William Walker citation",
+      "url": "https://gg.govt.nz/image-galleries/8089/media",
+      "scope": "Published citation text and associated ceremony gallery."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL188",
+      "assessment": "Corroborated by institutional photographic catalogue",
+      "evidence": "AWM accession WAR/70/0686/VN, dated 18 August 1970, identifies Murray Broomhall as a sergeant, a Long Tan veteran and a returning member of 161 Battery. The Ministry honours list identifies him among the three New Zealand recipients associated with the Long Tan unit citation.",
+      "sources": [
+        "A",
+        "B"
+      ],
+      "remaining": "The photo image itself could not be retrieved. The caption supports participation and later service but does not independently establish every detail of his role in 1966."
+    },
+    {
+      "claim_id": "CL288",
+      "assessment": "Team membership strengthened; detailed roles remain qualified",
+      "evidence": "The Ministry honours list names Broomhall, Stanley and Walker in its Long Tan unit citation entry. The 2010 government statement confirms Stanley's attachment; Government House's Walker citation independently identifies his radio operator appointment.",
+      "sources": [
+        "B",
+        "C",
+        "I"
+      ],
+      "remaining": "The precise extent of Broomhall's actions and contemporary rank still require more direct evidence."
+    },
+    {
+      "claim_id": "CL83",
+      "assessment": "Chronology qualification required",
+      "evidence": "The Ministry timeline places operational control by the Australian task force in June 1966. The compiled unit notes place the move to Nui Dat on 16 May, whereas the 2019 ministerial background notes give 23 May. Earlier attachment to the US 173rd Airborne Brigade is supported by the timeline and unit notes.",
+      "sources": [
+        "E",
+        "F",
+        "G"
+      ],
+      "remaining": "Retain the distinction between a physical move and operational control; the differing May dates have not been resolved. Do not silently choose one date."
+    },
+    {
+      "claim_id": "CL287",
+      "assessment": "Published recognition and citation provenance strengthened",
+      "evidence": "The Ministry honours list confirms Walker's Mention in Despatches. Government House published his citation and describes the 2019 ceremonies as providing written citations to recipients or their representatives.",
+      "sources": [
+        "B",
+        "H",
+        "I"
+      ],
+      "remaining": "The 2019 ceremony should not be described as the original date of award. The ceremony gallery is not the original signed citation."
+    },
+    {
+      "claim_id": "CL479",
+      "assessment": "Confirmed within contemporary official programme scope",
+      "evidence": "The Australian Governor-General's programme for 18 August 2011 confirms a Canberra remembrance service followed by the Enoggera presentation of the unit citation to Delta Company and the Medal of Gallantry to David Sabben.",
+      "sources": [
+        "D"
+      ],
+      "remaining": "The programme confirms these public events; it is not evidence for the attendance of other specific individuals."
+    }
+  ],
+  "award_note": {
+    "scope": "Supplement to public summary LT-006",
+    "evidence": "New Zealand approved acceptance and wear for the three attached personnel in 2010; Stanley received the citation in Auckland on 30 May 2010. Delta Company's formal presentation by the Australian Governor-General occurred on 18 August 2011. The 2019 Coral and Balmoral award was a separate recognition. The Ministry list groups the Long Tan recipients under 2011; this date does not negate the 2010 approval and presentation.",
+    "sources": [
+      "B",
+      "C",
+      "D",
+      "E"
+    ]
+  }
+}
