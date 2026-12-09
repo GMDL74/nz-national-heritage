@@ -1,0 +1,133 @@
+{
+  "version": "0.15",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted source comparison. Parliamentary extracted text examined; page image unavailable. Film and photographs not viewed. Original labels preserved; no independent human review.",
+  "sources": [
+    {
+      "id": "V",
+      "url": "https://www.veteransaffairs.mil.nz/news-events/articles/vietnam-veterans-day-national-commemoration-2026/",
+      "title": "Veterans’ Affairs NZ, Vietnam Veterans’ Day National Commemoration 2026",
+      "scope": "25 November 2026; indexed article text examined; direct page unavailable. Robson's testimony incorporates Ekins's secondary history."
+    },
+    {
+      "id": "O",
+      "url": "https://vietnamwar.govt.nz/memory/memories-viet-nam-wayne-robson",
+      "title": "Manatū Taonga, Memories of Viet Nam — Wayne Robson",
+      "scope": "Published earlier recollection, text examined; same witness."
+    },
+    {
+      "id": "H",
+      "url": "https://www.aph.gov.au/~/media/wopapub/house/joint/commttee/j5483_pdf.ashx#page=89",
+      "title": "Australian parliamentary hearing, 21 May 2002, FADT 85",
+      "scope": "Official transcript extracted text inspected; screenshot failed."
+    },
+    {
+      "id": "E",
+      "url": "https://www.awm.gov.au/wartime/55/long-tan-cross",
+      "title": "AWM, Unique memorial — the Long Tan cross",
+      "scope": "Institutional retrospective text examined."
+    },
+    {
+      "id": "C",
+      "url": "https://www.awm.gov.au/collection/C1016928",
+      "title": "AWM photograph P04041.008",
+      "scope": "Catalogue text inspected; image not viewed."
+    },
+    {
+      "id": "P",
+      "url": "https://www.awm.gov.au/media/press-releases/long-tan-cross",
+      "title": "AWM permanent display announcement, 17 August 2018",
+      "scope": "Official announcement text examined."
+    },
+    {
+      "id": "L",
+      "url": "https://www.mch.govt.nz/news/vietnam-veterans-day-2026",
+      "title": "Manatū Taonga, 60 years since Long Tan, 12 August 2026",
+      "scope": "Indexed official advance announcement."
+    },
+    {
+      "id": "F",
+      "url": "https://www.awm.gov.au/collection/C1358285",
+      "title": "AWM F09368, Long Tan remembrance",
+      "scope": "Catalogue of narrated version dated 12 September 2012; film not viewed; CC BY-NC."
+    },
+    {
+      "id": "B",
+      "url": "https://www.awm.gov.au/articles/blog/david-combe-and-the-vietnam-war",
+      "title": "AWM, David Combe and the Vietnam War",
+      "scope": "Published retrospective interview with cinematographer; text inspected."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL25",
+      "assessment": "New retrospective testimony supports July deployment",
+      "evidence": "Robson's November 2026 account recalls cadet training, radio and survey training, return to 161 Battery in March 1965 and departure for Vietnam in July.",
+      "sources": [
+        "V"
+      ],
+      "remaining": "Exact July dates and posting orders remain unexamined."
+    },
+    {
+      "claim_id": "CL156",
+      "assessment": "Earlier observation-duty testimony retained",
+      "evidence": "Robson's earlier published account explicitly identifies transfer to observation duties and later B Company attachment. The 2026 account adds personal training and service context.",
+      "sources": [
+        "O",
+        "V"
+      ],
+      "remaining": "Same witness; no independent corroboration of individual posting or duties claimed."
+    },
+    {
+      "claim_id": "CL495",
+      "assessment": "Film provenance and dedication date strengthened",
+      "evidence": "Combe's published interview dates the filming of the dedication to 18 August 1969. F09368 is catalogued as a later narrated version made in 2012, not an original 1969 release.",
+      "sources": [
+        "B",
+        "F",
+        "E"
+      ],
+      "remaining": "Film not viewed; no visual identification or plaque transcription claimed."
+    },
+    {
+      "claim_id": "CL497",
+      "assessment": "Independent retrospective parliamentary testimony located",
+      "evidence": "In a hearing on 21 May 2002, Senator Schacht recalled seeing the original cross in a Vietnamese museum in 1988. The AWM article gives 1984 acquisition while P04041.008's caption gives removal to the museum in 1988.",
+      "sources": [
+        "H",
+        "E",
+        "C"
+      ],
+      "remaining": "Recollection supports museum presence by 1988 if accurate; no Vietnamese accession record examined. Acquisition date unresolved."
+    },
+    {
+      "claim_id": "CL503",
+      "assessment": "Gift year confirmed within official announcement scope",
+      "evidence": "The AWM's August 2018 announcement identifies the Vietnamese government's gift to Australia in 2017.",
+      "sources": [
+        "P"
+      ],
+      "remaining": "Original gift instrument not inspected; Smith's reaction remains supported by the earlier register sources."
+    },
+    {
+      "claim_id": "CL504",
+      "assessment": "Permanent display confirmed in official announcement",
+      "evidence": "The 17 August 2018 release records the unveiling and identifies David Sabben and Len Johnson as attendees; public opening was scheduled by the next day.",
+      "sources": [
+        "P"
+      ],
+      "remaining": "Attendance photographs not viewed."
+    },
+    {
+      "claim_id": "CL507",
+      "assessment": "Occurrence supported by post-event institutional account",
+      "evidence": "The Ministry announced the 18 August 2026 commemoration at Pukeahu. Veterans’ Affairs later published Robson's account and identifies him as a speaker at the national commemoration.",
+      "sources": [
+        "L",
+        "V"
+      ],
+      "remaining": "The 25 November publication date is not the event date. Full recording and attendance list not inspected."
+    }
+  ]
+}
