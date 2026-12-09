@@ -27,7 +27,7 @@
       "id": "moosburg",
       "camp": "Stalag VII-A",
       "locality": "Moosburg an der Isar, Germany",
-      "scope": "Municipal historical context and the 31 December 1944 register support the locality, not a surveyed camp footprint.",
+      "scope": "Municipal historical context and the 31 December 1944 American POW and civilian internee list support the locality, not a surveyed camp footprint or individual New Zealand prisoner location.",
       "sources": [
         {
           "provider": "City of Moosburg",
@@ -102,7 +102,7 @@
         {
           "provider": "Australian War Memorial",
           "url": "https://www.awm.gov.au/collection/C315058",
-          "locator": "Catalogue description of prisoners billeted in the town"
+          "locator": "P02387.010: prisoners from Stalag XIII-C, photographed at Königshofen"
         },
         {
           "provider": "National Museum of the United States Air Force",
@@ -117,7 +117,7 @@
       "id": "teschen",
       "camp": "Stalag VIII-B",
       "locality": "Teschen (Cieszyn area)",
-      "scope": "VIII-B is listed at Teschen on 31 December 1944. The exact site and modern jurisdiction require separate research; no modern point assigned.",
+      "scope": "VIII-B is listed at Teschen in the 31 December 1944 American POW and civilian internee list. The exact site and modern jurisdiction require separate research; no modern point assigned.",
       "sources": [
         {
           "provider": "National Museum of the United States Air Force",
