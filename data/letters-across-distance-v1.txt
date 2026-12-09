@@ -1,0 +1,63 @@
+NEW ZEALAND NATIONAL HERITAGE
+Letters across distance: a source-linked research reader
+Edition 1.0 | Research review candidate
+Source dataset: 1.14.0
+
+Free to read and download for review. AI-assisted preparation; independent editorial or specialist review outstanding. No official endorsement or new historical findings claimed. No blanket open licence is granted.
+
+This selection explores communication between wartime service and home through two newspaper reports and two institutional historical accounts. It is an evidence reader, not an authenticated collection of original letters or a complete history of military mail.
+
+Trooper Price — letter from Albany
+Record: PR030-001
+Recorded date: 1900-03-26 (newspaper publication date)
+The Herald published a letter attributed to Trooper Price describing rough seas on the voyage and asking for newspapers from New Zealand.
+Verification limits: Digitised newspaper OCR inspected; original page image and letter manuscript not examined. Attribution is to the published account, not independent verification of identity or events. No text or images reproduced. Full name not asserted; OCR initials unclear.
+Attribution: New Zealand Herald, digitised by National Library of New Zealand / Papers Past
+Reuse: Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/ec4ccdc882a1420b4047d255.html
+Sources:
+- FOURTH CONTINGENT. — New Zealand Herald, 26 March 1900, p. 5 | Volume XXXVII, issue 11329, p. 5; THE KNIGHT TEMPLAR, lines 335–338 | https://paperspast.natlib.govt.nz/newspapers/NZH19000326.2.47
+
+Recovered First Contingent mail — January 1900
+Record: PR030-007
+Recorded date: 1900-01-18 (newspaper publication date)
+The South Canterbury Times reported that correspondence from the First Contingent had been recovered among stores returned from Waiwera to Mount Cook Depot. It stated that the postal department would distribute the contents.
+Verification limits: Digitised newspaper OCR inspected; original page image and letter manuscript not examined. Attribution is to the published account, not independent verification of identity or events. No text or images reproduced. No individual letters inspected.
+Attribution: South Canterbury Times, digitised by National Library of New Zealand / Papers Past
+Reuse: Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/3994b74444ae082846bb9ee3.html
+Sources:
+- THE TRANSVAAL. — South Canterbury Times, 18 January 1900, p. 2 | Issue 2689, p. 2; Wellington report, lines 409–411 | https://paperspast.natlib.govt.nz/newspapers/SCANT19000118.2.15
+
+New Zealand wartime postal censorship — December 1914
+Record: PR029-011
+Recorded date: 1914 (reported mail censorship extension year)
+NZHistory describes the introduction of censorship of ordinary postal correspondence in December 1914, following wartime controls over wireless messages and telegrams.
+Verification limits: Institutional historical account inspected. Original regulations and censored correspondence not examined.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/973dc4d2ea8b2d74c67726a2.html
+Sources:
+- Policing the war effort | Mail and press censorship, lines 13–15 | https://nzhistory.govt.nz/page/policing-war-effort
+
+Mail to New Zealand forces at Gallipoli — 1915
+Record: PR029-010
+Recorded date: 1915 (reported mail dispatch year)
+NZHistory reports that 2,340 mailbags were dispatched to New Zealand forces in the Middle East from April through August 1915. Its account describes the importance of correspondence and difficulties delivering parcels.
+Verification limits: Institutional historical account inspected. Original postal statistics and individual letters not examined; figures attributed to publisher.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/e672cf6a76fa2f4bd28bd7c3.html
+Sources:
+- Communications at Gallipoli | Mail totals and parcel discussion, lines 43 and 58–61 | https://nzhistory.govt.nz/war/first-world-war-postal-service/gallipoli
+
+READ WITH CARE
+The records concern different occasions and conflicts. They do not establish a single continuous chain of events. The mailbag total describes dispatches to New Zealand forces in the Middle East, not confirmed individual deliveries at Gallipoli. Newspaper OCR is not the original page or manuscript. Compare the source descriptions and record the date meaning before drawing conclusions.
+
+Research directory: https://gmdl74.github.io/nz-national-heritage/research-directory.html
+Methodology: https://gmdl74.github.io/nz-national-heritage/methodology.html
+Rights and privacy: https://gmdl74.github.io/nz-national-heritage/rights.html
+Corrections: https://gmdl74.github.io/nz-national-heritage/corrections.html
+Learning resources: https://gmdl74.github.io/nz-national-heritage/learning.html
+
+No original source scans, audio, unpublished archival items or personal research registers are supplied.
