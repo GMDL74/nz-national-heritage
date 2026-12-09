@@ -1,0 +1,63 @@
+NEW ZEALAND NATIONAL HERITAGE
+Care across conflicts: a source-linked research reader
+Edition 1.0 | Research review candidate
+Source dataset: 1.14.0
+
+Free to read and download for review. AI-assisted preparation; independent editorial or specialist review outstanding. No official endorsement or new historical findings claimed. No blanket open licence is granted.
+
+This selection brings together published descriptions of nursing and medical service across the South African War, Second World War and Korean War. It is not a comprehensive service history or a transcription of testimony.
+
+Christchurch nurses at Mooi River — museum photograph reference
+Record: PR029-008
+Recorded date: 1899–1902 (historical conflict period, not exact photograph date)
+NZHistory identifies the pictured nurses as staff from Christchurch Public Hospital serving at a general hospital at Mooi River, Natal. Its published credit points to the Canterbury Museum Morton Collection, reference 14553.
+Verification limits: Published caption and credit inspected, not the photograph pixels or original collection record. No new identity assertion, exact image date or reproduction permission claimed.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory; Canterbury Museum
+Reuse: Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/25eb10afbaa4517ab48f594f.html
+Sources:
+- Nurses in the field during South African War | Caption and credit, lines 21–32; Morton Collection 14553 | https://nzhistory.govt.nz/media/photo/nurses-field-during-south-african-war
+
+South African War nurses — post-service gratuity
+Record: PR029-009
+Recorded date: 1903 (reported payment year)
+NZHistory reports that New Zealand nurses sought the service gratuity of £37 10s and that it was granted in 1903, after their South African War service.
+Verification limits: Institutional historical account inspected. Individual payment records and entitlement documents not examined. No claim about total nurses who served.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/b163ed0d7157eeb79f20ca3f.html
+Sources:
+- Women at war | Nurses section, lines 22–25 | https://nzhistory.govt.nz/war/new-zealand-in-the-south-african-boer-war/women
+
+Mae Carson — wartime nursing recollections
+Record: PR029-007
+Recorded date: 2008-05-29 (interview date)
+NZHistory identifies Carson as a Wellington Hospital nurse during the Second World War and credits an interview conducted by Alison Parr on 29 May 2008 for its civilian wartime oral history project.
+Verification limits: Published descriptive metadata and credit inspected. No personal relationship details, transcript, audio or image reproduced. Original interview not heard and expressly not to be reproduced.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/5e441df64f7b0f59bad04da8.html
+Sources:
+- Mae Carson remembers the war at home | Introduction, lines 23–29; interview credits, lines 41–48 | https://nzhistory.govt.nz/media/sound/i-thought-all-terrible-six-years-theyd-been
+
+Alan Cull — Korean War dental service interview
+Record: PR029-006
+Recorded date: 2011-03-01 (interview date)
+NZHistory identifies Cull as a Kayforce dentist interviewed by Pip Desmond on 1 March 2011 for the Korean War Oral History Project. It identifies the Alexander Turnbull Library as the repository of the original recording.
+Verification limits: Published interview metadata and credit inspected; original audio not heard. Link and factual catalogue description only; no transcript or audio reproduced. Original interview expressly not to be reproduced. Exact repository item identifier outstanding.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no source text, images, audio or other archival assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/91cbc2e23f6b9e7c86c026ce.html
+Sources:
+- Interview reference: Cull, Alan | Interview description and credit, lines 6–7 and 57–66 | https://nzhistory.govt.nz/media/sound/alan-cull-describes-being-dentist-korea
+
+READ WITH CARE
+The records describe different people, roles and periods. The photograph credit does not identify every individual or establish a precise photograph date; the gratuity account does not establish an individual payment to anyone depicted. The original interviews were not heard, and their reuse restrictions must be respected.
+
+Research directory: https://gmdl74.github.io/nz-national-heritage/research-directory.html
+Methodology: https://gmdl74.github.io/nz-national-heritage/methodology.html
+Rights and privacy: https://gmdl74.github.io/nz-national-heritage/rights.html
+Corrections: https://gmdl74.github.io/nz-national-heritage/corrections.html
+Learning resources: https://gmdl74.github.io/nz-national-heritage/learning.html
+
+No original source scans, audio, unpublished archival items or personal research registers are supplied.

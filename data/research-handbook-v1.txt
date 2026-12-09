@@ -1,0 +1,47 @@
+NEW ZEALAND NATIONAL HERITAGE
+A practical handbook for historical research
+Edition 1.0 | Research review candidate
+Source dataset: 1.14.0
+
+Free to read and download for review. AI-assisted preparation; independent editorial or specialist review outstanding. No official endorsement or new historical findings claimed. No blanket open licence is granted.
+
+A general research guide derived from the project's public research skills pages. This is not a professional standard or legal clearance.
+
+1. Define the question
+Identify a specific person, place, event or document and a bounded time period. Record alternative names, spellings and dates. Distinguish the date of a document from the date of an event it describes. A present-day address or boundary may not describe its historical counterpart.
+Related project guide: https://gmdl74.github.io/nz-national-heritage/guides/local-history.html
+
+2. Discover the evidence
+Start with the national research gateway and the relevant institution. Use catalogues, maps, newspapers and other finding aids to locate items. Record the precise search terms, filters, repository and date. A search with no results describes only the scope searched; it does not prove that evidence never existed.
+Related project guide: https://gmdl74.github.io/nz-national-heritage/guides/research-log.html
+
+3. Inspect and distinguish
+Record whether you inspected an original, page image, transcription, OCR text, published description or catalogue metadata. Keep a source's statement separate from your interpretation. Compare OCR with original images when available; do not claim an original was examined when only its catalogue was read.
+Related project guide: https://gmdl74.github.io/nz-national-heritage/guides/primary-source.html
+
+4. Establish identity
+Keep alternative candidates open. Compare names, dates, locations, occupations, identifiers and explicit relationship evidence. A matching name is not sufficient. Distinguish independent sources from copies of the same record. Preserve contradictions and identify what would resolve them.
+Related project guide: https://gmdl74.github.io/nz-national-heritage/guides/civilian-family-history.html
+
+5. Build a retraceable citation
+Include creator or issuing body, title, recorded date, repository, collection or series, item identifier, exact locator, stable URL, access date, version and inspected scope. Mark unknown fields as unknown. Citation does not confer reproduction permission.
+Related project guide: https://gmdl74.github.io/nz-national-heritage/guides/citation.html
+
+6. Protect testimony and cultural knowledge
+Agree on recording, transcription, quotation, online access and deposit separately. For existing recordings consult the custodian. Respect participant preferences, privacy, tikanga and appropriate iwi, hapū and kaitiaki guidance; respect Moriori and Māori cultural authority in Rēkohu / Wharekauri. Do not publish private or restricted material. Seek item-specific permission for the intended use.
+Related project guide: https://gmdl74.github.io/nz-national-heritage/guides/oral-history-care.html
+
+7. Review, preserve and correct
+Maintain private search, evidence, rights and correction registers. Test each proposed public statement against its source and verification limits. Document uncertainties, review decisions and changes. Do not preserve harmful private information in a public change log. Maintain access-controlled backups and contact the designated corrections channel using minimum necessary detail.
+Related project guide: https://gmdl74.github.io/nz-national-heritage/guides/research-toolkit.html
+
+READ WITH CARE
+Keep completed registers private. This handbook is AI-assisted general guidance; independent specialist review remains outstanding. It does not constitute a rights clearance, legal advice, curriculum endorsement or institutional affiliation.
+
+Research directory: https://gmdl74.github.io/nz-national-heritage/research-directory.html
+Methodology: https://gmdl74.github.io/nz-national-heritage/methodology.html
+Rights and privacy: https://gmdl74.github.io/nz-national-heritage/rights.html
+Corrections: https://gmdl74.github.io/nz-national-heritage/corrections.html
+Learning resources: https://gmdl74.github.io/nz-national-heritage/learning.html
+
+No original source scans, audio, unpublished archival items or personal research registers are supplied.

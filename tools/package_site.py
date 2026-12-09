@@ -48,6 +48,20 @@ def files():
         names.update(['data/'+stem+'.json','data/'+stem+'.csv'])
     # Owner-authorised educational previews; not part of the historical record dataset.
     names.update(["education/EDU_Biography_Teacher.css","education/EDU_Biography_Teacher.html","education/EDU_Biography_Teacher.pdf","education/EDU_Biography_Workbook.css","education/EDU_Biography_Workbook.html","education/EDU_Biography_Workbook.pdf","education/EDU_Maps_Chronology_Teacher.css","education/EDU_Maps_Chronology_Teacher.html","education/EDU_Maps_Chronology_Teacher.pdf","education/EDU_Maps_Chronology_Workbook.css","education/EDU_Maps_Chronology_Workbook.html","education/EDU_Maps_Chronology_Workbook.pdf","education/EDU_Research_Skills_Teacher.css","education/EDU_Research_Skills_Teacher.html","education/EDU_Research_Skills_Teacher.pdf","education/EDU_Research_Skills_Workbook.css","education/EDU_Research_Skills_Workbook.html","education/EDU_Research_Skills_Workbook.pdf","education/index.css","education/index.html"])
+    # Explicitly allowlist new review-candidate education pages and header-only offline templates.
+    names.update(['education/EDU_Evidence_Care_Workbook.html','education/EDU_Evidence_Care_Teacher.html','education/EDU_Evidence_Care.css'])
+    toolkit_fields={
+        'search':'search_id,research_question,searched_on,repository,collection,query,filters,scope_inspected,result_or_no_result,access_limitations,next_step',
+        'evidence':'claim_id,claim_text,source_id,creator,title,source_date,date_meaning,repository,collection,item_identifier,locator,source_url,accessed_on,material_inspected,observation,source_dependency,contradiction,confidence_reason,unresolved_question',
+        'rights':'source_id,custodian,material_type,access_conditions,rights_statement,rights_source_url,intended_use,permission_reference,privacy_review,cultural_guidance,review_date,decision,remaining_conditions',
+        'corrections':'change_id,record_id,public_url,previous_version,proposed_version,issue_type,previous_statement,proposed_statement,source_ids,reason,review_status,review_date,publication_status',
+    }
+    for stem,header in toolkit_fields.items():
+        p='data/toolkit-'+stem+'-blank.csv'
+        require((ROOT/p).read_bytes()==(header+'\n').encode('utf-8'),'Toolkit must remain header-only: '+p)
+        names.add(p)
+    # Versioned, generated text-only public research readers; generator --check verifies exact content.
+    names.update(["data/research-handbook-v1.txt","data/letters-across-distance-v1.txt","data/care-across-conflicts-v1.txt"])
     # Include the intentionally public IndexNow ownership token, not credentials.
     key='a7f3c291b6e8490f8c27d15e4b63a902'
     require((ROOT/(key+'.txt')).read_text(encoding='utf-8').strip()==key,'Invalid public IndexNow token')

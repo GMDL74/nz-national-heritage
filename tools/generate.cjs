@@ -130,8 +130,12 @@ const {chronology}=require('./chronology.cjs');
 outputs['timelines.html']=chronology(outputs['timelines.html'],publicRows,json('data/collections.json'),publicPaths);
 const {readingRooms}=require('./reading-rooms.cjs');
 outputs['exhibitions.html']=readingRooms(outputs['exhibitions.html'],publicRows,json('data/collections.json'),visuals,gallery,variants);
+const {featuredStories}=require('./featured-stories.cjs');
+outputs['exhibitions.html']=featuredStories(outputs['exhibitions.html'],publicRows,publicPaths,json('data/verification-scope.json'));
 const {publicationLibrary}=require('./publications.cjs');
 outputs['publications.html']=publicationLibrary(read('publications.html'),json('data/publication-projects.json'),publicRows,publicPaths,json('data/collections.json'),visuals,variants,json('data/lv01-source-guide-v1.json'));
+const {researchDownloads}=require('./research-downloads.cjs');
+Object.assign(outputs,researchDownloads(publicRows,json('data/verification-scope.json'),publicPaths,json('data/release.json')));
 function addIcon(p,h){if(/<link\b[^>]*\brel=["']icon["']/i.test(h))return h;if(!h.includes("</head>"))throw Error("No HTML head: "+p);const prefix=p==="404.html"?"/nz-national-heritage/":p.includes("/")?"../":"";return h.replace("</head>",`<link rel="icon" type="image/svg+xml" href="${prefix}assets/heritage-icon.svg"></head>`);}
 for(const p of new Set([...staticPages,...Object.keys(outputs).filter(p=>p.endsWith('.html'))])) outputs[p]=addIcon(p,outputs[p]??read(p));
 const {browsePresentation}=require('./browse.cjs');

@@ -12,3 +12,12 @@ test('publication library is deterministic, evidence-linked and does not assert 
  for(const p of projects){assert.ok(h.includes('id="'+p.id+'"'));for(const id of p.featured_ids)assert.ok(h.includes('href="records/'+paths[id]+'.html"'));for(const r of p.resources)assert.ok(fs.existsSync(path.join(root,r.href)));}
  const invalid=JSON.parse(JSON.stringify(projects));invalid[0].featured_ids.push('PR013-GB-001');assert.throws(()=>publicationLibrary(h,invalid,rows,paths,cols,visuals,variants,guide));
 });
+
+const {researchDownloads,editions}=require('../tools/research-downloads.cjs');
+test('downloadable research readers reproduce exact public evidence and attribution',()=>{
+ const scope=j('data/verification-scope.json'),release=j('data/release.json'),out=researchDownloads(rows,scope,paths,release);
+ assert.equal(Object.keys(out).length,3);
+ for(const [file,content] of Object.entries(out)){assert.equal(content,read(file));assert.ok(h.includes('href="'+file+'" download'));assert.ok(content.includes('independent editorial or specialist review outstanding'));}
+ for(const ed of editions){const content=out['data/'+ed.id+'.txt'];for(const id of ed.records){const r=rows.find(x=>x.id===id);assert.ok(content.includes(r.summary));assert.ok(content.includes(scope[id]));assert.ok(content.includes(r.attribution));assert.ok(content.includes(r.reuse_notice));for(const s of r.sources){assert.ok(content.includes(s.locator));assert.ok(content.includes(s.url));}}}
+ assert.throws(()=>researchDownloads(rows.filter(r=>r.id!=='PR030-001'),scope,paths,release));
+});
