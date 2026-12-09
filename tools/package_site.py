@@ -421,6 +421,13 @@ def files():
     require(len(followup['sources'])==9 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid tenth pass sources')
     require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing tenth pass scope')
     names.add(followup_path)
+    # Long Tan eleventh verification ledger: Vietnamese heritage decisions.
+    followup_path='data/long-tan-verification-pass-v0.16.json'
+    followup=read(followup_path)
+    require(followup['version']=='0.16' and followup['research_credit']=='Gary Mitchell' and len(followup['records'])==6 and {r['claim_id'] for r in followup['records']}=={'CL495','CL497','CL498','CL499','CL500','CL508'},'Unexpected eleventh Long Tan ledger')
+    require(len(followup['sources'])==8 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid eleventh pass sources')
+    require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing eleventh pass scope')
+    names.add(followup_path)
     payload={}
     for p in sorted(names):
         target=ROOT/p
