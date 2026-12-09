@@ -1,9 +1,9 @@
 name: Institutional captivity reference pilot
 on:
   pull_request:
-    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','.github/workflows/camp-reference-pilot.yml']
+    paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','docs/camp-reference-pilot-v1.1.json','.github/workflows/camp-reference-pilot.yml']
   push:
-    branches: [heritage/v3-camp-reference-pilot]
+    branches: [heritage/v3-camp-reference-pilot, heritage/v3-camp-locality-evidence]
     paths: ['tools/match_camp_reference_candidates.py','docs/camp-reference-pilot-v1.json','.github/workflows/camp-reference-pilot.yml']
 permissions:
   contents: read
@@ -38,8 +38,8 @@ jobs:
           curl --fail --silent --show-error --proto '=https' --max-filesize 2000000 --connect-timeout 15 --max-time 90 'https://zenodo.org/records/8180504/files/RNZAF%20Biographies%20Deceased%20Personnel%20-%20CLEAN.xlsx?download=1' -o "$tmp/rnzaf.xlsx"
           curl --fail --silent --show-error --proto '=https' --max-filesize 2000000 --connect-timeout 15 --max-time 90 'https://zenodo.org/records/3955186/files/Germany_and_German_Occupied_Territories_Imperial_Prisoners_of%20War_Section_4_New_Zealand_2NZEF%20Version%202.csv?download=1' -o "$tmp/german.csv"
           python3 tools/build_geography_review_queue.py --rnzaf "$tmp/rnzaf.xlsx" --german "$tmp/german.csv" --private-output "$tmp/queue.json"
-          python3 tools/match_camp_reference_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/camp.json"
-          python3 tools/match_camp_reference_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/repeat.json"
+          python3 tools/match_camp_reference_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/camp.json" --expanded
+          python3 tools/match_camp_reference_candidates.py --queue "$tmp/queue.json" --private-output "$tmp/repeat.json" --expanded
           cmp "$tmp/camp.json" "$tmp/repeat.json"
           test "$(stat -c '%a' "$tmp/camp.json")" = 600
           echo "PASS: reproducible institutional camp references; no private artifacts uploaded."

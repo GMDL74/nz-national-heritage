@@ -277,6 +277,10 @@ def files():
     require(progress['source_pins']['nominal_projection']==nominal['projection_sha256'] and progress['source_pins']['rnzaf']==day['source']['source_sha256'],'Research progress source pin changed')
     require(progress['rnzaf_dates']['included']==day['counts']['included'] and progress['rnzaf_dates']['excluded']==day['counts']['excluded'],'Research progress date coverage mismatch')
     names.add('data/research-progress-v1.json')
+    # Locality-only camp references: no prisoner associations or coordinates.
+    camp_refs=read('data/camp-locality-references-v1.json')
+    require(camp_refs['version']=='1.0.0' and len(camp_refs['entries'])==6 and all(r['coordinate'] is None and r['individual_associations']==0 for r in camp_refs['entries']),'Unexpected camp coordinates or individual associations')
+    names.add('data/camp-locality-references-v1.json')
     payload={}
     for p in sorted(names):
         target=ROOT/p
