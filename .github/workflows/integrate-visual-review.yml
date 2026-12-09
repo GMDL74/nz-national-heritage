@@ -1,0 +1,29 @@
+name: Regenerate reviewed heritage visuals
+on:
+  push:
+    branches: [heritage-visual-expansion-dec09]
+    paths: [.github/workflows/integrate-visual-review.yml]
+permissions:
+  contents: write
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: heritage-visual-expansion-dec09
+      - run: node tools/generate.cjs
+      - run: node tools/generate.cjs --check
+      - run: python3 tools/validate.py
+      - run: node --test tests/search.test.cjs
+      - name: Commit deterministic generated pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --stat
+          git add -u
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate website with reviewed visuals and image sitemap"
+            git push origin HEAD:heritage-visual-expansion-dec09
+          fi

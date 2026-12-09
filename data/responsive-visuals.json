@@ -108,5 +108,115 @@
     "height": 640,
     "bytes": 6188,
     "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "military-group-81949",
+    "file": "assets/responsive/military-group-81949.webp",
+    "sha256": "d41715ba9f2ae259cfbb9271a4d1f1f99793d5a0d30132ce3917f387f08c9d56",
+    "source_sha256": "990eed47a49b42ec041ddc45e60c56ca4a50cb81e8e83466c7c7d7b86fae3864",
+    "width": 640,
+    "height": 482,
+    "bytes": 53746,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "crichton-vc",
+    "file": "assets/responsive/crichton-vc.webp",
+    "sha256": "07750e9a907179da687c8aa02d8f9f65afe483b24f559a166a28568349888ab7",
+    "source_sha256": "254d8450413be6ac1443e89b124f64b7393229c3b139befa896086637945e6f5",
+    "width": 427,
+    "height": 640,
+    "bytes": 18442,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "waiuku-rolls",
+    "file": "assets/responsive/waiuku-rolls.webp",
+    "sha256": "bafbd82e776011ad6dc022f51a9bfdc2b58f3d14877c6a628ea2f12ecaa55acc",
+    "source_sha256": "035c4604f766436d66ae63c93026bc7768a7786ba874afe53207ea79159c98fe",
+    "width": 640,
+    "height": 427,
+    "bytes": 59536,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "auckland-cenotaph",
+    "file": "assets/responsive/auckland-cenotaph.webp",
+    "sha256": "05be5d64ecae1f803380df6ecdad3d42721b1ccf3c27a9333fee312f087d76aa",
+    "source_sha256": "c69752569bf9251080b9da79f4c19f0970bf491e427c41b252802f66b1bfcea6",
+    "width": 537,
+    "height": 640,
+    "bytes": 33540,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "lyall-bay-lifesaving",
+    "file": "assets/responsive/lyall-bay-lifesaving.webp",
+    "sha256": "0b68c78e004edad135bde6049e2a9d3d0913ae2456e9e60e0b523f803ff3890d",
+    "source_sha256": "c69c1cd52803120c6b52fda665a278525b67477de3f7b93ca649d829a9030a8a",
+    "width": 640,
+    "height": 360,
+    "bytes": 42466,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "war-contingent-letter",
+    "file": "assets/responsive/war-contingent-letter.webp",
+    "sha256": "4b1b0fa627724f751c06a1241245a0f24a8150b81f0288c30d02da4617b02274",
+    "source_sha256": "beac4cb2efbe391a7b1a82753bb6aef5f437c60a5ff2898628ce79b2fb0bef49",
+    "width": 491,
+    "height": 640,
+    "bytes": 23078,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "historical-classroom",
+    "file": "assets/responsive/historical-classroom.webp",
+    "sha256": "3d5e5b73a82498c4e73e6e75b397f6be33d7ed9dad9d579eb6528cf45e7ba1b1",
+    "source_sha256": "185f68002940605ffe9397dfe39648bb9f0ed664b71b4ac6077b9cd169c0882c",
+    "width": 640,
+    "height": 427,
+    "bytes": 37918,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "whitaker-postcard-1916",
+    "file": "assets/responsive/whitaker-postcard-1916.webp",
+    "sha256": "ab2230e33796534ac57f8eeef2cbceec6dd618451fe50985b69d2d32fb831103",
+    "source_sha256": "e067c72f2a333660a73bc1e787bc9f101a52781d733be983bd64182d0f383fe9",
+    "width": 640,
+    "height": 491,
+    "bytes": 30036,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "korean-veterans-2013",
+    "file": "assets/responsive/korean-veterans-2013.webp",
+    "sha256": "3ca6a12b50232f018c08cc42a0e422c8831fa2650279e349f5c734b88c77e059",
+    "source_sha256": "845688860137666dc6c5bb9b0c4ea710ad37de9306b7b89444e0fe0823b8b0e7",
+    "width": 640,
+    "height": 425,
+    "bytes": 53260,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "bayliss-badge",
+    "file": "assets/responsive/bayliss-badge.webp",
+    "sha256": "fff4b1b6c080a5066d0999a91bba89e305fd43845e6e0cdd142c40a89af61282",
+    "source_sha256": "a7cb310c9a9916b0edde511b55c0ee53d43f94cc53cb1fda841ce5b482024187",
+    "width": 640,
+    "height": 427,
+    "bytes": 29518,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
+  },
+  {
+    "id": "crossing-party-scott-base",
+    "file": "assets/responsive/crossing-party-scott-base.webp",
+    "sha256": "a8152cce2ba416724c393d283bc81e83d16da12880fcd2211efd57caa5684027",
+    "source_sha256": "6c1cfb14bc9fd5fdc233af4a0547036bda2b092155a47051b24b627b5d12f22c",
+    "width": 640,
+    "height": 444,
+    "bytes": 38650,
+    "derivative_note": "Resized without cropping; WebP display derivative of registered JPEG; source rights retained."
   }
 ]
