@@ -1,0 +1,200 @@
+{
+  "version": "1.0.0",
+  "classification": "Single-source dated register screening candidates only",
+  "source": {
+    "provider": "National Museum of the United States Air Force",
+    "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196827/german-camps-and-hospitals-holding-internees/",
+    "scope": "American POW and civilian internee sites as of 1944-12-31; ground-forces section only",
+    "review_date": "2026-12-09",
+    "locator": "Camps for Ground Forces, entries selected for additional comparison"
+  },
+  "limitations": "Source-listed spellings retained; no modern jurisdiction, exact location, identity, or general code equivalence inferred. Arabic aliases are explicitly constructed search keys, not source attestations. 317 is a parenthetical code listed with XVIII C on the stated date. Other camp types and suffix-qualified entries intentionally excluded. Not a New Zealand nominal roll.",
+  "entries": [
+    {
+      "id": "register-ii-a",
+      "source_designation": "II A",
+      "source_locality": "Neubrandenburg",
+      "candidate_codes": [
+        "II-A",
+        "2A"
+      ]
+    },
+    {
+      "id": "register-ii-b",
+      "source_designation": "II B",
+      "source_locality": "Hammerstein",
+      "candidate_codes": [
+        "II-B",
+        "2B"
+      ]
+    },
+    {
+      "id": "register-iii-a",
+      "source_designation": "III A",
+      "source_locality": "Luckenwald",
+      "candidate_codes": [
+        "III-A",
+        "3A"
+      ]
+    },
+    {
+      "id": "register-iii-b",
+      "source_designation": "III B",
+      "source_locality": "Furstenburg/Oder",
+      "candidate_codes": [
+        "III-B",
+        "3B"
+      ]
+    },
+    {
+      "id": "register-iii-c",
+      "source_designation": "III C",
+      "source_locality": "Altdrewitz",
+      "candidate_codes": [
+        "III-C",
+        "3C"
+      ]
+    },
+    {
+      "id": "register-iii-d",
+      "source_designation": "III D",
+      "source_locality": "Berlin-Steglitz",
+      "candidate_codes": [
+        "III-D",
+        "3D"
+      ]
+    },
+    {
+      "id": "register-iv-a",
+      "source_designation": "IV A",
+      "source_locality": "Hohenstein",
+      "candidate_codes": [
+        "IV-A",
+        "4A"
+      ]
+    },
+    {
+      "id": "register-iv-c",
+      "source_designation": "IV C",
+      "source_locality": "Wistritz",
+      "candidate_codes": [
+        "IV-C",
+        "4C"
+      ]
+    },
+    {
+      "id": "register-iv-f",
+      "source_designation": "IV F",
+      "source_locality": "Hartmannsdorf",
+      "candidate_codes": [
+        "IV-F",
+        "4F"
+      ]
+    },
+    {
+      "id": "register-iv-g",
+      "source_designation": "IV G",
+      "source_locality": "Oschatz",
+      "candidate_codes": [
+        "IV-G",
+        "4G"
+      ]
+    },
+    {
+      "id": "register-v-a",
+      "source_designation": "V A",
+      "source_locality": "Ludwigsburg",
+      "candidate_codes": [
+        "V-A",
+        "5A"
+      ]
+    },
+    {
+      "id": "register-v-b",
+      "source_designation": "V B",
+      "source_locality": "Villigen",
+      "candidate_codes": [
+        "V-B",
+        "5B"
+      ]
+    },
+    {
+      "id": "register-vi-g",
+      "source_designation": "VI G",
+      "source_locality": "Bergish-Neustadt",
+      "candidate_codes": [
+        "VI-G",
+        "6G"
+      ]
+    },
+    {
+      "id": "register-vi-j",
+      "source_designation": "VI J",
+      "source_locality": "Krefeld",
+      "candidate_codes": [
+        "VI-J",
+        "6J"
+      ]
+    },
+    {
+      "id": "register-x-c",
+      "source_designation": "X C",
+      "source_locality": "Nienburg",
+      "candidate_codes": [
+        "X-C",
+        "10C"
+      ]
+    },
+    {
+      "id": "register-xi-a",
+      "source_designation": "XI A",
+      "source_locality": "Altengrabow",
+      "candidate_codes": [
+        "XI-A",
+        "11A"
+      ]
+    },
+    {
+      "id": "register-xii-d",
+      "source_designation": "XII D",
+      "source_locality": "Wahbreitbach",
+      "candidate_codes": [
+        "XII-D",
+        "12D"
+      ]
+    },
+    {
+      "id": "register-xii-f",
+      "source_designation": "XII F",
+      "source_locality": "Freinsheim",
+      "candidate_codes": [
+        "XII-F",
+        "12F"
+      ]
+    },
+    {
+      "id": "register-398",
+      "source_designation": "398",
+      "source_locality": "Pupping",
+      "candidate_codes": [
+        "398"
+      ]
+    },
+    {
+      "id": "register-357",
+      "source_designation": "357",
+      "source_locality": "Oerbke",
+      "candidate_codes": [
+        "357"
+      ]
+    },
+    {
+      "id": "register-317",
+      "source_designation": "XVIII C (317)",
+      "source_locality": "Markt-Pongau",
+      "candidate_codes": [
+        "317"
+      ]
+    }
+  ]
+}

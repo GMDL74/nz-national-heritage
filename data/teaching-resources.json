@@ -83,6 +83,128 @@
         "These are selected award summaries, not a comprehensive register of recipients."
       ],
       "sensitivity": "Contains references to a shark attack, aircraft crash and death. Teachers should adapt the activity to the audience and avoid graphic detail."
+    },
+    {
+      "id": "wartime-letters",
+      "title": "Reading wartime letters in newspapers",
+      "description": "Compare reported letters, publication dates and the limits of newspaper OCR as historical evidence.",
+      "duration": "40–55 minutes",
+      "level": "Secondary and adult learners; adaptable",
+      "objectives": [
+        "Distinguish a letter date from the date of its newspaper publication.",
+        "Explain why multiple accounts in one newspaper issue do not automatically provide independent corroboration.",
+        "Describe a reported experience without treating an OCR extract as an authenticated original letter."
+      ],
+      "record_ids": [
+        "PR030-001",
+        "PR030-002",
+        "PR030-004",
+        "PR030-005"
+      ],
+      "tasks": [
+        [
+          "Compare dates",
+          "Make a table of the four record dates and their meanings. Follow the source citations to identify the two newspaper publication dates."
+        ],
+        [
+          "Reported experiences",
+          "Identify one experience reported in each summary. Distinguish what the newspaper attributes to a writer from a fact independently established by other evidence."
+        ],
+        [
+          "Source independence",
+          "Group the records by newspaper issue and identify how many different cited issues are represented. Explain why four summaries do not establish four independent documentary sources."
+        ],
+        [
+          "Check and cite",
+          "Choose one record, cite its newspaper title, issue date, page and locator, and explain how checking the page image and original letter might improve confidence."
+        ]
+      ],
+      "teacher_notes": [
+        "The Price and Manning records cite the New Zealand Herald of 26 March 1900, page 5. The Lindsay and Bowie records cite the South Canterbury Times of 18 January 1900, page 2.",
+        "Lindsay’s reported letter date is 13 December 1899; Bowie's record date is a letter year, not a precise day. The publication date is a separate event.",
+        "All four verification scopes describe OCR inspection, not inspection of the original newspaper page image or letter manuscript. Do not claim that the writers' identities or reported events were independently authenticated."
+      ],
+      "sensitivity": "Contains non-graphic accounts of wartime travel and difficult living conditions. Review suitability before use."
+    },
+    {
+      "id": "photograph-evidence",
+      "title": "Reading photograph captions and collection credits",
+      "description": "Compare historical photograph descriptions, date ranges, recollections and item-specific attribution.",
+      "duration": "35–45 minutes",
+      "level": "Secondary and adult learners; adaptable",
+      "objectives": [
+        "Distinguish a caption or collection description from inspection of an image.",
+        "Identify the difference between a service or conflict period and a photograph date.",
+        "Record a collection credit and recognise that it does not grant reproduction permission."
+      ],
+      "record_ids": [
+        "PR029-005",
+        "PR029-008"
+      ],
+      "tasks": [
+        [
+          "Compare source types",
+          "Identify the institution and type of published description behind each summary. Explain what was actually inspected."
+        ],
+        [
+          "Date meanings",
+          "Explain the difference between the two displayed historical periods and an exact photograph date. What would you need to establish a precise date?"
+        ],
+        [
+          "Trace the credit",
+          "Locate the museum collection reference in the nurses record. Explain what a catalogue reference can help a researcher do."
+        ],
+        [
+          "Write a careful caption",
+          "Write one short source-attributed statement per record. Do not identify additional people, infer an exact photograph date or assume permission to reproduce an image."
+        ]
+      ],
+      "teacher_notes": [
+        "The Jagger record is based on an institutional collection description. The 1951–1954 date range describes service, and the summary describes captions developed from recollections.",
+        "The nurses record cites the Canterbury Museum Morton Collection, reference 14553. Its date range describes the conflict period, not the photograph date.",
+        "The verification scopes do not establish new photograph identifications or reproduction rights. No photographs are supplied in this exercise; students can complete it using the linked summaries."
+      ],
+      "sensitivity": "Discusses historical military service and nursing without reproducing images or graphic material."
+    },
+    {
+      "id": "diary-catalogues",
+      "title": "From diary catalogue to archival research question",
+      "description": "Compare an individual diary description with a collection containing wartime and later material.",
+      "duration": "35–50 minutes",
+      "level": "Secondary and adult learners; adaptable",
+      "objectives": [
+        "Distinguish an individual diary period from an archival collection date range.",
+        "Identify which catalogue statements support a limited factual description.",
+        "Prepare a research question and request that respects access and reuse restrictions."
+      ],
+      "record_ids": [
+        "PR029-001",
+        "PR029-002"
+      ],
+      "tasks": [
+        [
+          "Make a source register",
+          "Record the repository, item reference, date meaning and verification limit for each summary."
+        ],
+        [
+          "Compare archival scope",
+          "Explain how the Hugh Ross diary differs from the Sixth New Zealand Mounted Rifles collection. Which contains a wider range of material?"
+        ],
+        [
+          "Identify unanswered questions",
+          "Write two questions requiring inspection of the underlying items. Do not invent diary entries or assign an unnamed author."
+        ],
+        [
+          "Prepare a request",
+          "Draft an unsent archival access enquiry naming one item reference, your research question and the intended use. Ask about access and reproduction conditions; include no personal contact details in classroom work."
+        ]
+      ],
+      "teacher_notes": [
+        "Hugh Ross's diary is described as spanning 21 October 1899 to 11 November 1900. The Sixth Mounted Rifles collection has a displayed 1901–1951 range and includes a 1901–1902 diary plus membership lists and reunion material.",
+        "Both records cite the same institutional subject catalogue, with different item references: MS-Papers-1436 and MS-Papers-3653.",
+        "The underlying items and individual item pages were not inspected. A catalogue is a finding aid, not a transcription, nor proof of every event within a document."
+      ],
+      "sensitivity": "No original diaries or sensitive personal documents are reproduced. Review historical context for the audience."
     }
   ]
 }

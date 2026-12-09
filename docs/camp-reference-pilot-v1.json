@@ -1,0 +1,112 @@
+{
+  "classification": "Institutional camp reference leads, not verified individual captivity locations",
+  "version": "1.0.0",
+  "entries": [
+    {
+      "id": "lamsdorf",
+      "camp": "Stalag VIII-B / 344",
+      "locality": "Lamsdorf",
+      "country_today": "Poland",
+      "candidate_codes": [
+        "VIII-B",
+        "344",
+        "8B"
+      ],
+      "scope": "Renumbering in 1943; date and camp context must be established before applying either designation. Other facilities used VIII-B designations.",
+      "sources": [
+        {
+          "url": "https://www.awm.gov.au/collection/C1244835",
+          "locator": "Catalogue description, Lamsdorf and 1943 renumbering"
+        },
+        {
+          "url": "https://www.awm.gov.au/collection/C1279413",
+          "locator": "Catalogue description, camp designation and location"
+        }
+      ]
+    },
+    {
+      "id": "moosburg",
+      "camp": "Stalag VII-A",
+      "locality": "Moosburg",
+      "country_today": "Germany",
+      "candidate_codes": [
+        "VII-A",
+        "7A"
+      ],
+      "scope": "Main camp locality, not a work detachment or surveyed camp boundary.",
+      "sources": [
+        {
+          "url": "https://www.awm.gov.au/collection/C1279417",
+          "locator": "Catalogue description of accommodation huts"
+        },
+        {
+          "url": "https://www.awm.gov.au/collection/C388116",
+          "locator": "Catalogue description, Stalag VIIA at Moosburg"
+        }
+      ]
+    },
+    {
+      "id": "wolfsberg",
+      "camp": "Stalag XVIII-A",
+      "locality": "Wolfsberg",
+      "country_today": "Austria",
+      "candidate_codes": [
+        "XVIII-A",
+        "18A"
+      ],
+      "scope": "Main camp designation; work detachments and transfers require separate evidence.",
+      "sources": [
+        {
+          "url": "https://www.awm.gov.au/collection/C2665062",
+          "locator": "Diary catalogue description, Stalag XVIII-A at Wolfsberg"
+        },
+        {
+          "url": "https://www.awm.gov.au/collection/C52191",
+          "locator": "Photograph catalogue title, camp and locality"
+        }
+      ]
+    },
+    {
+      "id": "hohenfels",
+      "camp": "Stalag 383",
+      "locality": "Hohenfels",
+      "country_today": "Germany",
+      "candidate_codes": [
+        "383"
+      ],
+      "scope": "Camp locality only; former designations and periods of operation require further review.",
+      "sources": [
+        {
+          "url": "https://www.awm.gov.au/visit/exhibitions/stolenyears/ww2/germany/story2",
+          "locator": "Exhibition caption identifying Stalag 383 at Hohenfels"
+        },
+        {
+          "url": "https://www.awm.gov.au/media/press-releases/pow-cricket-diaries-uncovered-at-the-australian-war-memorial",
+          "locator": "Stalag 383 location in Hohenfels, Bavaria"
+        }
+      ]
+    },
+    {
+      "id": "hammelburg",
+      "camp": "Stalag XIII-C",
+      "locality": "Hammelburg",
+      "country_today": "Germany",
+      "candidate_codes": [
+        "XIII-C",
+        "13C"
+      ],
+      "scope": "Catalogue associates this camp designation with Hammelburg; not proof of a prisoner's presence or exact site.",
+      "sources": [
+        {
+          "url": "https://www.awm.gov.au/collection/C40612",
+          "locator": "Photograph title and Place field"
+        }
+      ]
+    }
+  ],
+  "research_guides": [
+    "https://www.awm.gov.au/research/guide/pow-ww2-europe",
+    "https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/british-prisoners-second-world-war-korean-war/"
+  ],
+  "reuse": "Original paraphrased factual reference notes and links only; no images or archival text reproduced."
+}
