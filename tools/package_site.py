@@ -345,6 +345,15 @@ def files():
         reader=csv.DictReader(f)
         require(reader.fieldnames==['claim_id','proposition','register_status','classification','public_source_ids','withheld_source_count','scope','detail_treatment'] and list(reader)==entries,'Long Tan expanded register CSV/JSON mismatch')
     names.update([stem+'.csv',stem+'.json'])
+    # Additive Long Tan verification ledger; not a reclassification of v0.5.
+    review_path='data/long-tan-verification-pass-v0.6.json'
+    followup=read(review_path)
+    require(followup['version']=='0.6-verification-pass-1' and followup['research_credit']=='Gary Mitchell','Unexpected Long Tan verification metadata')
+    review_ids={'CL125','CL129','CL140','CL146','CL212','CL320','CL387','CL450','CL183','CL184','CL189'}
+    require(len(followup['records'])==11 and {r['claim_id'] for r in followup['records']}==review_ids,'Unexpected verification claims')
+    require(len(followup['sources'])==13 and all(r['url'].startswith('https://') for r in followup['sources']),'Unexpected verification source catalogue')
+    require(all(r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} and r['remaining'] for r in followup['records']),'Missing verification scope or references')
+    names.add(review_path)
     payload={}
     for p in sorted(names):
         target=ROOT/p

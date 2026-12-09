@@ -1,0 +1,192 @@
+{
+  "version": "0.6-verification-pass-1",
+  "research_date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted re-examination of original Batch 104 claim and source registers, with public source retrieval. New evidence assessments are additive; the archived v0.5 classifications remain unchanged. No independent human review.",
+  "scope": "Eleven targeted claim groups, including all eight formerly without public source links. Bibliographic access is not factual verification; no primary document scan or underlying interview obtained.",
+  "sources": [
+    {
+      "id": "RA",
+      "url": "https://rarnational.org.au/d-445-battalion-history/"
+    },
+    {
+      "id": "CH",
+      "url": "https://www.scribd.com/doc/306536690/The-Viet-Cong-D445-Battalion-Their-Story-and-the-Battle-of-Long-Tan"
+    },
+    {
+      "id": "AW",
+      "url": "https://www.awm.gov.au/collection/LIB100046138"
+    },
+    {
+      "id": "AR",
+      "url": "https://researchcentre.army.gov.au/library/australian-army-journal-aaj/volume-9-number-1-autumn/book-review-viet-cong-d445-battalion-their-story"
+    },
+    {
+      "id": "AN",
+      "url": "https://press-files.anu.edu.au/downloads/press/n6124/html/appendix02.xhtml?page=29"
+    },
+    {
+      "id": "BR",
+      "url": "https://rarnational.org.au/part-3-personal-narratives/"
+    },
+    {
+      "id": "AL",
+      "url": "https://www.awm.gov.au/collection/C1217286"
+    },
+    {
+      "id": "NZ",
+      "url": "https://vietnamwar.govt.nz/memory/long-tan"
+    },
+    {
+      "id": "NG",
+      "url": "https://gg.govt.nz/image-galleries/8089/media"
+    },
+    {
+      "id": "NL",
+      "url": "https://natlib.govt.nz/records/35402864"
+    },
+    {
+      "id": "SC",
+      "url": "https://vietnamwar.govt.nz/sites/default/files/documents/honours-awards/stanley-mbe.pdf"
+    },
+    {
+      "id": "BH",
+      "url": "https://www.beehive.govt.nz/release/minister-congratulates-vietnam-war-hero"
+    },
+    {
+      "id": "AC",
+      "url": "https://www.awm.gov.au/commemoration/long-tan"
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL125",
+      "assessment": "Qualified — translation rechecked",
+      "evidence": "The author's 2016 Annex H identifies Chánh's report dated 8 July 1966 and describes the morale concerns in the existing claim.",
+      "sources": [
+        "RA",
+        "CH",
+        "AW"
+      ],
+      "locator": "Annex H, H-2 to H-3",
+      "remaining": "Locate and inspect the original Vietnamese report. Chamberlain cites CDEC Bulletin 1092, log 09-2123-66, Texas Tech Vietnam Archive item F034600130787. Exact item retrieval failed; this is a lead, not inspected primary evidence."
+    },
+    {
+      "claim_id": "CL129",
+      "assessment": "Qualified — translation rechecked",
+      "evidence": "Annex B identifies Lê Thành Ba at the May 1965 founding; Annex I contains the dated July 1966 submission attributed to Văn Liên. An earlier February appointment is a distinct event.",
+      "sources": [
+        "RA",
+        "CH",
+        "AW"
+      ],
+      "locator": "Annex B, B-2 to B-3; Annex I",
+      "remaining": "Inspect original appointment and awards records, including CDEC log 09-2123-66. The translated texts are not independent witnesses."
+    },
+    {
+      "claim_id": "CL140",
+      "assessment": "Qualified — textual inconsistency retained",
+      "evidence": "Annex H explicitly contains inconsistent statements about desertion and notes missing text in the report. The disputed reading remains qualified.",
+      "sources": [
+        "RA",
+        "CH",
+        "AW"
+      ],
+      "locator": "Annex H, H-4 to H-6",
+      "remaining": "Inspect the original July report dated 9 August, including the missing passage if extant. Do not reconcile contradictory statements by inference."
+    },
+    {
+      "claim_id": "CL146",
+      "assessment": "Qualified — administrative figures rechecked",
+      "evidence": "Annex H attributes the two reported personnel totals to separate dated administrative reports; these are not a battlefield muster.",
+      "sources": [
+        "RA",
+        "CH",
+        "AW"
+      ],
+      "locator": "Annex H, H-1 to H-3; H-5",
+      "remaining": "Original reports and independent personnel records not examined. Retain the distinction between administrative strength and battle participation."
+    },
+    {
+      "claim_id": "CL212",
+      "assessment": "Qualified — translation and annotations rechecked",
+      "evidence": "The translated account refers to medical preparations; the translator's annotations document differences among historical accounts concerning command identities.",
+      "sources": [
+        "RA",
+        "CH",
+        "AW",
+        "AR"
+      ],
+      "locator": "2016 translation, pp. 72–74, notes 260–267",
+      "remaining": "Obtain Vietnamese originals; distinguish the 2011 edition discussed in the Australian Army review from the expanded 2016 edition."
+    },
+    {
+      "claim_id": "CL320",
+      "assessment": "Bibliographic pathway only — unresolved",
+      "evidence": "The Royal Australian Regiment Association bibliography identifies Terry Burstall's A Soldier Returns, published by University of Queensland Press in 1990, ISBN 0702222526. This supplies a legitimate route to the book.",
+      "sources": [
+        "BR"
+      ],
+      "locator": "Bibliography, Burstall, A Soldier Returns",
+      "remaining": "Obtain and inspect pp. 141–143 in a legitimate copy; the underlying recollection and medical evidence were not inspected in this pass. Do not infer health details."
+    },
+    {
+      "claim_id": "CL387",
+      "assessment": "Verified within catalogue scope",
+      "evidence": "The AWM record confirms Alcorta's appointment as a sergeant in A Company, 6RAR, and the interview conducted by Karl James on 13 March 2008.",
+      "sources": [
+        "AL"
+      ],
+      "locator": "AWM accession S04404; catalogue description and date",
+      "remaining": "Catalogue metadata only; the audio and any transcript were not examined. No claim about interview contents is made."
+    },
+    {
+      "claim_id": "CL450",
+      "assessment": "Corroborated within published biographical and bibliographic scope",
+      "evidence": "The AWM catalogue and RAR Association confirm the 2016 translation and its commentary. An Australian Army review and ANU Press biography corroborate Chamberlain's intelligence and linguistic background.",
+      "sources": [
+        "AW",
+        "RA",
+        "AR",
+        "AN"
+      ],
+      "locator": "AWM call number 959.7043322 C443 2016; Australian Army Journal review of 2011 edition; Vietnam Vanguard, Appendix 2",
+      "remaining": "The precise teaching appointment remains author-reported; do not treat the 2011 review as verification of the 2016 edition's individual historical assertions."
+    },
+    {
+      "claim_id": "CL183",
+      "assessment": "Qualified — institutional cross-check",
+      "evidence": "New Zealand's institutional account names the observation party; Government House confirms Walker's role and the Beehive confirms Stanley's attachment. The AWM confirms a three-person New Zealand party.",
+      "sources": [
+        "NZ",
+        "NG",
+        "BH",
+        "AC"
+      ],
+      "locator": "Named team and appointment descriptions",
+      "remaining": "Original service and posting records not examined; retain source-specific ranks and do not infer Broomhall's precise activities."
+    },
+    {
+      "claim_id": "CL184",
+      "assessment": "Stronger support — original service file still outstanding",
+      "evidence": "The National Library authority record and the published MBE citation agree on the early career chronology, including enlistment, Duntroon and subsequent appointments. The authority record labels the Vietnam battery RNZAC; the citation identifies Royal New Zealand Artillery. This is a source-label discrepancy, not a change of Stanley's corps.",
+      "sources": [
+        "NL",
+        "SC",
+        "BH"
+      ],
+      "locator": "National Library authority record; citation, NZ Gazette no. 39, 22 June 1967, p. 1 of reproduced PDF",
+      "remaining": "Citation text retrieved, fresh screenshot unavailable; original service papers and original gazette image not examined in this pass. Verify source lineage and correct the catalogue label only through its custodian."
+    },
+    {
+      "claim_id": "CL189",
+      "assessment": "Corroborated within institutional account scope",
+      "evidence": "The AWM commemorative account explicitly gives the Australian group as 105 and the New Zealand observation party as three.",
+      "sources": [
+        "AC"
+      ],
+      "locator": "AWM Long Tan cross, opening paragraph",
+      "remaining": "Original nominal roll not examined. Do not use the account to resolve disputed opposing-force figures."
+    }
+  ]
+}
