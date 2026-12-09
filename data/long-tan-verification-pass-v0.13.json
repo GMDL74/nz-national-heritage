@@ -1,0 +1,119 @@
+{
+  "version": "0.13",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted comparison of a contemporary parliamentary statement, institutional historical accounts and a public Tribunal evidence bundle containing a diary-derived administrative chronology. PDF screenshot retrieval failed; no original page-image inspection claimed. Prior classifications retained.",
+  "sources": [
+    {
+      "id": "M",
+      "title": "Commonwealth of Australia, McMahon ministerial statement, 18 August 1971",
+      "url": "https://pmtranscripts.pmc.gov.au/sites/default/files/original/00002458.pdf#page=2",
+      "scope": "Contemporary parliamentary statement, printed page 2 and surrounding text inspected in extraction; page image retrieval failed."
+    },
+    {
+      "id": "N",
+      "title": "NZ History, Deadline for Vietnam pull-out announced",
+      "url": "https://nzhistory.govt.nz/deadline-for-nzs-combat-forces-to-be-withdrawn-from-vietnam-announced",
+      "scope": "Institutional retrospective account of Holyoake's parliamentary announcement and policy context."
+    },
+    {
+      "id": "C",
+      "title": "National Archives of Australia, cabinet decision to withdraw forces",
+      "url": "https://www.naa.gov.au/students-and-teachers/student-research-portal/learning-resource-themes/war/vietnam-war/cabinet-decision-withdraw-australian-forces-vietnam-1971",
+      "scope": "Institutional description of 26 July 1971 Cabinet decision; underlying image not inspected."
+    },
+    {
+      "id": "W",
+      "title": "Waitangi Tribunal evidence Wai 2500, E060: No. 41 Squadron RNZAF Vietnam flights",
+      "url": "https://forms.justice.govt.nz/search/Documents/WT/wt_DOC_262465647/Wai%202500%2C%20E060.pdf#page=108",
+      "scope": "Extracted administrative review and diary-derived Annex 1, December 1972 and April 1975 entries (PDF pages 108 and 112); requested page images failed. Underlying unit diaries not independently examined."
+    },
+    {
+      "id": "A",
+      "title": "Australian War Memorial, Vietnam War 1962–75",
+      "url": "https://www.awm.gov.au/articles/event/vietnam",
+      "scope": "Institutional summary of proclamation and embassy guard withdrawal."
+    },
+    {
+      "id": "D",
+      "title": "Australian DVA, Vietnam War nominal roll",
+      "url": "https://nominal-rolls.dva.gov.au/vietnamWar",
+      "scope": "Institutional chronology gives embassy guard withdrawal as 30 June 1973."
+    },
+    {
+      "id": "B",
+      "title": "Australian War Memorial, After the fall",
+      "url": "https://www.awm.gov.au/wartime/53/bullard_after_the_fall",
+      "scope": "Institutional historical article on 1975 humanitarian assistance and evacuation."
+    },
+    {
+      "id": "T",
+      "title": "Manatū Taonga, Vietnam War timeline",
+      "url": "https://vietnamwar.govt.nz/resources/timeline",
+      "scope": "Published New Zealand chronology."
+    },
+    {
+      "id": "K",
+      "title": "Auckland War Memorial Museum, The lost Airmen of 41 Squadron",
+      "url": "https://www.aucklandmuseum.com/war-memorial/online-cenotaph/features/41-squadron",
+      "scope": "Museum article identifies missing flight authorisation books and researcher Douglas Wingfield's reconstruction."
+    },
+    {
+      "id": "E",
+      "title": "Australian War Memorial, Vietnam 1962–1975 collection overview",
+      "url": "https://collection.awm.gov.au/CN28",
+      "scope": "Collection summary dates final embassy guard withdrawal to 1 July 1973, differing from DVA's 30 June date."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL458",
+      "assessment": "Australian announcement verified in contemporary statement; New Zealand announcement corroborated",
+      "evidence": "McMahon's parliamentary statement of 18 August 1971 announces withdrawal of remaining Australian combat forces and records correspondence with Nixon and Holyoake. NZ History dates Holyoake's corresponding parliamentary statement to the same day. The National Archives describes the earlier Cabinet decision of 26 July and its US policy context.",
+      "sources": [
+        "M",
+        "N",
+        "C"
+      ],
+      "remaining": "New Zealand Hansard and the Cabinet document image not inspected. Do not infer anniversary-related intent. McMahon's claims about security are attributed government assessments."
+    },
+    {
+      "claim_id": "CL459",
+      "assessment": "Training policy confirmed within published policy scope",
+      "evidence": "The contemporary Australian ministerial statement describes continued training and advisory assistance as contemplated policy; the NZ History account records New Zealand's first training team and the wider Vietnamisation policy.",
+      "sources": [
+        "M",
+        "N"
+      ],
+      "remaining": "The original Australian intelligence assessment and other officials' private views remain unexamined. Public policy statements cannot establish actual South Vietnamese capabilities."
+    },
+    {
+      "claim_id": "CL461",
+      "assessment": "Withdrawal chronology strengthened; embassy guard day discrepancy documented",
+      "evidence": "The Wai 2500 E060 annex summarises No. 41 Squadron unit diaries and records the training-team withdrawal flights as essentially complete by 20 December 1972. AWM dates the Australian proclamation to 11 January 1973. DVA gives 30 June for the embassy guard departure while the AWM collection overview gives 1 July; the broad June/July chronology is supported.",
+      "sources": [
+        "W",
+        "T",
+        "A",
+        "D",
+        "E"
+      ],
+      "remaining": "The precise boundary date for embassy guard withdrawal remains unresolved; do not infer a travel versus administrative explanation. Original proclamation and diary pages not inspected, and the Tribunal PDF screenshots failed."
+    },
+    {
+      "claim_id": "CL462",
+      "assessment": "Final New Zealand evacuation date supported by diary-derived official record",
+      "evidence": "The E060 April 1975 annex entry dates the final No. 41 Squadron evacuation flight carrying the ambassador to 21 April; the administrative summary dates the fall of Saigon to 30 April. The Ministry timeline corroborates the ambassador's evacuation. The AWM article provides Australian humanitarian and evacuation context.",
+      "sources": [
+        "W",
+        "T",
+        "B"
+      ],
+      "remaining": "Underlying flight authorisation books and manifests not inspected; no precise passenger count adopted. Auckland Museum reports that ten years of flight authorisation books were lost, so a complete individual service roll cannot be assumed."
+    }
+  ],
+  "archive_note": {
+    "source": "K",
+    "detail": "Auckland Museum reports that flight authorisation books covering April 1965 to April 1975 were lost. Douglas (Scotty) Wingfield reconstructed No. 41 Squadron flight information; the museum reports NZDF uses his research as a reference. This is a further research pathway, not a claim of project adoption."
+  }
+}
