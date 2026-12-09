@@ -1,0 +1,88 @@
+{
+  "version": "0.14",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted comparison of institutional unit history and indexed archival catalogue descriptions. Original film and photographs not viewed; no original establishment order inspected. Existing classifications preserved; no independent human review.",
+  "sources": [
+    {
+      "id": "U",
+      "url": "https://collection.awm.gov.au/U53501",
+      "title": "AWM 6th Battalion, Royal Australian Regiment",
+      "scope": "Institutional unit history text, indexed retrieval; formation and second-tour dates."
+    },
+    {
+      "id": "F",
+      "url": "https://www.awm.gov.au/collection/F10097",
+      "title": "AWM F10097, 6 Bn birthday parade & arrival HMAS Sydney Vietnam",
+      "scope": "Catalogue of contemporary film dated 6 June 1966; film not viewed."
+    },
+    {
+      "id": "J",
+      "url": "https://researchcentre.army.gov.au/library/australian-army-journal-aaj/volume-20-number-3/army-too-small",
+      "title": "Australian Army Journal, The Army is Too Small",
+      "scope": "Published retrospective article; gives 5 June 1965."
+    },
+    {
+      "id": "I",
+      "url": "https://www.awm.gov.au/collection/F03833",
+      "title": "AWM F03833, Military Cross presentation DPR/TV/539",
+      "scope": "Catalogue of film dated 11 January 1967; film not viewed."
+    },
+    {
+      "id": "P",
+      "url": "https://www.awm.gov.au/collection/C1119438",
+      "title": "AWM C1119438, Presentation of awards to members of 1st Australian Task Force",
+      "scope": "Indexed photograph catalogue identifies award recipients; image not viewed."
+    },
+    {
+      "id": "R",
+      "url": "https://www.awm.gov.au/collection/C1212258",
+      "title": "AWM C1212258, 6RAR Brisbane homecoming",
+      "scope": "Indexed photograph caption dates the homecoming march to 14 June 1967; image not viewed."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL31",
+      "assessment": "First-anniversary film catalogue strengthens 6 June formation date",
+      "evidence": "The AWM unit history gives 6 June 1965; the AWM catalogue for film F10097 explicitly identifies a first-birthday parade on 6 June 1966 under Townsend. The Australian Army Journal gives 5 June 1965, so the 6 June anniversary is supported more directly but the administrative establishment date remains uncertain.",
+      "sources": [
+        "U",
+        "F",
+        "J"
+      ],
+      "remaining": "Film not viewed; establishment orders and cadre composition remain unexamined. Do not silently erase the 5 June alternative."
+    },
+    {
+      "claim_id": "CL468",
+      "assessment": "Investiture date refined within film catalogue scope",
+      "evidence": "AWM F03833 dates the contemporary film to 11 January 1967 and identifies the presentation of Smith's Military Cross, Brigadiers Jackson and Graham and Group Captain Raw. The catalogue states nine awards went to Delta Company personnel.",
+      "sources": [
+        "I",
+        "P"
+      ],
+      "remaining": "The film and photo have not been viewed. The companion photograph catalogue has a wider recipient list; distinguish the catalogue scopes rather than deriving a new total."
+    },
+    {
+      "claim_id": "CL470",
+      "assessment": "Homecoming date corroborated; raising date qualification retained",
+      "evidence": "The AWM unit history and homecoming photograph caption both date the Brisbane return and parade to 14 June 1967. The first-anniversary film catalogue adds support for 6 June 1965 as the commemorated formation date.",
+      "sources": [
+        "U",
+        "R",
+        "F",
+        "J"
+      ],
+      "remaining": "Photograph and film not viewed. The underlying administrative establishment date remains unresolved."
+    },
+    {
+      "claim_id": "CL493",
+      "assessment": "Combined battalion chronology refined",
+      "evidence": "The AWM unit history dates 6RAR's return to Vietnam to 19 May 1969 and the attachment of V4 Company and formal 6RAR/NZ (ANZAC) designation to 21 May 1969.",
+      "sources": [
+        "U"
+      ],
+      "remaining": "This institutional account does not verify MacLean's individual assignment or pioneer construction; those remain attributed recollection."
+    }
+  ]
+}
