@@ -1,0 +1,111 @@
+{
+  "version": "0.9",
+  "date": "2026-12-10",
+  "research_credit": "Gary Mitchell",
+  "method": "AI-assisted review of current indexed institutional catalogue and nominal-roll text. Direct page retrieval failures noted; no diary images, service files or oral history contents inspected. Original classifications preserved.",
+  "sources": [
+    {
+      "id": "ST",
+      "title": "Alexander Turnbull Library, interview with Maurice Stanley",
+      "url": "https://natlib.govt.nz/records/35863567",
+      "scope": "Current catalogue text retrieved by search; updated October 2026. Donor access permission removed; digital material reading-room only; public use requires written permission of donor and interviewee."
+    },
+    {
+      "id": "WA",
+      "title": "Alexander Turnbull Library, Brenton Beach oral history catalogue",
+      "url": "https://natlib.govt.nz/records/22585901",
+      "scope": "Catalogue entry for Walker, OHInt-0959-22; processing note updated October 2026, donor access permission removed. Item-specific access and reuse conditions still to be confirmed."
+    },
+    {
+      "id": "MA",
+      "title": "Manatū Taonga, James Arnold Mansell veteran record",
+      "url": "https://vietnamwar.govt.nz/veteran/lbdr-james-arnold-mansell",
+      "scope": "Published compiled veteran biography; retrieved via indexed institutional page text. Underlying service file not inspected."
+    },
+    {
+      "id": "LT",
+      "title": "Manatū Taonga, Long Tan",
+      "url": "https://vietnamwar.govt.nz/memory/long-tan",
+      "scope": "Institutional retrospective account; support personnel described collectively."
+    },
+    {
+      "id": "BU",
+      "title": "National Library, 161 Battery related collections",
+      "url": "https://natlib.govt.nz/records/22586498",
+      "scope": "Catalogue text for Burnell collection ATL-Group-00009; dated December 1966 to December 1967, not evidence of photographs taken during Long Tan."
+    },
+    {
+      "id": "DI",
+      "title": "Australian War Memorial, AWM95 7/6/5",
+      "url": "https://www.awm.gov.au/collection/C1375400",
+      "scope": "Catalogue identifies 208-page digitised official record RCDIG1030311. Direct retrieval of page images unavailable; diary contents not inspected."
+    },
+    {
+      "id": "UN",
+      "title": "Manatū Taonga, Vietnam Veterans List unit notes",
+      "url": "https://vietnamwar.govt.nz/unit-notes-vietnam-veterans-list",
+      "scope": "Compiled unit notes list Honnor's appointment on 15 July 1966."
+    },
+    {
+      "id": "GS",
+      "title": "Manatū Taonga, Gordon Douglas Stevenson veteran record",
+      "url": "https://vietnamwar.govt.nz/veteran/lt-gordon-douglas-stevenson",
+      "scope": "Compiled veteran entry identifies Honnor as battery commander during Stevenson's 1966–67 tour; not evidence of precise appointment day."
+    }
+  ],
+  "records": [
+    {
+      "claim_id": "CL05",
+      "assessment": "Additional named support-personnel evidence",
+      "evidence": "The published Mansell biography identifies his service in 161 Battery from April 1966 to March 1967 and a command-post duty role at Long Tan. This supplies a named example beyond the three observation-party members. It does not identify individual clerks or drivers mentioned by the institutional battle account.",
+      "sources": [
+        "MA",
+        "LT"
+      ],
+      "remaining": "The original duty roster is not inspected; do not infer precise actions or assign the later unit citation to Long Tan from the veteran biography alone."
+    },
+    {
+      "claim_id": "CL83",
+      "assessment": "Additional catalogue support for June operational-control chronology",
+      "evidence": "The Burnell collection description places the battery's relocation and Australian operational control in June 1966. It is a later catalogue description, not a contemporary movement order, and does not resolve the differing May dates noted in pass 3.",
+      "sources": [
+        "BU",
+        "UN"
+      ],
+      "remaining": "Contemporary movement or attachment orders not inspected; Burnell's photographic collection postdates the battle."
+    },
+    {
+      "claim_id": "CL309",
+      "assessment": "Honnor command corroborated at tour level",
+      "evidence": "The Stevenson veteran biography identifies Major Harry Honnor as battery commander during his 1966–67 tour. The compiled unit notes specify 15 July 1966 as the changeover from Kenning.",
+      "sources": [
+        "GS",
+        "UN"
+      ],
+      "remaining": "The biography does not independently establish the exact appointment date; contemporary appointment orders not inspected."
+    }
+  ],
+  "access_updates": [
+    {
+      "source_id": "S180",
+      "sources": [
+        "ST"
+      ],
+      "detail": "October 2026 catalogue revision removes donor permission requirement for access. Digital material is available only in the Katherine Mansfield Reading Room. Public use requires written permission from donor and interviewee; copyright is held by the Ministry for Culture and Heritage. Interview and abstract OHA-7707 not examined."
+    },
+    {
+      "source_id": "Walker oral history OHInt-0959-22",
+      "sources": [
+        "WA"
+      ],
+      "detail": "October 2026 processing note removes donor permission requirement for access. Catalogue identifies abstract OHA-7184 and electronic abstract OHDL-000519. No recording or abstract inspected; confirm item-level access and reuse before publication."
+    },
+    {
+      "source_id": "S11",
+      "sources": [
+        "DI"
+      ],
+      "detail": "AWM catalogue confirms 208-page digitised August 1966 official record, accession RCDIG1030311. Direct page image retrieval failed. This is a document access pathway, not verification of its contents."
+    }
+  ]
+}
