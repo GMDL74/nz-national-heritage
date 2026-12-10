@@ -1,0 +1,125 @@
+{
+  "version": "0.1.0",
+  "scope": "Programme descriptions only; no historical findings",
+  "programmes": [
+    {
+      "id": "lost-identity",
+      "title": "Operation Lost Identity",
+      "focus": "Unidentified military graves",
+      "method": "Compare cemetery records, burial and concentration reports, casualty lists and service files; eliminate competing candidates. Refer privately to responsible authorities.",
+      "sources": [
+        {
+          "label": "Commonwealth War Graves Commission",
+          "url": "https://www.cwgc.org/"
+        },
+        {
+          "label": "Archives New Zealand",
+          "url": "https://www.archives.govt.nz/"
+        }
+      ],
+      "status": "Research programme in development"
+    },
+    {
+      "id": "forgotten-witnesses",
+      "title": "The Forgotten Witness Project",
+      "focus": "Overlooked witness mentions",
+      "method": "Reverse-index named witnesses and third-party mentions in historical case files; distinguish direct observation from hearsay and identify copied accounts.",
+      "sources": [
+        {
+          "label": "Australian War Memorial Red Cross series",
+          "url": "https://www.awm.gov.au/collection/1DRL%3A0428"
+        },
+        {
+          "label": "Papers Past",
+          "url": "https://paperspast.natlib.govt.nz/"
+        }
+      ],
+      "status": "Research programme in development"
+    },
+    {
+      "id": "enemy-archives",
+      "title": "The Enemy Archives Project",
+      "focus": "Overseas evidence",
+      "method": "Identify relevant foreign and neutral archives; preserve original language and locator, and verify translations against personnel records.",
+      "sources": [
+        {
+          "label": "ICRC First World War archive (neutral humanitarian source)",
+          "url": "https://grandeguerre.icrc.org/en/"
+        },
+        {
+          "label": "Archives New Zealand",
+          "url": "https://www.archives.govt.nz/"
+        }
+      ],
+      "status": "Research programme in development"
+    },
+    {
+      "id": "last-known-whereabouts",
+      "title": "The Last Known Whereabouts Project",
+      "focus": "Missing personnel timelines",
+      "method": "Build dated, source-linked historical sightings, distinguish report date from event date and record alternative explanations; do not infer a death or burial location.",
+      "sources": [
+        {
+          "label": "Commonwealth War Graves Commission",
+          "url": "https://www.cwgc.org/"
+        },
+        {
+          "label": "Australian War Memorial research guide",
+          "url": "https://www.awm.gov.au/research/guide/ww1"
+        }
+      ],
+      "status": "Research programme in development"
+    },
+    {
+      "id": "forgotten-gallantry",
+      "title": "The Forgotten Gallantry Project",
+      "focus": "Overlooked acts of military courage",
+      "method": "Identify individual reported acts and compare contemporary witness accounts with service records and official awards. Absence of a citation is not evidence that an award was denied.",
+      "sources": [
+        {
+          "label": "Papers Past",
+          "url": "https://paperspast.natlib.govt.nz/"
+        },
+        {
+          "label": "The Gazette",
+          "url": "https://www.thegazette.co.uk/"
+        }
+      ],
+      "status": "Research programme in development"
+    },
+    {
+      "id": "record-restoration",
+      "title": "Military Historical Record Restoration",
+      "focus": "Documentary discrepancies",
+      "method": "Compare exact published assertions with primary sources, log variants and distinguish errors from legitimate differences in scope; submit neutral correction packages.",
+      "sources": [
+        {
+          "label": "Archives New Zealand",
+          "url": "https://www.archives.govt.nz/"
+        },
+        {
+          "label": "NZHistory",
+          "url": "https://nzhistory.govt.nz/"
+        }
+      ],
+      "status": "Research programme in development"
+    },
+    {
+      "id": "faces-without-names",
+      "title": "The Faces Without Names Project",
+      "focus": "Uncaptioned historical photographs",
+      "method": "Use original captions, provenance, dates, locations and unit rolls to test documentary identifications. No automated facial recognition; no speculative public names.",
+      "sources": [
+        {
+          "label": "DigitalNZ",
+          "url": "https://digitalnz.org/"
+        },
+        {
+          "label": "National Library of New Zealand",
+          "url": "https://natlib.govt.nz/"
+        }
+      ],
+      "status": "Research programme in development"
+    }
+  ]
+}
