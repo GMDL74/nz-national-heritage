@@ -88,7 +88,7 @@ const publicRows=json('data/records.json'),publicPaths=json('data/record-paths.j
 for(const col of json('data/collections.json')){const p='collections/'+col.id+'.html';outputs[p]=collectionPage(read(p),col.id,publicRows,publicPaths);}
 outputs['datasets.html']=datasetPage(read('datasets.html'),json('data/records.json'),json('data/release.json'));
 const staticPages=[...fs.readdirSync(root).filter(p=>p.endsWith('.html')&&!/^google[a-f0-9]+\.html$/i.test(p)),...fs.readdirSync(path.join(root,'guides')).filter(p=>p.endsWith('.html')).map(p=>'guides/'+p)];
-outputs['sitemap.xml']=makeSitemap([...staticPages,'visual-archive.html','education/index.html'],json('data/collections.json'),json('data/records.json'),json('data/record-paths.json'),json('data/release.json'));
+outputs['sitemap.xml']=makeSitemap([...staticPages,'visual-archive.html','education/index.html','collections/forgotten-gallantry.html'],json('data/collections.json'),json('data/records.json'),json('data/record-paths.json'),json('data/release.json'));
 outputs['exhibitions.html']=exhibitPage(publicRows,json('data/collections.json'),publicPaths,json('data/release.json'));
 const media=validateMedia(json('data/media.json'),publicRows,root);
 for(const r of publicRows){const p='records/'+publicPaths[r.id]+'.html',content=renderMedia(media,r.id);if(content)outputs[p]=outputs[p].replace('</div></article>',()=>content+'</div></article>');}
@@ -160,6 +160,31 @@ for(const id of ['service-memory','war-dead','military-families']){
 }
 const {personnelResearchLinks}=require('./personnel-research-links.cjs');
 for(const p of ["people.html","datasets.html","exhibitions.html","collections/service-memory.html","collections/military-families.html","research-directory.html"]) outputs[p]=personnelResearchLinks(p,outputs[p]);
+// Keep the independently authored Forgotten Gallantry landing page discoverable without changing dataset counts.
+for (const [p,anchor,block,position] of [
+  [
+    "index.html",
+    "<p>Research the evidence behind New Zealand-associated gallantry and bravery awards.</p>",
+    "<p><a href=\"collections/forgotten-gallantry.html\">Explore the New Zealand Forgotten Gallantry Project</a> — new research programme.</p>",
+    "after"
+  ],
+  [
+    "collections.html",
+    "<div class=\"grid\"><article class=\"collection\">",
+    "<section aria-labelledby=\"forgotten-gallantry-programme\"><h2 id=\"forgotten-gallantry-programme\">New research programme</h2><article class=\"collection\"><p class=\"eyebrow\">Gallantry and Bravery Archive · In development</p><h3><a href=\"collections/forgotten-gallantry.html\">The New Zealand Forgotten Gallantry Project</a></h3><p>Recovering acts of military courage that never received recognition, were overlooked or have disappeared from public memory.</p><p class=\"status\">No reviewed cases published yet</p></article></section>",
+    "before"
+  ],
+  [
+    "collections/gallantry.html",
+    "<!-- BEGIN EDITORIAL VISUAL -->",
+    "<section aria-labelledby=\"forgotten-gallantry-link\"><p class=\"eyebrow\">Related research programme</p><h2 id=\"forgotten-gallantry-link\"><a href=\"forgotten-gallantry.html\">The New Zealand Forgotten Gallantry Project</a></h2><p>Recover documented acts of military courage beyond awarded-medal records, including unresolved recognition outcomes and overlooked accounts.</p></section>",
+    "before"
+  ]
+]) {
+ const clean=outputs[p].replace(block,'');
+ if(!clean.includes(anchor))throw Error('Missing Forgotten Gallantry navigation anchor: '+p);
+ outputs[p]=clean.replace(anchor,()=>position==='after'?anchor+block:block+anchor);
+}
 const check=process.argv.includes('--check');const expected=new Set(Object.keys(outputs));
 for(const dir of ['records','data/search']) for(const file of fs.readdirSync(path.join(root,dir))) if((dir==='records'?file.endsWith('.html'):file.endsWith('.json'))&&!expected.has(dir+'/'+file)) throw Error('Stale generated file; review withdrawal/redirect before removing: '+dir+'/'+file);
 for(const [p,v] of Object.entries(outputs)){const target=path.join(root,p);if(check){if(!fs.existsSync(target)||read(p)!==v)throw Error('Generated output differs: '+p);}else {fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,v);}}
