@@ -12,3 +12,6 @@ Existing archives, grave identification work, military award reviews and genealo
 Provide a neutral cover note, question, identity evidence, source inventory, chronological comparison, conflicting evidence, rights/access statement, requested correction or action and attribution. Do not claim acceptance without documentary confirmation. No award recommendation or entitlement determination is implied.
 ## Preservation
 Keep authoritative evidence in the existing private SQLite library. A staging database must be reconciled privately before import; never place private SQLite files in this repository. Version reviewed public exports, include source locators and rights, generate checksums, preserve offline and deposit only after approval. Record actual DOI and institutional responses when received.
+
+## Digital facsimiles
+Owner instruction, 10 December 2026: legible provenance-linked reproductions of original documents are acceptable primary evidence for their visible contents. Record inspection, archival locator, completeness, legibility and checksum where retained lawfully; distinguish scans from OCR and catalogue-only evidence.
