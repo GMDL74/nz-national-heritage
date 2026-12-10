@@ -46,6 +46,19 @@ def files():
         with (ROOT/('data/'+stem+'.csv')).open(encoding='utf-8',newline='') as f:
             validate_educational_guide(guide,f,version)
         names.update(['data/'+stem+'.json','data/'+stem+'.csv'])
+    # Military discovery programme definitions only; separate from reviewed records.
+    programme_stem='data/military-discovery-programmes'
+    programme_data=read(programme_stem+'.json')
+    require(set(programme_data)=={'version','scope','programmes'} and programme_data['version']=='0.1.0' and programme_data['scope']=='Programme descriptions only; no historical findings','Invalid military programme metadata')
+    programmes=programme_data['programmes']
+    require(len(programmes)==7 and {p['id'] for p in programmes}=={'lost-identity','forgotten-witnesses','enemy-archives','last-known-whereabouts','forgotten-gallantry','record-restoration','faces-without-names'},'Unexpected military programmes')
+    require(all(set(p)=={'id','title','focus','method','sources','status'} and p['status']=='Research programme in development' and len(p['sources'])==2 and all(set(s)=={'label','url'} and s['url'].startswith('https://') for s in p['sources']) for p in programmes),'Unexpected military programme fields')
+    with (ROOT/(programme_stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.DictReader(f)
+        fields=['id','title','focus','method','source_1','source_2','status']
+        expected=[{**{k:p[k] for k in ('id','title','focus','method','status')},'source_1':p['sources'][0]['url'],'source_2':p['sources'][1]['url']} for p in programmes]
+        require(reader.fieldnames==fields and list(reader)==expected,'Military programme CSV/JSON mismatch')
+    names.update([programme_stem+'.json',programme_stem+'.csv'])
     # Owner-authorised educational previews; not part of the historical record dataset.
     names.update(["education/EDU_Biography_Teacher.css","education/EDU_Biography_Teacher.html","education/EDU_Biography_Teacher.pdf","education/EDU_Biography_Workbook.css","education/EDU_Biography_Workbook.html","education/EDU_Biography_Workbook.pdf","education/EDU_Maps_Chronology_Teacher.css","education/EDU_Maps_Chronology_Teacher.html","education/EDU_Maps_Chronology_Teacher.pdf","education/EDU_Maps_Chronology_Workbook.css","education/EDU_Maps_Chronology_Workbook.html","education/EDU_Maps_Chronology_Workbook.pdf","education/EDU_Research_Skills_Teacher.css","education/EDU_Research_Skills_Teacher.html","education/EDU_Research_Skills_Teacher.pdf","education/EDU_Research_Skills_Workbook.css","education/EDU_Research_Skills_Workbook.html","education/EDU_Research_Skills_Workbook.pdf","education/index.css","education/index.html"])
     # Explicitly allowlist new review-candidate education pages and header-only offline templates.
