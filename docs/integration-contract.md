@@ -30,3 +30,16 @@ Run from a clone of the current published baseline:
     python3 tools/audit_handoff.py --incoming ../reviewed-public --receipt ../private-review/receipt.json --report ../private-review/handoff-audit.json
 
 The tool is read-only with respect to the site and incoming files; it writes a new private report only, rejects hash mismatches, unexpected fields, CSV mismatches, unreviewed removals, changed stable paths, reused previous paths, credential-bearing URLs and unversioned dataset changes. A structural pass does not authorize transfer or deployment. Withdrawals still require an explicit redirect/takedown decision, and previously retired IDs must be checked in the canonical private alias/withdrawal history (the comparison only sees the current baseline). Revalidate the actual private review seal before publication. Do not put receipts, reports or private basis material in GitHub. This tool has synthetic tests and a current public baseline check, not a live private-database integration test.
+
+
+## Incremental public-export reconciliation (Drive handoff)
+
+Use the actual private project operating guide and current master coordination state before each handoff. Drive is storage, not a live SQLite server. A controller must not replace the master without verified exclusive-writer coordination or a reliable conditional-write safeguard. Private research packets, candidate databases, internal approvals, Drive IDs and credentials remain outside this public repository.
+
+For an existing website-normalised incremental JSON envelope containing exactly `records`, `scopes` and `paths`, retrieve it with the authenticated Drive connector into the private workspace. Fetch the latest GitHub baseline first. Run:
+
+    python3 tools/audit_public_increment.py --increment ../private-workspace/public_increment.json
+
+This read-only tool reuses the existing strict projection validator. It checks the exact record payload, verification scope and stable path, flags reused paths and conflicting IDs, and returns ALREADY_PRESENT, NEW_REQUIRES_CANONICAL_REVIEW or HOLD_CONFLICT. It does not import, merge, publish, or attest to historical accuracy. An already-present result exits 0; a new or conflicting entry exits 1; malformed input exits 2. Keep the report and packet outside GitHub. For new or changed material, verify the canonical private approval/seal and construct the complete six-file candidate, then run the full handoff audit above. Never create a new dataset version merely to republish an exact match.
+
+Record the actual Drive receipt privately using stable packet identifiers and checksums. Maintain separate states for received, validated, held, approved, committed, deployed and preserved. Only claim deployment after checking the live GitHub Pages response and expected commit/content; DOI preservation needs separate deposit verification. A passing automated test does not satisfy mandatory external permissions or independent specialist review. No private Drive credentials or raw packet bytes are needed in public GitHub Actions. Public CI uses only the existing public baseline and synthetic fixtures.
