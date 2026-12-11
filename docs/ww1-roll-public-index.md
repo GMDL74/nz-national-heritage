@@ -1,0 +1,21 @@
+# WWI Roll of Honour source projection preflight
+Source: https://zenodo.org/records/4456159 (v2, 13 January 2021), Victoria Passau and Auckland War Memorial Museum, CC BY 4.0. Original file checksum pinned from successful acquisition. Provider documents 7,289 primary entries, 60 unmatched, 18 duplicated names, and exceptions to the roll's stated death-during/as-result-of-war scope. No inferred death status or identity verification. Candidate references only. Exact header mapping checked against the provider field list; any differences stop the build. Include source row, numeric Cenotaph ID, service number, rank, name and unit only. Exclude next of kin, honours, filenames, supplementary sheet, unmatched and flagged rows. Keep duplicate rows with original row locator. Synthetic tests are not historical evidence.
+
+This preflight uses temporary storage, prints only counts and digest, and deletes all source and candidate bytes at exit. No public upload, no master modification. Before publishing a candidate, inspect actual projected rows in a controlled review workspace, confirm semantic and cultural safeguards, review exclusions and source attribution, then publish versioned reference data with exact manifest and public search tests. Existing six-dataset library remains live.
+
+Preflight run 48020789352: 4 synthetic tests passed; exact workbook header differs from provider's descriptive field list. Added bounded header-only diagnostic, with five known anchors and restricted label characters; no personnel rows logged. Mapping remains fail-closed until actual labels confirmed.
+
+
+Observed header labels in run 48021057089: Sequence, Filename, Online Cenotaph ID, Service No., [unrecognised rank label], Last Name, First Name, Honours (if applicable), Unit, Next of Kin. The selected columns and neighbouring anchors are now pinned to the actual observed schema. Rank deliberately excluded pending confirmation; next of kin and all other non-selected columns remain excluded. No personnel values emitted. Revised projection remains temporary and review-only.
+
+
+Run 48021191713 succeeded: 7,289 rows processed, 101 numeric Cenotaph identifiers retained, 7,188 excluded by overly narrow identifier predicate. This is not a count of unmatched individuals. Added aggregate-only identifier format profiling; no record values logged. No expansion of acceptance rules until source formats are established.
+
+
+Run 48021489569: 101 numeric identifiers, 7,123 other alpha-prefix identifiers, 65 other text; 7,289 source rows. Museum-hosted references show C-prefixed and numeric record URL conventions (e.g. https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/C11595 and https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/187081). Added strict uppercase C-prefix support only, preserving source ID exactly. Other prefixes and nonconforming values remain excluded; identifier syntax does not establish identity. Added a synthetic regression test. Candidate remains review-only.
+
+
+Run 48021895229 passed 6 synthetic tests and native conversion: 7,219 eligible source rows, 7,201 distinct identifiers, 65 nonconforming identifiers and 5 field exclusions. Candidate SHA-256 bbb7c762a4b74512b979d852f20c60c779dd0acfbad0f4074e7a0bdbebeab0fd. Pin counts and candidate digest before any future review; deterministic preflight only. Added fixed-origin CORS check against the original licensed file, no raw or candidate artifact upload. Browser runtime testing still needed before direct-source search can be enabled. No public person index authorised by these checks alone.
+
+
+Direct-origin test run 48022189937 confirmed HTTP 200 and pinned source hash, but no allowed CORS origin. Do not bypass the provider's cross-origin policy. As an interim public resource, generate a separate reference-only transport containing strictly validated public Online Cenotaph identifiers and original worksheet row numbers, derived from the exact pinned candidate. No names, service numbers, units, ranks, free text, kin, raw workbook or unreviewed candidate data are emitted. These are archival pointers, not verified biographies. The website index will require exact count, digest, schema and release checks. The full personal-field candidate remains subject to controlled review.
