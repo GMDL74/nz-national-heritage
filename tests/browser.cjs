@@ -403,6 +403,23 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
    }
   }
 
+  // Verify direct research entry points at representative widths, including keyboard navigation.
+  const researchJumps=[["collections/lost-voices.html","../guides/lost-voices-south-african-war.html#veldt-reading-room"],["collections/military-families.html","../guides/family-research.html#family-correspondence-evidence"],["collections/oral-history.html","../guides/oral-history-care.html#oral-evidence-workshop"],["collections/forgotten-conflicts.html","#postwar-reading-room"]];
+  for(const width of [320,768,1440]){
+   await page.setViewportSize({width,height:900});
+   for(const [p,href] of researchJumps){
+    await page.goto(base+p);
+    const jump=page.locator('main .research-jump a').first();
+    assert.equal(await jump.getAttribute('href'),href);
+    await jump.focus();await page.keyboard.press('Enter');
+    await page.waitForFunction(()=>location.hash.length>1);
+    assert.equal(await page.evaluate(()=>location.hash),href.slice(href.indexOf('#')));
+    assert.ok(await page.evaluate(()=>!!document.getElementById(location.hash.slice(1))),p+' missing target');
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,p+' research destination overflow at '+width);
+   }
+  }
+  console.log('PASS: historical research deep links via keyboard at 320, 768 and 1440px.');
+
   // Evidence Lens: inspect the actual reviewed gallery, and isolate deliberate decode failure.
   await page.setViewportSize({width:320,height:800});
   await page.goto(base+'visual-archive.html');
