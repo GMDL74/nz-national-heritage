@@ -29,10 +29,14 @@ def decode(b):
 def digest(b): return hashlib.sha256(b).hexdigest()
 def text(v): return isinstance(v,str) and bool(v.strip()) and '\x00' not in v
 def safe_url(v):
-    if not text(v) or any(ch.isspace() for ch in v) or '\\' in v: return False
+    # urlsplit strips some raw control characters, so reject them first.
+    if not text(v) or any(ch.isspace() or ord(ch)<32 or ord(ch)==127 for ch in v) or '\\' in v: return False
     try:
         u=urlsplit(v)
-        return u.scheme=='https' and bool(u.hostname) and not u.username and not u.password and not u.fragment.startswith('access_token=') and not any(k.lower() in SENSITIVE_QUERY or k.lower().startswith('x-amz-') for k,_ in parse_qsl(u.query,keep_blank_values=True))
+        # None distinguishes absent userinfo from an explicitly empty username.
+        # Parse both locations as parameters: fragments may contain credentials
+        # after other fields, with mixed case or percent-encoded parameter names.
+        return u.scheme=='https' and bool(u.hostname) and u.username is None and u.password is None and not any(k.lower() in SENSITIVE_QUERY or k.lower().startswith('x-amz-') for part in (u.query,u.fragment) for k,_ in parse_qsl(part,keep_blank_values=True))
     except ValueError: return False
 def valid_date(v):
     if not isinstance(v,str): return False

@@ -1,0 +1,21 @@
+# Private attachments and research must never enter the public Git history.
+.codex-attachments/
+node_modules/
+__pycache__/
+*.py[cod]
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.zip
+.env
+.env.*
+*.key
+*.pem
+*.pfx
+coverage/
+playwright-report/
+test-results/
+audit-reports/

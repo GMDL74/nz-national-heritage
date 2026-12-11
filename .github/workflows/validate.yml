@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: public-archive-${{ github.event_name }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -17,16 +20,14 @@ jobs:
           persist-credentials: false
       - name: Validate public data and internal links
         run: python3 tools/validate.py
-      - name: Test private-to-public handoff comparison
-        run: python3 -m unittest discover -s tests -p test_handoff.py
-      - name: Test incremental public export reconciliation
-        run: python3 -m unittest discover -s tests -p test_public_increment.py
-      - name: Test independent deposit verification
-        run: python3 -m unittest discover -s tests -p test_deposit.py
+      - name: Enforce public repository boundary
+        run: python3 tools/check_public_boundary.py
+      - name: Test all Python integrity, security and research tools
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Verify deterministic static generation
         run: node tools/generate.cjs --check
       - name: Test search and benchmark synthetic fixtures
-        run: node --test tests/search.test.cjs tests/media.test.cjs tests/discovery.test.cjs tests/learning.test.cjs tests/relationships.test.cjs tests/typography.test.cjs tests/record-presentation.test.cjs tests/publications.test.cjs tests/social-presentation.test.cjs
+        run: node --test tests/*.test.cjs tests/test_*.cjs
       - name: Prepare and restore-test dataset preservation candidate
         run: python3 tools/package_release.py --output "$RUNNER_TEMP/heritage-preservation"
       - name: Independently verify candidate archive

@@ -28,10 +28,19 @@ class ResearchTests(unittest.TestCase):
             path=pathlib.Path(directory)/"master.sqlite"
             db=sqlite3.connect(path);db.execute("create table original(x)");db.commit();db.close()
             self.assertRaises(ValueError,open_staging,path)
-            with sqlite3.connect(path) as db:self.assertEqual(db.execute("PRAGMA application_id").fetchone()[0],0)
+            with closing(sqlite3.connect(path)) as db:self.assertEqual(db.execute("PRAGMA application_id").fetchone()[0],0)
     def test_staging_reopen(self):
         import tempfile
         with tempfile.TemporaryDirectory() as directory:
             path=pathlib.Path(directory)/"staging.sqlite"
             db=open_staging(path);ingest(db,[record("a","1900")]);db.close()
             db=open_staging(path);self.assertEqual(db.execute("select count(*) from staging_evidence").fetchone()[0],1);db.close()
+    def test_main_closes_staging_on_failure(self):
+        from unittest.mock import patch
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            base=pathlib.Path(directory);source=base/"input.json";source.write_text("[]",encoding="utf-8")
+            db=sqlite3.connect(":memory:")
+            with patch.object(sys,"argv",["research_staging","--db",str(base/"staging.sqlite"),"--input",str(source)]),patch("research_staging.open_staging",return_value=db),patch("research_staging.ingest",side_effect=ValueError("synthetic failure")):
+                self.assertRaisesRegex(ValueError,"synthetic failure",main)
+            with self.assertRaises(sqlite3.ProgrammingError):db.execute("select 1")

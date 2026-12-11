@@ -1,0 +1,31 @@
+{
+  "format": "nznheritage-content-derivation-v1",
+  "dataset_version": "1.15.0",
+  "outputs": [
+    {
+      "path": "guides/antarctic-science.html",
+      "record_dependencies": [
+        {
+          "record_id": "PR001-ANT-001",
+          "path": "records/7e60e06132f8195aa64fd003.html",
+          "payload_scope_sha256": "e71991a4c1c34db11ddc2a6208c827a352b70f59ce823affd66dc31fb8f168a6"
+        },
+        {
+          "record_id": "PR001-ANT-002",
+          "path": "records/523e664a2ed043ef93c07f69.html",
+          "payload_scope_sha256": "a3d1735f1f7b03ee36d97f16d3e1ef70455347dfd2427a9066bbe52897368f8f"
+        },
+        {
+          "record_id": "PR001-ANT-003",
+          "path": "records/4b25d60b5d4b690acb390ddd.html",
+          "payload_scope_sha256": "8900c585705fc0931ef2dbbe0e16ad1651af592b25adbf74bd0b2acff1cb4b57"
+        },
+        {
+          "record_id": "PR013-ANT-010",
+          "path": "records/2e321b2b8ed89a032210dcb0.html",
+          "payload_scope_sha256": "134478cf04045a4c47dabe363f01f00df840e22a6886d5a2d9af6c9ced20ca3f"
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,8 @@ Independent public digital heritage initiative. Public-only reviewed summaries a
 ## Development
 Serve with `python3 -m http.server 8000` from the repository root. Run `python3 tools/validate.py` and `node --test tests/search.test.cjs` before release. Review changes through a pull request and retain the previous release commit. See [maintenance and release guide](docs/maintenance.md).
 
+Permanent contributor instructions are in [AGENTS.md](AGENTS.md), with a [prioritised engineering backlog](docs/engineering-backlog.md) and [measurable acceptance criteria](docs/engineering-acceptance.md). Run `python3 tools/check_public_boundary.py`, `python3 -m unittest discover -s tests -p 'test_*.py'` and `node --test tests/*.test.cjs tests/test_*.cjs` for the complete fast suite. The Playwright browser executable runs separately through the documented workflow.
+
 Public archive: https://gmdl74.github.io/nz-national-heritage/
 
 Automated browser tests and screenshots run through GitHub Actions. The preservation candidate is uploaded as an expiring artifact, not an archival deposit. See [quality assurance](docs/qa.md), [design system](docs/design-system.md) and [preservation guide](docs/preservation.md).
