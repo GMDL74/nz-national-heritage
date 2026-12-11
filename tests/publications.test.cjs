@@ -23,7 +23,7 @@ test('publication library is deterministic and does not assert publication of pr
 const {researchDownloads,editions}=require('../tools/research-downloads.cjs');
 test('downloadable research readers reproduce exact public evidence and attribution',()=>{
  const scope=j('data/verification-scope.json'),release=j('data/release.json'),out=researchDownloads(rows,scope,paths,release);
- assert.equal(Object.keys(out).length,3);
+ assert.equal(Object.keys(out).length,4);
  for(const [file,content] of Object.entries(out)){assert.equal(content,read(file));assert.ok(h.includes('href="'+file+'" download'));assert.ok(content.includes('independent editorial or specialist review outstanding'));}
  for(const ed of editions){const content=out['data/'+ed.id+'.txt'];for(const id of ed.records){const r=rows.find(x=>x.id===id);assert.ok(content.includes(r.summary));assert.ok(content.includes(scope[id]));assert.ok(content.includes(r.attribution));assert.ok(content.includes(r.reuse_notice));for(const s of r.sources){assert.ok(content.includes(s.locator));assert.ok(content.includes(s.url));}}}
  assert.throws(()=>researchDownloads(rows.filter(r=>r.id!=='PR030-001'),scope,paths,release));
@@ -42,4 +42,11 @@ test('publication library points to the current educational source guide, not an
   assert.ok(card.includes('href="data/lv01-source-guide-v1.2.0.'+extension+'"'));
   assert.ok(!card.includes('href="data/lv01-source-guide-v1.'+extension+'"'));
  }
+});
+
+test('post-war offline reader retains all 11 reviewed records and source IDs',()=>{
+ const content=read('data/postwar-overseas-service-v1.txt'),ed=editions.find(e=>e.id==='postwar-overseas-service-v1');
+ const chapters=require('../tools/postwar-reader.cjs').chapters;
+ assert.deepEqual(ed.records,chapters.flatMap(c=>c.records));assert.equal(ed.records.length,11);
+ for(const id of ed.records){const r=rows.find(x=>x.id===id);for(const s of r.sources)assert.ok(content.includes('Source ID: '+s.source_id));assert.ok(content.includes('Record: '+id));}
 });
