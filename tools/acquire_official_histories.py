@@ -34,7 +34,7 @@ def main():
     if not 10<=len(urls)<=60:raise ValueError("unexpected catalogue size")
     (root/"catalogue.json").write_text(json.dumps({"url":BASE,"sha256":hashlib.sha256(raw).hexdigest(),"epub_urls":urls},indent=2))
     # Use exact file names from the offered catalogue; select a first bounded batch.
-    wanted={"22battalion","28battalion","crete","greece","tobruk","alamein","italy1","italy2","pow","problems","pacific","rnzaf"}
+    wanted={"22battalion","28battalion","crete","greece","tobruk","alamein","italy1","italy2","prisoners","problems","pacific","rnzaf"}
     selected=[u for u in urls if pathlib.PurePosixPath(urllib.parse.urlsplit(u).path).stem.casefold() in wanted]
     # If provider names differ, preserve catalogue and explicitly report omissions.
     report=[];total=0
