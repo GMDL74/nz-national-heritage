@@ -411,14 +411,49 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
     await page.goto(base+p);
     const jump=page.locator('main .research-jump a').first();
     assert.equal(await jump.getAttribute('href'),href);
-    await jump.focus();await page.keyboard.press('Enter');
-    await page.waitForFunction(()=>location.hash.length>1);
-    assert.equal(await page.evaluate(()=>location.hash),href.slice(href.indexOf('#')));
-    assert.ok(await page.evaluate(()=>!!document.getElementById(location.hash.slice(1))),p+' missing target');
+    const destination=new URL(href,base+p);
+    await jump.focus();
+    await Promise.all([page.waitForURL(destination.href,{waitUntil:'domcontentloaded'}),page.keyboard.press('Enter')]);
+    const target=page.locator('[id="'+destination.hash.slice(1)+'"]');
+    await target.waitFor({state:'visible'});
+    assert.equal(page.url(),destination.href);
+    assert.equal(await target.count(),1,p+' missing or duplicate target');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,p+' research destination overflow at '+width);
    }
   }
   console.log('PASS: historical research deep links via keyboard at 320, 768 and 1440px.');
+
+  // Compare the bundled exhibition CSS against both original stylesheets on the same DOM.
+  for(const width of [320,768,1440]){
+   await page.setViewportSize({width,height:900});await page.goto(base+'exhibitions.html');
+   if(width<=760)await page.locator('.mobile-menu summary').click();
+   await page.locator('.room-more summary').first().click();
+   await page.locator('.share-tools summary').click();
+   for(const media of ['screen','print']){
+    await page.emulateMedia({media});
+    const diff=await page.evaluate(async()=>{
+     const candidate=document.querySelector('link[href="assets/exhibition-bundle.css"]');
+     if(!candidate?.sheet)throw Error('Missing exhibition bundle');
+     const elements=[...document.querySelectorAll('body,body *')];
+     const props=['display','visibility','position','grid-template-columns','flex-direction','gap','font-family','font-size','font-weight','line-height','letter-spacing','color','background-color','border-top-width','border-top-color','padding-top','padding-left','margin-top','margin-bottom','text-decoration-line','outline-color','min-height','max-width','overflow-x','overflow-y'];
+     const capture=()=>elements.map(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return [...props.map(p=>s.getPropertyValue(p)),...['::before','::after'].map(p=>getComputedStyle(el,p).content),...[r.width,r.height].map(n=>Math.round(n*100)/100)];});
+     const settle=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+     await settle();const actual=capture(),originals=[];
+     try{
+      for(const href of ['assets/site.css','assets/exhibitions.css']){
+       const link=document.createElement('link');link.rel='stylesheet';link.href=href;originals.push(link);
+       const loaded=new Promise((resolve,reject)=>{link.onload=resolve;link.onerror=reject;});candidate.before(link);await loaded;
+      }
+      candidate.disabled=true;await settle();const reference=capture();
+      const differences=[];for(let i=0;i<elements.length;i++)if(JSON.stringify(actual[i])!==JSON.stringify(reference[i])){differences.push({tag:elements[i].tagName,className:elements[i].className,actual:actual[i],reference:reference[i]});if(differences.length>=3)break;}
+      return differences;
+     }finally{candidate.disabled=false;originals.forEach(x=>x.remove());await settle();}
+    });
+    assert.deepEqual(diff,[],'exhibition CSS equivalence '+width+' '+media);
+   }
+   await page.emulateMedia({media:'screen'});
+  }
+  console.log('PASS: exhibition bundle matches original styles at three widths, expanded rooms/share controls and print.');
 
   // Evidence Lens: inspect the actual reviewed gallery, and isolate deliberate decode failure.
   await page.setViewportSize({width:320,height:800});
