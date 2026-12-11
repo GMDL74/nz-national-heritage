@@ -15,7 +15,7 @@ const start=section('v2-discovery-title','Start here · Free access','What would
 ['Local and community historians','guides/local-history.html','Investigate places and memorials. <a href="maps.html">Places</a> · <a href="collections/record-restoration.html">Record restoration</a>'],
 ['Teachers and students','learning.html','Free learning activities and worksheets. <a href="teaching-gallantry.html">Gallantry learning resource</a> · <a href="guides/primary-source.html">Primary-source worksheet</a>'],
 ['Historians and archivists','research-projects.html','Specialist research, <a href="research-directory.html">external archives</a>, <a href="sources.html">source catalogue</a> and <a href="datasets.html">data downloads</a>.'],
-['Contributors','corrections.html#contribute','Offer evidence for private assessment. <a href="guides/correction-worksheet.html">Correction worksheet</a> · <a href="rights.html">Rights and privacy</a>']]));
+['Contributors','corrections.html#contribute','Offer evidence for private assessment. <a href="guides/correction-worksheet.html">Correction worksheet</a> · <a href="rights.html">Rights and privacy</a>']])).replace('<section class="wrap content"','<section class="wrap content v2-discovery"');
 const reading=section('home-reading-title','Read history directly','Explore historical reading rooms','<p>Source-linked narratives and practical documentary investigations. Read the evidence and its limitations together.</p>'+cards([
 ['South African War letters and diaries','guides/lost-voices-south-african-war.html#veldt-reading-room','Letters, diaries and archival references.'],
 ['Nursing lives and remembrance','collections/service-memory.html#nursing-lives','Wartime nursing lives, service and commemoration.'],
