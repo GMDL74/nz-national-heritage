@@ -151,6 +151,9 @@ Object.assign(outputs,evidenceReader(publicRows,json('data/verification-scope.js
  const end=outputs['exhibitions.html'].indexOf('</h2>',section)+5;
  outputs['exhibitions.html']=outputs['exhibitions.html'].slice(0,end)+link+outputs['exhibitions.html'].slice(end);
 }
+const {postwarReader,postwarExhibition}=require('./postwar-reader.cjs');
+outputs['collections/forgotten-conflicts.html']=postwarReader(outputs['collections/forgotten-conflicts.html'],publicRows,publicPaths,json('data/verification-scope.json'));
+outputs['exhibitions.html']=postwarExhibition(outputs['exhibitions.html']);
 function addIcon(p,h){if(/<link\b[^>]*\brel=["']icon["']/i.test(h))return h;if(!h.includes("</head>"))throw Error("No HTML head: "+p);const prefix=p==="404.html"?"/nz-national-heritage/":p.includes("/")?"../":"";return h.replace("</head>",`<link rel="icon" type="image/svg+xml" href="${prefix}assets/heritage-icon.svg"></head>`);}
 for(const p of new Set([...staticPages,...Object.keys(outputs).filter(p=>p.endsWith('.html'))])) outputs[p]=addIcon(p,outputs[p]??read(p));
 const {browsePresentation}=require('./browse.cjs');
