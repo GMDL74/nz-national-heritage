@@ -195,7 +195,9 @@ function clearRecent(storage){try{storage.removeItem(recentKey);return true;}cat
 if (typeof module !== 'undefined' && module.exports) module.exports={prepare,find,norm,validateManifest,unpack,loadIndex,createLoader,suggest,oneEdit,normaliseShortlist,readShortlist,writeShortlist,shortlistKey,researchFolder,folderText,folderCsv,loadPublicFolder,comparisonPair,browsingFacets,validYears,recentState,setRecentEnabled,clearRecent};
 if (typeof document !== 'undefined') {
   const $=id=>document.getElementById(id), make=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
-  const limit=25; let index, visible=limit, ready=false, generation=0;
+  // Keep the full index and ranking; reduce only the initial/mobile presentation batch.
+  // Pin the batch size for this document so resizing cannot skip or duplicate results.
+  const limit=window.matchMedia('(max-width: 760px)').matches?10:25; let index, visible=limit, ready=false, generation=0;
   const yieldTask=()=>new Promise(resolve=>setTimeout(resolve,0));
   const loader=createLoader(async path=>{const res=await fetch(path);if(!res.ok)throw Error('load');return res.json();},yieldTask);
   const collectionLabels=new Map([...$('collection').options].map(o=>[o.value,o.textContent]));
