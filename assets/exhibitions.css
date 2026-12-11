@@ -38,16 +38,3 @@
 @media(max-width:760px){.room-intro.room-illustrated{grid-template-columns:1fr}.room-photo img{max-height:320px}.room-index{gap:.7rem}}
 @media(max-width:560px){.room-index,.room-records{grid-template-columns:1fr}.room-intro{padding:1.15rem}.room-copy h2{font-size:2rem}.room-actions{align-items:flex-start;flex-direction:column}.room-photo figcaption{padding:.8rem}.reading-room{margin-bottom:2.5rem}}
 @media print{.room-directory,.room-return,.room-actions{display:none!important}.room-intro{background:white!important;color:black!important;border-color:#999}.room-copy h2,.room-copy .eyebrow,.room-copy .lead{color:black!important}.room-photo{break-inside:avoid}.room-more:not([open])>.room-records{display:block!important;content-visibility:visible!important}.room-records{display:block}.room-records article{break-inside:avoid}}
-
-/* All historical text remains in the document. Defer off-screen layout/paint
-   on small screens only; native fragment navigation and find remain available.
-   Print uses ordinary layout. Unsupported browsers keep the original layout. */
-@supports (content-visibility:auto){
- @media screen and (max-width:760px){
-  .rooms-content > .exhibit-section{
-   content-visibility:auto;
-   contain-intrinsic-size:auto 1000px;
-  }
- }
-}
-@media print{.rooms-content > .exhibit-section{content-visibility:visible;contain-intrinsic-size:none}}

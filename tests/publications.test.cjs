@@ -2,7 +2,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {publicationLibrary}=require('../tools/publications.cjs'),{siteShell}=require('../tools/site-shell.cjs');
 const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8'),j=p=>JSON.parse(read(p));
-const projects=j('data/publication-projects.json'),rows=j('data/records.json'),paths=j('data/record-paths.json'),cols=j('data/collections.json'),visuals=j('data/editorial-visuals.json'),variants=new Map(j('data/responsive-visuals.json').map(p=>[p.id,p])),guide=j('data/lv01-source-guide-v1.json'),h=read('publications.html');
+const projects=j('data/publication-projects.json'),rows=j('data/records.json'),paths=j('data/record-paths.json'),cols=j('data/collections.json'),visuals=j('data/editorial-visuals.json'),variants=new Map(j('data/responsive-visuals.json').map(p=>[p.id,p])),guide=j('data/lv01-source-guide-v1.2.0.json'),h=read('publications.html');
 test('publication library is deterministic and does not assert publication of proposed historical projects',()=>{
  assert.equal(siteShell('publications.html',publicationLibrary(h,projects,rows,paths,cols,visuals,variants,guide)),h);
  assert.equal(projects.length,2);assert.ok(projects.every(p=>p.status==='Research in development'));
@@ -27,4 +27,19 @@ test('downloadable research readers reproduce exact public evidence and attribut
  for(const [file,content] of Object.entries(out)){assert.equal(content,read(file));assert.ok(h.includes('href="'+file+'" download'));assert.ok(content.includes('independent editorial or specialist review outstanding'));}
  for(const ed of editions){const content=out['data/'+ed.id+'.txt'];for(const id of ed.records){const r=rows.find(x=>x.id===id);assert.ok(content.includes(r.summary));assert.ok(content.includes(scope[id]));assert.ok(content.includes(r.attribution));assert.ok(content.includes(r.reuse_notice));for(const s of r.sources){assert.ok(content.includes(s.locator));assert.ok(content.includes(s.url));}}}
  assert.throws(()=>researchDownloads(rows.filter(r=>r.id!=='PR030-001'),scope,paths,release));
+});
+
+test('publication library points to the current educational source guide, not an obsolete subset',()=>{
+ const old=j('data/lv01-source-guide-v1.json'),previous=j('data/lv01-source-guide-v1.1.0.json');
+ assert.equal(guide.version,'1.2.0');
+ assert.deepEqual(previous.entries.slice(0,old.entries.length),old.entries);
+ assert.deepEqual(guide.entries.slice(0,previous.entries.length),previous.entries);
+ const page=read('guides/lost-voices-south-african-war.html');
+ for(const item of guide.entries)assert.ok(page.includes('id="'+item.id+'"'),item.id);
+ const card=h.match(/<article class="publication-project" id="letters-from-the-veldt">[\s\S]*?<\/article>/)[0];
+ assert.ok(card.includes('<strong>'+guide.entries.length+'</strong><span>Separate educational source-guide entries</span>'));
+ for(const extension of ['json','csv']){
+  assert.ok(card.includes('href="data/lv01-source-guide-v1.2.0.'+extension+'"'));
+  assert.ok(!card.includes('href="data/lv01-source-guide-v1.'+extension+'"'));
+ }
 });
