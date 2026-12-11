@@ -452,7 +452,8 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   for(const p of pages){
    await ap.goto(base+p);if(p==='search.html')await ap.waitForFunction(()=>document.querySelector('#results article'));
    await ap.evaluate(axe.source);
-   const report=await ap.evaluate(async()=>await axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}));
+   const report=await ap.evaluate(async full=>await axe.run(full?{}:{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}}),p==='guides/antarctic-science.html');
+   if(p==='guides/antarctic-science.html')assert.equal(report.violations.length,0,'reading-room accessibility and best-practice findings');
    const severe=report.violations.filter(v=>['critical','serious'].includes(v.impact));
    console.log('AXE '+p+': '+report.violations.length+' violations; '+severe.length+' serious/critical');
    for(const v of report.violations){console.log('  '+v.id+' '+v.impact+' '+v.nodes.map(n=>n.target.join(' ')).join('; '));findings.push({page:p,id:v.id,impact:v.impact,targets:v.nodes.map(n=>n.target)});}
