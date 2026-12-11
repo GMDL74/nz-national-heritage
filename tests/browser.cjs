@@ -347,6 +347,10 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   const [readerDownload]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'Download the exact public reading-room evidence (JSON)'}).click()]);
   assert.deepEqual(JSON.parse(fs.readFileSync(await readerDownload.path(),'utf8')),readerEvidence);
   console.log('PASS: Antarctic reading-room summaries, source notes, rights, print, anchors and evidence download.');
+  await page.goto(base+'exhibitions.html#exhibit-antarctic');
+  const readerEntry=page.locator('.room-actions a[href="guides/antarctic-science.html"]');
+  assert.equal(await readerEntry.evaluate(e=>getComputedStyle(e).color),'rgb(255, 253, 248)','reading-room link retains light foreground on dark exhibition');
+  await readerEntry.click();await page.waitForURL('**/guides/antarctic-science.html');
   for(const width of [320,360,390,412,768,1024,1280,1440]){
    await page.setViewportSize({width,height:900});
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'reading room overflow at '+width);

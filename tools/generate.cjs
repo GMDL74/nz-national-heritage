@@ -145,7 +145,7 @@ Object.assign(outputs,evidenceReader(publicRows,json('data/verification-scope.js
  const p='collections/antarctic.html',marker='<!-- BEGIN GENERATED COLLECTION RECORDS -->';
  outputs[p]=outputs[p].replace(feature,'').replace(marker,()=>feature+marker);
  const anchor='<h2 id="exhibit-antarctic">';
- const link='<p><a href="guides/antarctic-science.html">Read Science, service and the Antarctic record</a> — four source-linked readings and a research investigation.</p>';
+ const link='<p class="room-actions"><a href="guides/antarctic-science.html">Read Science, service and the Antarctic record</a> — four source-linked readings and a research investigation.</p>';
  const section=outputs['exhibitions.html'].indexOf(anchor);
  if(section<0)throw Error('Missing Antarctic exhibition');
  const end=outputs['exhibitions.html'].indexOf('</h2>',section)+5;
