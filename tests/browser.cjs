@@ -437,7 +437,14 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
      const elements=[...document.querySelectorAll('body,body *')];
      const props=['display','visibility','position','grid-template-columns','flex-direction','gap','font-family','font-size','font-weight','line-height','letter-spacing','color','background-color','border-top-width','border-top-color','padding-top','padding-left','margin-top','margin-bottom','text-decoration-line','outline-color','min-height','max-width','overflow-x','overflow-y'];
      const capture=()=>elements.map(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return [...props.map(p=>s.getPropertyValue(p)),...['::before','::after'].map(p=>getComputedStyle(el,p).content),...[r.width,r.height].map(n=>Math.round(n*100)/100)];});
-     const settle=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+     // Compare settled styles, not transient colours during a screen/print media switch.
+     const frames=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+     const settle=async()=>{
+      await frames();
+      const transitions=document.getAnimations().filter(a=>a instanceof CSSTransition&&Number.isFinite(a.effect?.getComputedTiming().endTime));
+      await Promise.allSettled(transitions.map(a=>a.finished));
+      await frames();
+     };
      await settle();const actual=capture(),originals=[];
      try{
       for(const href of ['assets/site.css','assets/exhibitions.css']){

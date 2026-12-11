@@ -81,7 +81,7 @@ def files():
         require((ROOT/p).read_bytes()==(header+'\n').encode('utf-8'),'Toolkit must remain header-only: '+p)
         names.add(p)
     # Versioned, generated text-only public research readers; generator --check verifies exact content.
-    names.update(["data/research-handbook-v1.txt","data/letters-across-distance-v1.txt","data/care-across-conflicts-v1.txt"])
+    names.update(["data/research-handbook-v1.txt","data/letters-across-distance-v1.txt","data/care-across-conflicts-v1.txt","data/postwar-overseas-service-v1.txt"])
     # Include the intentionally public IndexNow ownership token, not credentials.
     key='a7f3c291b6e8490f8c27d15e4b63a902'
     require((ROOT/(key+'.txt')).read_text(encoding='utf-8').strip()==key,'Invalid public IndexNow token')
