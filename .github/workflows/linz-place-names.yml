@@ -2,7 +2,7 @@ name: LINZ gazetteer private acquisition
 on:
   push:
     branches: [heritage/zenodo-acquisition-pilot]
-    paths: [.github/workflows/linz-place-names.yml]
+    paths: [.github/workflows/linz-place-names.yml, tools/acquire_linz_place_names.py]
   workflow_dispatch:
 permissions:
   contents: read
