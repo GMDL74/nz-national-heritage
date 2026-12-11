@@ -28,7 +28,7 @@ jobs:
           cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
           -----BEGIN CERTIFICATE-----
           MIIESTCCArGgAwIBAgIUcnlKhei8GNRJKmRXITe0A7DPOPEwDQYJKoZIhvcNAQEL
-          BQAwNDEyMDAGA1UEAwwpTlogSGVyaXRhZ2Ugb25lLXRpbWUgYWNxdWlzaXRpb24g
+          BQAwNDEyMDAGA1UEAwwpTlogSGVyaXRhZ2Ugb25lLXRpbWUgaWNxdWlzaXRpb24g
           dHJhbnNmZXIwHhcNMjYxMjExMjEzNzQ5WhcNMjYxMjE4MjEzNzQ5WjA0MTIwMAYD
           VQQDDClOWiBIZXJpdGFnZSBvbmUtdGltZSBhY3F1aXNpdGlvbiB0cmFuc2ZlcjCC
           AaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAO8CmVSVnIRSpDw3It9vmdao
