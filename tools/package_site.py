@@ -483,6 +483,15 @@ def files():
     require(len(followup['sources'])==8 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid fourteenth pass sources')
     require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing fourteenth pass scope')
     names.add(followup_path)
+    # Separately licensed external VC finding aid, not part of reviewed dataset.
+    vc_path='data/international-vc-finding-aid-v1.csv'
+    with (ROOT/vc_path).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['wikipedia_article','name','award_no','rank','unit','campaign','year','date_text','birth_country','wikidata'],'VC source projection columns changed')
+        awards=list(reader)
+    require(len(awards)==1357 and all(len(r)==10 and r[0] and r[1] and r[2] in ('1','2') for r in awards),'VC source projection shape changed')
+    require(len({(r[0],r[2]) for r in awards})==1357 and len({r[0] for r in awards})==1354,'VC award keys changed')
+    names.add(vc_path)
     payload={}
     for p in sorted(names):
         target=ROOT/p
