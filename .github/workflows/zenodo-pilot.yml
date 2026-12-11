@@ -19,4 +19,20 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify source hashes and count structured rows
-        run: python3 tools/probe_zenodo_military.py rnzaf-biographies pow-roll german-pow
+        run: python3 tools/probe_zenodo_military.py ww2-roll
+      - name: Verify Merchant Navy workbook (aggregate only)
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, subprocess, tempfile, pathlib, sys
+          sys.path.insert(0, 'tools')
+          from probe_zenodo_military import shape, header_profile
+          name='Ships_Lost_and_Damaged-WWII.xlsx'
+          url='https://zenodo.org/records/3496241/files/'+name+'?download=1'
+          with tempfile.TemporaryDirectory() as d:
+              p=pathlib.Path(d)/'source.xlsx'
+              subprocess.run(['curl','--fail','--silent','--show-error','--proto','=https','--max-filesize','2000000','--connect-timeout','15','--max-time','90','--output',str(p),url],check=True)
+              data=p.read_bytes()
+              if len(data)>2000000 or hashlib.md5(data,usedforsecurity=False).hexdigest()!='1ea08dc312782c9fee0aa5e475e01fe2': raise SystemExit('Merchant Navy integrity check failed')
+              print(json.dumps({'doi':'10.5281/zenodo.3496241','bytes':len(data),'sha256':hashlib.sha256(data).hexdigest(),'md5_matches':True,'shape':shape(data,name),'schema_profile':header_profile(data,name),'public_export':False},sort_keys=True))
+          PY
+
