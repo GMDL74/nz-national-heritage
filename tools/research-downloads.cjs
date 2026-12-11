@@ -73,6 +73,44 @@ const editions=[
       "PR029-006"
     ],
     "reflection": "The records describe different people, roles and periods. The photograph credit does not identify every individual or establish a precise photograph date; the gratuity account does not establish an individual payment to anyone depicted. The original interviews were not heard, and their reuse restrictions must be respected."
+  },
+  {
+    "id": "postwar-overseas-service-v1",
+    "title": "New Zealand overseas service after 1945: a source-linked research reader",
+    "description": "Eleven reviewed historical summaries on occupation, air supply, regional conflicts and international monitoring, 1946–1999.",
+    "intro": "Three connected historical readings based on the reviewed post-war collection. The selection is not a complete service history, nominal roll or independently verified account of every mission. Keep the meaning of each recorded date distinct.",
+    "sections": [
+      [
+        "Occupation and air supply, 1946–1948",
+        "The end of the Second World War did not end overseas service. The reviewed accounts of Jayforce and the Berlin Airlift illustrate two different responsibilities: an occupation contingent in Japan and transport crews contributing to the supply of West Berlin. The arrival of a contingent and a year of airlift participation describe different kinds of evidence; neither is a complete service record. Research question: Which occupation orders, personnel rolls and flight logs would establish an individual’s participation?",
+        "collections/forgotten-conflicts.html#postwar-occupation-and-air-supply"
+      ],
+      [
+        "Regional conflicts and changing roles, 1948–1972",
+        "The selected records distinguish the Malayan Emergency, Korea, Confrontation in Borneo and service in Vietnam. Read these as overlapping historical contexts rather than a single campaign. The evidence includes a conflict period, a withdrawal date, an involvement year, an engineering deployment date and a period of listed training-team command appointments. In Korea, withdrawal of Kayforce was not the end of New Zealand’s military liaison presence. In Vietnam, the government’s unit notes distinguish engineering and training roles. Research question: Compare the date labels. Which describe the conflict as a whole, which refer to New Zealand involvement, and which are limited to listed appointments?",
+        "collections/forgotten-conflicts.html#postwar-regional-conflicts"
+      ],
+      [
+        "Monitoring and stabilisation, 1979–1999",
+        "The Rhodesia, Sinai, Bougainville and East Timor entries provide evidence of different monitoring and stabilisation contributions. The Rhodesia medal history refers to a ceasefire and political transition; the Sinai account describes monitoring a peace settlement. The Bougainville memorial account distinguishes the New Zealand-led truce monitoring group from the Australian-led group that followed. The East Timor account connects the arrival of troops with the international stabilisation mission after the independence referendum. These accounts do not establish equivalent mandates or complete mission histories. Research question: What additional mission agreements, deployment records and local historical accounts would be needed to compare responsibilities and outcomes?",
+        "collections/forgotten-conflicts.html#postwar-monitoring-and-stabilisation"
+      ]
+    ],
+    "records": [
+      "NZNH500-B01-001",
+      "NZNH500-B01-002",
+      "PR017-002",
+      "PR029-012",
+      "NZNH500-B01-003",
+      "PR017-003",
+      "NZNH500-B01-006",
+      "NZNH500-B01-009",
+      "NZNH500-B01-004",
+      "NZNH500-B01-010",
+      "NZNH500-B01-005"
+    ],
+    "reflection": "The eleven records concern distinct periods, deployments, institutional sources and mandates. A conflict period is not a person's service period; an official account is not a complete operational record. Preserve the exact inspection limits. Use the original sources to investigate unresolved questions, and seek permission before reproducing archival material.",
+    "include_source_ids": true
   }
 ];
 function researchDownloads(rows,scope,paths,release){
@@ -82,7 +120,7 @@ function researchDownloads(rows,scope,paths,release){
   for(const [title,body,guide] of ed.sections)lines.push(title,body,"Related project guide: "+release.site_url+guide,"");
   for(const id of ed.records){const r=byId.get(id);if(!r||r.status!=="Reviewed factual summary"||typeof scope[id]!=="string"||!paths[id]||!Array.isArray(r.sources)||!r.sources.length)throw Error("Missing reviewed reader input "+id);
    lines.push(r.title,"Record: "+id,"Recorded date: "+r.date+" ("+r.date_type+")",r.summary,"Verification limits: "+scope[id],"Attribution: "+r.attribution,"Reuse: "+r.reuse_notice,"Stable record: "+release.site_url+"records/"+paths[id]+".html","Sources:");
-   for(const s of r.sources)lines.push("- "+s.title+" | "+s.locator+" | "+s.url);
+   for(const s of r.sources){if(ed.include_source_ids&&!s.source_id)throw Error("Missing reader source ID "+id);lines.push("- "+s.title+" | "+s.locator+" | "+s.url+(ed.include_source_ids?" | Source ID: "+s.source_id:""));}
    lines.push("");
   }
   lines.push("READ WITH CARE",ed.reflection,"","Research directory: "+release.site_url+"research-directory.html","Methodology: "+release.site_url+"methodology.html","Rights and privacy: "+release.site_url+"rights.html","Corrections: "+release.site_url+"corrections.html","Learning resources: "+release.site_url+"learning.html","","No original source scans, audio, unpublished archival items or personal research registers are supplied.","");
