@@ -2,7 +2,7 @@
 const e=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 function publicationLibrary(h,projects,rows,paths,cols,visuals,variants,guide){
  const known=new Map(rows.map(r=>[r.id,r])),collections=new Map(cols.map(c=>[c.id,c])),pics=new Map(visuals.map(p=>[p.id,p]));
- const safeResources=new Set(['guides/lost-voices-south-african-war.html','data/lv01-source-guide-v1.json','data/lv01-source-guide-v1.csv','teaching-gallantry.html','collections/lifesaving.html']);
+ const safeResources=new Set(['guides/lost-voices-south-african-war.html','data/lv01-source-guide-v1.2.0.json','data/lv01-source-guide-v1.2.0.csv','teaching-gallantry.html','collections/lifesaving.html']);
  if(!Array.isArray(projects)||projects.length!==2||new Set(projects.map(p=>p.id)).size!==2)throw Error('Invalid proposed publications register');
  const cards=projects.map(p=>{
   const col=collections.get(p.collection),img=pics.get(p.image),mobile=variants.get(p.image),all=rows.filter(r=>r.collection===p.collection);
