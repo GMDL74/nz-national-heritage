@@ -1,0 +1,61 @@
+name: LINZ gazetteer private acquisition
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [.github/workflows/linz-place-names.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire official open gazetteer
+        run: python3 tools/acquire_linz_place_names.py --output "$RUNNER_TEMP/linz-source"
+      - name: Package and encrypt
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEMzCCApugAwIBAgIUArKqQUKACESoCzFEopKLXb2Q66gwDQYJKoZIhvcNAQEL
+          BQAwKTEnMCUGA1UEAwweTElOWiBwcml2YXRlIHJlc2VhcmNoIHRyYW5zZmVyMB4X
+          DTI2MTIxMTIyMjUzNVoXDTI2MTIxODIyMjUzNVowKTEnMCUGA1UEAwweTElOWiBw
+          cml2YXRlIHJlc2VhcmNoIHRyYW5zZmVyMIIBojANBgkqhkiG9w0BAQEFAAOCAY8A
+          MIIBigKCAYEAqtobCjlB3VMaDVp4no6A+5uu8MDvYtrYcfzOdGMkF6FtrIql5vJ1
+          RAfUviWa7M8AbvOYHIImVPqD8GKFb+B2v6zLjnZI9nJ40TWuMJttBIunMxMWlZAX
+          4ZaDGHAqNACkWwuo38t2J95syEbHZxtKO4QHwVJTS+j2ssCKKcFVGJ88oGgKnd6a
+          0RB/1maoW7eMLzeoRm58yeTM+calPasdvlpqmDXB4mDwAJfDQ2vC2mGDMULIx9gB
+          oOgswwOKlLBfZAM+aXQ69+QRVYpkiE7QKN92X7CuvQ0u8czm7/VcN2Z9m3d1XhV9
+          npYJU0JMnFn/BFQ+nye1fJbXLnqC3x/lesKgbHDtq5pCcr6RUolM50hWIl9SgzNb
+          SJmRk33CWp7qfSbOIga2ez+MQ0Je+/pMOUJ0FZmcCNqFJj6VLn2j6ip9XlXQftFM
+          62RAmx03k7X3c99AZvpPDkFKfkJJxhakRESjbRhVMWBuWMY/74ue9YyFfHATFpWI
+          degUN9ZuoO2/AgMBAAGjUzBRMB0GA1UdDgQWBBS0a23Eq8J9yOeQOC/9tvc0tzve
+          MDAfBgNVHSMEGDAWgBS0a23Eq8J9yOeQOC/9tvc0tzveMDAPBgNVHRMBAf8EBTAD
+          AQH/MA0GCSqGSIb3DQEBCwUAA4IBgQBycysbRZkhtz8+T3Fre5S5MwfXHEV1bRLd
+          ix/cS09pNjtYBf4YrrFqZEVmjDJnB8EDaXK0MH6nhZS+Q8wjIHB+gncLo9P048Xb
+          hyg7NwVGcPBB5NqgXclzQrJmuOM2VSWtgM09+i6E8lGaVty1/9uzCGC2kffrVLd8
+          3wto6qLgPm2iua9tFqJFkFkFiObb27FPrXU+OR+CWDaACOCw/ve6fiY4nBS0KA9v
+          5gWQd9oKYW1vH0WkvkKHQzfceIblCFeHHiP+ib0i1i/c6tRcwU74A4+7y+K6/IsY
+          VidU9Zn1h82aVvL9ShuhBU6ROvPXEOup+Sqh+G3n4PlYX7xZus+oFQcFr3oQeTm9
+          icgdDXDiYaeV2aYZM2sHmzxyoFlWF9m/D9FSXyi5mNeLUg8Xmf1qKgKM0IajVKpk
+          JkS4Mhot2HFEoIsQ6iUACCBerIGxuE7RX3XWVWRCRHFk16UTOWNvrZ8s9Afa0AR0
+          4GDS/nx9LrXHDahdFNZ2kfcuAyGLKWI=
+          -----END CERTIFICATE-----
+          CERT
+          cp tools/acquire_linz_place_names.py "$RUNNER_TEMP/linz-source/"
+          tar -C "$RUNNER_TEMP/linz-source" -czf "$RUNNER_TEMP/linz-source.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/linz-source.tar.gz" -outform DER -out "$RUNNER_TEMP/linz-source.cms" "$RUNNER_TEMP/recipient.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: linz-gazetteer-encrypted
+          path: ${{ runner.temp }}/linz-source.cms
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/linz-source" "$RUNNER_TEMP/linz-source.tar.gz" "$RUNNER_TEMP/linz-source.cms" "$RUNNER_TEMP/recipient.pem"
