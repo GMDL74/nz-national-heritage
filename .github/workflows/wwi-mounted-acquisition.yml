@@ -1,0 +1,60 @@
+name: WWI mounted histories acquisition
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [.github/workflows/wwi-mounted-acquisition.yml]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire openly offered ebook files
+        run: python3 tools/acquire_wwi_mounted.py --output "$RUNNER_TEMP/wwi-mounted"
+      - name: Encrypt private archive
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEOzCCAqOgAwIBAgIUN6XTJ4L5Z1dqX+Omj8temc47TXUwDQYJKoZIhvcNAQEL
+          BQAwLTErMCkGA1UEAwwiV1dJIG1vdW50ZWQgaGlzdG9yaWNhbCBhY3F1aXNpdGlv
+          bjAeFw0yNjEyMTEyMzM0NDVaFw0yNjEyMTQyMzM0NDVaMC0xKzApBgNVBAMMIldX
+          SSBtb3VudGVkIGhpc3RvcmljYWwgYWNxdWlzaXRpb24wggGiMA0GCSqGSIb3DQEB
+          AQUAA4IBjwAwggGKAoIBgQC1eXMRhl5Mk85JLIcAsTyP4tl2MDvJCwLXMTsmlNvQ
+          tSyFgNmhDRAZY6gwcAnyyyKNajCKpf382yvN66/RKzPieQskIa05qP9yQZI7PwXu
+          hGUaFwqh4leMEmgALTTZ2NMHz84drLEjUYzhf9lAJiHDpxWpShqG0pFrsbf8PrSb
+          MjXGBp3QSynpVXCOYbfQxn+7xjRX1IGxMO5xQ6icF6XTs7SYW725X+yFXRV8v3cp
+          s45aCLWIi/GekdZNVpXleYzQczBPhxMCk/ITqf9lECg7qqo3pFCNWW92zkzkZOH1
+          X7qLTUBEAKQG0rTOdAsaUsiJU1PoFHeoWTtL3U3jmCW2HFQJ3y0IqSHC2cImo0z7
+          qQXEVX79A5XMl63Mq3MBD2aB+sBV5G3AN9Hwpm4Ek6HAvy247/I8moT8e4hSIA21
+          B1JrnxKYgcZWiRCKUs3fTEZymQa2e3B+fD7ZP/aM5I6JrY7Ws8oPzQIsZLd1Jm7c
+          +P91EOruhgYfTdRCzJcB0F0CAwEAAaNTMFEwHQYDVR0OBBYEFM44dSIVK754n5rY
+          T+1y1y4rwtMJMB8GA1UdIwQYMBaAFM44dSIVK754n5rYT+1y1y4rwtMJMA8GA1Ud
+          EwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggGBABcUyz2nOgtJjqrDu62yRG+n
+          EXZzXe/PirrxAqI76pmP72BONmX/VQIQml7/QUkAXLxYSwUIiipOILSXf2VdW6RJ
+          +9qy6aupJPKCOJJhUdTF6OLhJuJdacEMt+Sx9HUE8cVi7LULvaX6PJ5hkrWQ0ISY
+          86oYm7nr4tcsY32HlvDNN0XbFsMS+9xVaP2mbR31vPmcYELaHdymXBKiZduhLLqd
+          CZPVwP61Ytgd2H0/ijvySV0yK+Vq/08Zh9nurV9hBniJ0bvwoABgLn7GuCrMSvrc
+          2qhcmFh2Ie9WZlGX+MGLWXp9EcU5nEdI8hnKUJs/avyOFLJjnxcGCiiu/WGfUE2s
+          gJICwY0MK7qt8NuzfYLURpHRmH/iSYqasdWf/QcuIY6+m/mxriDhPa3Q0jPPLMKp
+          gmMTcok+hZJDx0lNHaxc36xUugGGqPafZSXGnQKJbnxVz/aV/oastLO3ZCl4zVpW
+          apUyWodI5z+sNT2BcdyFgZzbOSiRfrGp+pwfsZZnXA==
+          -----END CERTIFICATE-----
+          CERT
+          cp tools/acquire_wwi_mounted.py "$RUNNER_TEMP/wwi-mounted/"
+          tar -C "$RUNNER_TEMP/wwi-mounted" -czf "$RUNNER_TEMP/wwi-mounted.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/wwi-mounted.tar.gz" -outform DER -out "$RUNNER_TEMP/wwi-mounted.cms" "$RUNNER_TEMP/recipient.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wwi-mounted-encrypted
+          path: ${{ runner.temp }}/wwi-mounted.cms
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/wwi-mounted" "$RUNNER_TEMP/wwi-mounted.tar.gz" "$RUNNER_TEMP/wwi-mounted.cms" "$RUNNER_TEMP/recipient.pem"
