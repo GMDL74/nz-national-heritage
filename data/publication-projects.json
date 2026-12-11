@@ -28,11 +28,11 @@
       },
       {
         "label": "Educational source guide data (JSON)",
-        "href": "data/lv01-source-guide-v1.json"
+        "href": "data/lv01-source-guide-v1.2.0.json"
       },
       {
         "label": "Educational source guide data (CSV)",
-        "href": "data/lv01-source-guide-v1.csv"
+        "href": "data/lv01-source-guide-v1.2.0.csv"
       }
     ],
     "note": "These selected archive records concern the conflict or its surviving papers. Some describe catalogued holdings rather than inspected original correspondence. The separate source guide is educational, not a register of authenticated letters."

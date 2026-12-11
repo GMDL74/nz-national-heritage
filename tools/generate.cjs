@@ -135,7 +135,7 @@ outputs['exhibitions.html']=featuredStories(outputs['exhibitions.html'],publicRo
 // Owner-authorised, separate public research feature; not part of reviewed record totals.
 outputs['exhibitions.html']=outputs['exhibitions.html'].replace('<section class="room-directory" aria-labelledby="room-directory-title">',()=>"<section class=\"room-directory\" aria-labelledby=\"long-tan-feature\"><p class=\"eyebrow\">Independent research feature · Vietnam War</p><h2 id=\"long-tan-feature\"><a href=\"long-tan.html\">New Zealand at Long Tan — 18 August 1966</a></h2><p>Explore the three named New Zealand observation-party members, the wider contribution of 161 Field Battery, original sources and six bounded research summaries with downloadable data. Based on Gary Mitchell’s ongoing research.</p></section><section class=\"room-directory\" aria-labelledby=\"room-directory-title\">");
 const {publicationLibrary}=require('./publications.cjs');
-outputs['publications.html']=publicationLibrary(read('publications.html'),json('data/publication-projects.json'),publicRows,publicPaths,json('data/collections.json'),visuals,variants,json('data/lv01-source-guide-v1.json'));
+outputs['publications.html']=publicationLibrary(read('publications.html'),json('data/publication-projects.json'),publicRows,publicPaths,json('data/collections.json'),visuals,variants,json('data/lv01-source-guide-v1.2.0.json'));
 const {researchDownloads}=require('./research-downloads.cjs');
 Object.assign(outputs,researchDownloads(publicRows,json('data/verification-scope.json'),publicPaths,json('data/release.json')));
 const {evidenceReader}=require('./evidence-reader.cjs');
