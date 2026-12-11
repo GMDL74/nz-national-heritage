@@ -10,11 +10,11 @@ class PerformancePlanTests(unittest.TestCase):
     def test_complete_representative_matrix(self):
         result=subprocess.check_output([sys.executable,str(ROOT/'tests/performance.py'),'--plan'],cwd=ROOT,text=True)
         entries=[line.split('\t') for line in result.splitlines()]
-        self.assertEqual(len(entries),36)
-        self.assertEqual(len({row[3] for row in entries}),36)
-        self.assertEqual(len({row[0] for row in entries}),16)
+        self.assertEqual(len(entries),42)
+        self.assertEqual(len({row[3] for row in entries}),42)
+        self.assertEqual(len({row[0] for row in entries}),19)
         original=['index.html','search.html','collections.html','exhibitions.html','people.html','timelines.html','maps.html','visual-archive.html','publications.html','learning.html','teaching-gallantry.html']
-        added=["collections/forgotten-conflicts.html","guides/lost-voices-south-african-war.html","guides/family-research.html","guides/oral-history-care.html"]
+        added=["collections/forgotten-conflicts.html","guides/lost-voices-south-african-war.html","guides/family-research.html","guides/oral-history-care.html","collections/document-recovery.html","collections/service-memory.html","collections/record-restoration.html"]
         records={row[0] for row in entries if row[0].startswith('records/')}
         self.assertEqual(len(records),1)
         self.assertEqual({row[0] for row in entries},set(original+added)|records)

@@ -4,7 +4,7 @@ from pathlib import Path
 
 def plan():
     record=next(iter(json.loads((Path(__file__).resolve().parents[1]/'data/record-paths.json').read_text()).values()))
-    pages=['index.html','search.html','records/'+record+'.html','collections.html','exhibitions.html','people.html','timelines.html','maps.html','visual-archive.html','publications.html','learning.html','teaching-gallantry.html','collections/forgotten-conflicts.html','guides/lost-voices-south-african-war.html','guides/family-research.html','guides/oral-history-care.html']
+    pages=['index.html','search.html','records/'+record+'.html','collections.html','exhibitions.html','people.html','timelines.html','maps.html','visual-archive.html','publications.html','learning.html','teaching-gallantry.html','collections/forgotten-conflicts.html','guides/lost-voices-south-african-war.html','guides/family-research.html','guides/oral-history-care.html','collections/document-recovery.html','collections/service-memory.html','collections/record-restoration.html']
     return [(p,m,r,p.replace('/','-')+'-'+m+('-r'+str(r) if r>1 else '')+'.report.json') for p in pages for m in ('mobile','desktop') for r in range(1,4 if m=='mobile' and p in ('index.html','search.html') else 2)]
 
 matrix=plan()
