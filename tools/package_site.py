@@ -232,6 +232,19 @@ def files():
         reader=csv.reader(f)
         require(next(reader)==['cenotaph_id','source_row','surname','firstnames'] and list(reader)==[[i,str(r),s,g] for i,r,s,g in rr],'WWI name CSV mismatch')
     names.update([stem+'.json',stem+'.csv','assets/ww1-name-search.js'])
+    # Licensed Auckland WWII Roll of Honour name/locator projection.
+    stem='data/wwii-name-index-v1'
+    idx=read(stem+'.json')
+    require(set(idx)=={'classification','version','source','counts','rows_sha256','rows'} and idx['classification']=='Institutional historical Roll of Honour name finding aid; not verified project biographies' and idx['version']=='1.0.0','Invalid WWII roll metadata')
+    require(idx['source']=={"doi":"10.5281/zenodo.3975227","url":"https://zenodo.org/records/3975227","credit":"Auckland War Memorial Museum","licence":"CC BY 4.0","licence_url":"https://creativecommons.org/licenses/by/4.0/","source_sha256":"054afd65d9611ae7c09e934210ef48f3fb2f734963935d04f3ce3fcbb8f19369","changes":"Only source-listed surname, given name, Online Cenotaph identifier and original worksheet row; all other fields omitted."} and idx['counts']=={"worksheet_rows_excluding_header":4676,"publisher_reported_entries":4668,"included":4605,"excluded":71,"distinct_identifiers":4601},'Invalid WWII roll provenance')
+    rr=idx['rows']
+    require(isinstance(rr,list) and len(rr)==4605 and all(isinstance(r,list) and len(r)==4 and isinstance(r[0],str) and re.fullmatch(r'C?[1-9][0-9]{0,9}',r[0]) and type(r[1]) is int and 2<=r[1]<=10000 and all(name_ok(n) for n in r[2:]) for r in rr),'Invalid WWII roll name rows')
+    require(len({r[0] for r in rr})==4601 and len({r[1] for r in rr})==4605,'WWII roll locator counts changed')
+    require(idx['rows_sha256']=='aeae977b16ff07a6ed3548e9d5aaf13953fd4dc8f9bdbf74f3cd093e5feb4583' and hashlib.sha256(json.dumps(rr,ensure_ascii=True,separators=(',',':')).encode()).hexdigest()==idx['rows_sha256'],'WWII roll name digest mismatch')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['cenotaph_id','source_row','surname','firstnames'] and list(reader)==[[i,str(r),s,g] for i,r,s,g in rr],'WWII roll CSV mismatch')
+    names.update([stem+'.json',stem+'.csv','assets/wwii-name-search.js'])
     # Pinned WWII prisoner-of-war register name projection.
     stem='data/pow-name-index-v1'
     idx=read(stem+'.json')
