@@ -23,7 +23,7 @@ test('publication library is deterministic and does not assert publication of pr
 const {researchDownloads,editions}=require('../tools/research-downloads.cjs');
 test('downloadable research readers reproduce exact public evidence and attribution',()=>{
  const scope=j('data/verification-scope.json'),release=j('data/release.json'),out=researchDownloads(rows,scope,paths,release);
- assert.equal(Object.keys(out).length,4);
+ assert.equal(Object.keys(out).length,5);
  for(const [file,content] of Object.entries(out)){assert.equal(content,read(file));assert.ok(h.includes('href="'+file+'" download'));assert.ok(content.includes('independent editorial or specialist review outstanding'));}
  for(const ed of editions){const content=out['data/'+ed.id+'.txt'];for(const id of ed.records){const r=rows.find(x=>x.id===id);assert.ok(content.includes(r.summary));assert.ok(content.includes(scope[id]));assert.ok(content.includes(r.attribution));assert.ok(content.includes(r.reuse_notice));for(const s of r.sources){assert.ok(content.includes(s.locator));assert.ok(content.includes(s.url));}}}
  assert.throws(()=>researchDownloads(rows.filter(r=>r.id!=='PR030-001'),scope,paths,release));
@@ -49,4 +49,11 @@ test('post-war offline reader retains all 11 reviewed records and source IDs',()
  const chapters=require('../tools/postwar-reader.cjs').chapters;
  assert.deepEqual(ed.records,chapters.flatMap(c=>c.records));assert.equal(ed.records.length,11);
  for(const id of ed.records){const r=rows.find(x=>x.id===id);for(const s of r.sources)assert.ok(content.includes('Source ID: '+s.source_id));assert.ok(content.includes('Record: '+id));}
+});
+
+test('Merchant Navy reader retains 17 distinct reviewed individuals and evidence limits',()=>{
+ const content=read('data/merchant-navy-service-v1.txt'),ed=editions.find(e=>e.id==='merchant-navy-service-v1');
+ assert.deepEqual(ed.records,["PR015-001","PR015-002","PR015-003","PR015-004","PR027-007","PR015-006","PR015-005","SM021-001","SM021-002","PR027-001","PR027-002","PR027-003","PR027-004","PR027-005","PR027-006","PR027-008","AR06-006"]);assert.equal(new Set(ed.records).size,17);
+ for(const id of ed.records){const r=rows.find(x=>x.id===id);assert.equal(r.collection,'service-memory');assert.ok(content.includes('Record: '+id));for(const s of r.sources)assert.ok(content.includes('Source ID: '+s.source_id));}
+ assert.ok(content.includes('does not establish that he was a Hauraki crew member'));assert.ok(content.includes('No claim of missing commemoration or new identity is made'));
 });
