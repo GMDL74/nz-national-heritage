@@ -429,10 +429,13 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
     await page.goto(base+p);
     const jump=page.locator('main .research-jump a').first();
     assert.equal(await jump.getAttribute('href'),href);
-    await jump.focus();await page.keyboard.press('Enter');
-    await page.waitForFunction(()=>location.hash.length>1);
-    assert.equal(await page.evaluate(()=>location.hash),href.slice(href.indexOf('#')));
-    assert.ok(await page.evaluate(()=>!!document.getElementById(location.hash.slice(1))),p+' missing target');
+    const destination=new URL(href,base+p);
+    await jump.focus();
+    await Promise.all([page.waitForURL(destination.href,{waitUntil:'domcontentloaded'}),page.keyboard.press('Enter')]);
+    const target=page.locator('[id="'+destination.hash.slice(1)+'"]');
+    await target.waitFor({state:'visible'});
+    assert.equal(page.url(),destination.href);
+    assert.equal(await target.count(),1,p+' missing or duplicate target');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,p+' research destination overflow at '+width);
    }
   }
