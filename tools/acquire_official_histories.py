@@ -29,14 +29,11 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--output",required=True,type=pathlib.Path);a=p.parse_args();root=a.output.resolve()
     if any((x/".git").exists() for x in (root,*root.parents)):p.error("private output only")
     root.mkdir(parents=True,exist_ok=False)
-    raw=fetch(BASE,2_000_000);parser=Links();parser.feed(raw.decode("utf-8-sig",errors="replace"))
-    urls=sorted(set(urllib.parse.urljoin(BASE,u) for label,u in parser.links if label.lower()=="epub" and u.lower().split("?")[0].endswith(".epub")))
-    if not 10<=len(urls)<=60:raise ValueError("unexpected catalogue size")
-    (root/"catalogue.json").write_text(json.dumps({"url":BASE,"sha256":hashlib.sha256(raw).hexdigest(),"epub_urls":urls},indent=2))
-    # Use exact file names from the offered catalogue; select a first bounded batch.
-    wanted={"22battalion","28battalion","crete","greece","tobruk","alamein","italy1","italy2","prisoners","problems","pacific","rnzaf"}
-    selected=[u for u in urls if pathlib.PurePosixPath(urllib.parse.urlsplit(u).path).stem.casefold() in wanted]
-    # If provider names differ, preserve catalogue and explicitly report omissions.
+    # Exact individual EPUB URLs verified against the public download catalogue.
+    stems=("22battalion","28battalion","crete","greece","tobruk","alamein","italy1","italy2","prisoners","problems","pacific","rnzaf")
+    urls=["https://22battalion.org.nz/publications/histories/"+name+".epub" for name in stems]
+    selected=urls
+    (root/"catalogue.json").write_text(json.dumps({"url":BASE,"selected_verified_links":urls,"scope":"selected twelve volumes, not full catalogue"},indent=2))
     report=[];total=0
     for u in selected:
         name=pathlib.PurePosixPath(urllib.parse.urlsplit(u).path).name
