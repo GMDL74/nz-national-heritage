@@ -24,7 +24,7 @@ def main():
     chunks=root/"responses";chunks.mkdir()
     for i in range(0,len(ids),500):
         requested=ids[i:i+500]
-        obj,raw=fetch("/query",{"objectIds":",".join(map(str,requested)),"outFields":"*","returnGeometry":"true","outSR":"4326","f":"json"})
+        obj,raw=fetch("/query",{"where":"1=1","orderByFields":"OBJECTID ASC","resultOffset":i,"resultRecordCount":len(requested),"outFields":"*","returnGeometry":"true","outSR":"4326","f":"json"})
         features=obj["features"]
         assert not obj.get("exceededTransferLimit") and sorted(x["attributes"]["OBJECTID"] for x in features)==requested
         name=f"response-{i//500:03d}.json";(chunks/name).write_bytes(raw)
