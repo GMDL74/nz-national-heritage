@@ -311,6 +311,24 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await page.locator('#timeline-from').fill('9999');assert.equal(await page.getByRole('button',{name:'Create shareable chronology link'}).isDisabled(),true);
   await page.locator('#timeline-reset').click();assert.equal(await page.locator('.timeline-list li:visible').count(),rows.length);
   console.log('PASS: shareable chronology filters, explicit privacy boundary, invalid dates and native record recovery.');
+  // Ordinary chronology visits must not fetch the optional institutional indexes.
+  const dateRequests=[];
+  const countDates=req=>{if(/\/data\/rnzaf-(?:source-days|name-index)-v1\.json$/.test(new URL(req.url()).pathname))dateRequests.push(req.url());};
+  page.on('request',countDates);
+  await page.goto(base+'timelines.html');
+  await page.waitForLoadState('networkidle');
+  assert.equal(dateRequests.length,0,'chronology does not eagerly download institutional indexes');
+  assert.ok(await page.locator('#rnzaf-days-year').isDisabled());
+  assert.match(await page.locator('#rnzaf-days-status').innerText(),/Select Search dates/);
+  await page.locator('#rnzaf-days-search').click();
+  await page.waitForFunction(()=>document.querySelector('#rnzaf-days-status').textContent.includes('3,433'));
+  assert.equal(dateRequests.length,2,'one request per required index');
+  await page.locator('#rnzaf-days-search').click();
+  await page.waitForFunction(()=>document.querySelector('#rnzaf-days-status').textContent.includes('3,433'));
+  assert.equal(dateRequests.length,2,'repeat searches reuse local index');
+  page.off('request',countDates);
+  // Full navigation guarantees the deep-link case starts with a fresh document.
+  await page.goto(base+'index.html');
   await page.goto(base+'timelines.html#rnzaf-source-days');await page.waitForFunction(()=>document.querySelector('#rnzaf-days-status').textContent.includes('3,433'));await page.locator('#rnzaf-days-year').selectOption('1942');await page.waitForFunction(()=>document.querySelector('#rnzaf-days-status').textContent.includes('881'));assert.equal(await page.locator('#rnzaf-days-results li').count(),30);assert.match(await page.locator('#rnzaf-days-results li').first().innerText(),/1942-/);assert.ok(await page.locator('#rnzaf-days-results li a[href*="?evidence="]').count()>0);
   await page.goto(base+'maps.html');const reviewedPlaces=json('data/places.json'),plotted=reviewedPlaces.filter(p=>p.coordinate).length;assert.equal(await page.locator('.geo-index a').count(),reviewedPlaces.length);assert.equal(await page.locator('.geo-cards article').count(),reviewedPlaces.length);await page.locator('#place-coordinate-status').selectOption('plotted');assert.equal(await page.locator('.geo-cards article:visible').count(),plotted);await page.locator('#place-coordinate-status').selectOption('unplotted');assert.equal(await page.locator('.geo-cards article:visible').count(),reviewedPlaces.length-plotted);await page.locator('.geo-index a[href="#place-scott-base"]').click();assert.ok(await page.locator('#place-scott-base').isVisible());assert.equal(await page.locator('#place-coordinate-status').inputValue(),'');assert.equal(await page.locator('.geo-cards article:visible').count(),reviewedPlaces.length);
   await page.setViewportSize({width:320,height:800});await page.goto(base+'index.html');assert.ok(!(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--display'))).includes('Source Serif 4'),'mobile homepage retains system font');assert.equal(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Source Serif 4'))),false);await page.goto(base+'exhibitions.html');assert.ok(!(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--display'))).includes('Source Serif 4'),'mobile exhibitions retain system font');assert.equal(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Source Serif 4'))),false);await page.goto(base+'timelines.html');assert.ok(!(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--display'))).includes('Source Serif 4'),'mobile chronology retains system font');assert.equal(await page.evaluate(()=>[...document.fonts].some(f=>f.family.includes('Source Serif 4'))),false);await page.goto(base+'index.html');assert.equal(await page.locator('main img[fetchpriority="high"]').count(),1);assert.equal(await page.locator('main img[fetchpriority="high"]').getAttribute('loading'),'eager');await page.goto(base+'search.html');await page.waitForFunction(()=>document.querySelector('#results article'));assert.ok(await page.evaluate(()=>document.getElementById('q').getBoundingClientRect().top<document.getElementById('search-help').getBoundingClientRect().top),'search input precedes extended help');assert.equal(await page.locator('#q').getAttribute('aria-describedby'),'search-help');await page.setViewportSize({width:1440,height:900});
