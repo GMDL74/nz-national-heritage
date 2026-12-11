@@ -111,6 +111,50 @@ const editions=[
     ],
     "reflection": "The eleven records concern distinct periods, deployments, institutional sources and mandates. A conflict period is not a person's service period; an official account is not a complete operational record. Preserve the exact inspection limits. Use the original sources to investigate unresolved questions, and seek permission before reproducing archival material.",
     "include_source_ids": true
+  },
+  {
+    "id": "merchant-navy-service-v1",
+    "title": "Merchant Navy service and remembrance: a source-linked research reader",
+    "description": "Seventeen reviewed individual records covering captivity, repatriation, maritime loss, transport service and hospital ship work.",
+    "intro": "This reader brings together a bounded selection of existing reviewed individual maritime service records. It is not a complete Merchant Navy roll, a crew list, a casualty enumeration, an authenticated transcription or a claim to have verified original service files.",
+    "sections": [
+      [
+        "Hauraki, captivity and repatriation",
+        "The reviewed roll entries describe former Hauraki crew members Brodie, Todd, Holland, Hughes and Creese. The Maritime Museum’s account of Gratton J. (Colin) Grey provides a different type of source and reports his repatriation in September 1945. The roll’s inclusion note also describes Australian steward Aherne’s service on a New Zealand-operated ship; it does not establish that he was a Hauraki crew member. Keep each recorded date and source attribution distinct.",
+        "collections/service-memory.html"
+      ],
+      [
+        "Turakina and individual remembrance",
+        "The reviewed entries for James Boyd Laird and John Michael Moloney connect personal histories to the reported loss of Turakina in August 1940. Laird’s museum entry was accessible only as indexed text; Moloney’s roll and ship-history accounts may share underlying evidence. Neither set of citations is equivalent to a primary crew agreement, civil certificate or a full service file.",
+        "collections/service-memory.html"
+      ],
+      [
+        "Other maritime and transport service",
+        "The other roll entries describe service and loss across merchant ships and the US Army Transport Service. These records refer to different employers, vessels, roles and reported dates; they are not a complete national roll. The date of loss must not be confused with a separately established death date, and a burial location does not establish the circumstances of death. Dewi Browne’s published recollections provide an attributed account of hospital ship work during the Normandy landings, rather than an independently authenticated interview recording.",
+        "collections/service-memory.html"
+      ]
+    ],
+    "records": [
+      "PR015-001",
+      "PR015-002",
+      "PR015-003",
+      "PR015-004",
+      "PR027-007",
+      "PR015-006",
+      "PR015-005",
+      "SM021-001",
+      "SM021-002",
+      "PR027-001",
+      "PR027-002",
+      "PR027-003",
+      "PR027-004",
+      "PR027-005",
+      "PR027-006",
+      "PR027-008",
+      "AR06-006"
+    ],
+    "reflection": "Separate the person, vessel, role, employer, reported date and meaning of that date. Identify which sources share underlying evidence. Seek crew agreements, service or captivity records and original registrations where appropriate; retain uncertainty when unavailable. Do not infer nationality, citizenship, ship association or official commemoration from a name alone. No claim of missing commemoration or new identity is made.",
+    "include_source_ids": true
   }
 ];
 function researchDownloads(rows,scope,paths,release){

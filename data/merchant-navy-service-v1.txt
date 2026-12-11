@@ -1,0 +1,221 @@
+NEW ZEALAND NATIONAL HERITAGE
+Merchant Navy service and remembrance: a source-linked research reader
+Edition 1.0 | Research review candidate
+Source dataset: 1.15.0
+
+Free to read and download for review. AI-assisted preparation; independent editorial or specialist review outstanding. No official endorsement or new historical findings claimed. No blanket open licence is granted.
+
+This reader brings together a bounded selection of existing reviewed individual maritime service records. It is not a complete Merchant Navy roll, a crew list, a casualty enumeration, an authenticated transcription or a claim to have verified original service files.
+
+Hauraki, captivity and repatriation
+The reviewed roll entries describe former Hauraki crew members Brodie, Todd, Holland, Hughes and Creese. The Maritime Museum’s account of Gratton J. (Colin) Grey provides a different type of source and reports his repatriation in September 1945. The roll’s inclusion note also describes Australian steward Aherne’s service on a New Zealand-operated ship; it does not establish that he was a Hauraki crew member. Keep each recorded date and source attribution distinct.
+Related project guide: https://gmdl74.github.io/nz-national-heritage/collections/service-memory.html
+
+Turakina and individual remembrance
+The reviewed entries for James Boyd Laird and John Michael Moloney connect personal histories to the reported loss of Turakina in August 1940. Laird’s museum entry was accessible only as indexed text; Moloney’s roll and ship-history accounts may share underlying evidence. Neither set of citations is equivalent to a primary crew agreement, civil certificate or a full service file.
+Related project guide: https://gmdl74.github.io/nz-national-heritage/collections/service-memory.html
+
+Other maritime and transport service
+The other roll entries describe service and loss across merchant ships and the US Army Transport Service. These records refer to different employers, vessels, roles and reported dates; they are not a complete national roll. The date of loss must not be confused with a separately established death date, and a burial location does not establish the circumstances of death. Dewi Browne’s published recollections provide an attributed account of hospital ship work during the Normandy landings, rather than an independently authenticated interview recording.
+Related project guide: https://gmdl74.github.io/nz-national-heritage/collections/service-memory.html
+
+William Henry Brodie
+Record: PR015-001
+Recorded date: 1945-08-10 (death date reported in roll)
+NZHistory records Brodie as a fifth engineer formerly aboard Hauraki, who died in captivity at Kamaishi on 10 August 1945.
+Verification limits: Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.
+Attribution: Manatū Taonga, NZHistory
+Reuse: Original factual summary with source citation only; no archival text, photographs or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/a488272a921f7e221960f27b.html
+Sources:
+- Roll of Honour, 1939–45 | Brodie row, line 35 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+William Angus Todd
+Record: PR015-002
+Recorded date: 1944-04-19 (death date reported in roll)
+NZHistory lists Todd as a former Hauraki first mate who died at Shinagawa on 19 April 1944.
+Verification limits: Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.
+Attribution: Manatū Taonga, NZHistory
+Reuse: Original factual summary with source citation only; no archival text, photographs or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/a6b86f6dfe097c1ac2876fc2.html
+Sources:
+- Roll of Honour, 1939–45 | Todd row, line 175 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+William Holland
+Record: PR015-003
+Recorded date: 1945-07-12 (death date reported in roll)
+NZHistory lists Holland as an able seaman formerly on Hauraki, with his death recorded at Shinagawa on 12 July 1945.
+Verification limits: Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.
+Attribution: Manatū Taonga, NZHistory
+Reuse: Original factual summary with source citation only; no archival text, photographs or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/5fe0b0bcb1a3b6d928083a34.html
+Sources:
+- Roll of Honour, 1939–45 | Holland row, line 81 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+Lewis Hughes
+Record: PR015-004
+Recorded date: 1943-02-27 (death date reported in roll)
+NZHistory identifies Hughes as a former Hauraki motorman and records his death at Yokohama on 27 February 1943.
+Verification limits: Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.
+Attribution: Manatū Taonga, NZHistory
+Reuse: Original factual summary with source citation only; no archival text, photographs or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/44c1068c5e19f764790e82f5.html
+Sources:
+- Roll of Honour, 1939–45 | Lewis Hughes row, line 87 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+Albert William Creese
+Record: PR027-007
+Recorded date: 1947-08-31 (death/loss date reported in roll)
+NZHistory lists Creese as the former master of Hauraki and attributes his death in Melbourne to the effects of captivity.
+Verification limits: Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no archival text, images or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/c995f50c2978a8371097c535.html
+Sources:
+- Roll of Honour, 1939–45 | Named roll entry for Albert William Creese, line 55; inclusion scope, lines 3–8 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+Gratton J. (Colin) Grey
+Record: PR015-006
+Recorded date: 1945-09-17 (reported repatriation date)
+The New Zealand Maritime Museum describes Grey as a Hauraki able seaman imprisoned in Singapore and records his repatriation on 17 September 1945.
+Verification limits: Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.
+Attribution: Danielle Carter, New Zealand Maritime Museum Hui Te Ananui a Tangaroa
+Reuse: Original factual summary with source citation only; no archival text, photographs or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/0f2ac2064d8e6505a33d34fd.html
+Sources:
+- Keeping hope alive: the archives of Gratton J. (Colin) Grey | Danielle Carter, 31 August 2021; lines 38–53, 124 | https://www.maritimemuseum.co.nz/keeping-hope-alive-the-archives-of-gratton-j-colin-grey | Source ID: SM-S006
+
+William Robert Michael (Beau) Aherne
+Record: PR015-005
+Recorded date: 1944-09-12 (death date reported in roll)
+The NZHistory roll includes Australian assistant steward Aherne because of his service on a New Zealand-operated ship. It records his death in Singapore on 12 September 1944.
+Verification limits: Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.
+Attribution: Manatū Taonga, NZHistory
+Reuse: Original factual summary with source citation only; no archival text, photographs or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/1a45039a64407a4ff0f87cc2.html
+Sources:
+- Roll of Honour, 1939–45 | Inclusion note, line 7; Aherne row, line 15 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+James Boyd Laird
+Record: SM021-001
+Recorded date: 1940-08-20 (date of loss recorded by NZHistory)
+NZHistory describes James Laird as a Merchant Navy master mariner aboard Turakina who died when the ship was lost in August 1940. Auckland Museum’s indexed Online Cenotaph entry identifies him as James Boyd Laird.
+Verification limits: NZHistory institutional HTML paragraphs and dated heading inspected on 7 December 2026. Auckland Museum entry checked through indexed text only; full record inaccessible. No underlying original crew agreement, civil certificate or naval service file examined. This is a source-attributed summary, not a verified full biography.
+Attribution: Manatū Taonga, NZHistory; Auckland War Memorial Museum, Online Cenotaph
+Reuse: Original factual summary and source links only; no source text, images, audio or other archival assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/9ef4db6a61207fdb1fd2d713.html
+Sources:
+- Baghdad bell | Donating the bell, paragraph describing James Laird | https://nzhistory.govt.nz/war/bells-of-remembrance/baghdad | Source ID: SM-S145
+- James Boyd Laird | C33959, indexed heading and ship association | https://www.aucklandmuseum.com/war-memorial/online-cenotaph/record/C33959 | Source ID: SM-S085
+- Turakina sunk by German raider in Tasman | Dated heading, 20 August 1940 | https://nzhistory.govt.nz/turakina-sunk-german-raider-tasman | Source ID: SM-S073
+
+John Michael Moloney
+Record: SM021-002
+Recorded date: 1940-08-20 (death or loss date reported in roll)
+NZHistory lists John Michael Moloney as a greaser aboard Turakina, with his loss dated 20 August 1940. Its account of the ship’s loss identifies him as having been born in Invercargill.
+Verification limits: NZHistory roll row and institutional ship history inspected on 7 December 2026. Both are published secondary accounts and may share underlying evidence. Original birth registration and seafarer file not inspected; no inference of citizenship.
+Attribution: Manatū Taonga, NZHistory
+Reuse: Original factual summary and source links only; no source text, images, audio or other archival assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/3eed2d18abfe56e328772a75.html
+Sources:
+- Roll of Honour, 1939–45 | Moloney, John Michael, named row | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+- Turakina sunk by German raider in Tasman | Paragraph identifying John Moloney’s birthplace | https://nzhistory.govt.nz/turakina-sunk-german-raider-tasman | Source ID: SM-S073
+
+Maurice Robert Aitken
+Record: PR027-001
+Recorded date: 1943-10-12 (death/loss date reported in roll)
+NZHistory identifies Aitken as a quartermaster of Orontes and records his death in a London hospital.
+Verification limits: Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no archival text, images or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/8a9839959c2a342867634fea.html
+Sources:
+- Roll of Honour, 1939–45 | Named roll entry for Maurice Robert Aitken, line 16; inclusion scope, lines 3–8 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+James Reginald Armstrong Black
+Record: PR027-002
+Recorded date: 1944-06-29 (death/loss date reported in roll)
+Black served as chief engineer of Afghanistan. NZHistory records his death in Aden and notes earlier British merchant service in the First World War.
+Verification limits: Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no archival text, images or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/a9979696ae05f57ef2865022.html
+Sources:
+- Roll of Honour, 1939–45 | Named roll entry for James Reginald Armstrong Black, line 27; inclusion scope, lines 3–8 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+Norman Byrne
+Record: PR027-003
+Recorded date: 1945-02-20 (death/loss date reported in roll)
+NZHistory records Byrne’s US Army Transport Service employment and burial in Lae, New Guinea; he had also served in the New Zealand Expeditionary Force.
+Verification limits: Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no archival text, images or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/53b17e2346db48d03d75bf32.html
+Sources:
+- Roll of Honour, 1939–45 | Named roll entry for Norman Byrne, line 40; inclusion scope, lines 3–8 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+Thurston Chadwick
+Record: PR027-004
+Recorded date: 1944-12-24 (death/loss date reported in roll)
+Chadwick is listed as a US Army Transport Service chief engineer, buried in Port Moresby.
+Verification limits: Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no archival text, images or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/78754629878cd598bc632a46.html
+Sources:
+- Roll of Honour, 1939–45 | Named roll entry for Thurston Chadwick, line 46; inclusion scope, lines 3–8 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+William Thomas Clare
+Record: PR027-005
+Recorded date: 1942-10-28 (death/loss date reported in roll)
+NZHistory records Clare as a fireman on a US Army Transport Service tug, lost in a shipwreck.
+Verification limits: Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no archival text, images or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/adc7d1d80336e2ccd49ed539.html
+Sources:
+- Roll of Honour, 1939–45 | Named roll entry for William Thomas Clare, line 48; inclusion scope, lines 3–8 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+Alfred John Cottle
+Record: PR027-006
+Recorded date: 1944-08-20 (death/loss date reported in roll)
+NZHistory lists Cottle as a watchman and assistant steward aboard Stanvac Wellington, lost overboard.
+Verification limits: Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no archival text, images or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/89c0145872feb4c59b157c12.html
+Sources:
+- Roll of Honour, 1939–45 | Named roll entry for Alfred John Cottle, line 54; inclusion scope, lines 3–8 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+Frederick John Martin James
+Record: PR027-008
+Recorded date: 1944-05-11 (death/loss date reported in roll)
+NZHistory records James as third mate of Edward D. Baker, with his burial at Lae.
+Verification limits: Verified as the named entry in the institutional roll only. No individual service file, death certificate or primary ship record examined. The date is the roll’s death/loss date, not necessarily a separately established death date.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory
+Reuse: Original factual summary and source link only; no archival text, images or other assets reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/a967302cc3d4baec9054fd62.html
+Sources:
+- Roll of Honour, 1939–45 | Named roll entry for Frederick John Martin James, line 89; inclusion scope, lines 3–8 | https://nzhistory.govt.nz/war/the-merchant-navy/roll-of-honour | Source ID: SM-S001
+
+Dewi Browne — Merchant Navy oral-history reference
+Record: AR06-006
+Recorded date: 1944 (Year of service described by NZHistory)
+NZHistory describes Browne’s service aboard the hospital ship Lady Connaught during the Normandy landings in 1944. His published recollections describe work evacuating wounded personnel.
+Verification limits: NZHistory introduction and published recollections inspected. Date refers to service described; no original audio or photograph examined or reproduced. Testimony is attributed, not independently authenticated.
+Attribution: Manatū Taonga — Ministry for Culture and Heritage, NZHistory; original factual description.
+Reuse: Original factual description and source references only; no source text or media reproduced.
+Stable record: https://gmdl74.github.io/nz-national-heritage/records/d459e7fc98bdbec7a686e8c9.html
+Sources:
+- D-Day memories, Dewi Browne | Introduction and interview transcript, lines 31–38 and 45–50 | https://nzhistory.govt.nz/media/photo/d-day-memories-dewi-browne | Source ID: PR019-S004
+
+READ WITH CARE
+Separate the person, vessel, role, employer, reported date and meaning of that date. Identify which sources share underlying evidence. Seek crew agreements, service or captivity records and original registrations where appropriate; retain uncertainty when unavailable. Do not infer nationality, citizenship, ship association or official commemoration from a name alone. No claim of missing commemoration or new identity is made.
+
+Research directory: https://gmdl74.github.io/nz-national-heritage/research-directory.html
+Methodology: https://gmdl74.github.io/nz-national-heritage/methodology.html
+Rights and privacy: https://gmdl74.github.io/nz-national-heritage/rights.html
+Corrections: https://gmdl74.github.io/nz-national-heritage/corrections.html
+Learning resources: https://gmdl74.github.io/nz-national-heritage/learning.html
+
+No original source scans, audio, unpublished archival items or personal research registers are supplied.
