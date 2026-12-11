@@ -63,4 +63,28 @@ class Handoff(unittest.TestCase):
         for url in ('https://user:pass@example.org/','https://example.org/?access_token=abc','https://example.org/?X-Amz-Credential=abc','http://example.org/'):
             self.assertFalse(safe_url(url))
         self.assertTrue(safe_url('https://example.org/catalogue?id=123'))
+    def test_empty_userinfo_and_fragment_credentials(self):
+        for url in (
+            'https://@example.org/source',
+            'https://:@example.org/source',
+            'https://example.org/#token=SYNTHETIC',
+            'https://example.org/#section=one&access_token=SYNTHETIC',
+            'https://example.org/#API_KEY=SYNTHETIC',
+            'https://example.org/#ACCESS_TOKEN=',
+            'https://example.org/#section=one&%61pi_key=SYNTHETIC',
+            'https://example.org/?%61pi_key=SYNTHETIC',
+            'https://example.org/#X-Amz-Credential=SYNTHETIC',
+        ):
+            with self.subTest(url=url):self.assertFalse(safe_url(url))
+    def test_raw_url_controls_rejected_before_parsing(self):
+        for code in (*range(32),127):
+            with self.subTest(code=code):self.assertFalse(safe_url('https://example.org/a'+chr(code)+'b'))
+    def test_ordinary_archive_fragments_preserved(self):
+        for url in (
+            'https://example.org/catalogue?id=123#section-1',
+            'https://example.org/document.pdf#page=3',
+            'https://example.org/#section=one&view=full',
+            'https://example.org/search?query=M%C4%81ori#results',
+        ):
+            with self.subTest(url=url):self.assertTrue(safe_url(url))
 if __name__=='__main__':unittest.main()

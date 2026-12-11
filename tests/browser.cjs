@@ -322,13 +322,41 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   assert.ok(await page.locator('#record-rights').isVisible(),'printed attribution');
   assert.equal(await page.locator('body>header').isVisible(),false);
   await page.emulateMedia({media:'screen'});
-  await page.goto(base+'publications.html');assert.equal(await page.locator('.publication-project').count(),2);assert.equal(await page.locator('.publication-project .status').allTextContents().then(xs=>xs.every(x=>x==='Research in development')),true);await page.locator('.publication-index a[href="#for-valour"]').click();assert.equal(await page.evaluate(()=>location.hash),'#for-valour');assert.ok(await page.locator('#for-valour .publication-primary').isVisible());
+  await page.goto(base+'publications.html');assert.equal(await page.locator('.publication-project:not(#whispers-of-aotearoa)').count(),json('data/publication-projects.json').length);assert.equal(await page.locator('.publication-project:not(#whispers-of-aotearoa) .status').allTextContents().then(xs=>xs.every(x=>x==='Research in development')),true);await page.locator('.publication-index a[href="#for-valour"]').click();assert.equal(await page.evaluate(()=>location.hash),'#for-valour');assert.ok(await page.locator('#for-valour .publication-primary').isVisible());
   await page.goto(base+'learning.html');assert.equal(await page.locator('#classroom .learning-card').count(),json('data/teaching-resources.json').packs.length);assert.equal(await page.locator('#research-skills .learning-card').count(),10);assert.ok(await page.locator('#research-skills a[href="guides/research-toolkit.html"]').count()>0);await page.locator('.learning-jump a[href="#research-skills"]').click();assert.equal(await page.evaluate(()=>location.hash),'#research-skills');await page.goto(base+'teaching-antarctic.html');await page.locator('.activity-jump a[href="#worksheet"]').click();assert.equal(await page.evaluate(()=>location.hash),'#worksheet');assert.equal(await page.locator('.learning-tasks>li').count(),4);assert.ok(await page.locator('#teacher-notes').isVisible());
   await page.goto(base+record);await page.locator('.share-tools summary').click();const shareUrl='https://gmdl74.github.io/nz-national-heritage/'+record;assert.equal(await page.locator('[data-permanent-link]').getAttribute('href'),shareUrl);await page.locator('[data-copy-link]').click();await page.waitForFunction(()=>document.querySelector('.share-status').textContent==='Permanent link copied.');assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),shareUrl);assert.ok((await page.locator('.share-actions a[href^="mailto:"]').getAttribute('href')).includes(encodeURIComponent(shareUrl)));await page.goto(base+'publications.html');await page.locator('.share-tools summary').click();assert.equal(await page.locator('[data-permanent-link]').getAttribute('href'),'https://gmdl74.github.io/nz-national-heritage/publications.html');
   assert.deepEqual(errors,[],'uncaught page errors');
+  await page.goto(base+'publications.html#whispers-of-aotearoa');
+  assert.ok(await page.locator('#whispers-of-aotearoa').isVisible());
+  assert.ok((await page.locator('#whispers-of-aotearoa').innerText()).includes('not a free digital edition'));
+  await page.goto(base+'guides/antarctic-science.html');
+  const readerEvidence=json('data/antarctic-reading-room-v1.json');
+  for(const r of readerEvidence.records){
+   const chapter=page.locator('#reading-'+r.id);
+   assert.equal(await chapter.locator('.reader-summary').innerText(),r.summary);
+   assert.ok((await chapter.locator('.reader-limit').innerText()).includes(r.verification_scope));
+   assert.ok((await chapter.locator('.reader-rights').innerText()).includes(r.reuse_notice));
+   for(const s of r.sources)assert.ok((await chapter.locator('.reader-sources').innerText()).includes(s.locator));
+  }
+  await page.locator('#reading-contents a[href="#reading-PR001-ANT-003"]').click();
+  assert.equal(new URL(page.url()).hash,'#reading-PR001-ANT-003');
+  await page.emulateMedia({media:'print'});
+  assert.ok(await page.locator('.reader-rights').first().isVisible());
+  assert.ok(await page.locator('.reader-limit').first().isVisible());
+  await page.emulateMedia({media:'screen'});
+  const [readerDownload]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'Download the exact public reading-room evidence (JSON)'}).click()]);
+  assert.deepEqual(JSON.parse(fs.readFileSync(await readerDownload.path(),'utf8')),readerEvidence);
+  console.log('PASS: Antarctic reading-room summaries, source notes, rights, print, anchors and evidence download.');
+  for(const width of [320,360,390,412,768,1024,1280,1440]){
+   await page.setViewportSize({width,height:900});
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false,'reading room overflow at '+width);
+  }
+  await page.emulateMedia({forcedColors:'active',reducedMotion:'reduce'});
+  assert.ok(await page.locator('.reader-limit').first().isVisible());
+  await page.emulateMedia({forcedColors:'none',reducedMotion:'no-preference'});
   for(const width of [320,768,1440]){
    await page.setViewportSize({width,height:900});
-   for(const p of ['index.html','search.html','collections.html','exhibitions.html','people.html','timelines.html','maps.html','visual-archive.html','publications.html','learning.html','teaching-gallantry.html',record]){
+   for(const p of ['index.html','search.html','collections.html','exhibitions.html','people.html','timelines.html','maps.html','visual-archive.html','publications.html','learning.html','teaching-gallantry.html','guides/antarctic-science.html',record]){
     await page.goto(base+p);
     if(p==='search.html')await page.waitForFunction(()=>document.querySelector('#results article'));
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,p+' overflow at '+width);
@@ -398,6 +426,10 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   console.log('PASS: no third-party HTTP(S) requests in automated public browsing and responsive checks.');
   await ctx.close();
   const nojs=await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:900}}),np=await nojs.newPage();
+  await np.goto(base+'guides/antarctic-science.html');
+  for(const r of readerEvidence.records)assert.equal(await np.locator('#reading-'+r.id+' .reader-summary').innerText(),r.summary);
+  await np.locator('#reading-contents a[href="#reading-PR001-ANT-003"]').click();
+  assert.ok(await np.locator('#reading-PR001-ANT-003:target').isVisible());
   await np.goto(base+'relationships.html#connection-place-scott-base');assert.ok(await np.locator('#connection-place-scott-base').isVisible());assert.ok(await np.locator('#connection-place-scott-base a[href="#connection-place-scott-base"]').isVisible());
 
   for(const spec of ['people.html','maps.html','relationships.html']){
@@ -410,7 +442,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   await np.goto(base+'search.html');await np.locator('.search-fallback summary').click();
   assert.equal(await np.locator('.search-fallback a:visible').count(),rows.length);
   await np.goto(base+record);assert.ok((await np.locator('main').innerText()).includes(first.id));
-  await np.goto(base+'visual-archive.html');assert.equal(await np.locator('.inspect-image').count(),0);assert.ok(await np.locator('.editorial-gallery figure > a').first().isVisible());await np.locator('.menu-toggle').click();assert.ok(await np.locator('#primary-navigation').isVisible());await np.goto(base+record);await np.locator('.menu-toggle').click();assert.ok(await np.locator('#primary-navigation').isVisible());assert.equal(await np.locator('.site-footer .footer-group').count(),3);await np.goto(base+'exhibitions.html');await np.locator('.room-more summary').first().click();assert.ok(await np.locator('.room-more article').first().isVisible());await np.goto(base+'people.html');assert.equal(await np.locator('.people-grid article:visible').count(),rows.filter(r=>r.record_type==='award-profile').length);assert.equal(await np.locator('.people-controls').isVisible(),false);await np.goto(base+'timelines.html');assert.equal(await np.locator('.timeline-list li:visible').count(),rows.length);assert.equal(await np.locator('.chronology-controls').isVisible(),false);assert.ok(await np.locator('.decade-grid a').first().isVisible());await np.goto(base+'maps.html');assert.equal(await np.locator('.geo-cards article:visible').count(),json('data/places.json').length);assert.ok(await np.locator('.geo-index a').first().isVisible());await np.goto(base+record);await np.locator('.record-jump a[href="#record-evidence"]').click();assert.equal(await np.evaluate(()=>location.hash),'#record-evidence');assert.ok(await np.locator('#record-evidence').isVisible());await np.goto(base+'publications.html');assert.equal(await np.locator('.publication-project:visible').count(),2);await np.locator('.publication-index a[href="#letters-from-the-veldt"]').click();assert.equal(await np.evaluate(()=>location.hash),'#letters-from-the-veldt');await np.goto(base+'learning.html');await np.locator('.learning-jump a[href="#classroom"]').click();assert.equal(await np.evaluate(()=>location.hash),'#classroom');assert.equal(await np.locator('#classroom .learning-card:visible').count(),json('data/teaching-resources.json').packs.length);await np.goto(base+record);await np.locator('.share-tools summary').click();assert.ok(await np.locator('[data-permanent-link]').isVisible());assert.equal(await np.locator('[data-copy-link]').isVisible(),false);assert.ok(await np.locator('.share-actions a[href^="mailto:"]').isVisible());await nojs.close();
+  await np.goto(base+'visual-archive.html');assert.equal(await np.locator('.inspect-image').count(),0);assert.ok(await np.locator('.editorial-gallery figure > a').first().isVisible());await np.locator('.menu-toggle').click();assert.ok(await np.locator('#primary-navigation').isVisible());await np.goto(base+record);await np.locator('.menu-toggle').click();assert.ok(await np.locator('#primary-navigation').isVisible());assert.equal(await np.locator('.site-footer .footer-group').count(),3);await np.goto(base+'exhibitions.html');await np.locator('.room-more summary').first().click();assert.ok(await np.locator('.room-more article').first().isVisible());await np.goto(base+'people.html');assert.equal(await np.locator('.people-grid article:visible').count(),rows.filter(r=>r.record_type==='award-profile').length);assert.equal(await np.locator('.people-controls').isVisible(),false);await np.goto(base+'timelines.html');assert.equal(await np.locator('.timeline-list li:visible').count(),rows.length);assert.equal(await np.locator('.chronology-controls').isVisible(),false);assert.ok(await np.locator('.decade-grid a').first().isVisible());await np.goto(base+'maps.html');assert.equal(await np.locator('.geo-cards article:visible').count(),json('data/places.json').length);assert.ok(await np.locator('.geo-index a').first().isVisible());await np.goto(base+record);await np.locator('.record-jump a[href="#record-evidence"]').click();assert.equal(await np.evaluate(()=>location.hash),'#record-evidence');assert.ok(await np.locator('#record-evidence').isVisible());await np.goto(base+'publications.html');assert.equal(await np.locator('.publication-project:not(#whispers-of-aotearoa):visible').count(),json('data/publication-projects.json').length);await np.locator('.publication-index a[href="#letters-from-the-veldt"]').click();assert.equal(await np.evaluate(()=>location.hash),'#letters-from-the-veldt');await np.goto(base+'learning.html');await np.locator('.learning-jump a[href="#classroom"]').click();assert.equal(await np.evaluate(()=>location.hash),'#classroom');assert.equal(await np.locator('#classroom .learning-card:visible').count(),json('data/teaching-resources.json').packs.length);await np.goto(base+record);await np.locator('.share-tools summary').click();assert.ok(await np.locator('[data-permanent-link]').isVisible());assert.equal(await np.locator('[data-copy-link]').isVisible(),false);assert.ok(await np.locator('.share-actions a[href^="mailto:"]').isVisible());await nojs.close();
   console.log('PASS: Chromium search, keyboard skip link, citation copying, navigation, no-JS fallback and responsive widths 320/768/1440. All '+pages.length+' public pages checked at 320px.');
   const audit=await browser.newContext({bypassCSP:true,viewport:{width:1280,height:900}}),ap=await audit.newPage(),blockers=[];
   for(const p of pages){

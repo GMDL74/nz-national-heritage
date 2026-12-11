@@ -1,0 +1,100 @@
+{
+  "format": "nznheritage-reading-room-v1",
+  "dataset_version": "1.15.0",
+  "title": "Science, service and the Antarctic record",
+  "canonical_url": "https://gmdl74.github.io/nz-national-heritage/guides/antarctic-science.html",
+  "records": [
+    {
+      "attribution": "Original factual summary; cited publication and author credits retained.",
+      "collection": "antarctic",
+      "date": "1961",
+      "date_type": "original publication year",
+      "id": "PR001-ANT-001",
+      "metadata": {},
+      "record_type": "document-summary",
+      "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images.",
+      "sources": [
+        {
+          "locator": "Authors, affiliations, abstract and bibliographic information (lines 445–518)",
+          "source_id": "PR001-ANT-S001",
+          "title": "Movement of the Ross Ice Shelf Near Scott Base",
+          "url": "https://www.cambridge.org/core/journals/journal-of-glaciology/article/movement-of-the-ross-ice-shelf-near-scott-base/8D495F8CBF459582040371156FE1775C"
+        }
+      ],
+      "status": "Reviewed factual summary",
+      "summary": "W. J. P. Macdonald and T. Hatherton, both affiliated with New Zealand’s Department of Scientific and Industrial Research, reported measurements made near Scott Base between March 1957 and October 1958. Their study appeared in the Journal of Glaciology in 1961, volume 3, issue 29, pages 859–866.",
+      "title": "Movement of the Ross Ice Shelf Near Scott Base",
+      "verification_scope": "Publisher HTML authors, affiliations, abstract and bibliographic details inspected; original print pages not inspected. No article text, figure or PDF reproduced.",
+      "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/7e60e06132f8195aa64fd003.html"
+    },
+    {
+      "attribution": "Original factual summary; cited publication and author credits retained.",
+      "collection": "antarctic",
+      "date": "1960",
+      "date_type": "original publication year",
+      "id": "PR001-ANT-002",
+      "metadata": {},
+      "record_type": "document-summary",
+      "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images.",
+      "sources": [
+        {
+          "locator": "Publisher authors and affiliations (lines 1–48), summary (lines 73–74); volume 3, issue 3, pages 289–306",
+          "source_id": "ANT-S025",
+          "title": "Thickness of the Earth's Crust in Antarctica and the Surrounding Oceans",
+          "url": "https://academic.oup.com/gji/article/3/3/289/720639"
+        }
+      ],
+      "status": "Reviewed factual summary",
+      "summary": "A 1960 Geophysical Journal International article credits F. F. Evison, C. E. Ingham, R. H. Orr and J. H. Le Fort, all affiliated with New Zealand’s Department of Scientific and Industrial Research. Its summary describes research using earthquake observations recorded at Hallett Station, Scott Base and Mirny.",
+      "title": "Thickness of the Earth's Crust in Antarctica and the Surrounding Oceans",
+      "verification_scope": "Publisher metadata and abstract inspected; full PDF not examined. Original factual description only, no verbatim abstract or article material.",
+      "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/523e664a2ed043ef93c07f69.html"
+    },
+    {
+      "attribution": "US Department of State, Office of the Historian; original factual summary.",
+      "collection": "antarctic",
+      "date": "1960-04-27",
+      "date_type": "report date",
+      "id": "PR001-ANT-003",
+      "metadata": {},
+      "record_type": "document-summary",
+      "reuse_notice": "Original factual summary and links only; no source text, scans, logos or images.",
+      "sources": [
+        {
+          "locator": "FRUS 1958–1960, volume II, document 326, paragraph 13 (line 61)",
+          "source_id": "ANT-S033",
+          "title": "Operations Coordinating Board report on Antarctica, 27 April 1960",
+          "url": "https://history.state.gov/historicaldocuments/frus1958-60v02/d326"
+        }
+      ],
+      "status": "Reviewed factual summary",
+      "summary": "A United States Operations Coordinating Board report dated 27 April 1960 records that New Zealand supplied the scientific leader at Hallett Station for that year under the joint scientific programme. The passage does not identify the individual.",
+      "title": "New Zealand scientific leadership at Hallett Station, 1960",
+      "verification_scope": "Published FRUS transcription, paragraph 13 inspected; original manuscript not inspected. The cited passage does not identify the leader. FRUS publisher identifies its information as public domain.",
+      "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/4b25d60b5d4b690acb390ddd.html"
+    },
+    {
+      "attribution": "Journal of Glaciology / International Glaciological Society; Cambridge Core",
+      "collection": "antarctic",
+      "date": "1963",
+      "date_type": "original publication year",
+      "id": "PR013-ANT-010",
+      "metadata": {},
+      "record_type": "document-summary",
+      "reuse_notice": "Original factual summary and citation links only. No original text, images, scans or third-party assets reproduced.",
+      "sources": [
+        {
+          "locator": "Journal information and acknowledgements, lines 487–494 and 665–667",
+          "source_id": "ANT-S042",
+          "title": "Glaciological Observations on the Ross Ice Shelf Near Scott Base, Antarctica",
+          "url": "https://www.cambridge.org/core/journals/journal-of-glaciology/article/glaciological-observations-on-the-ross-ice-shelf-near-scott-base-antarctica/DAA1ED7BD63392A3EA2028792B3EAEC4"
+        }
+      ],
+      "status": "Reviewed factual summary",
+      "summary": "A. W. Stuart and C. Bull published their ice-shelf research in 1963. The acknowledgements identify F. G. Van der Hoeven as a contributor to fieldwork.",
+      "title": "Ross Ice Shelf field research, 1959",
+      "verification_scope": "Exact owner-approved wording; source facts rechecked in PR022. No reproduced primary materials.",
+      "canonical_url": "https://gmdl74.github.io/nz-national-heritage/records/2e321b2b8ed89a032210dcb0.html"
+    }
+  ]
+}

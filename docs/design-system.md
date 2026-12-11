@@ -1,5 +1,13 @@
 # Heritage editorial design system
 
+## Evidence reading-room component — 11 December 2026
+
+The Antarctic science reading room derives four complete summaries from the current approved public projection. `tools/evidence-reader.cjs` owns its content arrangement and dependency manifest; `assets/evidence-reader.css` owns its responsive layout. It uses the existing forest/ivory/gold roles, system fonts, a restrained title, breadcrumb, contents rail and approximately 74-character reading measure. Sources, inspection limits and rights remain visible beside the relevant summary; no new historical image is introduced. The rail stacks before the chapters on narrow screens. Print retains citations, scope, rights and source URLs. Native anchors and all historical content work without JavaScript.
+
+Observed reference pattern: Auckland Museum's Online Cenotaph separates name/service-number search from keyword/place search and places interpretive stories alongside discovery. This informs task clarity only; no branding or protected layout is copied. Reference inspected 11 December 2026: https://www.aucklandmuseum.com/war-memorial/online-cenotaph . The existing heritage design remains independent.
+
+Automated acceptance covers exact source text, withdrawal dependencies, download parity, print visibility, no-JavaScript access, eight viewport widths and forced-colours visibility. Screenshot inspection is AI-assisted, not independent human or physical-device review. Full-site design acceptance remains tracked separately.
+
 Forest green, warm parchment, ivory and restrained antique gold. Native serif headings and legible body text; no remote fonts or third-party runtime. The record template presents reviewed summary, source locators, verification limits, attribution, citation, stable identifier, date meaning and clearly labelled collection neighbours. Schema.org CreativeWork microdata describes the summary itself; historical record dates are not web publication dates. Maintain semantic headings, visible links, keyboard access and printable records. Historical imagery requires item-specific clearance.
 
 ## Prestige editorial update — 6 December 2026

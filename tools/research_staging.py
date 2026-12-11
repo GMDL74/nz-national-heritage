@@ -3,6 +3,7 @@ Run outside the public checkout; use a separate private SQLite staging database.
 """
 import argparse, datetime as dt, hashlib, json, pathlib, re, sqlite3, unicodedata
 from collections import defaultdict
+from contextlib import closing
 from urllib.parse import urlsplit
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
@@ -100,7 +101,9 @@ def main():
     import os
     os.umask(0o077)
     if dbpath.exists() and dbpath.stat().st_mode & 0o077:raise ValueError("existing staging database permissions must be private")
-    with open_staging(dbpath) as db:
+    # A Connection context commits/rolls back; it does not close the handle.
+    # Close on every path so the private file can be archived or removed safely.
+    with closing(open_staging(dbpath)) as db:
         ingest(db,json.loads(inp.read_text(encoding="utf-8")))
         rows=[json.loads(r[0]) for r in db.execute("SELECT payload FROM staging_evidence ORDER BY id")]
         counts,leads=analyse(rows)

@@ -46,6 +46,13 @@ def files():
         with (ROOT/('data/'+stem+'.csv')).open(encoding='utf-8',newline='') as f:
             validate_educational_guide(guide,f,version)
         names.update(['data/'+stem+'.json','data/'+stem+'.csv'])
+    # A reading room is a derivative of these exact current public payloads.
+    reader_ids=['PR001-ANT-001','PR001-ANT-002','PR001-ANT-003','PR013-ANT-010']
+    public_rows={r['id']:r for r in read('data/records.json')}
+    scopes=read('data/verification-scope.json'); paths=read('data/record-paths.json')
+    reader=read('data/antarctic-reading-room-v1.json')
+    require(reader=={'format':'nznheritage-reading-room-v1','dataset_version':release['dataset_version'],'title':'Science, service and the Antarctic record','canonical_url':base+'guides/antarctic-science.html','records':[{**public_rows[i],'verification_scope':scopes[i],'canonical_url':base+'records/'+paths[i]+'.html'} for i in reader_ids]},'Stale reading-room evidence')
+    names.update(['assets/evidence-reader.css','data/antarctic-reading-room-v1.json','data/content-derivations-v1.json'])
     # Military discovery programme definitions only; separate from reviewed records.
     programme_stem='data/military-discovery-programmes'
     programme_data=read(programme_stem+'.json')

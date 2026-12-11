@@ -88,7 +88,7 @@ const publicRows=json('data/records.json'),publicPaths=json('data/record-paths.j
 for(const col of json('data/collections.json')){const p='collections/'+col.id+'.html';outputs[p]=collectionPage(read(p),col.id,publicRows,publicPaths);}
 outputs['datasets.html']=datasetPage(read('datasets.html'),json('data/records.json'),json('data/release.json'));
 const staticPages=[...fs.readdirSync(root).filter(p=>p.endsWith('.html')&&!/^google[a-f0-9]+\.html$/i.test(p)),...fs.readdirSync(path.join(root,'guides')).filter(p=>p.endsWith('.html')).map(p=>'guides/'+p)];
-outputs['sitemap.xml']=makeSitemap([...staticPages,'visual-archive.html','education/index.html','collections/forgotten-gallantry.html'],json('data/collections.json'),json('data/records.json'),json('data/record-paths.json'),json('data/release.json'));
+outputs['sitemap.xml']=makeSitemap([...staticPages,'visual-archive.html','education/index.html','collections/forgotten-gallantry.html','guides/antarctic-science.html'],json('data/collections.json'),json('data/records.json'),json('data/record-paths.json'),json('data/release.json'));
 outputs['exhibitions.html']=exhibitPage(publicRows,json('data/collections.json'),publicPaths,json('data/release.json'));
 const media=validateMedia(json('data/media.json'),publicRows,root);
 for(const r of publicRows){const p='records/'+publicPaths[r.id]+'.html',content=renderMedia(media,r.id);if(content)outputs[p]=outputs[p].replace('</div></article>',()=>content+'</div></article>');}
@@ -138,6 +138,19 @@ const {publicationLibrary}=require('./publications.cjs');
 outputs['publications.html']=publicationLibrary(read('publications.html'),json('data/publication-projects.json'),publicRows,publicPaths,json('data/collections.json'),visuals,variants,json('data/lv01-source-guide-v1.json'));
 const {researchDownloads}=require('./research-downloads.cjs');
 Object.assign(outputs,researchDownloads(publicRows,json('data/verification-scope.json'),publicPaths,json('data/release.json')));
+const {evidenceReader}=require('./evidence-reader.cjs');
+Object.assign(outputs,evidenceReader(publicRows,json('data/verification-scope.json'),publicPaths,json('data/release.json'),read('guides/oral-history-care.html')));
+{
+ const feature='<section class="notice" id="antarctic-science-reader"><h2>Science, service and the Antarctic record</h2><p>Read four historical summaries about ice-shelf measurements, earthquake observations, scientific credit and an unnamed leadership role, with exact references and inspection limits.</p><p><a href="../guides/antarctic-science.html">Enter the free Antarctic research reading room</a></p></section>';
+ const p='collections/antarctic.html',marker='<!-- BEGIN GENERATED COLLECTION RECORDS -->';
+ outputs[p]=outputs[p].replace(feature,'').replace(marker,()=>feature+marker);
+ const anchor='<h2 id="exhibit-antarctic">';
+ const link='<p><a href="guides/antarctic-science.html">Read Science, service and the Antarctic record</a> — four source-linked readings and a research investigation.</p>';
+ const section=outputs['exhibitions.html'].indexOf(anchor);
+ if(section<0)throw Error('Missing Antarctic exhibition');
+ const end=outputs['exhibitions.html'].indexOf('</h2>',section)+5;
+ outputs['exhibitions.html']=outputs['exhibitions.html'].slice(0,end)+link+outputs['exhibitions.html'].slice(end);
+}
 function addIcon(p,h){if(/<link\b[^>]*\brel=["']icon["']/i.test(h))return h;if(!h.includes("</head>"))throw Error("No HTML head: "+p);const prefix=p==="404.html"?"/nz-national-heritage/":p.includes("/")?"../":"";return h.replace("</head>",`<link rel="icon" type="image/svg+xml" href="${prefix}assets/heritage-icon.svg"></head>`);}
 for(const p of new Set([...staticPages,...Object.keys(outputs).filter(p=>p.endsWith('.html'))])) outputs[p]=addIcon(p,outputs[p]??read(p));
 const {browsePresentation}=require('./browse.cjs');
