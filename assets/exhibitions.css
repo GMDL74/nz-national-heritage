@@ -38,3 +38,13 @@
 @media(max-width:760px){.room-intro.room-illustrated{grid-template-columns:1fr}.room-photo img{max-height:320px}.room-index{gap:.7rem}}
 @media(max-width:560px){.room-index,.room-records{grid-template-columns:1fr}.room-intro{padding:1.15rem}.room-copy h2{font-size:2rem}.room-actions{align-items:flex-start;flex-direction:column}.room-photo figcaption{padding:.8rem}.reading-room{margin-bottom:2.5rem}}
 @media print{.room-directory,.room-return,.room-actions{display:none!important}.room-intro{background:white!important;color:black!important;border-color:#999}.room-copy h2,.room-copy .eyebrow,.room-copy .lead{color:black!important}.room-photo{break-inside:avoid}.room-more:not([open])>.room-records{display:block!important;content-visibility:visible!important}.room-records{display:block}.room-records article{break-inside:avoid}}
+
+/* Native disclosure for long featured readings; all evidence remains in the document. */
+.story-evidence{margin:1rem 0;background:var(--white);border:1px solid var(--line)}
+.story-evidence>summary{cursor:pointer;min-height:48px;padding:1rem 1.2rem;font-weight:650;color:var(--link)}
+.story-evidence>summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.story-evidence[open]>summary{border-bottom:1px solid var(--line)}
+.story-evidence>ol{padding:1rem 1rem 1rem 2.5rem;margin:0}
+.story-evidence>ol>li{margin-bottom:1.5rem;overflow-wrap:anywhere}
+.story-evidence>ol>li:last-child{margin-bottom:0}
+@media print{.story-evidence{border:0;background:white!important}.story-evidence>summary{display:none!important}.story-evidence:not([open])>ol{display:block!important;content-visibility:visible!important}.story-evidence::details-content{content-visibility:visible!important;display:block!important}.story-evidence>ol{padding:0 0 0 1.5rem}.story-evidence>ol>li{break-inside:auto}}

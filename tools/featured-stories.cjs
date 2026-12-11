@@ -155,7 +155,7 @@ function featuredStories(h,rows,paths,scope){
    }).join('');
    return '<li><p><strong><a href="records/'+e(paths[id])+'.html">'+e(r.title)+'</a></strong> — '+e(caption)+'</p><p class="record-date">'+e(r.date_type)+' · '+e(r.date)+'</p><p>'+e(r.summary)+'</p><p><strong>Verification limits:</strong> '+e(scope[id])+'</p><p><strong>Sources and attribution</strong></p><ul class="source-list">'+sources+'</ul><p>'+e(r.attribution)+'</p><p>'+e(r.reuse_notice)+'</p><p><a href="records/'+e(paths[id])+'.html#record-cite">Cite this record</a></p></li>';
   }).join('');
-  return '<section class="exhibit-section" aria-labelledby="story-'+e(s.id)+'"><div class="room-intro"><div class="room-copy"><p class="eyebrow">Featured story · '+s.records.length+' linked records</p><h2 id="story-'+e(s.id)+'">'+e(s.title)+'</h2><p class="lead">'+e(s.intro)+'</p></div></div><ol>'+entries+'</ol><div class="notice"><h3>Read with care</h3><p>'+e(s.reflection)+'</p></div><p><a href="'+e(s.next)+'">'+e(s.nextLabel)+'</a> · <a href="#featured-stories">Back to featured stories</a></p></section>';
+  return '<section class="exhibit-section" aria-labelledby="story-'+e(s.id)+'"><div class="room-intro"><div class="room-copy"><p class="eyebrow">Featured story · '+s.records.length+' linked records</p><h2 id="story-'+e(s.id)+'">'+e(s.title)+'</h2><p class="lead">'+e(s.intro)+'</p></div></div><details class="story-evidence"><summary>Read '+s.records.length+' linked records and source notes</summary><ol>'+entries+'</ol></details><div class="notice"><h3>Read with care</h3><p>'+e(s.reflection)+'</p></div><p><a href="'+e(s.next)+'">'+e(s.nextLabel)+'</a> · <a href="#featured-stories">Back to featured stories</a></p></section>';
  }).join('');
  return h.replace(marker,()=>section+marker);
 }

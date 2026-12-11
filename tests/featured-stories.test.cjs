@@ -32,3 +32,10 @@ test('missing clearance scope and unsafe source URLs stop story generation',()=>
  const bad=rows.map(r=>r.id==='PR035-ANT-001'?{...r,sources:[{...r.sources[0],url:'javascript:alert(1)'}]}:r);
  assert.throws(()=>featuredStories(marker,bad,paths,scopes),/Invalid public source/);
 });
+
+test('all featured stories retain native disclosure and all evidence in static HTML',()=>{
+ const h=read('exhibitions.html');
+ const sections=[...h.matchAll(/<details class="story-evidence"><summary>Read (\d+) linked records and source notes<\/summary><ol>([\s\S]*?)<\/ol><\/details>/g)];
+ assert.equal(sections.length,6);assert.equal(sections.reduce((n,m)=>n+Number(m[1]),0),19);
+ for(const m of sections){assert.equal((m[2].match(/#record-cite/g)||[]).length,Number(m[1]));assert.equal((m[2].match(/Verification limits:/g)||[]).length,Number(m[1]));}
+});
