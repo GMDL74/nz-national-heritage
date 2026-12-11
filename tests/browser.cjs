@@ -188,7 +188,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   assert.equal(await page.locator('#date-meaning').inputValue(),first.date_type);
   assert.equal(await page.locator('#source-id').inputValue(),first.sources[0].source_id);
   const facetMatches=rows.filter(r=>r.collection===first.collection&&r.date_type===first.date_type&&r.sources.some(s=>s.source_id===first.sources[0].source_id));
-  assert.equal(await page.locator('#results article').count(),Math.min(25,facetMatches.length));
+  assert.equal(await page.locator('#results article').count(),Math.min(10,facetMatches.length));
   await page.locator('#date-meaning').selectOption('');await page.locator('#source-id').selectOption('');
   const decadeValue=String(Math.floor(Number(first.date.slice(0,4))/10)*10);
   await page.locator('#decade').selectOption(decadeValue);
@@ -208,7 +208,7 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
    assert.equal(await page.locator('#locality').inputValue(),localityRecord.metadata.locality);
    assert.equal(await page.locator('#sort').inputValue(),'date-desc');
    const matching=rows.filter(r=>r.metadata.locality===localityRecord.metadata.locality);
-   assert.equal(await page.locator('#results article').count(),Math.min(25,matching.length));
+   assert.equal(await page.locator('#results article').count(),Math.min(10,matching.length));
    assert.equal(new URL(page.url()).searchParams.get('locality'),localityRecord.metadata.locality);
    const dates=await page.locator('#results .search-record-date').allTextContents();
    assert.deepEqual(dates.map(x=>x.split(' · ')[0]),dates.map(x=>x.split(' · ')[0]).sort((a,b)=>b.localeCompare(a)));
@@ -221,14 +221,31 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   assert.equal(await page.locator('#collection').inputValue(),'gallantry');
   assert.equal(await page.locator('#type').inputValue(),'award-profile');
   const expectedAwards=rows.filter(r=>r.collection==='gallantry'&&r.record_type==='award-profile');
-  assert.equal(await page.locator('#results article').count(),Math.min(25,expectedAwards.length));
-  for(let displayed=25;displayed<expectedAwards.length;displayed+=25){assert.ok(await page.locator('#more').isVisible());await page.locator('#more').click();assert.equal(await page.locator('#results article').count(),Math.min(displayed+25,expectedAwards.length));}
+  assert.equal(await page.locator('#results article').count(),Math.min(10,expectedAwards.length));
+  for(let displayed=10;displayed<expectedAwards.length;displayed+=10){assert.ok(await page.locator('#more').isVisible());await page.locator('#more').click();assert.equal(await page.locator('#results article').count(),Math.min(displayed+10,expectedAwards.length));}
   assert.equal(await page.locator('#more').isVisible(),false);
   const awardLinks=await page.locator('#results article a').evaluateAll(links=>links.map(a=>new URL(a.href).pathname.split('/').pop()));
   assert.equal(new Set(awardLinks).size,expectedAwards.length);
   await page.locator('#clear').click();
   await page.waitForFunction(()=>document.querySelector('#results').getAttribute('aria-busy')==='false');
-  assert.equal(await page.locator('#results article').count(),Math.min(25,rows.length));
+  assert.equal(await page.locator('#results article').count(),Math.min(10,rows.length));
+  // Responsive paging changes presentation only: retain ordered results and a
+  // consistent page size even when the viewport is rotated/resized.
+  const mobileFirst=await page.locator('#results article h3 a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+  await page.setViewportSize({width:1440,height:900});
+  await page.locator('#more').click();
+  const mobileNext=await page.locator('#results article h3 a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+  assert.equal(mobileNext.length,Math.min(20,rows.length));
+  assert.deepEqual(mobileNext.slice(0,mobileFirst.length),mobileFirst);
+  assert.equal(new Set(mobileNext).size,mobileNext.length);
+  await page.goto(base+'search.html');
+  await page.waitForFunction(()=>document.querySelectorAll('#results article').length===25);
+  const desktopFirst=await page.locator('#results article h3 a').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+  assert.equal(desktopFirst.length,Math.min(25,rows.length));
+  assert.deepEqual(desktopFirst.slice(0,mobileNext.length),mobileNext);
+  await page.setViewportSize({width:320,height:900});
+  console.log('PASS: mobile ten-result paging, desktop 25-result paging, stable ranking and resize continuity.');
+
   await page.setViewportSize({width:320,height:800});await page.goto(base+'visual-archive.html');assert.equal(await page.locator('.editorial-gallery img').count(),json('data/responsive-visuals.json').length);for(const im of await page.locator('.editorial-gallery img').all()){await im.scrollIntoViewIfNeeded();await im.evaluate(el=>el.decode());assert.ok(await im.evaluate(el=>el.naturalWidth>0&&el.naturalHeight>0&&el.currentSrc.endsWith('.webp')));}await page.setViewportSize({width:1440,height:900});await page.reload();for(const im of await page.locator('.editorial-gallery img').all()){await im.scrollIntoViewIfNeeded();await im.evaluate(el=>el.decode());assert.ok(await im.evaluate(el=>el.currentSrc.endsWith('.jpg')&&el.naturalWidth===Number(el.getAttribute('width'))&&el.naturalHeight===Number(el.getAttribute('height'))));}await page.setViewportSize({width:320,height:800});await page.goto(base+'index.html');assert.equal(await page.locator('.editorial-hero img').count(),1);assert.equal(await page.locator('.editorial-card img').count(),4);assert.equal(await page.locator('.archive-metrics .metric').count(),2);assert.equal(await page.locator('.home-footer .footer-group').count(),3);assert.equal(await page.locator('.editorial-hero img').getAttribute('src')===await page.locator('.editorial-card img').nth(2).getAttribute('src'),false,'distinct hero and Lost Voices images');await page.goto(base+'collections/lifesaving.html');assert.equal(await page.locator('.editorial-banner img').count(),1);await page.goto(base+'collections/oral-history.html');assert.equal(await page.locator('.source-feature').count(),2);await page.goto(base+'collections/record-restoration.html');assert.equal(await page.locator('.source-feature').count(),1);await page.goto(base+'visual-archive.html');assert.equal(await page.locator('.visual-index li').count(),json('data/responsive-visuals.json').length);assert.equal(await page.locator('.inspect-image').count(),json('data/responsive-visuals.json').length);await page.locator('.inspect-image').first().click();assert.ok(await page.locator('#archive-viewer').isVisible());await page.locator('.viewer-image').evaluate(el=>el.decode());assert.ok(await page.locator('.viewer-caption a').count()>0);await page.locator('.viewer-tools button').nth(2).click();assert.equal(await page.locator('.viewer-tools button').nth(2).getAttribute('aria-pressed'),'true');await page.locator('.viewer-tools button').nth(1).click();assert.equal(await page.locator('.viewer-status').innerText(),'Image 2 of '+json('data/responsive-visuals.json').length);assert.equal(await page.locator('.viewer-tools button').nth(2).getAttribute('aria-pressed'),'false');await page.keyboard.press('Escape');assert.equal(await page.locator('#archive-viewer').isVisible(),false);assert.ok(await page.locator('.inspect-image').first().evaluate(el=>document.activeElement===el));await page.locator('.visual-index a[href="#visual-mount-lifesaving-2008"]').click();assert.equal(await page.evaluate(()=>location.hash),'#visual-mount-lifesaving-2008');assert.ok(await page.locator('#visual-mount-lifesaving-2008').isVisible());await page.goto(base+'maps.html');assert.equal(await page.locator('.photo-grid img').count(),2);for(const im of await page.locator('.photo-grid img').all()){await im.scrollIntoViewIfNeeded();await im.evaluate(el=>el.decode());assert.ok(await im.evaluate(el=>el.naturalWidth===Number(el.getAttribute('width'))&&el.naturalHeight===Number(el.getAttribute('height'))));}assert.equal(await page.locator('.polar-grid a').count(),2);await page.locator('.polar-grid a').first().click();assert.equal(await page.evaluate(()=>location.hash),'#place-scott-base');assert.ok(await page.locator('#place-scott-base').isVisible());await page.locator('#place-query').fill('Campbell Island');assert.equal(await page.locator('[data-filter-list] article:visible').count(),1);await page.locator('#place-query').fill('Scott Base');assert.ok(await page.locator('#place-scott-base').isVisible());assert.ok(await page.locator('#place-ross-ice-shelf').isVisible());
   await page.goto(base+'relationships.html');await page.locator('#connection-kind').selectOption('shared-source');assert.ok(await page.locator('[data-evidence-group="shared-source"]:visible').count()>0);assert.equal(await page.locator('[data-evidence-group="shared-place-mention"]:visible').count(),0);
 
