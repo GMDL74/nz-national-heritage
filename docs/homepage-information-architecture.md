@@ -1,0 +1,5 @@
+# Homepage information architecture
+
+Retain direct search, the attributed historical photograph, existing discovery pathways, featured records and collection cards. Six audience routes, eight direct reading-room links and a source-count section organise public research, learning, specialist programmes, publications and accountability into distinct journeys. Counts derive from the actual public projections, gateway anchors, manifests, image registers, teaching packs and reader editions. Keep source IDs, URLs, locator links, external resources, finding-aid rows and historical summaries separate. No additive people total, invented impact or claim of independent evidence. The dataset version identifies the reviewed projection; separate projections retain their own versions.
+
+Private prompts, master database, unpublished research, receipts, honours evidence and recovery packages remain private. Use stable public links instead of physically rearranging archival files. Acceptance: exact generated output, counts and destination anchors, all existing browser and performance gates; manual visual and accessibility review remains separate.

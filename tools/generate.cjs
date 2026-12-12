@@ -37,7 +37,7 @@ function generate(rows,cols,scope,paths,release,pages){
  let h=pages["coverage.html"];h=rep(h,/<p>\d+ records across \d+ of \d+ developing collections\.[\s\S]*?<\/p>/,`<p>${total} records across ${cols.filter(c=>counts.get(c.id)>0).length} of ${cols.length} developing collections. Zero means no reviewed public records in this release, not an absence of historical evidence.</p>`);h=rep(h,/<ul class="coverage-list">[\s\S]*?<\/ul>/,`<ul class="coverage-list">${cols.map(c=>`<li><a href="collections/${c.id}.html">${e(c.title)}</a><span>${counts.get(c.id)} records</span></li>`).join("")}</ul>`);out["coverage.html"]=h;
  h=pages["timelines.html"];h=rep(h,/<ol class="timeline-list">[\s\S]*?<\/ol>/,`<ol class="timeline-list">${rows.slice().sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id)).map(r=>`<li><span class="record-date">${e(r.date)}</span><span class="record-date">${e(r.date_type)}</span><h3><a href="${link(r)}">${e(r.title)}</a></h3><p>${e(names.get(r.collection))}</p></li>`).join("")}</ol>`);out["timelines.html"]=h;
  h=pages["search.html"];h=rep(h,/<p id="count" role="status">[\s\S]*?<\/p>/,`<p id="count" role="status">${total} reviewed records</p>`);h=rep(h,/<details class="search-fallback">[\s\S]*?<\/details>/,`<details class="search-fallback"><summary>Browse all reviewed records without interactive search</summary><ul>${list(rows)}</ul></details>`);out["search.html"]=h;
- h=pages["index.html"];h=rep(h,/<p class="big">\d+<\/p><p>Reviewed public records<\/p>/,`<p class="big">${total}</p><p>Reviewed public records</p>`);h=rep(h,/<p class="big">\d+<\/p><p>Research initiatives in development<\/p>/,`<p class="big">${cols.length}</p><p>Research initiatives in development</p>`);h=rep(h,/All \d+ collections/,`All ${cols.length} collections`);h=rep(h,/<div class="feature-grid"><article class="collection">[\s\S]*?<\/div>/,`<div class="feature-grid">${["gallantry","antarctic","lost-voices","service-memory"].map(id=>cols.find(c=>c.id===id)).filter(Boolean).map(c=>`<article class="collection"><p class="eyebrow">${counts.get(c.id)?counts.get(c.id)+" reviewed records":"Research in development"}</p><h3><a href="collections/${c.id}.html">${e(c.title)}</a></h3><p>${e(c.scope)}</p></article>`).join("")}</div>`);h=rep(h,/<div class="feature-grid"><article class="feature-record">[\s\S]*?<\/div>/,`<div class="feature-grid">${cols.filter(c=>counts.get(c.id)).map(c=>groups.get(c.id)[0]).slice(0,4).map(r=>`<article class="feature-record"><p class="eyebrow">${e(names.get(r.collection))}</p><h3><a href="${link(r)}">${e(r.title)}</a></h3><p class="record-date">${e(r.date_type)} · ${e(r.date)}</p><p>${e(r.summary)}</p><p class="status">${e(r.status)}</p></article>`).join("")}</div>`);out["index.html"]=h;
+ h=pages["index.html"];h=rep(h,/<p class="big">\d+<\/p><p>Reviewed public records<\/p>/,`<p class="big">${total}</p><p>Reviewed public records</p>`);h=rep(h,/<p class="big">\d+<\/p><p>(?:Research initiatives in development|Heritage collection areas)<\/p>/,`<p class="big">${cols.length}</p><p>Heritage collection areas</p>`);h=rep(h,/All \d+ collections/,`All ${cols.length} collections`);h=rep(h,/<div class="feature-grid"><article class="collection">[\s\S]*?<\/div>/,`<div class="feature-grid">${["gallantry","antarctic","lost-voices","service-memory"].map(id=>cols.find(c=>c.id===id)).filter(Boolean).map(c=>`<article class="collection"><p class="eyebrow">${counts.get(c.id)?counts.get(c.id)+" reviewed records":"Research in development"}</p><h3><a href="collections/${c.id}.html">${e(c.title)}</a></h3><p>${e(c.scope)}</p></article>`).join("")}</div>`);h=rep(h,/<div class="feature-grid"><article class="feature-record">[\s\S]*?<\/div>/,`<div class="feature-grid">${cols.filter(c=>counts.get(c.id)).map(c=>groups.get(c.id)[0]).slice(0,4).map(r=>`<article class="feature-record"><p class="eyebrow">${e(names.get(r.collection))}</p><h3><a href="${link(r)}">${e(r.title)}</a></h3><p class="record-date">${e(r.date_type)} · ${e(r.date)}</p><p>${e(r.summary)}</p><p class="status">${e(r.status)}</p></article>`).join("")}</div>`);out["index.html"]=h;
  h=pages["collections.html"];h=rep(h,/<div class="grid">[\s\S]*?<\/div>/,`<div class="grid">${cols.map(c=>`<article class="collection"><p class="eyebrow">${counts.get(c.id)?counts.get(c.id)+" reviewed records":"Research in development"}</p><h2><a href="collections/${c.id}.html">${e(c.title)}</a></h2><p>${e(c.scope)}</p><span class="status">In development</span></article>`).join("")}</div>`);out["collections.html"]=h;
  out["data/public-coverage.json"]=j({dataset_version:version,total,collections:cols.map(c=>({id:c.id,count:counts.get(c.id)}))});return out;
 }
@@ -211,6 +211,24 @@ for (const [p,anchor,block,position] of [
  if(!outputs[p].includes(jump)||!outputs[p].includes(cite))throw Error('Missing Upham profile anchors');
  outputs[p]=outputs[p].replace(jump,()=>'<li><a href="#upham-research">Extended Upham research</a></li>'+jump).replace(cite,()=>supplementary+cite);
 }
+const {homepage,coverage:homeCoverage}=require('./homepage.cjs');
+outputs['index.html']=homepage(outputs['index.html'],homeCoverage({
+ rows:json('data/records.json'),
+ cols:json('data/collections.json'),
+ sources:JSON.parse(outputs['data/source-catalogue.json']),
+ release:json('data/release.json'),
+ programmes:json('data/military-discovery-programmes.json'),
+ nominal:json('data/nominal-personnel-v1/manifest.json'),
+ ww1:json('data/ww1-name-index-v1.json'),
+ rnzaf:json('data/rnzaf-name-index-v1.json'),
+ pow:json('data/pow-name-index-v1.json'),
+ german:json('data/german-pow-name-index-v1.json'),
+ teaching:JSON.parse(outputs['data/teaching-resources.json']??read('data/teaching-resources.json')),
+ longTan:json('data/long-tan-source-catalogue-v0.3.json'),
+ visuals:json('data/editorial-visuals.json'),
+ gallery:json('data/photograph-gallery.json'),
+ gateway:outputs['research-directory.html']??read('research-directory.html'),readerCount:require('./research-downloads.cjs').editions.length
+}));
 const check=process.argv.includes('--check');const expected=new Set(Object.keys(outputs));
 for(const dir of ['records','data/search']) for(const file of fs.readdirSync(path.join(root,dir))) if((dir==='records'?file.endsWith('.html'):file.endsWith('.json'))&&!expected.has(dir+'/'+file)) throw Error('Stale generated file; review withdrawal/redirect before removing: '+dir+'/'+file);
 for(const [p,v] of Object.entries(outputs)){const target=path.join(root,p);if(check){if(!fs.existsSync(target)||read(p)!==v)throw Error('Generated output differs: '+p);}else {fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,v);}}
