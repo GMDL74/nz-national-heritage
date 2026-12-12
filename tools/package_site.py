@@ -483,6 +483,16 @@ def files():
     require(len(followup['sources'])==8 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid fourteenth pass sources')
     require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing fourteenth pass scope')
     names.add(followup_path)
+    # Long Tan fifteenth verification ledger: Honnor career and remembrance.
+    followup_path='data/long-tan-verification-pass-v0.20.json'
+    followup=read(followup_path)
+    require(followup['version']=='0.20' and followup['research_credit']=='Gary Mitchell' and len(followup['records'])==4 and {r['claim_id'] for r in followup['records']}=={'CL309','CL184','CL310','CL311'},'Unexpected fifteenth Long Tan ledger')
+    require(len(followup['sources'])==8 and all(r['url'].startswith('https://') for r in followup['sources']),'Invalid fifteenth pass sources')
+    require(all(r['remaining'] and r['sources'] and set(r['sources'])<={s['id'] for s in followup['sources']} for r in followup['records']),'Missing fifteenth pass scope')
+    require(followup['personnel_addendum']['limit'] and set(followup['personnel_addendum']['sources'])<={s['id'] for s in followup['sources']},'Invalid personnel addendum')
+    require(len({s['id'] for s in followup['sources']})==8 and len({r['claim_id'] for r in followup['records']})==4,'Duplicate fifteenth pass identifiers')
+    require(set(followup['personnel_addendum'])=={'name','evidence','sources','limit'} and followup['personnel_addendum']['name']=='Harry Bowen Honnor' and followup['personnel_addendum']['evidence'] and len(set(followup['personnel_addendum']['sources']))==4,'Unexpected fifteenth pass personnel scope')
+    names.add(followup_path)
     # Separately licensed external VC finding aid, not part of reviewed dataset.
     vc_path='data/international-vc-finding-aid-v1.csv'
     with (ROOT/vc_path).open(encoding='utf-8',newline='') as f:
