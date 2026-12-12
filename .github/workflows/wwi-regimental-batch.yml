@@ -1,0 +1,55 @@
+name: WWI regimental histories acquisition
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [.github/workflows/wwi-regimental-batch.yml]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire openly offered ebook files
+        run: python3 tools/acquire_wwi_regimental_batch.py --output "$RUNNER_TEMP/wwi-regimental-batch"
+      - name: Encrypt private archive
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIDNTCCAh2gAwIBAgIUH81RaAvcjeTwKcIrtW733jlOCH4wDQYJKoZIhvcNAQEL
+          BQAwKjEoMCYGA1UEAwwfTlogaGlzdG9yaWNhbCByZXNlYXJjaCB0cmFuc2ZlcjAe
+          Fw0yNjEyMTIwNzEzNDZaFw0yNjEyMTkwNzEzNDZaMCoxKDAmBgNVBAMMH05aIGhp
+          c3RvcmljYWwgcmVzZWFyY2ggdHJhbnNmZXIwggEiMA0GCSqGSIb3DQEBAQUAA4IB
+          DwAwggEKAoIBAQDY6LhNMoLhJ1zbRAFmlb+gKTe+mQKif7g1rHjxbzUVoSnxFJ0S
+          op0CLseOECJJLG3nizLUAM/EH2ynWOfUBwDqHnwxBWJdHyWwNaifOhKoUM74HPs7
+          0CcSRIprgPRHIn90pFdutIkOtbBxI1JhzkOZcpIldpHXtD2ubpAE6Wpwj2IJ/ep9
+          ao/jbFHCsdrPLsdj1c3IrtJn2jdhsahJ319UkhNA3k6BVEXGDUG9/ew+X4el43Bs
+          xbOQOUh9wj4MmYd2YeC7XukcfDLyBs1XL76W70+g9eg5wKyXbETKRti1+R0fZDM3
+          dBEf+If5DycsvE7rcywUSFR+l2ZE5LVV9e3BAgMBAAGjUzBRMB0GA1UdDgQWBBQp
+          WNEJ3nPWZaEebqBQPMjeZNKICzAfBgNVHSMEGDAWgBQpWNEJ3nPWZaEebqBQPMje
+          ZNKICzAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3DQEBCwUAA4IBAQA6bvVlYb66
+          hsEuWCuG+RyX9nwochEmBSFykTMnz/XloaBfvgjrfhQRw3GrTV+Y8qXdtYXj6Qcd
+          XAX4E0Azr3HZw3KUYGxl3PcCnqqS8+Q+4KWsuswTi95+juV+f0t6gbHfjScTU1Ag
+          I0I+NC+fSouSwUAUIDYFpokJR621GtEz+6ZeWk4U4X8vnx7TFeFDI+lhdZxQSNoa
+          yXDI/sNCdRm1apHphxcblbHaGrZwGCs8w+pezT21O+EcS+di2qkniwUc+1OG4pYs
+          Gp6cY/+k6C3qbVVWOP8Ud8gVnGgHeuqsXsZPZb88LDc+oyMHkbdNy0tiB8DXOLoI
+          sHCdKiMo/RCA
+          -----END CERTIFICATE-----
+          CERT
+          cp tools/acquire_wwi_regimental_batch.py "$RUNNER_TEMP/wwi-regimental-batch/"
+          tar -C "$RUNNER_TEMP/wwi-regimental-batch" -czf "$RUNNER_TEMP/wwi-regimental-batch.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/wwi-regimental-batch.tar.gz" -outform DER -out "$RUNNER_TEMP/wwi-regimental-batch.cms" "$RUNNER_TEMP/recipient.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wwi-regimental-batch-encrypted
+          path: ${{ runner.temp }}/wwi-regimental-batch.cms
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/wwi-regimental-batch" "$RUNNER_TEMP/wwi-regimental-batch.tar.gz" "$RUNNER_TEMP/wwi-regimental-batch.cms" "$RUNNER_TEMP/recipient.pem"
