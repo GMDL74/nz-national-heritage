@@ -1,0 +1,54 @@
+name: WWI public archive edition retrieval
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [.github/workflows/wwi-archive-editions.yml]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire openly offered ebook files
+        run: python3 tools/acquire_wwi_archive_editions.py --output "$RUNNER_TEMP/wwi-archive-editions"
+      - name: Encrypt private archive
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIDHzCCAgegAwIBAgIUHDbtMpP52OLlO197MWlE6Stt/o4wDQYJKoZIhvcNAQEL
+          BQAwHzEdMBsGA1UEAwwUV1dJIGFyY2hpdmUgdHJhbnNmZXIwHhcNMjYxMjExMjM0
+          NzA1WhcNMjYxMjEzMjM0NzA1WjAfMR0wGwYDVQQDDBRXV0kgYXJjaGl2ZSB0cmFu
+          c2ZlcjCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOgDefLGadFtOVk5
+          Qh5tSYmNidILhvjMzUMGYuuV8tHQiTz1vq9w19y8DWODkW6mKta2AtCzghc4+cK1
+          UqH46xcRnyhr92wemUg5OhAutdjtI3etURuImNtKfbWFgSVziCJhH3twjgcJDyMU
+          WADfp4j8t1KWPIlsS7uQmvUzpjkDgCSvwfQkeXry+4d4zkWlKps/gOyrzNisakFm
+          eLPRx4lzSD8fdCr/onO1We5aWstdry4ly+VEHXBS/8MGrq1abU4LM+mJmcdi2hLY
+          1IXfTa/mPkuSPWnZJ93gRxv2p0esZzB9yuc8+T/CSYwScZKjPr0hkQyVfR79D4y+
+          iBAIVMECAwEAAaNTMFEwHQYDVR0OBBYEFAoiiYlFAko+DXq1rKohuLcdKvfVMB8G
+          A1UdIwQYMBaAFAoiiYlFAko+DXq1rKohuLcdKvfVMA8GA1UdEwEB/wQFMAMBAf8w
+          DQYJKoZIhvcNAQELBQADggEBAG6EPTHHtHy1e5Svu8wKWBozqBLtKoi7GfLOCwR+
+          Mf48QbDo4fM7S5XobiIVg34Psl4zrJ4eQrkvo7/NuiEb1kU5jZsTCjNYzgLQZxEX
+          j1hu8i7wrXRvkW8u1rpQcMKqbh9z0XwaasRAsAUEVzSHqO40sJU8mjg1EphV0sO5
+          fvu+V9+vq4wYWcv8g4rKHf5ep3gwR3Yp5RUVgDIWWJyx4QpeS2PNgmZA0u6okScH
+          XYaXG8fQjYuRskeqmkEPJXD3TwnHzFzQJnv7CirXeiSqPlknvHZkHB65ejZltIuB
+          f7UNy9t0bXegcYt7z2WaSpyS/khvEdiDCCY7PCvm79pP4nw=
+          -----END CERTIFICATE-----
+          CERT
+          cp tools/acquire_wwi_archive_editions.py "$RUNNER_TEMP/wwi-archive-editions/"
+          tar -C "$RUNNER_TEMP/wwi-archive-editions" -czf "$RUNNER_TEMP/wwi-archive-editions.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/wwi-archive-editions.tar.gz" -outform DER -out "$RUNNER_TEMP/wwi-archive-editions.cms" "$RUNNER_TEMP/recipient.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wwi-archive-editions-encrypted
+          path: ${{ runner.temp }}/wwi-archive-editions.cms
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/wwi-archive-editions" "$RUNNER_TEMP/wwi-archive-editions.tar.gz" "$RUNNER_TEMP/wwi-archive-editions.cms" "$RUNNER_TEMP/recipient.pem"
