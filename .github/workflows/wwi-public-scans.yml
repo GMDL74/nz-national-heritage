@@ -1,0 +1,61 @@
+name: WWI public scan acquisition
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [.github/workflows/wwi-public-scans.yml]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: [0, 1, 2, 3]
+    env:
+      SCAN_GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire public scan derivatives
+        run: python3 tools/acquire_wwi_public_scans.py --output "$RUNNER_TEMP/scan-source"
+      - name: Encrypt private transfer
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIDGTCCAgGgAwIBAgIUQsG+0tjqSHWLhpuDU/LW/6p5b2IwDQYJKoZIhvcNAQEL
+          BQAwHDEaMBgGA1UEAwwRV1dJIHNjYW4gdHJhbnNmZXIwHhcNMjYxMjEyMDAxMjUy
+          WhcNMjYxMjE1MDAxMjUyWjAcMRowGAYDVQQDDBFXV0kgc2NhbiB0cmFuc2ZlcjCC
+          ASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBALduvzusb50/O6EMzh9/PMOp
+          QwMUobIk50b/PSg3FhYDFJyYco0k61HV1ngqgq2dp+9NQ7CBHDdx00BUxEF0JVWj
+          lFlCFhiPzQump7+VGge+j9MvTnWSZWrirRiNhELzezuPuWr7KsUII816PXBCNHp5
+          jSkbfWGHYMKeVTv6ttaLJVfxz9dsbyNjZ3NbD6SHMnJ9G+eIUxDggazJewtSOMge
+          LYQVSgm/IhylOovnCpg3Y3nDItPCB5N3ani35huA19zmaL/3Yhhj9zu7u5cnJR1+
+          x8y/SgR7c+V9SXkoJjcs2f3W/IRWm6aoAMeEAX5gnapDw85BoblL4eNSWrKZeJcC
+          AwEAAaNTMFEwHQYDVR0OBBYEFLEWPvLNFn2aBKOtQfHkx8zp3B/bMB8GA1UdIwQY
+          MBaAFLEWPvLNFn2aBKOtQfHkx8zp3B/bMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZI
+          hvcNAQELBQADggEBAH7cMzBrPuCJd4nInHaoB6ru86EB7ghWEQVtUdYlJKXG8hwR
+          TxHJhnsyPdzDkd2iyE10JpbYQHh/7q09AtwK1eSsMU7xybre/LAPiIMtdDyHfbWe
+          moGo69Y31KPjaEnHLgDmLbll0GK9Nd45TjYy/+1R/5Vy4GZ59Pho96mPPTCcNQ+j
+          mvu7B42S2Pb2GMY1vLwd78S85yiTLFzZrKXI+ifoCFB0cG1HhJviBWcNJfqQ1Qih
+          uGvi5ffwmNKXcFQQsKru7+CujV9F9lv9NJDXILIiGmNbTmyUEA8PJOUgPhJ8YlbE
+          AVNSHjQSXsl6t8cz+u5Kh/ahY6saUnZzn+o/m3U=
+          -----END CERTIFICATE-----
+          CERT
+          cp tools/acquire_wwi_public_scans.py "$RUNNER_TEMP/scan-source/"
+          tar -C "$RUNNER_TEMP/scan-source" -czf "$RUNNER_TEMP/scans.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/scans.tar.gz" -outform DER -out "$RUNNER_TEMP/scans.cms" "$RUNNER_TEMP/recipient.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wwi-public-scans-${{ matrix.group }}
+          path: ${{ runner.temp }}/scans.cms
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/scan-source" "$RUNNER_TEMP/scans.tar.gz" "$RUNNER_TEMP/scans.cms" "$RUNNER_TEMP/recipient.pem"
