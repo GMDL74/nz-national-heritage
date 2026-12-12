@@ -1,0 +1,36 @@
+name: Live research reader verification
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/live-reader-verification.yml'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Match the published Merchant Navy reader to its reviewed Git blob
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import urllib.request
+
+          url = 'https://gmdl74.github.io/nz-national-heritage/data/merchant-navy-service-v1.txt'
+          expected_blob = 'a1745301ddf4b682410f1dd3807e53ae43c07f5e'
+          request = urllib.request.Request(url, headers={'User-Agent': 'NZNationalHeritage-ReaderAudit/1.0'})
+          with urllib.request.urlopen(request, timeout=20) as response:
+              if response.status != 200 or response.geturl() != url:
+                  raise SystemExit('Unexpected status or redirect')
+              data = response.read(1_000_001)
+          if not data or len(data) > 1_000_000:
+              raise SystemExit('Unexpected response size')
+          # Git blob identity includes the type and byte length, not only the raw bytes.
+          actual_blob = hashlib.sha1(b'blob ' + str(len(data)).encode('ascii') + b'\0' + data).hexdigest()
+          if actual_blob != expected_blob:
+              raise SystemExit('Public reader differs from the exact reviewed Git blob: ' + actual_blob)
+          print('PASS: HTTP 200, exact reviewed Merchant Navy reader Git blob: ' + actual_blob)
+          print('Bytes: ' + str(len(data)) + '; SHA-256: ' + hashlib.sha256(data).hexdigest())
+          print('Read-only verification. No search submission or indexing claim.')
+          PY
