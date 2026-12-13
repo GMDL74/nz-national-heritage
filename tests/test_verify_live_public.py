@@ -62,3 +62,18 @@ class LiveParityTests(unittest.TestCase):
             response.read.return_value = b"abc"
             with self.assertRaises(ValueError):
                 m.fetch(m.BASE)
+
+    def test_redirect_handler_blocks_before_following(self):
+        from urllib.request import Request
+        handler = m.RejectRedirect()
+        for status in (301, 302, 303, 307, 308):
+            with self.subTest(status=status):
+                with self.assertRaisesRegex(ValueError, "Unexpected redirect"):
+                    handler.redirect_request(Request(m.BASE), None, status,
+                                             "Redirect", {}, "https://example.org/")
+
+    def test_fetch_installs_rejecting_handler(self):
+        with patch.object(m, "build_opener") as builder:
+            m.urlopen(m.Request(m.BASE), timeout=20)
+            self.assertIsInstance(builder.call_args.args[0], m.RejectRedirect)
+            builder.return_value.open.assert_called_once()
