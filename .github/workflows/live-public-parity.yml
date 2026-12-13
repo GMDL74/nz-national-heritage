@@ -1,6 +1,8 @@
 name: Read-only live public parity
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - 'tools/verify_live_public.py'
@@ -11,7 +13,7 @@ permissions:
 jobs:
   parity:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -19,5 +21,13 @@ jobs:
       - name: Offline synthetic tests
         run: python3 -m unittest discover -s tests -p 'test_verify_live_public.py'
       - name: Compare approved public URLs to checkout
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-        run: python3 tools/verify_live_public.py
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          for attempt in 1 2 3; do
+            if python3 tools/verify_live_public.py; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Live parity attempt $attempt failed; retrying after 60 seconds."
+              sleep 60
+            fi
+          done
+          exit 1
