@@ -1,7 +1,7 @@
 """Read-only representative public deployment parity; no indexing or publication actions."""
 import hashlib
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request, HTTPRedirectHandler, build_opener
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://gmdl74.github.io/nz-national-heritage/"
@@ -12,6 +12,15 @@ PATHS = (
     "data/release.json", "data/records.json", "data/verification-scope.json",
     "data/record-paths.json", "assets/search.js", "assets/site.css",
 )
+
+class RejectRedirect(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise ValueError("Unexpected redirect")
+
+
+def urlopen(request, timeout):
+    return build_opener(RejectRedirect()).open(request, timeout=timeout)
+
 
 def fetch(url):
     with urlopen(Request(url, headers={"User-Agent": "Heritage-Public-Parity/1.0",
