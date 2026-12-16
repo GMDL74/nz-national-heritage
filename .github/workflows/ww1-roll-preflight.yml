@@ -1,0 +1,55 @@
+name: WWI Roll of Honour projection preflight
+on:
+  push:
+    branches:
+      - heritage/ww1-roll-public-index
+    paths:
+      - tools/build_ww1_roll_index.py
+      - tools/profile_ww1_names.py
+      - tests/test_ww1_roll_index.py
+      - .github/workflows/ww1-roll-preflight.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test projection with synthetic fixtures
+        run: python3 -m unittest discover -s tests -p test_ww1_roll_index.py
+      - name: Build and inspect temporary source projection
+        shell: bash
+        run: |
+          set -eu
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          python3 tools/build_ww1_roll_index.py --output "$tmp"
+          # Explicitly limited public archival reference transport; no raw candidate output.
+          python3 tools/export_ww1_reference_locators.py "$tmp/ww1-roll-index-candidate.json"
+          python3 tools/profile_ww1_names.py "$tmp/ww1-roll-index-candidate.json"
+      - name: Check direct browser access to licensed source
+        shell: bash
+        run: |
+          set -eu
+          umask 077
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          if ! code=$(curl --silent --show-error --proto '=https' --max-filesize 2000000 --connect-timeout 10 --max-time 40 -H 'Origin: https://gmdl74.github.io' --dump-header "$tmp/headers" --output "$tmp/source" --write-out '%{http_code}' 'https://zenodo.org/records/4456159/files/Roll%20of%20Honour%2C%20Auckland%20Province%201914-1918-MS-2016-2.xlsx?download=1'); then
+            echo 'Direct browser source access not established'; exit 0
+          fi
+          python3 - "$tmp/headers" "$tmp/source" "$code" <<'PY'
+          import hashlib,json,pathlib,sys
+          raw=pathlib.Path(sys.argv[1]).read_text(errors='replace')
+          headers={}
+          for line in raw.splitlines():
+              if ':' in line:
+                  k,v=line.split(':',1);headers[k.lower().strip()]=v.strip()
+          origin=headers.get('access-control-allow-origin','')
+          sha=hashlib.sha256(pathlib.Path(sys.argv[2]).read_bytes()).hexdigest()
+          print(json.dumps({'http_status':sys.argv[3],'cors_allowed':origin in ('*','https://gmdl74.github.io'),'source_hash_matches':sha=='965d6896fb78410429e6ca636051fd6c66192ba20fa6a00bb366c263994173e6','browser_runtime_test_required':True}))
+          PY
