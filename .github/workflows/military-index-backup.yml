@@ -1,0 +1,60 @@
+name: Preserve existing public military indexes for private research
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [.github/workflows/military-index-backup.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Verify existing public data and copy only allowlisted files
+        run: |
+          python3 - <<'PY'
+          import pathlib,os,json,hashlib,shutil,subprocess
+          out=pathlib.Path(os.environ["RUNNER_TEMP"])/"military-public-indexes"
+          out.mkdir()
+          counts={}
+          for stem,n in {"ww1":7196,"rnzaf":3965,"pow":6580,"german-pow":6366}.items():
+              f=pathlib.Path("data")/(stem+"-name-index-v1.json")
+              m=json.loads(f.read_text())
+              rows=m["rows"]
+              assert len(rows)==m["counts"]["included"]==n
+              assert all(isinstance(r,list) and len(r)==4 for r in rows)
+              digest=hashlib.sha256(json.dumps(rows,ensure_ascii=True,separators=(",",":")).encode()).hexdigest()
+              assert digest==m["rows_sha256"]
+              shutil.copyfile(f,out/f.name)
+              counts[stem]=n
+          base=pathlib.Path("data/nominal-personnel-v1")
+          m=json.loads((base/"manifest.json").read_text())
+          dest=out/base.name;dest.mkdir()
+          shutil.copyfile(base/"manifest.json",dest/"manifest.json")
+          n=0
+          for s in m["shards"]:
+              name=s["file"]
+              assert pathlib.Path(name).name==name and name.endswith(".json")
+              f=base/name;b=f.read_bytes()
+              assert hashlib.sha256(b).hexdigest()==s["sha256"]
+              obj=json.loads(b);rows=obj if isinstance(obj,list) else obj["rows"]
+              assert len(rows)==s["rows"] and all(isinstance(r,list) and len(r)==8 for r in rows)
+              n+=len(rows);shutil.copyfile(f,dest/name)
+          assert n==m["included"]==104461
+          counts["nominal"]=n
+          report={"source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"counts":counts,"source_rows_total":sum(counts.values()),"scope":"Existing public source-listed finding aids only; no private or raw archive files."}
+          (out/"backup-manifest.json").write_text(json.dumps(report,indent=2)+"\n")
+          print(json.dumps(report))
+          PY
+      - name: Transfer existing public finding aids
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: military-public-indexes
+          path: ${{ runner.temp }}/military-public-indexes/
+          if-no-files-found: error
+          retention-days: 7

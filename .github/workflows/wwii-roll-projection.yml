@@ -1,0 +1,45 @@
+name: WWII Roll of Honour source projection
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [tools/project_wwii_roll.py, .github/workflows/wwii-roll-projection.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  project:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Generate minimal licensed finding aid
+        run: python3 tools/project_wwii_roll.py --output "$RUNNER_TEMP/wwii-finding-aid"
+      - name: Validate allowlist and counts
+        run: |
+          python3 - <<'PY'
+          import os,json,csv,pathlib,hashlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"wwii-finding-aid"
+          assert {f.name for f in p.iterdir()}=={"wwii-roll-finding-aid.json","wwii-roll-finding-aid.csv","manifest.json"}
+          m=json.loads((p/"manifest.json").read_text())
+          b=(p/"wwii-roll-finding-aid.json").read_bytes()
+          rows=json.loads(b)
+          assert hashlib.sha256(b).hexdigest()==m["projection_sha256"]
+          assert len(rows)==m["included"]
+          assert all(set(r)=={"worksheet_row","sequence","cenotaph_id","surname","given_names"} for r in rows)
+          with (p/"wwii-roll-finding-aid.csv").open(newline="",encoding="utf-8") as f:
+              c=list(csv.DictReader(f))
+          assert [{**r,"worksheet_row":int(r["worksheet_row"])} for r in c]==rows
+          print("PASS: public-field allowlist, checksum, CSV/JSON equivalence")
+          PY
+      - name: Preserve minimal finding aid candidate
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wwii-roll-finding-aid-candidate
+          path: |
+            ${{ runner.temp }}/wwii-finding-aid/wwii-roll-finding-aid.json
+            ${{ runner.temp }}/wwii-finding-aid/wwii-roll-finding-aid.csv
+            ${{ runner.temp }}/wwii-finding-aid/manifest.json
+          if-no-files-found: error
+          retention-days: 7

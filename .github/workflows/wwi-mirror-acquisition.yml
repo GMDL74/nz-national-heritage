@@ -1,0 +1,54 @@
+name: WWI approved mirror acquisition
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [.github/workflows/wwi-mirror-acquisition.yml]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire and index five historical texts
+        run: python3 tools/acquire_wwi_gutenberg.py --output "$RUNNER_TEMP/wwi-source"
+      - name: Encrypt private transfer
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIDJzCCAg+gAwIBAgIUXS9eNmhJHbVjSbCEhIeyc8kUe0swDQYJKoZIhvcNAQEL
+          BQAwIzEhMB8GA1UEAwwYTlogV1dJIHJlc2VhcmNoIHRyYW5zZmVyMB4XDTI2MTIx
+          MTIzMTEyOFoXDTI2MTIxNDIzMTEyOFowIzEhMB8GA1UEAwwYTlogV1dJIHJlc2Vh
+          cmNoIHRyYW5zZmVyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0Kfw
+          YUubuULUXW72senWNlGef60jqjl4hPxH82m4+P/96Rrn/OAONFyvVvsdUxys0L54
+          oOyibqtX6NntjJH9flyxLWKFAGMIt90DQwEAmOc+8WBG3w8MVA1x7QZVdBuvv5LI
+          P+NY7C4u1A2dIU9jPCUlTZbgpbgRGGfVCNzDWCPSG/25DeoCPfIZFTQouX7bnxOu
+          IG2llxtmCCbfd7Byjd18fBGW56NqLtBZNFaspnozF42R8uMgAPgLjmyGJ67SbvMY
+          gjFNGTk4IpCO0Iv4FGMpiQFEKkIuPfH2p/5vsim32rVxv0lwuvCKj0ysevMkDwBD
+          lGKlQXvDDy+rpA9K5wIDAQABo1MwUTAdBgNVHQ4EFgQUk31RNjrmN8WsCqPB9fAz
+          rzNeV38wHwYDVR0jBBgwFoAUk31RNjrmN8WsCqPB9fAzrzNeV38wDwYDVR0TAQH/
+          BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAQEAPtnfQMwkx9nDou4ppO4eWydOl+ml
+          5EaXRXd+UpXzVTcYXvbdL66NeNzH7i6Z3eC1mDOe0euHlh5jAoUwudIyM3+LShkN
+          jBPwGyu9proyFNxIXHYGAZOHUQrlt3wqCcva1DaCv4sGivjLJo5aW4Xt/D7impXe
+          LJnvFwIlPWU0S8jZglZIHeJL+82pi7k/0/gK8Q5bgKH4WDjOEBlmM2EbVaLSsm1j
+          jT5Jp8iyDIqnoYNfxKUIiTODe0SNo9MZvLmVYNqw9D+L+DEoqP1Xu/LlQyJiz4hd
+          JbgC1JhFJRblsFhk9GKVq+aJlyEx5EiW0S5Mi61gCryCBnFsb3HbhS4Qpw==
+          -----END CERTIFICATE-----
+          CERT
+          cp tools/acquire_wwi_gutenberg.py "$RUNNER_TEMP/wwi-source/"
+          tar -C "$RUNNER_TEMP/wwi-source" -czf "$RUNNER_TEMP/wwi.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/wwi.tar.gz" -outform DER -out "$RUNNER_TEMP/wwi.cms" "$RUNNER_TEMP/recipient.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wwi-mirror-encrypted
+          path: ${{ runner.temp }}/wwi.cms
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/wwi-source" "$RUNNER_TEMP/wwi.tar.gz" "$RUNNER_TEMP/wwi.cms" "$RUNNER_TEMP/recipient.pem"

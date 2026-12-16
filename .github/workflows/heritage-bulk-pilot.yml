@@ -1,0 +1,61 @@
+name: Heritage open-data acquisition pilot
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [.github/workflows/heritage-bulk-pilot.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire institutional downloads
+        run: python3 tools/acquire_heritage_bulk.py --output "$RUNNER_TEMP/heritage-source"
+      - name: Encrypt private source archive
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEKTCCApGgAwIBAgIUKjiP8+IMYmPq0A5WQTj30nxlMiQwDQYJKoZIhvcNAQEL
+          BQAwJDEiMCAGA1UEAwwZTkggYWNxdWlzaXRpb24gMjAyNi0xMi0xMjAeFw0yNjEy
+          MTEyMTU4MzFaFw0yNjEyMTgyMTU4MzFaMCQxIjAgBgNVBAMMGU5IIGFjcXVpc2l0
+          aW9uIDIwMjYtMTItMTIwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGKAoIBgQCo
+          Jvdzr4zMjOhKBMX4S9S9C0W67Vi03Zbg5VT4ZTY0pJEf076Xib0tN7fKHzUEOnAf
+          uJray2Kj8TbXcSFZv+wt55rjUmw0GX8Tsv35+GG5mgxaEd5GPV4HdS5pD+vtY7o7
+          q3et/jGxiAhl8XxZzXQ5cUMY76eJvCGf5HpVZKkqh7HhgICnlKj11ZKAiVyUuNQJ
+          zR6RVvXyOKkx51oZ9oxU3b70KqEX8qkGnam329ZbnJI+0RsUXkR3J6QgYLKbJxai
+          yUYJgSxbjsiaZ/XJ9e5eOb+Q/rdx/0w03kHprjHSE+R1wQMokaXX8s5RdnaJbsdS
+          o1NzzRHoRr/861k9iPcjsLfHKTug2cEumI8EegiZD/AtJILjNSB1ZVYSkkyZElR2
+          yXPOuRa05ykBEmr6o8l0RYf5MUhrp9YfBLisTGH/pxe6YeF77BgbvMd+oJNouPRy
+          97g7k4/TBn53mAZyP9yRsIUnzHV5reZLArJ/Gcq9AqHcUFvY6+jOX7Y6ijGpdUkC
+          AwEAAaNTMFEwHQYDVR0OBBYEFKENkgHUK5PWLfjbeCo2C4ccveQOMB8GA1UdIwQY
+          MBaAFKENkgHUK5PWLfjbeCo2C4ccveQOMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZI
+          hvcNAQELBQADggGBAGll5013egdxv4OHY8lbMyxVc81c0z6gvGZ66O8Koj5PT1Ar
+          sOaBfZjQBg7z+XZGcI5/FzX5lR23xlPqV4VZE1Gbx6eu06z+FZ8ze/Hjo0KgBZRC
+          KFbH54iX62mCV/OfV1oXWpX1LlxMZmCrh2rRUmnhvkGsPxS7MROam6wlDumTSLBu
+          LGq4sEEJdijzsdFop3WLUZAehPdDG2I38vE6X/KMP6DGqH4pMEGdqrMsx/QZ9z9W
+          cx+ZXlpNPHIVG7gJUEDbKjQvsm8apoEjQBFaFWHZsVJbc6xlh/HqtlsdUDvhcKkp
+          ja9xG3wAhPJic4Dj5xo84xnqvCMgSgli8y5TTgtApoVTVqCrhBs/OMG/EOW8dHMY
+          Yn36XdCnfRQbraIl6Gvj9VM9hUJkNal//RaXM+chKBEBGA1yY+9MxVQYG+RVNNJu
+          fNsZxo6uVEZIT6slb5ekp5LEvto5rDfMULsVAK4G/xL6VDyh4tFNAAroII1ryTMD
+          dPQr36MXQUWXnr666g==
+          -----END CERTIFICATE-----
+          CERT
+          openssl x509 -in "$RUNNER_TEMP/recipient.pem" -noout
+          tar -C "$RUNNER_TEMP/heritage-source" -cf "$RUNNER_TEMP/heritage-source.tar" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/heritage-source.tar" -outform DER -out "$RUNNER_TEMP/heritage-bulk.cms" "$RUNNER_TEMP/recipient.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: heritage-bulk-encrypted
+          path: ${{ runner.temp }}/heritage-bulk.cms
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/heritage-source" "$RUNNER_TEMP/heritage-source.tar" "$RUNNER_TEMP/heritage-bulk.cms" "$RUNNER_TEMP/recipient.pem"
