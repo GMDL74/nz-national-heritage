@@ -273,6 +273,19 @@ def files():
         reader=csv.reader(f)
         require(next(reader)==['cenotaph_id','source_row','surname','firstnames'] and list(reader)==[[i,str(r),s,g] for i,r,s,g in rr],'german-pow CSV mismatch')
     names.update([stem+'.json',stem+'.csv','assets/german-pow-name-search.js'])
+    # Full unmodified institutional POW sources licensed CC BY 4.0; separate from reviewed records.
+    for filename,digest,expected in [
+        ('data/german-pow-original-v2.csv','a390fe4000de93873c6f119865ddbb9f3faa28dad44323fd68d5e33e066719c4',6370),
+        ('data/italian-pow-original-v1.csv','ce8678c0d8efe002f4d166613a737560480fa849f06b8c924d9f0ed529860a2f',3672)]:
+        require(hashlib.sha256((ROOT/filename).read_bytes()).hexdigest()==digest,'POW original source digest mismatch')
+        with (ROOT/filename).open(encoding='utf-8-sig',newline='') as f:
+            reader=csv.reader(f)
+            header=next(reader)
+            source_rows=list(reader)
+            require(all(len(row)==len(header) for row in source_rows),'POW source row width mismatch')
+            require(sum(any(value.strip() for value in row) for row in source_rows)==expected,'POW source row count mismatch')
+        names.add(filename)
+    names.add('assets/pow-register-search.js')
     # Exact, reviewed-field nominal-roll projection; no raw source or private data.
     stem='data/nominal-personnel-v1/'
     nominal=read(stem+'manifest.json')
