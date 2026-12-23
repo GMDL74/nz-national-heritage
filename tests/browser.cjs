@@ -22,6 +22,21 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,p+' overflow at 320px');
   }
 
+  // Full POW register search must use the original local CSVs, including Italian records.
+  await page.goto(base+'pow-registers.html');
+  await page.locator('#full-pow-country').selectOption('both');
+  await page.locator('#full-pow-query').fill('7024');
+  await page.locator('#full-pow-submit').click();
+  await page.waitForFunction(()=>document.querySelector('#full-pow-status').textContent.includes('matching source rows'));
+  const powResults=await page.locator('#full-pow-results h3').allTextContents();
+  assert.ok(powResults.some(s=>s.startsWith('Germany'))&&powResults.some(s=>s.startsWith('Italy')),'both full registers searchable');
+  await page.locator('#full-pow-country').selectOption('italian');
+  await page.locator('#full-pow-query').fill('Abernathy');
+  await page.locator('#full-pow-submit').click();
+  await page.waitForFunction(()=>document.querySelector('#full-pow-status').textContent.includes('matching source rows'));
+  assert.ok((await page.locator('#full-pow-results').innerText()).includes('Abernathy'),'Italian surname search');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,'POW search mobile overflow');
+
   // Compare the search-only CSS against the original shared sheet on the SAME DOM.
   // This deliberately exercises the live states rather than initial-load coverage alone.
   async function verifySearchStyles(label){
