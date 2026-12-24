@@ -37,6 +37,18 @@ const reportDir=process.env.HERITAGE_REPORT_DIR;
   assert.ok((await page.locator('#full-pow-results').innerText()).includes('Abernathy'),'Italian surname search');
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,'POW search mobile overflow');
 
+  // Merchant Navy vessel finding aid: known record, absent term, mobile layout.
+  await page.goto(base+'merchant-navy-register.html');
+  await page.locator('#vessel-query').fill('A. D. HUFF');
+  await page.locator('#vessel-submit').click();
+  await page.waitForFunction(()=>document.querySelector('#vessel-status').textContent.includes('matching source rows'));
+  assert.ok((await page.locator('#vessel-results').innerText()).includes('A. D. HUFF'),'Merchant Navy vessel name search');
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+1),false,'Merchant Navy mobile overflow');
+  await page.locator('#vessel-query').fill('zzzz-no-vessel-zzzz');
+  await page.locator('#vessel-submit').click();
+  await page.waitForFunction(()=>document.querySelector('#vessel-status').textContent.startsWith('0 matching source rows'));
+  assert.equal(await page.locator('#vessel-results article').count(),0,'No-match results cleared');
+
   // Compare the search-only CSS against the original shared sheet on the SAME DOM.
   // This deliberately exercises the live states rather than initial-load coverage alone.
   async function verifySearchStyles(label){
