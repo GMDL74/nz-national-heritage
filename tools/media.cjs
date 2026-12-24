@@ -3,6 +3,8 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const e=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 // Explicit, separately reviewed supplemental photographic sources. These do not alter the formal record evidence count.
 const supplementalPhotoSources=Object.freeze({
+  "UPHAM-PHOTO-DA06981": {"record_id":"PR013-GB-007","file":"assets/media/upham-battledress-1941.jpg","sha256":"2ea683bc82467ace0c80cc3288f714073557f8394d168fef86a421f20f2465f2","url":"https://natlib.govt.nz/records/22594286"},
+  "UPHAM-PHOTO-DA02149F": {"record_id":"PR013-GB-007","file":"assets/media/upham-kippenberger-1941.jpg","sha256":"1ff274792dbe9b6546f9aa3a3034a397b34d7e50b40cfe530786f5666b27c6d4","url":"https://natlib.govt.nz/records/22720916"},
   "UPHAM-PHOTO-DA02165": {
     "record_id": "PR013-GB-007",
     "file": "assets/media/upham-auchinleck-1941.jpg",
