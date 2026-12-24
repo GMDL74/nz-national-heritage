@@ -35,6 +35,23 @@
   },
   {
     "record_id": "PR013-GB-007",
+    "source_id": "UPHAM-PHOTO-E6066",
+    "file": "assets/media/upham-iwm-e6066.jpg",
+    "sha256": "ad019b4dcde11a343b00612e00bb97ec1b8c9a853bcdc9cd668ed96f5404c60e",
+    "kind": "archival-image",
+    "page": null,
+    "width": 793,
+    "height": 800,
+    "alt": "Charles Upham standing in uniform, looking towards the camera.",
+    "caption": "Charles Upham, 16 October 1941, following the Greece and Crete campaigns.",
+    "credit": "Lt L B Davies, No. 1 Army Film and Photographic Unit; Imperial War Museums, E 6066.",
+    "rights_statement": "Public domain UK Government work, as identified by Wikimedia Commons. Digital copy extracted unchanged from the project’s illustrated research master; exact provider byte equivalence not asserted.",
+    "publication_status": "approved",
+    "transcription_status": "not-available",
+    "transcription": ""
+  },
+  {
+    "record_id": "PR013-GB-007",
     "source_id": "UPHAM-PHOTO-DA02149F",
     "file": "assets/media/upham-kippenberger-1941.jpg",
     "sha256": "1ff274792dbe9b6546f9aa3a3034a397b34d7e50b40cfe530786f5666b27c6d4",
