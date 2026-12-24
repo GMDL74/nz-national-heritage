@@ -1,1 +1,36 @@
-[]
+[
+  {
+    "record_id": "PR013-GB-007",
+    "source_id": "UPHAM-PHOTO-DA02165",
+    "file": "assets/media/upham-auchinleck-1941.jpg",
+    "sha256": "364b714e20355b7b57bcaa25c0e0bcf358c79eb86363a77b8ecde6af06498f38",
+    "kind": "archival-image",
+    "page": null,
+    "width": 2048,
+    "height": 2000,
+    "alt": "General Auchinleck and Charles Upham facing each other in uniform.",
+    "caption": "General Sir Claude Auchinleck with Charles Upham, Egypt, 4 November 1941.",
+    "credit": "General Auchinleck and Charles Upham VC. New Zealand. Department of Internal Affairs. War History Branch: Photographs relating to World War 1914-1918, World War 1939-1945, occupation of Japan, Korean War, and Malayan Emergency. Ref: DA-02165. Alexander Turnbull Library, Wellington, New Zealand.",
+    "rights_statement": "Non-commercial website sharing permitted by the item's National Library catalogue; preserve image integrity. Research-master digital copy, not independently byte-matched to the provider's original. Commercial reuse requires separate permission.",
+    "publication_status": "approved",
+    "transcription_status": "not-available",
+    "transcription": ""
+  },
+  {
+    "record_id": "PR013-GB-007",
+    "source_id": "UPHAM-PHOTO-DA02108",
+    "file": "assets/media/upham-platoon-1941.jpg",
+    "sha256": "93a9501df7a9bdd8e5adf20fe15d5740f41169fa3e4cf6c544714a0a11630459",
+    "kind": "archival-image",
+    "page": null,
+    "width": 2048,
+    "height": 1672,
+    "alt": "Upham surrounded by fellow soldiers, shaking hands with a uniformed man.",
+    "caption": "Charles Upham congratulated by his platoon sergeant, November 1941.",
+    "credit": "Charles Hazlitt Upham VC and members of his platoon. New Zealand. Department of Internal Affairs. War History Branch: Photographs relating to World War 1914-1918, World War 1939-1945, occupation of Japan, Korean War, and Malayan Emergency. Ref: DA-02108. Alexander Turnbull Library, Wellington, New Zealand.",
+    "rights_statement": "Non-commercial website sharing permitted by the item's National Library catalogue; preserve image integrity. Research-master digital copy, not independently byte-matched to the provider's original. Commercial reuse requires separate permission.",
+    "publication_status": "approved",
+    "transcription_status": "not-available",
+    "transcription": ""
+  }
+]
