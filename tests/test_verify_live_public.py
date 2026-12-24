@@ -30,6 +30,9 @@ class LiveParityTests(unittest.TestCase):
         m.verify(self.root, self.retrieve, self.lines.append)
         self.assertEqual(len(self.calls), len(m.PATHS))
         self.assertIn(m.BASE + "data/release.json", self.calls)
+        self.assertIn(m.BASE + "records/a03d2744d340a3aa6ad0f48d.html", self.calls)
+        self.assertIn(m.BASE + "assets/media/upham-auchinleck-1941.jpg", self.calls)
+        self.assertIn(m.BASE + "assets/media/upham-platoon-1941.jpg", self.calls)
         self.assertEqual(self.calls[0], m.BASE)
 
     def test_stale_file_blocks_but_checks_remaining(self):
