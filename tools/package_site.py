@@ -286,6 +286,15 @@ def files():
             require(sum(any(value.strip() for value in row) for row in source_rows)==expected,'POW source row count mismatch')
         names.add(filename)
     names.add('assets/pow-register-search.js')
+    # Selected vessel identification fields; not the original workbook.
+    vessel_file='data/merchant-navy-vessel-index-v1.csv'
+    require(hashlib.sha256((ROOT/vessel_file).read_bytes()).hexdigest()=='93995dcf07f966f183c4311b6a34db0d279acd8df3c576c2c476529fb124e38c','Vessel finding aid digest mismatch')
+    with (ROOT/vessel_file).open(encoding='utf-8',newline='') as f:
+        reader=csv.reader(f)
+        require(next(reader)==['Record ID','Name of Vessel','Type of Vessel','Year Built','Place Built','Builders Yard','Gross Tonnage'],'Vessel column mismatch')
+        vessel_rows=list(reader)
+        require(len(vessel_rows)==3205 and all(len(r)==7 and r[0].isdigit() for r in vessel_rows) and len({r[0] for r in vessel_rows})==3205,'Vessel source row mismatch')
+    names.update([vessel_file,'assets/merchant-navy-register-search.js'])
     # Exact, reviewed-field nominal-roll projection; no raw source or private data.
     stem='data/nominal-personnel-v1/'
     nominal=read(stem+'manifest.json')
