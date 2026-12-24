@@ -183,3 +183,18 @@ test('search stylesheet is a smaller deterministic projection of the shared cano
  for(const marker of ['.research-shortlist','.advanced-search','#compare-workspace','.recent-records','.search-record-card','.mobile-menu','.site-footer'])assert.ok(reduced.includes(marker),marker);
  for(const marker of ['.geo-atlas{','.visual-index{','.archive-pathways{','.archive-viewer{width:min(1100px','.media-spread{'])assert.ok(!reduced.includes(marker),marker);
 });
+
+test('invalid cached compact record is fetched again on retry',async()=>{
+ const shard={collection:'gallantry',count:1,file:'gallantry-00000.json'},manifest={format:2,total:1,shards:[shard]};
+ let bad=true,reads=0;
+ const loader=core.createLoader(async p=>{if(p==='data/search-index.json')return manifest;reads++;return [['TEST-1','Synthetic','Test only','test',bad?'../invalid':'1'.padStart(24,'0'),'','','1960','',['TEST','fixture'],'','','']];});
+ await assert.rejects(loader.load(),/Invalid compact record identity or path/);
+ bad=false;assert.equal((await loader.load()).title.length,1);assert.equal(reads,2);
+});
+test('cross-shard duplicate rejection does not permanently poison retry cache',async()=>{
+ const shards=[0,1].map(i=>({collection:'gallantry',count:1,file:'gallantry-'+String(i).padStart(5,'0')+'.json'}));
+ let bad=true,reads=0;
+ const loader=core.createLoader(async p=>{if(p==='data/search-index.json')return {format:2,total:2,shards};reads++;const i=bad?0:Number(p.slice(-10,-5));return [['TEST-'+i,'Synthetic '+i,'Test only','test',String(i).padStart(24,'0'),'','','1960','',['TEST','fixture'],'','','']];});
+ await assert.rejects(loader.load(),/Duplicate record/);
+ bad=false;assert.deepEqual((await loader.load()).title.map(r=>r.id),['TEST-0','TEST-1']);assert.equal(reads,4);
+});
