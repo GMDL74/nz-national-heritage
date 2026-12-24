@@ -11,6 +11,9 @@ PATHS = (
     "research-directory.html", "releases.html", "search.html", "sitemap.xml",
     "data/release.json", "data/records.json", "data/verification-scope.json",
     "data/record-paths.json", "assets/search.js", "assets/site.css",
+    "records/a03d2744d340a3aa6ad0f48d.html",
+    "assets/media/upham-auchinleck-1941.jpg",
+    "assets/media/upham-platoon-1941.jpg",
 )
 
 class RejectRedirect(HTTPRedirectHandler):
