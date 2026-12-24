@@ -17,6 +17,7 @@ PATHS = (
     "assets/media/upham-iwm-e6066.jpg",
     "assets/media/upham-kippenberger-1941.jpg",
     "assets/media/upham-battledress-1941.jpg",
+    "assets/weathers-vc-p05212-003.webp",
 )
 
 class RejectRedirect(HTTPRedirectHandler):
