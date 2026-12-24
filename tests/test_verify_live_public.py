@@ -34,6 +34,7 @@ class LiveParityTests(unittest.TestCase):
         self.assertIn(m.BASE + "assets/media/upham-auchinleck-1941.jpg", self.calls)
         self.assertIn(m.BASE + "assets/media/upham-platoon-1941.jpg", self.calls)
         self.assertIn(m.BASE + "assets/weathers-vc-p05212-003.webp", self.calls)
+        self.assertIn(m.BASE + "assets/research-gateway.css", self.calls)
         self.assertEqual(self.calls[0], m.BASE)
 
     def test_stale_file_blocks_but_checks_remaining(self):
