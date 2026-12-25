@@ -3,3 +3,6 @@
 #gateway-controls label,#gateway-external label{display:block;min-width:0;max-width:100%}
 #gateway-controls input,#gateway-controls select,#gateway-external input{display:block;max-width:100%;min-height:44px;padding:.5rem;font:inherit}
 #gateway-controls button{min-height:44px;font:inherit;padding:.5rem .8rem}
+
+/* Keep archival portrait at readable size without causing 320px viewport overflow. */
+#resource-vc-weathers-family-portrait figure img{display:block;width:240px;max-width:100%;height:auto}

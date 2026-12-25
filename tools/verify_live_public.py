@@ -9,6 +9,7 @@ LIMIT = 8 * 1024 * 1024
 PATHS = (
     "index.html", "research-projects.html", "military-finding-aids.html",
     "research-directory.html", "releases.html", "search.html", "sitemap.xml",
+    "assets/research-gateway.css",
     "data/release.json", "data/records.json", "data/verification-scope.json",
     "data/record-paths.json", "assets/search.js", "assets/site.css",
     "records/a03d2744d340a3aa6ad0f48d.html",
@@ -17,6 +18,7 @@ PATHS = (
     "assets/media/upham-iwm-e6066.jpg",
     "assets/media/upham-kippenberger-1941.jpg",
     "assets/media/upham-battledress-1941.jpg",
+    "assets/weathers-vc-p05212-003.webp",
 )
 
 class RejectRedirect(HTTPRedirectHandler):
