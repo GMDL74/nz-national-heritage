@@ -30,6 +30,13 @@ def validate_educational_guide(guide,csv_stream,expected_version):
     reader=csv.DictReader(csv_stream)
     require(reader.fieldnames==GUIDE_FIELDS and list(reader)==entries,'Lost Voices CSV/JSON mismatch')
     return entries
+def checked_public_path(root,name):
+    require(isinstance(name,str) and bool(name) and not any(c.isspace() or ord(c)<32 or ord(c)==127 for c in name) and '\\' not in name,'Unsafe public path')
+    posix=PurePosixPath(name)
+    require(not posix.is_absolute() and posix.as_posix()==name and all(p not in ('.','..') for p in posix.parts),'Unsafe public path: '+name)
+    target=root/name
+    require(target.is_file() and target.resolve().is_relative_to(root.resolve()) and not any((root.joinpath(*posix.parts[:i])).is_symlink() for i in range(1,len(posix.parts)+1)),'Missing/unsafe public file '+name)
+    return target
 def files():
     release=read('data/release.json')
     sitemap=ElementTree.parse(ROOT/'sitemap.xml')
@@ -528,8 +535,7 @@ def files():
     names.add(vc_path)
     payload={}
     for p in sorted(names):
-        target=ROOT/p
-        require(target.is_file() and target.resolve().is_relative_to(ROOT) and not target.is_symlink(),'Missing/unsafe public file '+p)
+        target=checked_public_path(ROOT,p)
         payload[p]=target.read_bytes()
     class Links(HTMLParser):
         def __init__(self): super().__init__();self.urls=[]
