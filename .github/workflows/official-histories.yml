@@ -1,0 +1,61 @@
+name: Official military histories private acquisition
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [.github/workflows/official-histories.yml, tools/acquire_official_histories.py]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire explicitly offered personal-study volumes
+        run: python3 tools/acquire_official_histories.py --output "$RUNNER_TEMP/history-source"
+      - name: Encrypt private transfer
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIELzCCApegAwIBAgIUUCzS8RiVSHPyL7ygRykVKVgTOpYwDQYJKoZIhvcNAQEL
+          BQAwJzElMCMGA1UEAwwcTkggaGlzdG9yeSByZXNlYXJjaCB0cmFuc2ZlcjAeFw0y
+          NjEyMTEyMjQxNDJaFw0yNjEyMTgyMjQxNDJaMCcxJTAjBgNVBAMMHE5IIGhpc3Rv
+          cnkgcmVzZWFyY2ggdHJhbnNmZXIwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGK
+          AoIBgQDxaD00W3ytYJ9iNnqYXr8U2dIsAmJxf4ae7FEShcvc1kgsKVmsmpubx0j+
+          bPdwAYHWwMraZPZ+jHHfFB7G0Web2SnlUT+q/ENRNzQJ1GObROHv9aIKqY9bDksu
+          MKtgpC5vR3nKq1uMmV4KUBlAzgZdwX9Dt/HnE0EWA8C+3LeZQA6kwqCiqsUScbWe
+          gIOFNWAMXKI/smxF7hUWXJjjeJIIIReLNewURVlSIXR0K6dhr6AKbbKbS5WUXeur
+          yv7ArlI9+lpGwsQ13e+Ul1QW1hyVZPnyU3CT8seWHPYFIIZNSukKXoXUF8s8T2om
+          2RlZjk4WqkcUWkyyZgO1E6PYemDN+CUoZqgmD01vif+GEiLtJWdtsKWHPBJxYlPC
+          j0qyaqhFfVECI6WjLp53D0R9TcuIzJqfohl3vqZB8aLpIvxLAQ4/hsebAI4uy+rr
+          bJWMf0b8tv6o5vKzhYSV1I+Q++1+yZOPOEOpqMyIHEB2YVdWdmbrgjYtA+u2GvNQ
+          njuYuNMCAwEAAaNTMFEwHQYDVR0OBBYEFJJJrSpdGeI4dmBw8Gt21XMJGt3KMB8G
+          A1UdIwQYMBaAFJJJrSpdGeI4dmBw8Gt21XMJGt3KMA8GA1UdEwEB/wQFMAMBAf8w
+          DQYJKoZIhvcNAQELBQADggGBAH40OrYifCWdXGAS2xlYBJoL6B0h42eGnXB/fcxS
+          5wWY628eg7qNkiDKFFa/UXabDsblw3xBcnM61TUsDOmcbrY4r7+KwrmUIzDUZ7ST
+          GYinxdRj3G/HWnppNETJ4KBHA2Qw0t6LF/CmRiaXuy8Q6danerc8dCTrX7JBhViA
+          cLcZGJR6S30rFIxujbFBPo6feXxXDFspnB+dVGjX/PTG3l51eXODeXLntUsaQbdY
+          pbWioLuFQlKih6dz8kJ957TS7flJPbKKfMhTSAzEj0z3CYiqpH5GB/pqfS0R2vGo
+          D+yCasD06fi4NCWRuSbNfdQAOuqj8jBXo0GVdq26shWuIQM8baKLcqPKB5w8L12d
+          w1uaV12mynyd9awX9uWgAG+wUB4H5l3NM67b4bW6fNQTx9R3FbYva1I7mQ52K2Rj
+          dRjuJPlcTGAWSkTpMkD4CM5rO6iNx25MswnI2DHw2F7fpxqmb97KJjmW4ksxfl80
+          jtzZvwCU3YdcMpRqfKguvG30AQ==
+          -----END CERTIFICATE-----
+          CERT
+          cp tools/acquire_official_histories.py "$RUNNER_TEMP/history-source/"
+          tar -C "$RUNNER_TEMP/history-source" -czf "$RUNNER_TEMP/history-source.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/history-source.tar.gz" -outform DER -out "$RUNNER_TEMP/history-source.cms" "$RUNNER_TEMP/recipient.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: official-histories-encrypted
+          path: ${{ runner.temp }}/history-source.cms
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/history-source" "$RUNNER_TEMP/history-source.tar.gz" "$RUNNER_TEMP/history-source.cms" "$RUNNER_TEMP/recipient.pem"

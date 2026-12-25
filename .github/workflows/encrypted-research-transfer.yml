@@ -1,0 +1,70 @@
+name: Encrypted research transfer (public sources, private destination)
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [.github/workflows/encrypted-research-transfer.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        record: ['4456159','3975227','3530901','3860962','3955186','8180504']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Download and verify provider files in temporary storage
+        run: python3 tools/acquire_zenodo_private.py --output "$RUNNER_TEMP/research-source" --records "${{ matrix.record }}"
+      - name: Encrypt all source bytes before transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIESTCCArGgAwIBAgIUcnlKhei8GNRJKmRXITe0A7DPOPEwDQYJKoZIhvcNAQEL
+          BQAwNDEyMDAGA1UEAwwpTlogSGVyaXRhZ2Ugb25lLXRpbWUgYWNxdWlzaXRpb24g
+          dHJhbnNmZXIwHhcNMjYxMjExMjEzNzQ5WhcNMjYxMjE4MjEzNzQ5WjA0MTIwMAYD
+          VQQDDClOWiBIZXJpdGFnZSBvbmUtdGltZSBhY3F1aXNpdGlvbiB0cmFuc2ZlcjCC
+          AaIwDQYJKoZIhvcNAQEBBQADggGPADCCAYoCggGBAO8CmVSVnIRSpDw3It9vmdao
+          PgDl9nmd5qPuMTtbdt3ZzhNAAsJy+8myTsfmP0CytXSKS/bEdsl3NAeaZFlvj9V9
+          wXjrhKL6TEhhOy2B5QPMFE+DD+YQqMG1CXox1iMLmehXouaD96ipH4e2pqvG9n9L
+          IBfXylCRtgACVrezVB7rzMzp6pBRTMY6D2tKwmH3T1ZL+k07X+zSTUXb1aS8Urd6
+          ZItIoRIYTHQdpLlWuL5C9n1fXmR66EemXFYXzhAz7grUCG6T0upc9F00GZpIFwKq
+          LKrtPbJ8tG85SemdXNhpBDxgRsUtAulmAWcWQokg9khL7uguhT2QgCmjTZuxBQ5T
+          vLhcXN4lrLsubARAwULnexiBYcKwjvZtX9WobhxLpsE/1aNAfmwyzsCqyzcmT9PB
+          vq6IrgXRb3U+lDQ6/rtqC9DwCZ2QeUFjnVUOGbu39ZOds0OHFBFyhntiQDY2Pyxw
+          6JVZWZeYVHRY31B9WAKF064RPw+L+ddzRTV0Ib8ztQIDAQABo1MwUTAdBgNVHQ4E
+          FgQU3Z6EqdTLvG7t4dgOnQIM95S+HFgwHwYDVR0jBBgwFoAU3Z6EqdTLvG7t4dgO
+          nQIM95S+HFgwDwYDVR0TAQH/BAUwAwEB/zANBgkqhkiG9w0BAQsFAAOCAYEAxz/b
+          u8ybPc51ZRFOdevVVyZ8Nug/Y1xbG5i7V03w8s8aLbAXBJ1RHjrmEmV27G+DPEgy
+          U1eCy3H4yDH92u0uQJCVoynRrueIipwZ2/8mODHClvTtAkxJQFzbQVCzed2rF+eg
+          kY5eTjjMthisFPtG+Qp/szCQlwgewsCxI7DJcfArOQAlXlyuXPTWdx/gwSecYwWq
+          WUFGl+M0BjJCICcsV3nLokJKIqkd4v/yueoYIPH0Ac3FPY422gx6VXdBTlLksl2x
+          Vwo+0envP8tyGEWk3cIbw6WV9CqD9s2GFIE74oexZjvAGhFjuMHtGj5Zk08o2IMI
+          7bNxsIYD5jbsjHwWe4eIKY+nDSmKLuF4fQuK+4vLG4OEwQF/ZTljmA73caPe5Geu
+          YvF9fRJQZLhCW6ajYiJ1wgYUClEZQmXxLFEe/kICj0cno6QqD3Xnk5iBgSE881Rh
+          VNWMiKUOJiusHQUi7c3Vff2UcJM2tM1N8xrt48mDZJc3UKsJHIktlXC1H4+u
+          -----END CERTIFICATE-----
+          CERT
+          openssl x509 -in "$RUNNER_TEMP/recipient.pem" -noout
+          tar -C "$RUNNER_TEMP/research-source" -cf "$RUNNER_TEMP/source.tar" "${{ matrix.record }}" private-file-inventory.sqlite
+          mkdir -p "$RUNNER_TEMP/encrypted-transfer"
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/source.tar" -outform DER -out "$RUNNER_TEMP/encrypted-transfer/${{ matrix.record }}.cms" "$RUNNER_TEMP/recipient.pem"
+          sha256sum "$RUNNER_TEMP/encrypted-transfer/${{ matrix.record }}.cms"
+          rm -rf "$RUNNER_TEMP/research-source" "$RUNNER_TEMP/source.tar"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: encrypted-research-${{ matrix.record }}
+          path: ${{ runner.temp }}/encrypted-transfer/${{ matrix.record }}.cms
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Cleanup temporary storage
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/research-source" "$RUNNER_TEMP/source.tar" "$RUNNER_TEMP/encrypted-transfer" "$RUNNER_TEMP/recipient.pem"

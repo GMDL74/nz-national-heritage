@@ -1,0 +1,38 @@
+name: Zenodo private acquisition runner validation
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [tools/acquire_zenodo_private.py, .github/workflows/zenodo-private-runner.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test runner and live provider metadata
+        run: |
+          python3 tools/acquire_zenodo_private.py --self-test
+          python3 tools/acquire_zenodo_private.py --output "$RUNNER_TEMP/zenodo-metadata" --metadata-only
+      - name: Test real download and resumability (temporary, never published)
+        run: |
+          python3 tools/acquire_zenodo_private.py --output "$RUNNER_TEMP/zenodo-verified" --records 3496241
+          python3 tools/acquire_zenodo_private.py --output "$RUNNER_TEMP/zenodo-verified" --records 3496241
+      - name: Preserve tool source only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: zenodo-acquisition-tool
+          path: |
+            tools/acquire_zenodo_private.py
+            tools/probe_zenodo_military.py
+            tools/zenodo-pilot-sources.json
+            docs/zenodo-military-acquisition-pilot.md
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove private research temporary files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/zenodo-metadata" "$RUNNER_TEMP/zenodo-verified"

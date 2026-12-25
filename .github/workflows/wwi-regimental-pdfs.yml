@@ -1,0 +1,62 @@
+name: WWI regimental PDF acquisition
+on:
+  push:
+    branches: [heritage/zenodo-acquisition-pilot]
+    paths: [.github/workflows/wwi-regimental-pdfs.yml]
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        group: [0, 1, 2, 3]
+    env:
+      SCAN_GROUP: ${{ matrix.group }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Acquire public scan derivatives
+        run: python3 tools/acquire_wwi_regimental_pdfs.py --output "$RUNNER_TEMP/scan-source"
+      - name: Encrypt private transfer
+        run: |
+          set -euo pipefail
+          umask 077
+          cat > "$RUNNER_TEMP/recipient.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIDPTCCAiWgAwIBAgIUGzy+a+baBNZTXsHAYp2vXrElRMkwDQYJKoZIhvcNAQEL
+          BQAwLjEsMCoGA1UEAwwjV1dJIHJlZ2ltZW50YWwgUERGIHByaXZhdGUgdHJhbnNm
+          ZXIwHhcNMjYxMjEyMDcyMjMwWhcNMjYxMjE1MDcyMjMwWjAuMSwwKgYDVQQDDCNX
+          V0kgcmVnaW1lbnRhbCBQREYgcHJpdmF0ZSB0cmFuc2ZlcjCCASIwDQYJKoZIhvcN
+          AQEBBQADggEPADCCAQoCggEBAIUYW/+KKwzXmaRbzNwI5W6K9+0F5E+gqPWrt0hA
+          vh9DVGBAhwyQB1KLuEZ0ROuxUPPY5wqSfDtOr4i5MxLoekl9ltmi7iGJOFCSjTeD
+          5wGxKlYKT5in5dsKX0MBC/CHCorN5X17DthQ6E0ew+cp4btokqm7hu2CXyTMohHT
+          G8IJr/BeyjvJOsphdnFb6B8BSRuztKM31sk1tBADiG4zyX9witlY5FX0+K785Ysj
+          7XBaP/BXRJpPo0AbpctkgxprA6RSCHkDesdu0G2FhTDHUdzp8Lay+L9t/4iZMsC9
+          hBXAM7vEOx6laPkbxznssEWTMROpy3KikhR6YtTRuUNkw+0CAwEAAaNTMFEwHQYD
+          VR0OBBYEFPY6Qonq2Qlfa70Rwe4A4EjowS99MB8GA1UdIwQYMBaAFPY6Qonq2Qlf
+          a70Rwe4A4EjowS99MA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEB
+          ACqW1jUI1Bh65WwpY89MDKvGsXK2lojLIFNtEmFVPaeEUgjI8vlD3/9GPu0efzWQ
+          pBO0B1n7yUOF1+hLaK5pNlg3lfZJpUP1UKcSZW2TuOFSPn99AY26dYlmSC1nvvb/
+          NaPui18yfkm/1zsWwf2dtCvmdCmSsuUfl8yPC0Hv8m72Lo/du/1GxpXc90Ezblqw
+          RHK9p6R5xRZAe4Bvw31dlzfmDwjklmhRbWWALYscpnwhB4mYSatexo3mJh+chmih
+          AGqkCvg8EwQODt2RXToe1aZMVRokqHCY8oKkvOWL2xzHn+NxJz21GGQP8Din/8vx
+          uRJtpHXpXE4OqJlGR6Of6PA=
+          -----END CERTIFICATE-----
+          CERT
+          cp tools/acquire_wwi_regimental_pdfs.py "$RUNNER_TEMP/scan-source/"
+          tar -C "$RUNNER_TEMP/scan-source" -czf "$RUNNER_TEMP/scans.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/scans.tar.gz" -outform DER -out "$RUNNER_TEMP/scans.cms" "$RUNNER_TEMP/recipient.pem"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wwi-regimental-pdfs-${{ matrix.group }}
+          path: ${{ runner.temp }}/scans.cms
+          retention-days: 1
+          if-no-files-found: error
+      - name: Cleanup
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/scan-source" "$RUNNER_TEMP/scans.tar.gz" "$RUNNER_TEMP/scans.cms" "$RUNNER_TEMP/recipient.pem"
