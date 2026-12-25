@@ -1,0 +1,78 @@
+name: Paired mobile search performance diagnostic
+on:
+  pull_request:
+    paths: ['.github/workflows/search-paired-performance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: f10b96e115ad49aadad87f60f3fcfe4ba0e7bb96
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: c9737568c143aa905fe051770284d6b83c6a3f08
+          path: candidate
+          persist-credentials: false
+      - name: Verify exact comparison inputs
+        run: |
+          test "$(git -C baseline rev-parse HEAD)" = "f10b96e115ad49aadad87f60f3fcfe4ba0e7bb96"
+          test "$(git -C candidate rev-parse HEAD)" = "c9737568c143aa905fe051770284d6b83c6a3f08"
+          cmp baseline/search.html candidate/search.html
+          cmp baseline/data/search-index.json candidate/data/search-index.json
+          cmp baseline/index.html candidate/index.html
+          sha256sum baseline/assets/search.js candidate/assets/search.js
+      - name: Install pinned Lighthouse tooling
+        run: npm install --prefix "$RUNNER_TEMP/heritage-lighthouse" --ignore-scripts lighthouse@13.4.1
+      - name: Alternate baseline and candidate on same runner and URL
+        run: |
+          mkdir -p "$RUNNER_TEMP/preview" "$RUNNER_TEMP/paired"
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          "$CHROME_PATH" --version
+          ln -s "$GITHUB_WORKSPACE/baseline" "$RUNNER_TEMP/preview/nz-national-heritage"
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory "$RUNNER_TEMP/preview" >"$RUNNER_TEMP/http.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/nz-national-heritage/search.html >/dev/null; then break; fi
+            sleep 1
+          done
+          for page in search index; do
+            for pair in 1 2 3 4 5; do
+              if [ $((pair % 2)) -eq 1 ]; then order="baseline candidate"; else order="candidate baseline"; fi
+              for side in $order; do
+                ln -sfn "$GITHUB_WORKSPACE/$side" "$RUNNER_TEMP/preview/nz-national-heritage"
+                "$RUNNER_TEMP/heritage-lighthouse/node_modules/.bin/lighthouse" "http://127.0.0.1:8000/nz-national-heritage/$page.html" --only-categories=performance,accessibility,best-practices,seo --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --output=json --output-path="$RUNNER_TEMP/paired/$page-$pair-$side.json" --quiet
+              done
+            done
+          done
+      - name: Report every measurement and median without filtering
+        run: |
+          python3 - <<'PY'
+          import json, os, statistics
+          from pathlib import Path
+          root=Path(os.environ['RUNNER_TEMP'])/'paired'
+          rows=[]
+          for page in ('search','index'):
+              for pair in range(1,6):
+                  for side in ('baseline','candidate'):
+                      r=json.loads((root/f'{page}-{pair}-{side}.json').read_text())
+                      assert not r.get('runtimeError'), r.get('runtimeError')
+                      assert r['requestedUrl']==f'http://127.0.0.1:8000/nz-national-heritage/{page}.html'
+                      assert r['configSettings']['formFactor']=='mobile'
+                      a=r['audits']
+                      row={'page':page,'pair':pair,'side':side,'performance':round(r['categories']['performance']['score']*100),'LCP_ms':round(a['largest-contentful-paint']['numericValue']),'TBT_ms':round(a['total-blocking-time']['numericValue']),'CLS':a['cumulative-layout-shift']['numericValue'],'accessibility':round(r['categories']['accessibility']['score']*100),'seo':round(r['categories']['seo']['score']*100),'best_practices':round(r['categories']['best-practices']['score']*100),'console_errors':len(a.get('errors-in-console',{}).get('details',{}).get('items',[]))}
+                      rows.append(row)
+                      print(json.dumps(row))
+          for page in ('search','index'):
+              for side in ('baseline','candidate'):
+                  group=[r for r in rows if r['page']==page and r['side']==side]
+                  print(json.dumps({'page':page,'side':side,'medians':{k:statistics.median(r[k] for r in group) for k in ('performance','LCP_ms','TBT_ms','CLS')},'runs':len(group)}))
+          print('Diagnostic complete; all measurements retained. Manual acceptance review required. No release approval implied.')
+          PY
