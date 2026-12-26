@@ -5,6 +5,7 @@ const normalize=v=>String(v??'').normalize('NFKD').replace(/\p{M}/gu,'').toLower
 const militaryCategories=['service-memory','war-dead','military-families'];
 const catalog=[
 {id:'reviewed',label:'Reviewed historical records',kind:'reviewed',file:'data/records.json'},
+{id:'forgotten-service',label:'Forgotten Service — proposed identifications',kind:'proposed',file:'data/forgotten-service-v1.json',categories:['war-dead','record-restoration','service-memory','military-families']},
 {id:'ww1',label:'WWI Roll of Honour',kind:'name',file:'data/ww1-name-index-v1.json',categories:militaryCategories},
 {id:'rnzaf',label:'RNZAF deceased personnel',kind:'name',file:'data/rnzaf-name-index-v1.json',categories:militaryCategories},
 {id:'pow',label:'WWII prisoner-of-war register (surname and initials)',kind:'name',file:'data/pow-name-index-v1.json',categories:['service-memory','military-families']},
@@ -21,6 +22,13 @@ function searchRows(source,data,query,collection,paths={}){
    const stem=paths[r.id];if(typeof stem!=='string'||!/^[a-f0-9]{24}$/.test(stem))continue;
    if(matches(normalize([r.id,r.title,r.summary,r.date,r.date_type,...(r.sources||[]).flatMap(s=>[s.source_id,s.title,s.locator])].join(' ')),tokens))
     out.push({title:r.title,label:source.label,detail:[r.date_type,r.date].filter(Boolean).join(' · '),url:'records/'+stem+'.html',kind:'Reviewed record'});
+  }
+ }else if(source.kind==='proposed'){
+  if(!data||!Array.isArray(data.records))throw Error('Invalid proposed research index');
+  for(const r of data.records){
+   if(!/^(FS-00[1-3])$/.test(r.id)||typeof r.page!=='string'||!/^forgotten-service\.html#fs-00[1-3]$/.test(r.page))throw Error('Invalid proposed record');
+   if(matches(normalize([r.id,r.name,r.service_number,r.roll_entry,r.department,r.summary,r.status,...(r.aliases||[]),...(r.sources||[]).flatMap(x=>[x.title,x.locator])].join(' ')),tokens))
+    out.push({title:r.name+' — '+r.service_number,label:source.label,detail:r.status,url:r.page,kind:'Original research (proposed)'});
   }
  }else{
   const rows=source.kind==='name'?data.rows:data.pairs;
@@ -46,8 +54,8 @@ function draw(){
  for(const r of current.slice(offset,offset+30)){
   const li=document.createElement('li'),a=document.createElement('a'),p=document.createElement('p');a.href=r.url;a.textContent=r.title;p.textContent=r.kind+' · '+r.label+(r.detail?' · '+r.detail:'');li.append(a,p);if(r.identifier){const evidence=document.createElement('a');evidence.href='search.html?evidence='+encodeURIComponent(r.identifier)+'#evidence-explorer';evidence.textContent='Compare evidence on this website';li.append(evidence);}list.append(li);
  }
- const reviewed=current.filter(r=>r.kind==='Reviewed record').length;
- status.textContent=(current.length?'Showing '+(offset+1)+'–'+Math.min(offset+30,current.length)+' of '+current.length.toLocaleString()+' entries ('+reviewed.toLocaleString()+' reviewed; '+(current.length-reviewed).toLocaleString()+' finding-aid entries).':'No matches in successfully searched sources.')+' Searched: '+(searched.join('; ')||'none')+'.'+(failures.length?' Unavailable: '+failures.join('; ')+'. Results incomplete.':'');
+ const reviewed=current.filter(r=>r.kind==='Reviewed record').length,proposed=current.filter(r=>r.kind==='Original research (proposed)').length,aid=current.length-reviewed-proposed;
+ status.textContent=(current.length?'Showing '+(offset+1)+'–'+Math.min(offset+30,current.length)+' of '+current.length.toLocaleString()+' entries ('+reviewed.toLocaleString()+' reviewed; '+proposed.toLocaleString()+' proposed; '+aid.toLocaleString()+' finding-aid entries).':'No matches in successfully searched sources.')+' Searched: '+(searched.join('; ')||'none')+'.'+(failures.length?' Unavailable: '+failures.join('; ')+'. Results incomplete.':'');
  prev.disabled=page===0;next.disabled=offset+30>=current.length;
 }
 async function run(){
