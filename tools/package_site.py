@@ -359,6 +359,18 @@ def files():
     camp_refs=read('data/camp-locality-references-v1.json')
     require(camp_refs['version']=='1.0.0' and len(camp_refs['entries'])==6 and all(r['coordinate'] is None and r['individual_associations']==0 for r in camp_refs['entries']),'Unexpected camp coordinates or individual associations')
     names.add('data/camp-locality-references-v1.json')
+    # Owner-authorised Forgotten Service public research supplement; not reviewed records.
+    stem='data/forgotten-service-v1'
+    forgotten=read(stem+'.json')
+    fields=['id','roll_name','roll_department','roll_rank','roll_casualty','candidate_name','service_number','unit','death_date','assessment','institutional_status','evidence','limitations','source_1','source_2','source_3','source_4','source_5']
+    entries=forgotten['records']
+    require(forgotten['version']=='1.0' and forgotten['research_credit']=='Gary Mitchell, New Zealand National Heritage Project','Forgotten Service metadata changed')
+    require([r['id'] for r in entries]==['FS-003','FS-002','FS-001'] and all(set(r)==set(fields) and all(isinstance(v,str) for v in r.values()) for r in entries),'Invalid Forgotten Service case records')
+    require(all(r['institutional_status'].endswith('acceptance not established') and all(not r[k] or r[k].startswith('https://') for k in fields if k.startswith('source_')) for r in entries),'Invalid Forgotten Service source or acceptance status')
+    with (ROOT/(stem+'.csv')).open(encoding='utf-8',newline='') as f:
+        reader=csv.DictReader(f)
+        require(reader.fieldnames==fields and list(reader)==entries,'Forgotten Service CSV/JSON mismatch')
+    names.update([stem+'.json',stem+'.csv'])
     # Owner-authorised bounded Long Tan public extract; not reviewed archive records.
     stem='data/long-tan-public-v0.1'
     long_tan=read(stem+'.json')
