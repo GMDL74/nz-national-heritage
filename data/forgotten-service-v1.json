@@ -1,0 +1,120 @@
+{
+  "dataset": "Operation Forgotten Service — The Missing Three",
+  "version": "1.0",
+  "checkpoint": "2026-12-26",
+  "attribution": "Original cross-source research by New Zealand National Heritage Project, Gary Mitchell. Primary record custodians retain their own rights.",
+  "scope": "Three proposed identifications from the First World War Public Service Roll of Honour; not part of the Missing 570 and not official amendments.",
+  "verification": "Two exceptionally strong proposals, one strong probable; none institutionally confirmed.",
+  "records": [
+    {
+      "id": "FS-003",
+      "name": "William Henry Robinson",
+      "service_number": "8/3388",
+      "department": "Mental Hospitals Department",
+      "roll_entry": "W. Robinson",
+      "status": "Exceptionally strong proposed identification; institutional acceptance not established",
+      "death_date": "1918-02-11",
+      "summary": "Original signed attestation explicitly identifies Mental Hospital Seacliff as employer. Contemporary Public Service List names W. Robinson, farm hand, Seacliff. Conflicting ages and declared birth year remain unresolved.",
+      "uncertainties": [
+        "Attestation birth declaration and public service ages disagree",
+        "No official amendment or acceptance established"
+      ],
+      "sources": [
+        {
+          "title": "Archives New Zealand service record R20807106",
+          "url": "https://collections.archives.govt.nz/web/arena/search/#/entity/aims-archive/R20807106",
+          "locator": "IE11251385; attestation 014_m.jpg; employer answer Q9"
+        },
+        {
+          "title": "1915 Public Service List",
+          "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1915/1915%20ISSUE%20057.pdf#page=148",
+          "locator": "Printed p1574"
+        },
+        {
+          "title": "1919 Gazette",
+          "url": "https://library.victoria.ac.nz/databases/nzgazettearchive/pubs/gazettes/1919/1919%20ISSUE%20083.pdf#page=35",
+          "locator": "Printed p2351"
+        }
+      ],
+      "page": "forgotten-service.html#fs-003"
+    },
+    {
+      "id": "FS-002",
+      "name": "Alexander McNiel",
+      "aliases": [
+        "McNeil",
+        "M'Neill"
+      ],
+      "service_number": "8/1794",
+      "department": "Public Works Department",
+      "roll_entry": "A. McNeil",
+      "status": "Exceptionally strong proposed identification; institutional acceptance not established",
+      "death_date": "1915-08-08",
+      "summary": "Attestation gives employer Hugh Patterson, assistant engineer, Clyde. A contemporary Public Works transfer notice associates A. M'Neill, timekeeper, with engineer Patterson and Clyde. Trooper and Private descriptions conflict.",
+      "uncertainties": [
+        "Trooper versus Private rank description unresolved",
+        "Patterson/Paterson and McNeil/McNiel spelling variants"
+      ],
+      "sources": [
+        {
+          "title": "Archives New Zealand service record R10926975",
+          "url": "https://collections.archives.govt.nz/web/arena/search/#/entity/aims-archive/R10926975",
+          "locator": "IE20671177; attestation 010_m.jpg"
+        },
+        {
+          "title": "Otago Witness Public Works transfer notice",
+          "url": "https://paperspast.natlib.govt.nz/newspapers/OW19140729.2.140",
+          "locator": "29 July 1914"
+        },
+        {
+          "title": "1916 Gazette Public Trustee notice",
+          "url": "https://gazette.howison.co.nz/storage/issue_pdfs/5705/original.pdf#page=39",
+          "locator": "Entry 21"
+        },
+        {
+          "title": "Dominion casualty notice",
+          "url": "https://paperspast.natlib.govt.nz/newspapers/DOM19151106.2.73",
+          "locator": "6 November 1915; exact service number"
+        }
+      ],
+      "page": "forgotten-service.html#fs-002"
+    },
+    {
+      "id": "FS-001",
+      "name": "Malcolm McAulay",
+      "aliases": [
+        "Macaulay",
+        "Macauley"
+      ],
+      "service_number": "7827",
+      "department": "Mental Hospitals Department",
+      "roll_entry": "M. Macauley",
+      "status": "Strong probable identification; unconfirmed; portrait attribution provisional",
+      "death_date": "1915-05-09",
+      "summary": "A 1915 Otago Witness caption identifies Private Macaulay, 1st Cameron Highlanders, as previously employed at Seacliff Mental Hospital. Caption states death 29 May, conflicting with candidate's recorded 9 May death. No direct staff record linking full name and service number recovered.",
+      "uncertainties": [
+        "29 May 1915 newspaper date conflicts with 9 May candidate death",
+        "No original full-name/service-number employment cross-reference",
+        "Photograph not definitively attributed"
+      ],
+      "sources": [
+        {
+          "title": "Otago Witness, 8 September 1915",
+          "url": "https://paperspast.natlib.govt.nz/newspapers/otago-witness/1915/09/08?p=2",
+          "locator": "Printed p46, historical portrait caption"
+        },
+        {
+          "title": "Otago Daily Times Seacliff commemoration",
+          "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19190630.2.7",
+          "locator": "30 June 1919"
+        },
+        {
+          "title": "Military casualty index",
+          "url": "https://astreetnearyou.org/person/856515/Private-Malcolm-Mcaulay",
+          "locator": "Provisional candidate 7827"
+        }
+      ],
+      "page": "forgotten-service.html#fs-001"
+    }
+  ]
+}
