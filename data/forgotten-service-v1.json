@@ -36,7 +36,14 @@
           "locator": "Printed p2351"
         }
       ],
-      "page": "forgotten-service.html#fs-003"
+      "page": "forgotten-service.html#fs-003",
+      "image": {
+        "path": "assets/forgotten-service/robinson-8-3388-attestation.jpg",
+        "description": "Original military attestation, question 9 shows Seacliff Mental Hospital employer",
+        "custodian": "Archives New Zealand",
+        "archive_id": "R20807106 / IE11251385 / 014_m.jpg",
+        "licence_note": "Digital record CC BY 2.0 unless item-level conditions restrict reuse"
+      }
     },
     {
       "id": "FS-002",
@@ -77,7 +84,14 @@
           "locator": "6 November 1915; exact service number"
         }
       ],
-      "page": "forgotten-service.html#fs-002"
+      "page": "forgotten-service.html#fs-002",
+      "image": {
+        "path": "assets/forgotten-service/mcniel-8-1794-attestation.jpg",
+        "description": "Original military attestation identifies employer Hugh Patterson, assistant engineer",
+        "custodian": "Archives New Zealand",
+        "archive_id": "R10926975 / IE20671177 / 010_m.jpg",
+        "licence_note": "Digital record CC BY 2.0 unless item-level conditions restrict reuse"
+      }
     },
     {
       "id": "FS-001",
@@ -114,7 +128,13 @@
           "locator": "Provisional candidate 7827"
         }
       ],
-      "page": "forgotten-service.html#fs-001"
+      "page": "forgotten-service.html#fs-001",
+      "image": {
+        "path": null,
+        "description": "1915 newspaper image linked at its source only; attribution to Malcolm 7827 remains provisional",
+        "custodian": "Otago Witness / Papers Past",
+        "licence_note": "Non-commercial reuse only; Allied Press permission needed for commercial reproduction"
+      }
     }
   ]
 }
