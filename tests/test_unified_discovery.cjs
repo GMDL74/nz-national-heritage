@@ -14,4 +14,12 @@ assert.equal(searchRows(reviewed,[r],'maori','service-memory',{R1:'a'.repeat(24)
 const large={rows:Array.from({length:150000},(_,i)=>['C'+(i+1),i+2,'Example','Person'])};
 assert.equal(searchRows(ww1,large,'C150000','').length,1);
 assert.equal(searchRows(ww1,large,'Example','').length,150000);
-console.log('PASS: unified search, source categories, exact IDs and 150,000 synthetic entries.');
+const forgotten=catalog.find(s=>s.id==='forgotten-service');
+const forgottenData=require('../data/forgotten-service-v1.json');
+assert.equal(forgottenData.records.length,3);
+assert.equal(searchRows(forgotten,forgottenData,'robinson','').length,1);
+assert.equal(searchRows(forgotten,forgottenData,'8/1794','').length,1);
+assert.equal(searchRows(forgotten,forgottenData,'macaulay','war-dead').length,1);
+assert.equal(searchRows(forgotten,forgottenData,'mcaulay','antarctic').length,0);
+assert.ok(forgottenData.records.every(r=>r.status.includes('proposed')||r.status.includes('probable')));
+console.log('PASS: unified search, proposed identification classifications and 150,000 synthetic entries.');
